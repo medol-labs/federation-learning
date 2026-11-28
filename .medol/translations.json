@@ -1,0 +1,21 @@
+{
+  "defaultLocale": "zh-CN",
+  "translations": {
+    "zh-CN": {
+      "app.brand.title": "联邦学习平台",
+      "backendModules.federation-learning-platform.label": "联邦学习平台",
+      "backendModules.federation-learning-support.label": "联邦学习支撑服务",
+      "backendModules.federation-learning-runtime-agent.label": "联邦学习运行代理",
+      "extensions.runtimeAgent.selectAgent": "选择本地运行代理",
+      "extensions.runtimeAgent.selectRuntime": "选择运行环境",
+      "extensions.runtimeAgent.endpointScope.LOCAL": "本地",
+      "extensions.runtimeAgent.endpointScope.CLUSTER": "集群"
+    },
+    "en": {
+      "extensions.runtimeAgent.selectAgent": "Select local Runtime Agent",
+      "extensions.runtimeAgent.selectRuntime": "Select Runtime",
+      "extensions.runtimeAgent.endpointScope.LOCAL": "Local",
+      "extensions.runtimeAgent.endpointScope.CLUSTER": "Cluster"
+    }
+  }
+}

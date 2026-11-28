@@ -13,6 +13,7 @@ import {
   type CurrentUser,
 } from "@/providers/api-auth";
 import { backendModules } from "@/providers/resources";
+import { useTranslate } from "@refinedev/core";
 import { Check, Network } from "lucide-react";
 import {
   createContext,
@@ -180,6 +181,8 @@ export function isRuntimeAgentResource(resource?: string): boolean {
 }
 
 export function RuntimeAgentSwitcher({ compact = false }: { compact?: boolean }) {
+  const translate = useTranslate();
+  const menuLabel = translate("extensions.runtimeAgent.selectAgent", "Select local Runtime Agent");
   const {
     endpoints,
     loading,
@@ -205,13 +208,13 @@ export function RuntimeAgentSwitcher({ compact = false }: { compact?: boolean })
             "hover:bg-accent hover:text-accent-foreground",
             compact ? "w-9" : "max-w-56 min-w-40",
           )}
-          aria-label="Select local Runtime Agent"
-          title={selectedEndpoint?.runtimeName ?? "Select local Runtime Agent"}
+          aria-label={menuLabel}
+          title={selectedEndpoint?.runtimeName ?? menuLabel}
         >
           <Network className="h-4 w-4 shrink-0" />
           {!compact && (
             <span className="truncate text-xs font-semibold">
-              {selectedEndpoint?.runtimeName ?? "Select Runtime"}
+              {selectedEndpoint?.runtimeName ?? translate("extensions.runtimeAgent.selectRuntime", "Select Runtime")}
             </span>
           )}
         </Button>
@@ -226,7 +229,7 @@ export function RuntimeAgentSwitcher({ compact = false }: { compact?: boolean })
             <span className="min-w-0 flex-1">
               <span className="block truncate font-medium">{endpoint.runtimeName}</span>
               <span className="block truncate text-xs text-muted-foreground">
-                {endpoint.endpointScope} / {endpoint.runtimeAgentEndpoint}
+                {translate(`extensions.runtimeAgent.endpointScope.${endpoint.endpointScope}`, endpoint.endpointScope)} / {endpoint.runtimeAgentEndpoint}
               </span>
             </span>
             {endpoint.runtimeAgentId === selectedEndpoint?.runtimeAgentId && (

@@ -40,6 +40,7 @@ const configuredLiveProvider = isSupabaseConfigured()
 
 function RefineApplication() {
   const [localeVersion, setLocaleVersion] = useState(0);
+  const projectTitle = i18nProvider.translate("app.brand.title", {}, "Federation Learning Platform");
   const extensions = useAppExtensions();
   const visibleBackendModules = extensions.filterBackendModules(backendModules);
   const visibleResources = extensions.filterResources(resources);
@@ -92,11 +93,11 @@ function RefineApplication() {
                 syncWithLocation: true,
                 warnWhenUnsavedChanges: true,
                 title: {
-                  text: "FLP",
+                  text: projectTitle,
                   icon: (
                     <img
                       src={`${import.meta.env.BASE_URL}domain-icon.svg`}
-                      alt={"Federation Learning Platform"}
+                      alt=""
                       className="block h-full w-full shrink-0 object-contain"
                     />
                   ),
@@ -108,7 +109,7 @@ function RefineApplication() {
               <Toaster />
               <RefineKbar />
               <UnsavedChangesNotifier />
-              <DocumentTitleHandler handler={() => "FLP"} />
+              <DocumentTitleHandler handler={() => projectTitle} />
             </Refine>
             <DevtoolsPanel />
           </DevtoolsProvider>

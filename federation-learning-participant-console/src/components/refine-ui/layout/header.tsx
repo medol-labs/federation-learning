@@ -278,6 +278,8 @@ function NotificationIndicator({ compact = false }: { compact?: boolean }) {
 }
 
 function ModuleSwitcher({ compact = false }: { compact?: boolean }) {
+  const translate = useTranslate();
+  const menuLabel = translate("header.switchModule", "Switch backend module");
   const location = useLocation();
   const navigate = useNavigate();
   const { filterBackendModules } = useAppExtensions();
@@ -314,11 +316,11 @@ function ModuleSwitcher({ compact = false }: { compact?: boolean }) {
               "min-w-36": !compact,
             }
           )}
-          aria-label="Switch backend module"
-          title="Switch backend module"
+          aria-label={menuLabel}
+          title={menuLabel}
         >
           <Server className="h-4 w-4" />
-          {!compact && <span className="truncate text-xs font-semibold">{activeModule.label}</span>}
+          {!compact && <span className="truncate text-xs font-semibold">{translate(`backendModules.${activeModule.name}.label`, activeModule.label)}</span>}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -328,7 +330,7 @@ function ModuleSwitcher({ compact = false }: { compact?: boolean }) {
             className={cn("cursor-pointer", "gap-2")}
             onClick={() => navigate(module.homeRoute)}
           >
-            <span className="min-w-36">{module.label}</span>
+            <span className="min-w-36">{translate(`backendModules.${module.name}.label`, module.label)}</span>
             {module.name === activeModule.name && <Check className="ml-auto h-4 w-4" />}
           </DropdownMenuItem>
         ))}
@@ -338,6 +340,8 @@ function ModuleSwitcher({ compact = false }: { compact?: boolean }) {
 }
 
 export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
+  const translate = useTranslate();
+  const menuLabel = translate("header.changeLanguage", "Change language");
   const getLocale = useGetLocale();
   const setLocale = useSetLocale();
   const currentLocale = normalizeLocale(getLocale());
@@ -371,8 +375,8 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
               "min-w-20": !compact,
             }
           )}
-          aria-label="Change language"
-          title="Change language"
+          aria-label={menuLabel}
+          title={menuLabel}
         >
           <Globe2 className="h-4 w-4" />
           {!compact && <span className="text-xs font-semibold">{localeLabel(currentLocale)}</span>}
@@ -399,6 +403,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
 }
 
 const UserDropdown = () => {
+  const translate = useTranslate();
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
 
   const authProvider = useActiveAuthProvider();
@@ -409,7 +414,7 @@ const UserDropdown = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger>
+      <DropdownMenuTrigger aria-label={translate("header.userMenu", "Account menu")}>
         <UserAvatar />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -426,7 +431,9 @@ const UserDropdown = () => {
           }}
         >
           <LogOutIcon className={cn("h-4", "w-4")} />
-          <span>{isLoggingOut ? "Logging out..." : "Logout"}</span>
+          <span>{isLoggingOut
+            ? translate("header.loggingOut", "Signing out…")
+            : translate("header.logout", "Sign out")}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
