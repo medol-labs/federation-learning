@@ -102,7 +102,7 @@ export const RuntimeInfrastructurePackageCatalogRegisterRuntimeInfrastructurePac
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Package Name"}
+                    placeholder={t("resources.runtime_infrastructure_package_catalog.commands.registerRuntimeInfrastructurePackage.fields.packageName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -120,7 +120,7 @@ export const RuntimeInfrastructurePackageCatalogRegisterRuntimeInfrastructurePac
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Package Version"}
+                    placeholder={t("resources.runtime_infrastructure_package_catalog.commands.registerRuntimeInfrastructurePackage.fields.packageVersion.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -145,7 +145,7 @@ export const RuntimeInfrastructurePackageCatalogRegisterRuntimeInfrastructurePac
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_infrastructure_package_catalog.commands.registerRuntimeInfrastructurePackage.fields.runtimeEnvironmentType.placeholder", "Select Runtime Environment Type")}
+                  placeholder={t("resources.runtime_infrastructure_package_catalog.commands.registerRuntimeInfrastructurePackage.fields.runtimeEnvironmentType.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"RUNTIME_ENVIRONMENT_TYPE"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}

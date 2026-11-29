@@ -103,7 +103,7 @@ export const SystemNotificationSummaryMarkAllSystemNotificationsRead = () => {
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Read At"}
+                    placeholder={t("resources.system_notification_summary.commands.markAllSystemNotificationsRead.fields.readAt.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

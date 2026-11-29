@@ -104,7 +104,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Execution Session Id"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.executionSessionId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -122,7 +122,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Execution Plan Id"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.executionPlanId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -146,7 +146,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingJobId.placeholder", "Select Training Job Id")}
+                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingJobId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "trainingJobId",
                     label: t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingJobId.label", "Training Job Dashboard"),
@@ -175,7 +175,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingRunConfigurationId.placeholder", "Select Training Run Configuration Id")}
+                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingRunConfigurationId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "trainingRunConfigurationId",
                     label: t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingRunConfigurationId.label", "Training Run Configuration Catalog"),
@@ -198,7 +198,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Round Id"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.roundId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -216,7 +216,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Round Execution Id"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.roundExecutionId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -240,7 +240,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.runtimeId.placeholder", "Select Runtime Id")}
+                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.runtimeId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeId",
                     label: t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.runtimeId.label", "Runtime Identity Catalog"),
@@ -269,7 +269,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.featureSchemaId.placeholder", "Select Feature Schema Id")}
+                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.featureSchemaId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "featureSchemaId",
                     label: t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.featureSchemaId.label", "Feature Schema Catalog"),
@@ -292,7 +292,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalization Mode"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizationMode.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -310,7 +310,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalization Scope"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizationScope.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -328,7 +328,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalized Artifact Policy"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedArtifactPolicy.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -346,7 +346,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalization Metric"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizationMetric.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -364,7 +364,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Minimum Personalization Lift"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.minimumPersonalizationLift.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -382,7 +382,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalization Target Type"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizationTargetType.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -400,7 +400,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalization Target Id"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizationTargetId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -418,7 +418,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalization Cohort Id"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizationCohortId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -436,7 +436,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalization Profile Id"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizationProfileId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -456,7 +456,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.secureAggregationRequired.placeholder", "Select Secure Aggregation Required")} />
+                      <SelectValue placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.secureAggregationRequired.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -485,7 +485,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.secureAggregationSessionId.placeholder", "Select Secure Aggregation Session Id")}
+                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.secureAggregationSessionId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "secureAggregationSessionId",
                     label: t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.secureAggregationSessionId.label", "Secure Aggregation Session Catalog"),
@@ -508,7 +508,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Encryption Scheme"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.encryptionScheme.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -526,7 +526,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Public Key Version"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.publicKeyVersion.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -544,7 +544,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Local Model Id"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.localModelId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -562,7 +562,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Update Artifact Id"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.updateArtifactId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -580,7 +580,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Artifact Ref"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.artifactRef.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -598,7 +598,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Artifact Digest"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.artifactDigest.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -616,7 +616,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Update Protection Type"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.updateProtectionType.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -634,7 +634,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Training Loss"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingLoss.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -654,7 +654,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedArtifactAvailable.placeholder", "Select Personalized Artifact Available")} />
+                      <SelectValue placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedArtifactAvailable.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -683,7 +683,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedModelId.placeholder", "Select Personalized Model Id")}
+                  placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedModelId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"PersonalizedResultRecorded"}]}
                   meta={{
                     idField: "personalizedModelId",
@@ -708,7 +708,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalized Model Artifact Ref"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedModelArtifactRef.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -726,7 +726,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalized Model Artifact Digest"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedModelArtifactDigest.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -744,7 +744,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalized Metrics Artifact Ref"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedMetricsArtifactRef.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -762,7 +762,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalized Accuracy"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedAccuracy.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -780,7 +780,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Personalization Lift"}
+                    placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizationLift.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

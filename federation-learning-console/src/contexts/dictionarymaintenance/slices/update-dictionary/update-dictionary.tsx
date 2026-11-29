@@ -108,7 +108,7 @@ export const DictionaryCatalogUpdateDictionary = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Dictionary Name"}
+                    placeholder={t("resources.dictionary_catalog.commands.updateDictionary.fields.dictionaryName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -126,7 +126,7 @@ export const DictionaryCatalogUpdateDictionary = () => {
                   <Textarea
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Description"}
+                    placeholder={t("resources.dictionary_catalog.commands.updateDictionary.fields.description.placeholder", "")}
                     rows={8}
                   />
                 </FormControl>

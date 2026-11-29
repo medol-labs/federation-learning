@@ -100,7 +100,7 @@ export const FederationOverviewCreateFederation = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Federation Name"}
+                    placeholder={t("resources.federation_overview.commands.createFederation.fields.federationName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -118,7 +118,7 @@ export const FederationOverviewCreateFederation = () => {
                   <Textarea
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Description"}
+                    placeholder={t("resources.federation_overview.commands.createFederation.fields.description.placeholder", "")}
                     rows={8}
                   />
                 </FormControl>
@@ -138,7 +138,7 @@ export const FederationOverviewCreateFederation = () => {
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Minimum Participant Count"}
+                    placeholder={t("resources.federation_overview.commands.createFederation.fields.minimumParticipantCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

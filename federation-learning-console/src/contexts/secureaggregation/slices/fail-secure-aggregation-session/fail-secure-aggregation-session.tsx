@@ -103,7 +103,7 @@ export const SecureAggregationSessionCatalogFailSecureAggregationSession = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Failure Reason"}
+                    placeholder={t("resources.secure_aggregation_session_catalog.commands.failSecureAggregationSession.fields.failureReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

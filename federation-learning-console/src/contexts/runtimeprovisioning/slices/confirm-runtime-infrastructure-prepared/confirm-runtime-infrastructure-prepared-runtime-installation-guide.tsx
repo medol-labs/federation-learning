@@ -126,7 +126,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.organizationId.placeholder", "Select Organization Id")}
+                  placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.organizationId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "organizationId",
                     label: t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.organizationId.label", "Organization Directory"),
@@ -149,7 +149,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Organization Name"}
+                    placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.organizationName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -173,7 +173,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeInfrastructurePackageId.placeholder", "Select Runtime Infrastructure Package Id")}
+                  placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeInfrastructurePackageId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeInfrastructurePackageId",
                     label: t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeInfrastructurePackageId.label", "Runtime Infrastructure Package Catalog"),
@@ -196,7 +196,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Infrastructure Package Name"}
+                    placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeInfrastructurePackageName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -214,7 +214,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Infrastructure Package Version"}
+                    placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeInfrastructurePackageVersion.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -239,7 +239,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeEnvironmentType.placeholder", "Select Runtime Environment Type")}
+                  placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeEnvironmentType.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"RUNTIME_ENVIRONMENT_TYPE"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -266,7 +266,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Name"}
+                    placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -291,7 +291,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.agentInstallMode.placeholder", "Select Agent Install Mode")}
+                  placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.agentInstallMode.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"RUNTIME_AGENT_INSTALL_MODE"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -319,7 +319,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Expected Node Count"}
+                    placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.expectedNodeCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -338,7 +338,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Prepared Node Count"}
+                    placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.preparedNodeCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -356,7 +356,7 @@ export const RuntimeInstallationGuideConfirmRuntimeInfrastructurePrepared = () =
                   <Textarea
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Preparation Notes"}
+                    placeholder={t("resources.runtime_installation_guide.commands.confirmRuntimeInfrastructurePrepared.fields.preparationNotes.placeholder", "")}
                     rows={8}
                   />
                 </FormControl>

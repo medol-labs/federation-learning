@@ -102,7 +102,7 @@ export const TrainingRoundProgressCancelTrainingJob = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Cancel Reason"}
+                    placeholder={t("resources.training_round_progress.commands.cancelTrainingJob.fields.cancelReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

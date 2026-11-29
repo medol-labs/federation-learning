@@ -52,6 +52,7 @@ function ScalarArrayField({
   itemDefaultValue,
   options,
 }: ScalarArrayFieldProps) {
+  const t = useTranslate();
   const optionItems = options ?? [];
 
   return (
@@ -87,7 +88,7 @@ function ScalarArrayField({
                       }}
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder={label} />
+                        <SelectValue placeholder={t("form.placeholder.select", "Select")} />
                       </SelectTrigger>
                       <SelectContent>
                         {optionItems.map((option) => (
@@ -234,7 +235,7 @@ export const RoleCatalogGrantPermissionToRole = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.role_catalog.commands.grantPermissionToRole.fields.roleId.placeholder", "Select Role Id")}
+                  placeholder={t("resources.role_catalog.commands.grantPermissionToRole.fields.roleId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "roleId",
                     label: t("resources.role_catalog.commands.grantPermissionToRole.fields.roleId.label", "Role Catalog"),
@@ -263,7 +264,7 @@ export const RoleCatalogGrantPermissionToRole = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.role_catalog.commands.grantPermissionToRole.fields.roleCode.placeholder", "Select Role Code")}
+                  placeholder={t("resources.role_catalog.commands.grantPermissionToRole.fields.roleCode.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "roleId",
                     label: t("resources.role_catalog.commands.grantPermissionToRole.fields.roleCode.label", "Role Catalog"),
@@ -290,8 +291,8 @@ export const RoleCatalogGrantPermissionToRole = () => {
                   optionValue="permissionCode"
                   value={Array.isArray(field.value) ? field.value : []}
                   onValueChange={field.onChange}
-                  placeholder={t("resources.role_catalog.commands.grantPermissionToRole.fields.permissionCodes.placeholder", "Select Permission Codes")}
-                  searchPlaceholder={t("resources.role_catalog.commands.grantPermissionToRole.fields.permissionCodes.placeholder.search", "Search Permission Codes")}
+                  placeholder={t("resources.role_catalog.commands.grantPermissionToRole.fields.permissionCodes.placeholder", t("form.placeholder.select", "Select"))}
+                  searchPlaceholder={t("resources.role_catalog.commands.grantPermissionToRole.fields.permissionCodes.placeholder.search", t("form.placeholder.search", "Search…"))}
                   meta={{
                     idField: "permissionId",
                     label: t("resources.role_catalog.commands.grantPermissionToRole.fields.permissionCodes.label", "Permission Catalog"),

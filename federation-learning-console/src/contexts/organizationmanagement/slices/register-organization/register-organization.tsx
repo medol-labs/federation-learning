@@ -100,7 +100,7 @@ export const OrganizationDirectoryRegisterOrganization = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Organization Name"}
+                    placeholder={t("resources.organization_directory.commands.registerOrganization.fields.organizationName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -120,7 +120,7 @@ export const OrganizationDirectoryRegisterOrganization = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.organization_directory.commands.registerOrganization.fields.organizationType.placeholder", "Select Organization Type")} />
+                      <SelectValue placeholder={t("resources.organization_directory.commands.registerOrganization.fields.organizationType.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -146,7 +146,7 @@ export const OrganizationDirectoryRegisterOrganization = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Contact Email"}
+                    placeholder={t("resources.organization_directory.commands.registerOrganization.fields.contactEmail.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

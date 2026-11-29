@@ -129,7 +129,7 @@ export const TrainingJobDashboardCreateTrainingJob = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.training_job_dashboard.commands.createTrainingJob.fields.federationId.placeholder", "Select Federation Id")}
+                  placeholder={t("resources.training_job_dashboard.commands.createTrainingJob.fields.federationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "federationId",
@@ -175,7 +175,7 @@ export const TrainingJobDashboardCreateTrainingJob = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.training_job_dashboard.commands.createTrainingJob.fields.trainingRunConfigurationId.placeholder", "Select Training Run Configuration Id")}
+                  placeholder={t("resources.training_job_dashboard.commands.createTrainingJob.fields.trainingRunConfigurationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Draft"}]}
                   meta={{
                     idField: "trainingRunConfigurationId",
@@ -200,7 +200,7 @@ export const TrainingJobDashboardCreateTrainingJob = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Objective"}
+                    placeholder={t("resources.training_job_dashboard.commands.createTrainingJob.fields.objective.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

@@ -131,7 +131,7 @@ export const RuntimeInstallationPlanCatalogCreateRuntimeInstallationPlan = () =>
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.runtime_installation_plan_catalog.commands.createRuntimeInstallationPlan.fields.organizationId.placeholder", "Select Organization Id")}
+                  placeholder={t("resources.runtime_installation_plan_catalog.commands.createRuntimeInstallationPlan.fields.organizationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "organizationId",
@@ -177,7 +177,7 @@ export const RuntimeInstallationPlanCatalogCreateRuntimeInstallationPlan = () =>
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.runtime_installation_plan_catalog.commands.createRuntimeInstallationPlan.fields.runtimeInfrastructurePackageId.placeholder", "Select Runtime Infrastructure Package Id")}
+                  placeholder={t("resources.runtime_installation_plan_catalog.commands.createRuntimeInstallationPlan.fields.runtimeInfrastructurePackageId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Registered"}]}
                   meta={{
                     idField: "runtimeInfrastructurePackageId",
@@ -202,7 +202,7 @@ export const RuntimeInstallationPlanCatalogCreateRuntimeInstallationPlan = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Name"}
+                    placeholder={t("resources.runtime_installation_plan_catalog.commands.createRuntimeInstallationPlan.fields.runtimeName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -227,7 +227,7 @@ export const RuntimeInstallationPlanCatalogCreateRuntimeInstallationPlan = () =>
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_installation_plan_catalog.commands.createRuntimeInstallationPlan.fields.agentInstallMode.placeholder", "Select Agent Install Mode")}
+                  placeholder={t("resources.runtime_installation_plan_catalog.commands.createRuntimeInstallationPlan.fields.agentInstallMode.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"RUNTIME_AGENT_INSTALL_MODE"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -255,7 +255,7 @@ export const RuntimeInstallationPlanCatalogCreateRuntimeInstallationPlan = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Expected Node Count"}
+                    placeholder={t("resources.runtime_installation_plan_catalog.commands.createRuntimeInstallationPlan.fields.expectedNodeCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

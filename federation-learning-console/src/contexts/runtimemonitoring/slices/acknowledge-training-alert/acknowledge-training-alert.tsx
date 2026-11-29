@@ -102,7 +102,7 @@ export const TrainingAlertCatalogAcknowledgeTrainingAlert = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Acknowledgement Note"}
+                    placeholder={t("resources.training_alert_catalog.commands.acknowledgeTrainingAlert.fields.acknowledgementNote.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

@@ -103,7 +103,7 @@ export const UploadedFileCatalogDiscardFile = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Discard Reason"}
+                    placeholder={t("resources.uploaded_file_catalog.commands.discardFile.fields.discardReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

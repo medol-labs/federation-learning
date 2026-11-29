@@ -119,7 +119,7 @@ export const UserAccountCatalogGenerateUserAccountLoginPassword = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.user_account_catalog.commands.generateUserAccountLoginPassword.fields.passwordResetRequired.placeholder", "Select Password Reset Required")} />
+                      <SelectValue placeholder={t("resources.user_account_catalog.commands.generateUserAccountLoginPassword.fields.passwordResetRequired.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>

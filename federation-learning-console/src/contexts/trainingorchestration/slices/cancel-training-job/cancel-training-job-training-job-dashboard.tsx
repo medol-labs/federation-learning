@@ -102,7 +102,7 @@ export const TrainingJobDashboardCancelTrainingJob = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Cancel Reason"}
+                    placeholder={t("resources.training_job_dashboard.commands.cancelTrainingJob.fields.cancelReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

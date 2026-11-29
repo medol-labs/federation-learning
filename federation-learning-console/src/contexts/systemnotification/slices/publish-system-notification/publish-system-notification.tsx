@@ -118,7 +118,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.recipientUserId.placeholder", "Select Recipient User Id")}
+                  placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.recipientUserId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "recipientUserId",
                     label: t("resources.system_notification_catalog.commands.publishSystemNotification.fields.recipientUserId.label", "System Notification Summary"),
@@ -141,7 +141,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Recipient Role"}
+                    placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.recipientRole.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -161,7 +161,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.category.placeholder", "Select Category")} />
+                      <SelectValue placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.category.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -189,7 +189,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.severity.placeholder", "Select Severity")} />
+                      <SelectValue placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.severity.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -214,7 +214,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Message Key"}
+                    placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.messageKey.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -232,7 +232,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Message Args Json"}
+                    placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.messageArgsJson.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -250,7 +250,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Fallback Title"}
+                    placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.fallbackTitle.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -268,7 +268,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Fallback Body"}
+                    placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.fallbackBody.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -286,7 +286,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Target Type"}
+                    placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.targetType.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -304,7 +304,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Target Id"}
+                    placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.targetId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -322,7 +322,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Target Route"}
+                    placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.targetRoute.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -342,7 +342,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.toastPolicy.placeholder", "Select Toast Policy")} />
+                      <SelectValue placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.toastPolicy.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -367,7 +367,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Published At"}
+                    placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.publishedAt.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -385,7 +385,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Status"}
+                    placeholder={t("resources.system_notification_catalog.commands.publishSystemNotification.fields.status.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

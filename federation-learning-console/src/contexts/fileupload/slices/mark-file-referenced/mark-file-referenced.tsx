@@ -105,7 +105,7 @@ export const UploadedFileCatalogMarkFileReferenced = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Referenced By Context"}
+                    placeholder={t("resources.uploaded_file_catalog.commands.markFileReferenced.fields.referencedByContext.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -123,7 +123,7 @@ export const UploadedFileCatalogMarkFileReferenced = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Referenced By Command"}
+                    placeholder={t("resources.uploaded_file_catalog.commands.markFileReferenced.fields.referencedByCommand.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -141,7 +141,7 @@ export const UploadedFileCatalogMarkFileReferenced = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Referenced By Command Id"}
+                    placeholder={t("resources.uploaded_file_catalog.commands.markFileReferenced.fields.referencedByCommandId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

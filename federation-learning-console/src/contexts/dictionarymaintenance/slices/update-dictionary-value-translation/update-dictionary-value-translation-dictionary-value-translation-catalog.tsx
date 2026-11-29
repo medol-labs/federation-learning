@@ -115,7 +115,7 @@ export const DictionaryValueTranslationCatalogUpdateDictionaryValueTranslation =
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.dictionary_value_translation_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryValueId.placeholder", "Select Dictionary Value Id")}
+                  placeholder={t("resources.dictionary_value_translation_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryValueId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "dictionaryValueId",
                     label: t("resources.dictionary_value_translation_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryValueId.label", "Dictionary Value Catalog"),
@@ -139,7 +139,7 @@ export const DictionaryValueTranslationCatalogUpdateDictionaryValueTranslation =
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Dictionary Code"}
+                    placeholder={t("resources.dictionary_value_translation_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryCode.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -157,7 +157,7 @@ export const DictionaryValueTranslationCatalogUpdateDictionaryValueTranslation =
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Value Code"}
+                    placeholder={t("resources.dictionary_value_translation_catalog.commands.updateDictionaryValueTranslation.fields.valueCode.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -175,7 +175,7 @@ export const DictionaryValueTranslationCatalogUpdateDictionaryValueTranslation =
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Locale"}
+                    placeholder={t("resources.dictionary_value_translation_catalog.commands.updateDictionaryValueTranslation.fields.locale.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -193,7 +193,7 @@ export const DictionaryValueTranslationCatalogUpdateDictionaryValueTranslation =
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Display Name"}
+                    placeholder={t("resources.dictionary_value_translation_catalog.commands.updateDictionaryValueTranslation.fields.displayName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -211,7 +211,7 @@ export const DictionaryValueTranslationCatalogUpdateDictionaryValueTranslation =
                   <Textarea
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Description"}
+                    placeholder={t("resources.dictionary_value_translation_catalog.commands.updateDictionaryValueTranslation.fields.description.placeholder", "")}
                     rows={8}
                   />
                 </FormControl>

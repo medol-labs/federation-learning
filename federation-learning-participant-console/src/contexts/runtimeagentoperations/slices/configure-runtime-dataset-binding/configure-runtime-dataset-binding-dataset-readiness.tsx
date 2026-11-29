@@ -165,7 +165,7 @@ export const DatasetReadinessConfigureRuntimeDatasetBinding = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.datasetId.placeholder", "Select Dataset Id")}
+                  placeholder={t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.datasetId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "datasetId",
                     label: t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.datasetId.label", "Dataset Capability"),
@@ -199,7 +199,7 @@ export const DatasetReadinessConfigureRuntimeDatasetBinding = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.runtimeId.placeholder", "Select Runtime Id")}
+                  placeholder={t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.runtimeId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeId",
                     label: t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.runtimeId.label", "Agent Runtime Identity Catalog"),
@@ -222,7 +222,7 @@ export const DatasetReadinessConfigureRuntimeDatasetBinding = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter File Path"}
+                    placeholder={t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.filePath.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -247,7 +247,7 @@ export const DatasetReadinessConfigureRuntimeDatasetBinding = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.dataFormat.placeholder", "Select Data Format")}
+                  placeholder={t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.dataFormat.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"DATA_FORMAT"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}

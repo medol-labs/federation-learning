@@ -102,7 +102,7 @@ export const TrainingJobDashboardPauseTrainingJob = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Pause Reason"}
+                    placeholder={t("resources.training_job_dashboard.commands.pauseTrainingJob.fields.pauseReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

@@ -110,7 +110,7 @@ export const FeatureSchemaCatalogRetireFeatureSchema = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Retirement Reason"}
+                    placeholder={t("resources.feature_schema_catalog.commands.retireFeatureSchema.fields.retirementReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

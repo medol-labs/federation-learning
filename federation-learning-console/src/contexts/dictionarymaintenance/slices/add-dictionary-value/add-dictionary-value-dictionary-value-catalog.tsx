@@ -112,7 +112,7 @@ export const DictionaryValueCatalogAddDictionaryValue = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.dictionary_value_catalog.commands.addDictionaryValue.fields.dictionaryId.placeholder", "Select Dictionary Id")}
+                  placeholder={t("resources.dictionary_value_catalog.commands.addDictionaryValue.fields.dictionaryId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "dictionaryId",
                     label: t("resources.dictionary_value_catalog.commands.addDictionaryValue.fields.dictionaryId.label", "Dictionary Catalog"),
@@ -136,7 +136,7 @@ export const DictionaryValueCatalogAddDictionaryValue = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Dictionary Code"}
+                    placeholder={t("resources.dictionary_value_catalog.commands.addDictionaryValue.fields.dictionaryCode.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -154,7 +154,7 @@ export const DictionaryValueCatalogAddDictionaryValue = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Value Code"}
+                    placeholder={t("resources.dictionary_value_catalog.commands.addDictionaryValue.fields.valueCode.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -172,7 +172,7 @@ export const DictionaryValueCatalogAddDictionaryValue = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Default Display Name"}
+                    placeholder={t("resources.dictionary_value_catalog.commands.addDictionaryValue.fields.defaultDisplayName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -191,7 +191,7 @@ export const DictionaryValueCatalogAddDictionaryValue = () => {
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Display Order"}
+                    placeholder={t("resources.dictionary_value_catalog.commands.addDictionaryValue.fields.displayOrder.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -209,7 +209,7 @@ export const DictionaryValueCatalogAddDictionaryValue = () => {
                   <Textarea
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Description"}
+                    placeholder={t("resources.dictionary_value_catalog.commands.addDictionaryValue.fields.description.placeholder", "")}
                     rows={8}
                   />
                 </FormControl>
@@ -230,7 +230,7 @@ export const DictionaryValueCatalogAddDictionaryValue = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.dictionary_value_catalog.commands.addDictionaryValue.fields.active.placeholder", "Select Active")} />
+                      <SelectValue placeholder={t("resources.dictionary_value_catalog.commands.addDictionaryValue.fields.active.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>

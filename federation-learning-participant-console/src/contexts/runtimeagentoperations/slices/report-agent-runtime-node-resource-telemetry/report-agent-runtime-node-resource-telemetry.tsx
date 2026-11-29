@@ -126,7 +126,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runtimeAgentId.placeholder", "Select Runtime Agent Id")}
+                  placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runtimeAgentId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeAgentId",
                     label: t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runtimeAgentId.label", "Runtime Agent Lifecycle Catalog"),
@@ -155,7 +155,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runtimeInfrastructureId.placeholder", "Select Runtime Infrastructure Id")}
+                  placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runtimeInfrastructureId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeInfrastructureId",
                     label: t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runtimeInfrastructureId.label", "Agent Runtime Infrastructure Connection Catalog"),
@@ -178,7 +178,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Node Name"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runtimeNodeName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -198,7 +198,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.nodeReady.placeholder", "Select Node Ready")} />
+                      <SelectValue placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.nodeReady.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -222,7 +222,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocatable Cpu Cores"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatableCpuCores.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -241,7 +241,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocatable Memory Gb"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatableMemoryGb.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -260,7 +260,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocatable Gpu Count"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatableGpuCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -279,7 +279,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocated Cpu Cores"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatedCpuCores.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -298,7 +298,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocated Memory Gb"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatedMemoryGb.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -317,7 +317,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocated Gpu Count"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatedGpuCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -336,7 +336,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Available Cpu Cores"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.availableCpuCores.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -355,7 +355,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Available Memory Gb"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.availableMemoryGb.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -374,7 +374,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Available Gpu Count"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.availableGpuCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -393,7 +393,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Running Workload Count"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runningWorkloadCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -412,7 +412,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Workload Capacity"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.workloadCapacity.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -431,7 +431,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Observed At"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.observedAt.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -449,7 +449,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Telemetry Retention Policy"}
+                    placeholder={t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.telemetryRetentionPolicy.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

@@ -102,7 +102,7 @@ export const UserAccountCatalogDeactivateUserAccount = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Reason"}
+                    placeholder={t("resources.user_account_catalog.commands.deactivateUserAccount.fields.reason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

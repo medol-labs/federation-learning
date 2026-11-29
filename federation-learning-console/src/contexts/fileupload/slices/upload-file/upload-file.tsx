@@ -190,7 +190,7 @@ export const UploadedFileCatalogUploadFile = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Purpose"}
+                    placeholder={t("resources.uploaded_file_catalog.commands.uploadFile.fields.purpose.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

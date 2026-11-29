@@ -115,7 +115,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Execution Session Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.executionSessionId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -133,7 +133,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Execution Plan Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.executionPlanId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -151,7 +151,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Training Job Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.trainingJobId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -169,7 +169,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Training Run Configuration Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.trainingRunConfigurationId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -187,7 +187,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Round Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.roundId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -206,7 +206,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Round Number"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.roundNumber.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -230,7 +230,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.runtimeId.placeholder", "Select Runtime Id")}
+                  placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.runtimeId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeId",
                     label: t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.runtimeId.label", "Agent Runtime Identity Catalog"),
@@ -259,7 +259,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.organizationId.placeholder", "Select Organization Id")}
+                  placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.organizationId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "organizationId",
                     label: t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.organizationId.label", "Agent Organization Directory"),
@@ -288,7 +288,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.featureSchemaId.placeholder", "Select Feature Schema Id")}
+                  placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.featureSchemaId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "featureSchemaId",
                     label: t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.featureSchemaId.label", "Agent Feature Schema Catalog"),
@@ -311,7 +311,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Base Model Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.baseModelId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -329,7 +329,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Engine Job Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.runtimeEngineJobId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -347,7 +347,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Retry Reason"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.retryReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

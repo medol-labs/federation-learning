@@ -127,7 +127,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Execution Session Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.executionSessionId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -145,7 +145,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Execution Plan Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.executionPlanId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -163,7 +163,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Training Job Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.trainingJobId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -181,7 +181,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Training Run Configuration Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.trainingRunConfigurationId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -199,7 +199,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Round Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.roundId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -223,7 +223,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.runtimeId.placeholder", "Select Runtime Id")}
+                  placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.runtimeId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeId",
                     label: t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.runtimeId.label", "Agent Runtime Identity Catalog"),
@@ -246,7 +246,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Engine Job Id"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.runtimeEngineJobId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -264,7 +264,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Retry Reason"}
+                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.retryReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

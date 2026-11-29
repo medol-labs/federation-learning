@@ -128,7 +128,7 @@ export const RuntimeAgentEndpointCatalogRecordRuntimeConnectionEstablished = () 
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.runtimeAgentId.placeholder", "Select Runtime Agent Id")}
+                  placeholder={t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.runtimeAgentId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeAgentId",
                     label: t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.runtimeAgentId.label", "Runtime Agent Endpoint Catalog"),
@@ -151,7 +151,7 @@ export const RuntimeAgentEndpointCatalogRecordRuntimeConnectionEstablished = () 
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Agent Endpoint"}
+                    placeholder={t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.runtimeAgentEndpoint.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -176,7 +176,7 @@ export const RuntimeAgentEndpointCatalogRecordRuntimeConnectionEstablished = () 
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.endpointScope.placeholder", "Select Endpoint Scope")}
+                  placeholder={t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.endpointScope.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"RUNTIME_AGENT_ENDPOINT_SCOPE"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}

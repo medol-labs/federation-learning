@@ -106,7 +106,7 @@ export const FederationOverviewActivateFederation = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Activation Note"}
+                    placeholder={t("resources.federation_overview.commands.activateFederation.fields.activationNote.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

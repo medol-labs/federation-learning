@@ -52,6 +52,7 @@ function ScalarArrayField({
   itemDefaultValue,
   options,
 }: ScalarArrayFieldProps) {
+  const t = useTranslate();
   const optionItems = options ?? [];
 
   return (
@@ -87,7 +88,7 @@ function ScalarArrayField({
                       }}
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder={label} />
+                        <SelectValue placeholder={t("form.placeholder.select", "Select")} />
                       </SelectTrigger>
                       <SelectContent>
                         {optionItems.map((option) => (
@@ -233,7 +234,7 @@ export const UserAccountCatalogAssignRoleToUser = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.user_account_catalog.commands.assignRoleToUser.fields.userAccountId.placeholder", "Select User Account Id")}
+                  placeholder={t("resources.user_account_catalog.commands.assignRoleToUser.fields.userAccountId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "userAccountId",
                     label: t("resources.user_account_catalog.commands.assignRoleToUser.fields.userAccountId.label", "User Account Catalog"),
@@ -260,8 +261,8 @@ export const UserAccountCatalogAssignRoleToUser = () => {
                   optionValue="roleCode"
                   value={Array.isArray(field.value) ? field.value : []}
                   onValueChange={field.onChange}
-                  placeholder={t("resources.user_account_catalog.commands.assignRoleToUser.fields.roleCodes.placeholder", "Select Role Codes")}
-                  searchPlaceholder={t("resources.user_account_catalog.commands.assignRoleToUser.fields.roleCodes.placeholder.search", "Search Role Codes")}
+                  placeholder={t("resources.user_account_catalog.commands.assignRoleToUser.fields.roleCodes.placeholder", t("form.placeholder.select", "Select"))}
+                  searchPlaceholder={t("resources.user_account_catalog.commands.assignRoleToUser.fields.roleCodes.placeholder.search", t("form.placeholder.search", "Search…"))}
                   meta={{
                     idField: "roleId",
                     label: t("resources.user_account_catalog.commands.assignRoleToUser.fields.roleCodes.label", "Role Catalog"),

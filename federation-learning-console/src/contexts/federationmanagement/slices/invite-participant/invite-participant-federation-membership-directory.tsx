@@ -124,7 +124,7 @@ export const FederationMembershipDirectoryInviteParticipant = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.federation_membership_directory.commands.inviteParticipant.fields.federationId.placeholder", "Select Federation Id")}
+                  placeholder={t("resources.federation_membership_directory.commands.inviteParticipant.fields.federationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "federationId",
@@ -161,7 +161,7 @@ export const FederationMembershipDirectoryInviteParticipant = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.federation_membership_directory.commands.inviteParticipant.fields.organizationId.placeholder", "Select Organization Id")}
+                  placeholder={t("resources.federation_membership_directory.commands.inviteParticipant.fields.organizationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "organizationId",
@@ -186,7 +186,7 @@ export const FederationMembershipDirectoryInviteParticipant = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Invitation Note"}
+                    placeholder={t("resources.federation_membership_directory.commands.inviteParticipant.fields.invitationNote.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

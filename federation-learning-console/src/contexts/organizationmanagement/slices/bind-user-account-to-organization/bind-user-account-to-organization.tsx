@@ -121,7 +121,7 @@ export const UserOrganizationMembershipDirectoryBindUserAccountToOrganization = 
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.userAccountId.placeholder", "Select User Account Id")}
+                  placeholder={t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.userAccountId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "userAccountId",
                     label: t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.userAccountId.label", "User Account Catalog"),
@@ -155,7 +155,7 @@ export const UserOrganizationMembershipDirectoryBindUserAccountToOrganization = 
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.organizationId.placeholder", "Select Organization Id")}
+                  placeholder={t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.organizationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "organizationId",
@@ -180,7 +180,7 @@ export const UserOrganizationMembershipDirectoryBindUserAccountToOrganization = 
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Organization User Role"}
+                    placeholder={t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.organizationUserRole.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

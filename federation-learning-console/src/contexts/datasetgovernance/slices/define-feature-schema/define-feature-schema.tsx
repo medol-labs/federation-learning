@@ -51,6 +51,7 @@ function ScalarArrayField({
   itemDefaultValue,
   options,
 }: ScalarArrayFieldProps) {
+  const t = useTranslate();
   const optionItems = options ?? [];
 
   return (
@@ -86,7 +87,7 @@ function ScalarArrayField({
                       }}
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder={label} />
+                        <SelectValue placeholder={t("form.placeholder.select", "Select")} />
                       </SelectTrigger>
                       <SelectContent>
                         {optionItems.map((option) => (
@@ -208,7 +209,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Feature Domain"}
+                    placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.featureDomain.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -226,7 +227,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Version"}
+                    placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.version.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -251,7 +252,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.dataModality.placeholder", "Select Data Modality")}
+                  placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.dataModality.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"FEATURE_SCHEMA_DATA_MODALITY"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -316,7 +317,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.featureName.placeholder", "Enter Feature Name")}
+                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.featureName.placeholder", "")}
                           />
                         </FormControl>
                         <FormMessage />
@@ -334,7 +335,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.dataType.placeholder", "Enter Data Type")}
+                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.dataType.placeholder", "")}
                           />
                         </FormControl>
                         <FormMessage />
@@ -354,7 +355,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                         >
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.required.placeholder", "Select Required")} />
+                              <SelectValue placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.required.placeholder", t("form.placeholder.select", "Select"))} />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -379,7 +380,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                         >
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.nullable.placeholder", "Select Nullable")} />
+                              <SelectValue placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.nullable.placeholder", t("form.placeholder.select", "Select"))} />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -402,7 +403,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                           <Textarea
                             {...field}
                             value={field.value ?? ""}
-                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.description.placeholder", "Enter Description")}
+                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.description.placeholder", "")}
                             rows={8}
                           />
                         </FormControl>
@@ -429,7 +430,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.defaultValue.placeholder", "Enter Default Value")}
+                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.defaultValue.placeholder", "")}
                           />
                         </FormControl>
                         <FormMessage />
@@ -449,7 +450,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                         >
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.isIdentifier.placeholder", "Select Is Identifier")} />
+                              <SelectValue placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.isIdentifier.placeholder", t("form.placeholder.select", "Select"))} />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -474,7 +475,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                         >
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.isSensitive.placeholder", "Select Is Sensitive")} />
+                              <SelectValue placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.isSensitive.placeholder", t("form.placeholder.select", "Select"))} />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -497,7 +498,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.encodingStrategy.placeholder", "Enter Encoding Strategy")}
+                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.encodingStrategy.placeholder", "")}
                           />
                         </FormControl>
                         <FormMessage />
@@ -562,7 +563,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.labelName.placeholder", "Enter Label Name")}
+                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.labelName.placeholder", "")}
                           />
                         </FormControl>
                         <FormMessage />
@@ -580,7 +581,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.dataType.placeholder", "Enter Data Type")}
+                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.dataType.placeholder", "")}
                           />
                         </FormControl>
                         <FormMessage />
@@ -599,7 +600,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                             type="number"
                             {...field}
                             value={field.value ?? ""}
-                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.cardinality.placeholder", "Enter Cardinality")}
+                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.cardinality.placeholder", "")}
                           />
                         </FormControl>
                         <FormMessage />
@@ -627,7 +628,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                         >
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.isMultilabel.placeholder", "Select Is Multilabel")} />
+                              <SelectValue placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.isMultilabel.placeholder", t("form.placeholder.select", "Select"))} />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -650,7 +651,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                           <Textarea
                             {...field}
                             value={field.value ?? ""}
-                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.description.placeholder", "Enter Description")}
+                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.description.placeholder", "")}
                             rows={8}
                           />
                         </FormControl>
@@ -677,7 +678,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.defaultValue.placeholder", "Enter Default Value")}
+                            placeholder={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.defaultValue.placeholder", "")}
                           />
                         </FormControl>
                         <FormMessage />

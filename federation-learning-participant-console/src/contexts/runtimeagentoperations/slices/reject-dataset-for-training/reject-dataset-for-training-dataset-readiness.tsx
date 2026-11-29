@@ -114,7 +114,7 @@ export const DatasetReadinessRejectDatasetForTraining = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Rejection Reason"}
+                    placeholder={t("resources.dataset_readiness.commands.rejectDatasetForTraining.fields.rejectionReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

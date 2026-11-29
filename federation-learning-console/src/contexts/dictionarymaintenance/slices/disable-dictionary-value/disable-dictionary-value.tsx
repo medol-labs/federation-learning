@@ -111,7 +111,7 @@ export const DictionaryValueCatalogDisableDictionaryValue = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Disabled Reason"}
+                    placeholder={t("resources.dictionary_value_catalog.commands.disableDictionaryValue.fields.disabledReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

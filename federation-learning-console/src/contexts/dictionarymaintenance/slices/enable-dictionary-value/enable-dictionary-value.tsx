@@ -110,7 +110,7 @@ export const DictionaryValueCatalogEnableDictionaryValue = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Enable Reason"}
+                    placeholder={t("resources.dictionary_value_catalog.commands.enableDictionaryValue.fields.enableReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

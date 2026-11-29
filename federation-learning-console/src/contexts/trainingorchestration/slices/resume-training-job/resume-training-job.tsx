@@ -102,7 +102,7 @@ export const TrainingJobDashboardResumeTrainingJob = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Resume Reason"}
+                    placeholder={t("resources.training_job_dashboard.commands.resumeTrainingJob.fields.resumeReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

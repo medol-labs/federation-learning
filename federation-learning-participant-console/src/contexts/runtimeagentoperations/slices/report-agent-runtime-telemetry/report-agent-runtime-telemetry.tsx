@@ -118,7 +118,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.runtimeAgentId.placeholder", "Select Runtime Agent Id")}
+                  placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.runtimeAgentId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeAgentId",
                     label: t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.runtimeAgentId.label", "Runtime Agent Lifecycle Catalog"),
@@ -141,7 +141,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Federation Id"}
+                    placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.federationId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -159,7 +159,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Training Job Id"}
+                    placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.trainingJobId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -183,7 +183,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.roundExecutionId.placeholder", "Select Round Execution Id")}
+                  placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.roundExecutionId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "roundExecutionId",
                     label: t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.roundExecutionId.label", "Round Execution Catalog"),
@@ -206,7 +206,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Cpu Load"}
+                    placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.cpuLoad.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -224,7 +224,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Gpu Load"}
+                    placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.gpuLoad.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -242,7 +242,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Memory Load"}
+                    placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.memoryLoad.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -261,7 +261,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Last Heartbeat At"}
+                    placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.lastHeartbeatAt.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -279,7 +279,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Telemetry Retention Policy"}
+                    placeholder={t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.telemetryRetentionPolicy.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

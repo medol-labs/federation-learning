@@ -106,7 +106,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Profile Name"}
+                    placeholder={t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.profileName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -131,7 +131,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.pluginProfile.placeholder", "Select Plugin Profile")}
+                  placeholder={t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.pluginProfile.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"RUNTIME_ENGINE_PLUGIN_PROFILE"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -158,7 +158,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Engine Image"}
+                    placeholder={t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.runtimeEngineImage.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -176,7 +176,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Image Digest"}
+                    placeholder={t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.imageDigest.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -194,7 +194,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
                   <Textarea
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Supported Model Plugins Description"}
+                    placeholder={t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.supportedModelPluginsDescription.placeholder", "")}
                     rows={8}
                   />
                 </FormControl>
@@ -213,7 +213,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
                   <Textarea
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Supported Aggregation Algorithms Description"}
+                    placeholder={t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.supportedAggregationAlgorithmsDescription.placeholder", "")}
                     rows={8}
                   />
                 </FormControl>
@@ -234,7 +234,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.active.placeholder", "Select Active")} />
+                      <SelectValue placeholder={t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.active.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>

@@ -107,7 +107,7 @@ export const DictionaryCatalogArchiveDictionary = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Archive Reason"}
+                    placeholder={t("resources.dictionary_catalog.commands.archiveDictionary.fields.archiveReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

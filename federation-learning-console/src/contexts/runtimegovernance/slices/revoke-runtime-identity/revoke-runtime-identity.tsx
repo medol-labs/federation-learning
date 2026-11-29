@@ -102,7 +102,7 @@ export const RuntimeIdentityCatalogRevokeRuntimeIdentity = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Revocation Reason"}
+                    placeholder={t("resources.runtime_identity_catalog.commands.revokeRuntimeIdentity.fields.revocationReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

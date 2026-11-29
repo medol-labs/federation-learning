@@ -126,7 +126,7 @@ export const DatasetCapabilityDeclareDataset = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.dataset_capability.commands.declareDataset.fields.organizationId.placeholder", "Select Organization Id")}
+                  placeholder={t("resources.dataset_capability.commands.declareDataset.fields.organizationId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "organizationId",
                     label: t("resources.dataset_capability.commands.declareDataset.fields.organizationId.label", "Agent Organization Directory"),
@@ -165,7 +165,7 @@ export const DatasetCapabilityDeclareDataset = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.dataset_capability.commands.declareDataset.fields.featureSchemaId.placeholder", "Select Feature Schema Id")}
+                  placeholder={t("resources.dataset_capability.commands.declareDataset.fields.featureSchemaId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "featureSchemaId",
                     label: t("resources.dataset_capability.commands.declareDataset.fields.featureSchemaId.label", "Agent Feature Schema Catalog"),
@@ -188,7 +188,7 @@ export const DatasetCapabilityDeclareDataset = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Dataset Name"}
+                    placeholder={t("resources.dataset_capability.commands.declareDataset.fields.datasetName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -206,7 +206,7 @@ export const DatasetCapabilityDeclareDataset = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Dataset Usage"}
+                    placeholder={t("resources.dataset_capability.commands.declareDataset.fields.datasetUsage.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

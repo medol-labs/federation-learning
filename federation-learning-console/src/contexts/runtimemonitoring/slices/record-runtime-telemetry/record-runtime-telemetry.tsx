@@ -133,7 +133,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.runtimeAgentId.placeholder", "Select Runtime Agent Id")}
+                  placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.runtimeAgentId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeAgentId",
                     label: t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.runtimeAgentId.label", "Runtime Agent Endpoint Catalog"),
@@ -162,7 +162,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.federationId.placeholder", "Select Federation Id")}
+                  placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.federationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "federationId",
@@ -187,7 +187,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Federation Name"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.federationName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -211,7 +211,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.trainingJobId.placeholder", "Select Training Job Id")}
+                  placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.trainingJobId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "trainingJobId",
                     label: t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.trainingJobId.label", "Training Job Dashboard"),
@@ -234,7 +234,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Training Job Objective"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.trainingJobObjective.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -252,7 +252,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Round Execution Id"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.roundExecutionId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -270,7 +270,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Node Name"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.runtimeNodeName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -288,7 +288,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Cpu Load"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.cpuLoad.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -306,7 +306,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Gpu Load"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.gpuLoad.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -324,7 +324,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Memory Load"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.memoryLoad.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -343,7 +343,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Last Heartbeat At"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.lastHeartbeatAt.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -362,7 +362,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Last Recovered At"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.lastRecoveredAt.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -382,7 +382,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.offlineDetectionPending.placeholder", "Select Offline Detection Pending")} />
+                      <SelectValue placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.offlineDetectionPending.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -407,7 +407,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.recoveryDetectionPending.placeholder", "Select Recovery Detection Pending")} />
+                      <SelectValue placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.recoveryDetectionPending.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -432,7 +432,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.resourcePressureDetectionPending.placeholder", "Select Resource Pressure Detection Pending")} />
+                      <SelectValue placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.resourcePressureDetectionPending.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -455,7 +455,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Offline Reason"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.offlineReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -473,7 +473,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Recovery Reason"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.recoveryReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -491,7 +491,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Pressure Type"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.pressureType.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -509,7 +509,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Observed Value"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.observedValue.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -527,7 +527,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Threshold Value"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.thresholdValue.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -545,7 +545,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Alert Severity"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.alertSeverity.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -563,7 +563,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Alert Message"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.alertMessage.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -581,7 +581,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Health Status"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.healthStatus.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -599,7 +599,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Telemetry Retention Policy"}
+                    placeholder={t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.telemetryRetentionPolicy.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

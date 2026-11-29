@@ -111,7 +111,7 @@ export const FeatureSchemaCatalogSupersedeFeatureSchemaVersion = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Superseded By Feature Schema Id"}
+                    placeholder={t("resources.feature_schema_catalog.commands.supersedeFeatureSchemaVersion.fields.supersededByFeatureSchemaId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -129,7 +129,7 @@ export const FeatureSchemaCatalogSupersedeFeatureSchemaVersion = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Supersession Reason"}
+                    placeholder={t("resources.feature_schema_catalog.commands.supersedeFeatureSchemaVersion.fields.supersessionReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

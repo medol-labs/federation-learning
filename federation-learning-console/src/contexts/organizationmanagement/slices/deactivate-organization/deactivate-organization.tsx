@@ -106,7 +106,7 @@ export const OrganizationDirectoryDeactivateOrganization = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Deactivation Reason"}
+                    placeholder={t("resources.organization_directory.commands.deactivateOrganization.fields.deactivationReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

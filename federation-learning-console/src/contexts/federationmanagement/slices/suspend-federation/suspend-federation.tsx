@@ -106,7 +106,7 @@ export const FederationOverviewSuspendFederation = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Suspension Reason"}
+                    placeholder={t("resources.federation_overview.commands.suspendFederation.fields.suspensionReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

@@ -100,7 +100,7 @@ export const RoleCatalogRegisterRole = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Role Code"}
+                    placeholder={t("resources.role_catalog.commands.registerRole.fields.roleCode.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -118,7 +118,7 @@ export const RoleCatalogRegisterRole = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Role Name"}
+                    placeholder={t("resources.role_catalog.commands.registerRole.fields.roleName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

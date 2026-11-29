@@ -146,7 +146,7 @@ export const RuntimeInstallationPlanCatalogRetryRuntimeAgentDeployment = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Retry Reason"}
+                    placeholder={t("resources.runtime_installation_plan_catalog.commands.retryRuntimeAgentDeployment.fields.retryReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

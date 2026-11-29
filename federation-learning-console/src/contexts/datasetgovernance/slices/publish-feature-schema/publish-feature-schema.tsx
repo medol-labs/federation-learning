@@ -110,7 +110,7 @@ export const FeatureSchemaCatalogPublishFeatureSchema = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Publish Note"}
+                    placeholder={t("resources.feature_schema_catalog.commands.publishFeatureSchema.fields.publishNote.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

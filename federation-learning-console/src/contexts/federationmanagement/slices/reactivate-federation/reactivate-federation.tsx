@@ -106,7 +106,7 @@ export const FederationOverviewReactivateFederation = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Reactivation Reason"}
+                    placeholder={t("resources.federation_overview.commands.reactivateFederation.fields.reactivationReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

@@ -122,7 +122,7 @@ export const FederationOverviewInviteParticipant = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.federation_overview.commands.inviteParticipant.fields.federationId.placeholder", "Select Federation Id")}
+                  placeholder={t("resources.federation_overview.commands.inviteParticipant.fields.federationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "federationId",
@@ -159,7 +159,7 @@ export const FederationOverviewInviteParticipant = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.federation_overview.commands.inviteParticipant.fields.organizationId.placeholder", "Select Organization Id")}
+                  placeholder={t("resources.federation_overview.commands.inviteParticipant.fields.organizationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "organizationId",
@@ -184,7 +184,7 @@ export const FederationOverviewInviteParticipant = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Invitation Note"}
+                    placeholder={t("resources.federation_overview.commands.inviteParticipant.fields.invitationNote.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

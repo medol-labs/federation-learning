@@ -150,7 +150,7 @@ export const RuntimeInstallationPlanCatalogRetryRuntimeInfrastructureVerificatio
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Retry Reason"}
+                    placeholder={t("resources.runtime_installation_plan_catalog.commands.retryRuntimeInfrastructureVerification.fields.retryReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

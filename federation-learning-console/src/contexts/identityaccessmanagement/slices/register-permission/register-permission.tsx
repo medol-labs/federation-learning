@@ -101,7 +101,7 @@ export const PermissionCatalogRegisterPermission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Permission Code"}
+                    placeholder={t("resources.permission_catalog.commands.registerPermission.fields.permissionCode.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -119,7 +119,7 @@ export const PermissionCatalogRegisterPermission = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Permission Name"}
+                    placeholder={t("resources.permission_catalog.commands.registerPermission.fields.permissionName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -137,7 +137,7 @@ export const PermissionCatalogRegisterPermission = () => {
                   <Textarea
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Description"}
+                    placeholder={t("resources.permission_catalog.commands.registerPermission.fields.description.placeholder", "")}
                     rows={8}
                   />
                 </FormControl>

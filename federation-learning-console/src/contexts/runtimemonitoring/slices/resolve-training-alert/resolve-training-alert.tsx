@@ -103,7 +103,7 @@ export const TrainingAlertCatalogResolveTrainingAlert = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Resolution Summary"}
+                    placeholder={t("resources.training_alert_catalog.commands.resolveTrainingAlert.fields.resolutionSummary.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

@@ -169,7 +169,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Configuration Name"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.configurationName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -198,7 +198,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.federationId.placeholder", "Select Federation Id")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.federationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "federationId",
@@ -239,7 +239,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.featureSchemaId.placeholder", "Select Feature Schema Id")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.featureSchemaId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"schemaStatus","operator":"eq","value":"Published"}]}
                   meta={{
                     idField: "featureSchemaId",
@@ -285,7 +285,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.initialModelId.placeholder", "Select Initial Model Id")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.initialModelId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Registered"}]}
                   meta={{
                     idField: "modelId",
@@ -336,7 +336,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.runtimeEngineProfileId.placeholder", "Select Runtime Engine Profile Id")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.runtimeEngineProfileId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Registered"},{"field":"active","operator":"eq","value":true}]}
                   meta={{
                     idField: "runtimeEngineProfileId",
@@ -368,7 +368,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.strategyName.placeholder", "Select Strategy Name")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.strategyName.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"TRAINING_STRATEGY"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -402,7 +402,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.aggregationAlgorithm.placeholder", "Select Aggregation Algorithm")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.aggregationAlgorithm.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"AGGREGATION_ALGORITHM"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -436,7 +436,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.personalizationMode.placeholder", "Select Personalization Mode")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.personalizationMode.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"PERSONALIZATION_MODE"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -470,7 +470,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.personalizationScope.placeholder", "Select Personalization Scope")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.personalizationScope.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"PERSONALIZATION_SCOPE"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -504,7 +504,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.personalizedArtifactPolicy.placeholder", "Select Personalized Artifact Policy")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.personalizedArtifactPolicy.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"PERSONALIZED_ARTIFACT_POLICY"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -538,7 +538,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.personalizationMetric.placeholder", "Select Personalization Metric")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.personalizationMetric.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"MODEL_EVALUATION_METRIC"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -565,7 +565,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Minimum Personalization Lift"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.minimumPersonalizationLift.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -584,7 +584,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Max Rounds"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.maxRounds.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -603,7 +603,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Minimum Nodes Per Round"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.minimumNodesPerRound.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -622,7 +622,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Round Timeout Seconds"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.roundTimeoutSeconds.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -641,7 +641,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Node Response Timeout Seconds"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.nodeResponseTimeoutSeconds.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -660,7 +660,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Local Epochs"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.localEpochs.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -679,7 +679,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Batch Size"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.batchSize.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -697,7 +697,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Learning Rate"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.learningRate.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -722,7 +722,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.optimizer.placeholder", "Select Optimizer")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.optimizer.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"TRAINING_OPTIMIZER"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -756,7 +756,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.lossFunction.placeholder", "Select Loss Function")}
+                  placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.lossFunction.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"TRAINING_LOSS_FUNCTION"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -783,7 +783,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Gradient Clipping Norm"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.gradientClippingNorm.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -803,7 +803,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.secureAggregationRequired.placeholder", "Select Secure Aggregation Required")} />
+                      <SelectValue placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.secureAggregationRequired.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -826,7 +826,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Minimum Accuracy"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.minimumAccuracy.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -844,7 +844,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Minimum Fairness Score"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.minimumFairnessScore.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -862,7 +862,7 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Update Reason"}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.updateReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

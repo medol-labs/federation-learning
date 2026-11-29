@@ -111,7 +111,7 @@ export const UserAccountCatalogRegisterUserAccount = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Username"}
+                    placeholder={t("resources.user_account_catalog.commands.registerUserAccount.fields.username.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

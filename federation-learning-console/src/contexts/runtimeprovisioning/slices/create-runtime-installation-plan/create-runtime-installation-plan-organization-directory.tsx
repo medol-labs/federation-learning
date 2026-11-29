@@ -127,7 +127,7 @@ export const OrganizationDirectoryCreateRuntimeInstallationPlan = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.organizationId.placeholder", "Select Organization Id")}
+                  placeholder={t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.organizationId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "organizationId",
@@ -173,7 +173,7 @@ export const OrganizationDirectoryCreateRuntimeInstallationPlan = () => {
                       { shouldDirty: true, shouldValidate: true },
                     );
                   }}
-                  placeholder={t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.runtimeInfrastructurePackageId.placeholder", "Select Runtime Infrastructure Package Id")}
+                  placeholder={t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.runtimeInfrastructurePackageId.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"state","operator":"eq","value":"Registered"}]}
                   meta={{
                     idField: "runtimeInfrastructurePackageId",
@@ -198,7 +198,7 @@ export const OrganizationDirectoryCreateRuntimeInstallationPlan = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Name"}
+                    placeholder={t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.runtimeName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -223,7 +223,7 @@ export const OrganizationDirectoryCreateRuntimeInstallationPlan = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.agentInstallMode.placeholder", "Select Agent Install Mode")}
+                  placeholder={t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.agentInstallMode.placeholder", t("form.placeholder.select", "Select"))}
                   filters={[{"field":"dictionaryCode","operator":"eq","value":"RUNTIME_AGENT_INSTALL_MODE"},{"field":"state","operator":"eq","value":"Active"}]}
                   sorters={[{"field":"displayOrder","order":"asc"}]}
                   pagination={{"currentPage":1,"pageSize":100,"mode":"server"}}
@@ -251,7 +251,7 @@ export const OrganizationDirectoryCreateRuntimeInstallationPlan = () => {
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Expected Node Count"}
+                    placeholder={t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.expectedNodeCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

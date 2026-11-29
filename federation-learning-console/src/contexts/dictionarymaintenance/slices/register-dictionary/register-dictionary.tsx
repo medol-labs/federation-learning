@@ -101,7 +101,7 @@ export const DictionaryCatalogRegisterDictionary = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Dictionary Code"}
+                    placeholder={t("resources.dictionary_catalog.commands.registerDictionary.fields.dictionaryCode.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -119,7 +119,7 @@ export const DictionaryCatalogRegisterDictionary = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Dictionary Name"}
+                    placeholder={t("resources.dictionary_catalog.commands.registerDictionary.fields.dictionaryName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -137,7 +137,7 @@ export const DictionaryCatalogRegisterDictionary = () => {
                   <Textarea
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Description"}
+                    placeholder={t("resources.dictionary_catalog.commands.registerDictionary.fields.description.placeholder", "")}
                     rows={8}
                   />
                 </FormControl>

@@ -122,7 +122,7 @@ export const ServiceAccountApiTokenCatalogIssueServiceAccountApiToken = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.service_account_api_token_catalog.commands.issueServiceAccountApiToken.fields.userAccountId.placeholder", "Select User Account Id")}
+                  placeholder={t("resources.service_account_api_token_catalog.commands.issueServiceAccountApiToken.fields.userAccountId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "userAccountId",
                     label: t("resources.service_account_api_token_catalog.commands.issueServiceAccountApiToken.fields.userAccountId.label", "User Account Catalog"),
@@ -145,7 +145,7 @@ export const ServiceAccountApiTokenCatalogIssueServiceAccountApiToken = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Token Name"}
+                    placeholder={t("resources.service_account_api_token_catalog.commands.issueServiceAccountApiToken.fields.tokenName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

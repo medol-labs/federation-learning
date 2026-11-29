@@ -109,7 +109,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Data Export Job Id"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.dataExportJobId.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -127,7 +127,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Resource Name"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.resourceName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -145,7 +145,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Criteria Json"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.criteriaJson.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -163,7 +163,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Sort Json"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.sortJson.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -181,7 +181,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Columns Json"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.columnsJson.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -199,7 +199,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Requested Locale"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.requestedLocale.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -218,7 +218,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Requested At"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.requestedAt.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -237,7 +237,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Snapshot Upper Bound"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.snapshotUpperBound.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -255,7 +255,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Request Hash"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.requestHash.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -273,7 +273,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter File Name"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.fileName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -291,7 +291,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Status"}
+                    placeholder={t("resources.data_export_job_catalog.commands.requestDataExport.fields.status.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

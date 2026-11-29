@@ -111,7 +111,7 @@ export const SystemNotificationCatalogMarkSystemNotificationRead = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.system_notification_catalog.commands.markSystemNotificationRead.fields.recipientUserId.placeholder", "Select Recipient User Id")}
+                  placeholder={t("resources.system_notification_catalog.commands.markSystemNotificationRead.fields.recipientUserId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "recipientUserId",
                     label: t("resources.system_notification_catalog.commands.markSystemNotificationRead.fields.recipientUserId.label", "System Notification Summary"),
@@ -135,7 +135,7 @@ export const SystemNotificationCatalogMarkSystemNotificationRead = () => {
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Read At"}
+                    placeholder={t("resources.system_notification_catalog.commands.markSystemNotificationRead.fields.readAt.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

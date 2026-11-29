@@ -127,7 +127,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runtimeAgentId.placeholder", "Select Runtime Agent Id")}
+                  placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runtimeAgentId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeAgentId",
                     label: t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runtimeAgentId.label", "Runtime Agent Endpoint Catalog"),
@@ -156,7 +156,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runtimeInfrastructureId.placeholder", "Select Runtime Infrastructure Id")}
+                  placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runtimeInfrastructureId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "runtimeInfrastructureId",
                     label: t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runtimeInfrastructureId.label", "Runtime Infrastructure Access View"),
@@ -179,7 +179,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Runtime Node Name"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runtimeNodeName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -199,7 +199,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.nodeReady.placeholder", "Select Node Ready")} />
+                      <SelectValue placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.nodeReady.placeholder", t("form.placeholder.select", "Select"))} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -223,7 +223,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocatable Cpu Cores"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatableCpuCores.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -242,7 +242,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocatable Memory Gb"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatableMemoryGb.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -261,7 +261,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocatable Gpu Count"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatableGpuCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -280,7 +280,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocated Cpu Cores"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatedCpuCores.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -299,7 +299,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocated Memory Gb"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatedMemoryGb.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -318,7 +318,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Allocated Gpu Count"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatedGpuCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -337,7 +337,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Available Cpu Cores"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.availableCpuCores.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -356,7 +356,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Available Memory Gb"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.availableMemoryGb.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -375,7 +375,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Available Gpu Count"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.availableGpuCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -394,7 +394,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Running Workload Count"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runningWorkloadCount.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -413,7 +413,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="number"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Workload Capacity"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.workloadCapacity.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -432,7 +432,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Observed At"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.observedAt.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -451,7 +451,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                     type="datetime-local"
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Last Resource Snapshot At"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.lastResourceSnapshotAt.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -469,7 +469,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Telemetry Retention Policy"}
+                    placeholder={t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.telemetryRetentionPolicy.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

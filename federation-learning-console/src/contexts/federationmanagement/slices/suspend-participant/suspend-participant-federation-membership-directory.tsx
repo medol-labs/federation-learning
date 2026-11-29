@@ -106,7 +106,7 @@ export const FederationMembershipDirectorySuspendParticipant = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Federation Name"}
+                    placeholder={t("resources.federation_membership_directory.commands.suspendParticipant.fields.federationName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -130,7 +130,7 @@ export const FederationMembershipDirectorySuspendParticipant = () => {
                   onValueChange={(value) => {
                     field.onChange(value);
                   }}
-                  placeholder={t("resources.federation_membership_directory.commands.suspendParticipant.fields.organizationId.placeholder", "Select Organization Id")}
+                  placeholder={t("resources.federation_membership_directory.commands.suspendParticipant.fields.organizationId.placeholder", t("form.placeholder.select", "Select"))}
                   meta={{
                     idField: "organizationId",
                     label: t("resources.federation_membership_directory.commands.suspendParticipant.fields.organizationId.label", "Organization Directory"),
@@ -153,7 +153,7 @@ export const FederationMembershipDirectorySuspendParticipant = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Organization Name"}
+                    placeholder={t("resources.federation_membership_directory.commands.suspendParticipant.fields.organizationName.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
@@ -171,7 +171,7 @@ export const FederationMembershipDirectorySuspendParticipant = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Suspension Reason"}
+                    placeholder={t("resources.federation_membership_directory.commands.suspendParticipant.fields.suspensionReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

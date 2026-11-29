@@ -110,7 +110,7 @@ export const FeatureSchemaCatalogDeprecateFeatureSchema = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Deprecation Reason"}
+                    placeholder={t("resources.feature_schema_catalog.commands.deprecateFeatureSchema.fields.deprecationReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

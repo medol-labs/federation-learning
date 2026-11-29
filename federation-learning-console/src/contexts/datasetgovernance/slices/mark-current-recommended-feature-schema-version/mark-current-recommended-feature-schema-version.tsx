@@ -110,7 +110,7 @@ export const FeatureSchemaCatalogMarkCurrentRecommendedFeatureSchemaVersion = ()
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Recommendation Note"}
+                    placeholder={t("resources.feature_schema_catalog.commands.markCurrentRecommendedFeatureSchemaVersion.fields.recommendationNote.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

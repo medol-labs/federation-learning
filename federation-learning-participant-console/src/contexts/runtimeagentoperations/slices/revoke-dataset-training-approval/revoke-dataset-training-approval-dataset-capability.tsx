@@ -114,7 +114,7 @@ export const DatasetCapabilityRevokeDatasetTrainingApproval = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Revoke Reason"}
+                    placeholder={t("resources.dataset_capability.commands.revokeDatasetTrainingApproval.fields.revokeReason.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />

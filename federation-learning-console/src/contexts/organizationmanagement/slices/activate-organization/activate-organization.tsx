@@ -106,7 +106,7 @@ export const OrganizationDirectoryActivateOrganization = () => {
                   <Input
                     {...field}
                     value={field.value || ""}
-                    placeholder={"Enter Activation Note"}
+                    placeholder={t("resources.organization_directory.commands.activateOrganization.fields.activationNote.placeholder", "")}
                   />
                 </FormControl>
                 <FormMessage />
