@@ -13,8 +13,11 @@ import tech.medo.shared.application.metadata.ProjectionMetadata
 
 import tech.medo.identityaccessmanagement.events.UserAccountRegisteredEvent
 import tech.medo.identityaccessmanagement.events.UserAccountDeactivatedEvent
+import tech.medo.identityaccessmanagement.events.UserAccountReactivatedEvent
 import tech.medo.identityaccessmanagement.events.UserAccountLoginPasswordGeneratedEvent
-
+import tech.medo.identityaccessmanagement.events.UserAccountProfileUpdatedEvent
+import tech.medo.identityaccessmanagement.events.UserAccountPasswordChangedEvent
+import tech.medo.identityaccessmanagement.domain.states.UserAccountStateEnum
 
 
 interface UserAccountCatalogReadModelProjectionUpdater {
@@ -29,7 +32,22 @@ interface UserAccountCatalogReadModelProjectionUpdater {
     )
 
     fun update(
+        event: UserAccountReactivatedEvent,
+        message: EventMessage
+    )
+
+    fun update(
         event: UserAccountLoginPasswordGeneratedEvent,
+        message: EventMessage
+    )
+
+    fun update(
+        event: UserAccountProfileUpdatedEvent,
+        message: EventMessage
+    )
+
+    fun update(
+        event: UserAccountPasswordChangedEvent,
         message: EventMessage
     )
 }
@@ -51,6 +69,7 @@ open class DefaultUserAccountCatalogReadModelProjectionUpdater(
             entity.providerSubject = event.providerSubject
             entity.userSource = event.userSource
             entity.passwordHash = event.passwordHash
+            entity.state = UserAccountStateEnum.Active
             entity.active = true
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
@@ -67,6 +86,7 @@ open class DefaultUserAccountCatalogReadModelProjectionUpdater(
                 this.userAccountId = event.userAccountId
         }
             entity.userAccountId = event.userAccountId
+            entity.state = UserAccountStateEnum.Deactivated
             entity.active = false
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
@@ -75,7 +95,57 @@ open class DefaultUserAccountCatalogReadModelProjectionUpdater(
 
     @Transactional
     open override fun update(
+        event: UserAccountReactivatedEvent,
+        message: EventMessage
+    ) {
+
+        val entity = repository.findProjectionById(event.userAccountId) ?: UserAccountCatalogReadModelProjection().apply {
+                this.userAccountId = event.userAccountId
+        }
+            entity.userAccountId = event.userAccountId
+            entity.state = UserAccountStateEnum.Active
+            entity.active = true
+            ProjectionMetadata.assign(entity, message)
+        repository.save(entity)
+
+    }
+
+    @Transactional
+    open override fun update(
         event: UserAccountLoginPasswordGeneratedEvent,
+        message: EventMessage
+    ) {
+
+        val entity = repository.findProjectionById(event.userAccountId) ?: UserAccountCatalogReadModelProjection().apply {
+                this.userAccountId = event.userAccountId
+        }
+            entity.userAccountId = event.userAccountId
+            entity.passwordHash = event.passwordHash
+            ProjectionMetadata.assign(entity, message)
+        repository.save(entity)
+
+    }
+
+    @Transactional
+    open override fun update(
+        event: UserAccountProfileUpdatedEvent,
+        message: EventMessage
+    ) {
+
+        val entity = repository.findProjectionById(event.userAccountId) ?: UserAccountCatalogReadModelProjection().apply {
+                this.userAccountId = event.userAccountId
+        }
+            entity.userAccountId = event.userAccountId
+            entity.displayName = event.displayName
+            entity.contactEmail = event.contactEmail
+            ProjectionMetadata.assign(entity, message)
+        repository.save(entity)
+
+    }
+
+    @Transactional
+    open override fun update(
+        event: UserAccountPasswordChangedEvent,
         message: EventMessage
     ) {
 
@@ -124,7 +194,31 @@ class UserAccountCatalogReadModelProjector(
 
     @EventHandler
     fun on(
+        event: UserAccountReactivatedEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
         event: UserAccountLoginPasswordGeneratedEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
+        event: UserAccountProfileUpdatedEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
+        event: UserAccountPasswordChangedEvent,
         message: EventMessage
     ) {
         updater.update(event, message)

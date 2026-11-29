@@ -79,7 +79,7 @@ docker compose --env-file .env -f docker-compose.yml -f runtime.yml ps
 docker compose --env-file .env -f docker-compose.yml -f runtime.yml logs --tail=100
 ```
 
-浏览器访问 http://本站点主机:9080，在登录页点「首次部署 · 初始化管理员」。创建完成后返回登录页，初始化入口会自动消失。已完成初始化的站点可关闭开关并移除初始化口令。
+首次部署时，分别访问平台站点和参与方站点的 `/setup/admin`，例如 `https://platform.example.com/setup/admin` 和 `https://participant.example.com/setup/admin`。使用各站点实际的网关地址和端口。通过安全渠道单独交付各站点的初始化口令，由管理员在表单中输入口令并自行设置用户名和密码。初始化成功后，使用新账号登录对应站点，再关闭初始化开关、移除口令并重新创建对应 IAM 容器。平台站点的 IAM 服务是 Support，参与方站点的 IAM 服务是 Runtime Agent。
 人工接入 Runtime Agent，不在平台选择 K3s 托管部署。训练引擎使用 prestarted 模式，Agent 镜像须支持该模式，执行计划镜像须与 PARTICIPANT_ENGINE_IMAGE 一致。
 先验证一轮训练到聚合；安全聚合密钥另行配置。
 

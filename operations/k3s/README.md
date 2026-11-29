@@ -120,7 +120,7 @@ Administrator bootstrap is enabled by default for `federation-learning-runtime-a
 
 The dev K3s ConfigMap allows browser origins reaching APISIX on NodePort `30080`. For another gateway port, protocol, or production hostname, replace `MEDOL_SECURITY_ALLOWED_ORIGINS` with the exact comma-separated browser origins.
 
-Apply both files and restart the IAM application before submitting `POST /api/auth/setup-admin`:
+Apply the Secret and environment overlay, then restart the IAM application:
 
 ```bash
 kubectl -n federation-learning-platform apply -f /secure/path/runtime-secrets.yaml
@@ -131,7 +131,7 @@ kubectl -n federation-learning-platform rollout restart deploy/federation-learni
 kubectl -n federation-learning-platform rollout status deploy/federation-learning-runtime-agent
 ```
 
-The IAM database records completed setup and the login page automatically hides the setup entry. You can disable bootstrap and remove its Secret value after installation.
+Open the console directly at `/setup/admin` through your site gateway. Share the setup token separately through a secure channel and enter it in the form. With local auth, the administrator sets their own password. For a local account, automation can also submit `POST /api/auth/setup-admin`. The IAM database records completion. After verifying login, disable bootstrap, remove its Secret value, and roll out the IAM deployment again.
 
 ## Environment Configuration
 

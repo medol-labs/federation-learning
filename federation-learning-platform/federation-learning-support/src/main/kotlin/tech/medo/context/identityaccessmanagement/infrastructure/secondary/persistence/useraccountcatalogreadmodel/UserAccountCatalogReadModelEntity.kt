@@ -10,6 +10,7 @@ import jakarta.persistence.Table
 
 import tech.medo.shared.application.metadata.MetadataProjection
 import java.util.UUID
+import tech.medo.identityaccessmanagement.domain.states.UserAccountStateEnum
 import java.time.LocalDateTime
 
 @Entity
@@ -18,10 +19,14 @@ class UserAccountCatalogReadModelEntity : MetadataProjection {
     @Id
     var userAccountId: UUID? = null
     var username: String? = null
+    var displayName: String? = null
+    var contactEmail: String? = null
     var providerSubject: String? = null
     var userSource: String? = null
     var passwordHash: String? = null
     var active: Boolean? = null
+    @Enumerated(EnumType.STRING)
+    var state: UserAccountStateEnum? = null
     var projectionUpdatedAt: LocalDateTime? = null
     var userId: String? = null
     var sessionId: String? = null

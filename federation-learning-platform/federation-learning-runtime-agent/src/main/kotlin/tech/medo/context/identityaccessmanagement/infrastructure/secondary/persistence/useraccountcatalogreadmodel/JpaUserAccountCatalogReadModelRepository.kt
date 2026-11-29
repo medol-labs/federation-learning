@@ -6,9 +6,8 @@ import org.springframework.data.domain.Pageable
 import org.springframework.stereotype.Repository
 
 import java.util.UUID;
+import tech.medo.identityaccessmanagement.domain.states.UserAccountStateEnum;
 
-import tech.medo.shared.application.access.ReadModelAccessPolicy
-import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.identityaccessmanagement.useraccountcatalogs.UserAccountCatalogReadModel
 import tech.medo.identityaccessmanagement.useraccountcatalogs.UserAccountCatalogReadModelCriteria
 import tech.medo.identityaccessmanagement.useraccountcatalogs.UserAccountCatalogReadModelProjection
@@ -18,7 +17,6 @@ import tech.medo.identityaccessmanagement.useraccountcatalogs.toReadModel
 @Repository
 class JpaUserAccountCatalogReadModelRepository(
     private val jpaRepository: SpringDataUserAccountCatalogReadModelRepository,
-    private val accessPolicyFilter: ReadModelAccessPolicyFilter,
     private val queryService: UserAccountCatalogReadModelQueryService
 ) : UserAccountCatalogReadModelRepository {
     override fun findAll(pageable: Pageable): Page<UserAccountCatalogReadModel> =
@@ -46,23 +44,19 @@ class JpaUserAccountCatalogReadModelRepository(
         }
 
     private fun accessSpecification(): Specification<UserAccountCatalogReadModelEntity> =
-        accessPolicyFilter.specification(
-            contextName = "IdentityAccessManagement",
-            readModelName = "UserAccountCatalog",
-            policy = ReadModelAccessPolicy(
-            name = "IdentityAccessManagementPublicAccess",
-            fields = emptyList<String>()
-        )
-        )
+        Specification.where(null)
 
     private fun UserAccountCatalogReadModelEntity.toProjection(): UserAccountCatalogReadModelProjection =
         UserAccountCatalogReadModelProjection().also {
             it.userAccountId = this@toProjection.userAccountId
             it.username = this@toProjection.username
+            it.displayName = this@toProjection.displayName
+            it.contactEmail = this@toProjection.contactEmail
             it.providerSubject = this@toProjection.providerSubject
             it.userSource = this@toProjection.userSource
             it.passwordHash = this@toProjection.passwordHash
             it.active = this@toProjection.active
+            it.state = this@toProjection.state
             it.projectionUpdatedAt = this@toProjection.projectionUpdatedAt
             it.userId = this@toProjection.userId
             it.sessionId = this@toProjection.sessionId
@@ -76,10 +70,13 @@ class JpaUserAccountCatalogReadModelRepository(
         UserAccountCatalogReadModelEntity().also {
             it.userAccountId = this@toEntity.userAccountId
             it.username = this@toEntity.username
+            it.displayName = this@toEntity.displayName
+            it.contactEmail = this@toEntity.contactEmail
             it.providerSubject = this@toEntity.providerSubject
             it.userSource = this@toEntity.userSource
             it.passwordHash = this@toEntity.passwordHash
             it.active = this@toEntity.active
+            it.state = this@toEntity.state
             it.projectionUpdatedAt = this@toEntity.projectionUpdatedAt
             it.userId = this@toEntity.userId
             it.sessionId = this@toEntity.sessionId

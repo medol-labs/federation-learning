@@ -2263,6 +2263,11 @@
           "title": "Generate User Account Login Password"
         },
         {
+          "id": "slice-5a21ceb7",
+          "name": "MaintainOwnAccount",
+          "title": "Maintain Own Account"
+        },
+        {
           "id": "slice-7b54b84c",
           "name": "RegisterRole",
           "title": "Register Role"
@@ -4713,6 +4718,11 @@
           "title": "Generate User Account Login Password"
         },
         {
+          "id": "slice-5a21ceb7",
+          "name": "MaintainOwnAccount",
+          "title": "Maintain Own Account"
+        },
+        {
           "id": "slice-49157835",
           "name": "ReactivateUserAccount",
           "title": "Reactivate User Account"
@@ -4829,6 +4839,32 @@
           "title": "Service Account Api Token Catalogs"
         }
       ]
+    }
+  ],
+  "capabilityImports": [
+    {
+      "name": "IdentityAccessManagement",
+      "alias": "PlatformIam"
+    },
+    {
+      "name": "IdentityAccessManagement",
+      "alias": "ParticipantIam"
+    },
+    {
+      "name": "DictionaryMaintenance",
+      "alias": "PlatformDictionary"
+    },
+    {
+      "name": "FileUpload",
+      "alias": "PlatformFileUpload"
+    },
+    {
+      "name": "DataExchange",
+      "alias": "PlatformDataExchange"
+    },
+    {
+      "name": "SystemNotification",
+      "alias": "PlatformNotification"
     }
   ],
   "transitions": [
@@ -115215,8 +115251,149 @@
       "hotspots": []
     },
     {
-      "id": "slice-7b54b84c",
+      "id": "slice-5a21ceb7",
       "index": 195,
+      "name": "MaintainOwnAccount",
+      "title": "Maintain Own Account",
+      "chapter": "IdentityAccessManagement",
+      "context": "IdentityAccessManagement",
+      "tags": [],
+      "concepts": [
+        "UserAccount"
+      ],
+      "commands": [],
+      "events": [
+        {
+          "id": "event-5fbad059",
+          "name": "UserAccountProfileUpdated",
+          "title": "User Account Profile Updated",
+          "type": "EVENT",
+          "modelContext": "IdentityAccessManagement",
+          "slice": "Maintain Own Account",
+          "fields": [
+            {
+              "name": "userAccountId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "displayName",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "contactEmail",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "readmodel-dd0b05e1",
+              "direction": "OUTBOUND",
+              "title": "User Account Catalog",
+              "elementType": "READMODEL"
+            }
+          ]
+        },
+        {
+          "id": "event-2e5ff9ac",
+          "name": "UserAccountPasswordChanged",
+          "title": "User Account Password Changed",
+          "type": "EVENT",
+          "modelContext": "IdentityAccessManagement",
+          "slice": "Maintain Own Account",
+          "fields": [
+            {
+              "name": "userAccountId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "passwordHash",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "passwordResetRequired",
+              "type": "Boolean",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "readmodel-dd0b05e1",
+              "direction": "OUTBOUND",
+              "title": "User Account Catalog",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "processors": [],
+      "specifications": [],
+      "actors": [],
+      "hotspots": []
+    },
+    {
+      "id": "slice-7b54b84c",
+      "index": 196,
       "name": "RegisterRole",
       "title": "Register Role",
       "chapter": "IdentityAccessManagement",
@@ -115445,7 +115622,7 @@
     },
     {
       "id": "slice-1bda8ebb",
-      "index": 196,
+      "index": 197,
       "name": "RegisterPermission",
       "title": "Register Permission",
       "chapter": "IdentityAccessManagement",
@@ -115702,7 +115879,7 @@
     },
     {
       "id": "slice-1d773a87",
-      "index": 197,
+      "index": 198,
       "name": "GrantPermissionToRole",
       "title": "Grant Permission To Role",
       "chapter": "IdentityAccessManagement",
@@ -115938,7 +116115,7 @@
     },
     {
       "id": "slice-0766b926",
-      "index": 198,
+      "index": 199,
       "name": "AssignRoleToUser",
       "title": "Assign Role To User",
       "chapter": "IdentityAccessManagement",
@@ -116127,7 +116304,7 @@
     },
     {
       "id": "slice-b263007b",
-      "index": 199,
+      "index": 200,
       "name": "IssueServiceAccountApiToken",
       "title": "Issue Service Account Api Token",
       "chapter": "IdentityAccessManagement",
@@ -116661,7 +116838,7 @@
     },
     {
       "id": "slice-425842d5",
-      "index": 200,
+      "index": 201,
       "name": "UserAccountCatalogs",
       "title": "User Account Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -116705,6 +116882,34 @@
               "technicalAttribute": false,
               "query": false,
               "display": true,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "displayName",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "contactEmail",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
               "uploadFile": false,
               "file": false,
               "portOutput": false
@@ -116794,6 +116999,18 @@
               "elementType": "EVENT"
             },
             {
+              "id": "event-5fbad059",
+              "direction": "INBOUND",
+              "title": "User Account Profile Updated",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "event-2e5ff9ac",
+              "direction": "INBOUND",
+              "title": "User Account Password Changed",
+              "elementType": "EVENT"
+            },
+            {
               "id": "event-2c135df5",
               "direction": "INBOUND",
               "title": "User Account Reactivated",
@@ -116841,7 +117058,7 @@
     },
     {
       "id": "slice-10714181",
-      "index": 201,
+      "index": 202,
       "name": "RoleCatalogs",
       "title": "Role Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -116932,7 +117149,7 @@
     },
     {
       "id": "slice-9f1bec7a",
-      "index": 202,
+      "index": 203,
       "name": "PermissionCatalogs",
       "title": "Permission Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -117037,7 +117254,7 @@
     },
     {
       "id": "slice-33855446",
-      "index": 203,
+      "index": 204,
       "name": "UserRoleAssignmentCatalog",
       "title": "User Role Assignment Catalog",
       "chapter": "IdentityAccessManagement",
@@ -117168,7 +117385,7 @@
     },
     {
       "id": "slice-4d6e3a7f",
-      "index": 204,
+      "index": 205,
       "name": "RolePermissionGrantCatalog",
       "title": "Role Permission Grant Catalog",
       "chapter": "IdentityAccessManagement",
@@ -117326,7 +117543,7 @@
     },
     {
       "id": "slice-6047e82e",
-      "index": 205,
+      "index": 206,
       "name": "ServiceAccountApiTokenCatalogs",
       "title": "Service Account Api Token Catalogs",
       "chapter": "IdentityAccessManagement",

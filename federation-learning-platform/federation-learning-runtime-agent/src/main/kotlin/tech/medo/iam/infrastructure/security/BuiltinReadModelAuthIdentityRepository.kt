@@ -89,6 +89,7 @@ class BuiltinReadModelAuthIdentityRepository(
 
         return AuthIdentity(
             id, loginName, providerSubject, passwordHash, null, active == true, roles, permissions,
+            displayName, contactEmail,
         )
     }
 

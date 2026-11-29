@@ -201,7 +201,7 @@ flowchart TB
 | 初始化项 | 操作 | 期望结果 |
 | --- | --- | --- |
 | umadb 初始化 | `./scripts/init-db.sh` | schema、事件存储表和迁移元数据已初始化。 |
-| 管理员初始化 | `./scripts/create-admin.sh --user <admin>` | 初始管理员账号创建完成，并应用密码策略。 |
+| 管理员初始化 | 在站点的 IAM 服务启用 `MEDOL_SECURITY_ADMIN_BOOTSTRAP_ENABLED` 并配置 `MEDOL_SECURITY_ADMIN_BOOTSTRAP_SETUP_TOKEN`。直接访问 `<PUBLIC_BASE_URL>/setup/admin`，在表单中输入通过安全渠道单独收到的初始化口令。 | 使用本地认证时，管理员自行设置用户名和密码。初始化成功并验证登录后，关闭初始化开关并移除口令。 |
 | 基础参数初始化 | `./scripts/init-config.sh` | 默认系统参数已写入并可查询。 |
 | 基础/参考数据初始化 | Import 字典维护（Dictionary Maintenance） | 必要字典、参考数据或租户初始化值已导入。 |
 | 许可证初始化 | Copy license file or configure license key | 许可证被接受，产品授权有效。 |

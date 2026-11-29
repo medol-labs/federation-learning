@@ -8,7 +8,10 @@ import org.axonframework.messaging.eventstreaming.EventCriteria
 import org.axonframework.messaging.eventstreaming.Tag
 import tech.medo.identityaccessmanagement.events.UserAccountRegisteredEvent
 import tech.medo.identityaccessmanagement.events.UserAccountDeactivatedEvent
+import tech.medo.identityaccessmanagement.events.UserAccountReactivatedEvent
 import tech.medo.identityaccessmanagement.events.UserAccountLoginPasswordGeneratedEvent
+import tech.medo.identityaccessmanagement.events.UserAccountProfileUpdatedEvent
+import tech.medo.identityaccessmanagement.events.UserAccountPasswordChangedEvent
 import tech.medo.identityaccessmanagement.events.RoleAssignedToUserEvent
 import tech.medo.identityaccessmanagement.events.RoleUnassignedFromUserEvent
 import tech.medo.identityaccessmanagement.domain.states.UserAccountStateEnum
@@ -27,6 +30,8 @@ class UserAccountState @EntityCreator constructor() {
     var passwordHash: String? = null
     var reason: String? = null
     var passwordResetRequired: Boolean? = null
+    var displayName: String? = null
+    var contactEmail: String? = null
     var roleCode: String? = null
 
     @EventSourcingHandler
@@ -47,6 +52,13 @@ class UserAccountState @EntityCreator constructor() {
     }
 
     @EventSourcingHandler
+    fun evolve(event: UserAccountReactivatedEvent): UserAccountState = apply {
+        currentState = UserAccountStateEnum.Active
+        userAccountId = event.userAccountId
+        reason = event.reason
+    }
+
+    @EventSourcingHandler
     fun evolve(event: UserAccountLoginPasswordGeneratedEvent): UserAccountState = apply {
         userAccountId = event.userAccountId
         passwordHash = event.passwordHash
@@ -54,8 +66,21 @@ class UserAccountState @EntityCreator constructor() {
     }
 
     @EventSourcingHandler
+    fun evolve(event: UserAccountProfileUpdatedEvent): UserAccountState = apply {
+        userAccountId = event.userAccountId
+        displayName = event.displayName
+        contactEmail = event.contactEmail
+    }
+
+    @EventSourcingHandler
+    fun evolve(event: UserAccountPasswordChangedEvent): UserAccountState = apply {
+        userAccountId = event.userAccountId
+        passwordHash = event.passwordHash
+        passwordResetRequired = event.passwordResetRequired
+    }
+
+    @EventSourcingHandler
     fun evolve(event: RoleAssignedToUserEvent): UserAccountState = apply {
-        currentState = UserAccountStateEnum.Active
         userAccountId = event.userAccountId
         roleCode = event.roleCode
     }

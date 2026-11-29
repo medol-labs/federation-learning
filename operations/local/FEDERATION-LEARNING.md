@@ -84,7 +84,10 @@ bash operations/local/start.sh participant-console
 The launcher overrides generated backend default ports and points service calls
 at the host. The platform console authenticates against support; the participant
 console authenticates against the agent. Their users and tokens are independent.
-Use the setup token above when creating the initial administrator in each console.
+For first-time setup, open `http://localhost:5173/setup/admin` for the platform
+console and `http://localhost:5174/setup/admin` for the participant console.
+Enter the setup token above in each form and choose the administrator credentials
+for that console.
 Existing frontend .env files are still loaded by Vite; inspect any unrelated
 settings that affect login or system selection. Launcher-exported values take precedence.
 

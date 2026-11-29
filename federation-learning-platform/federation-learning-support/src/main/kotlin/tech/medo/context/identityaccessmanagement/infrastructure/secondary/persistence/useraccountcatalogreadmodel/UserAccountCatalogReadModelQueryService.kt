@@ -10,6 +10,7 @@ import tech.jhipster.service.filter.RangeFilter
 import java.util.function.Function
 import java.time.LocalDateTime
 import java.util.UUID
+import tech.medo.identityaccessmanagement.domain.states.UserAccountStateEnum
 import tech.medo.identityaccessmanagement.useraccountcatalogs.UserAccountCatalogReadModelCriteria
 import tech.medo.identityaccessmanagement.useraccountcatalogs.UserAccountCatalogReadModelProjection
 
@@ -20,10 +21,12 @@ class UserAccountCatalogReadModelQueryService() : QueryService<UserAccountCatalo
         if (criteria != null) {
             criteria.userAccountId?.let { specification = specification.and(buildSpecification(it, Function<Root<UserAccountCatalogReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("userAccountId") as JpaExpression<UUID>).cast(String::class.java) })) }
             criteria.username?.let { specification = specification.and(buildSpecification(it, Function<Root<UserAccountCatalogReadModelEntity>, Expression<String>> { root -> root.get("username") })) }
+            criteria.displayName?.let { specification = specification.and(buildSpecification(it, Function<Root<UserAccountCatalogReadModelEntity>, Expression<String>> { root -> root.get("displayName") })) }
+            criteria.contactEmail?.let { specification = specification.and(buildSpecification(it, Function<Root<UserAccountCatalogReadModelEntity>, Expression<String>> { root -> root.get("contactEmail") })) }
             criteria.providerSubject?.let { specification = specification.and(buildSpecification(it, Function<Root<UserAccountCatalogReadModelEntity>, Expression<String>> { root -> root.get("providerSubject") })) }
             criteria.userSource?.let { specification = specification.and(buildSpecification(it, Function<Root<UserAccountCatalogReadModelEntity>, Expression<String>> { root -> root.get("userSource") })) }
-            criteria.passwordHash?.let { specification = specification.and(buildSpecification(it, Function<Root<UserAccountCatalogReadModelEntity>, Expression<String>> { root -> root.get("passwordHash") })) }
             criteria.active?.let { specification = specification.and(buildSpecification(it, Function<Root<UserAccountCatalogReadModelEntity>, Expression<Boolean>> { root -> root.get("active") })) }
+            criteria.state?.let { specification = specification.and(buildSpecification(it, Function<Root<UserAccountCatalogReadModelEntity>, Expression<UserAccountStateEnum>> { root -> root.get("state") })) }
             criteria.projectionUpdatedAt?.let { specification = specification.and(buildLocalDateTimeRangeSpecification(it, Function<Root<UserAccountCatalogReadModelEntity>, Expression<LocalDateTime>> { root -> root.get("projectionUpdatedAt") })) }
         }
         return specification
@@ -84,10 +87,13 @@ class UserAccountCatalogReadModelQueryService() : QueryService<UserAccountCatalo
         UserAccountCatalogReadModelProjection().also {
             it.userAccountId = this@toProjection.userAccountId
             it.username = this@toProjection.username
+            it.displayName = this@toProjection.displayName
+            it.contactEmail = this@toProjection.contactEmail
             it.providerSubject = this@toProjection.providerSubject
             it.userSource = this@toProjection.userSource
             it.passwordHash = this@toProjection.passwordHash
             it.active = this@toProjection.active
+            it.state = this@toProjection.state
             it.projectionUpdatedAt = this@toProjection.projectionUpdatedAt
             it.userId = this@toProjection.userId
             it.sessionId = this@toProjection.sessionId

@@ -20,7 +20,7 @@ Container names and named volumes are project-scoped. Keep the same project name
 Use different GATEWAY_PORT values when running multiple environments on one host.
 Runtime environment variables do not replace frontend build-time settings unless the image supports runtime configuration.
 Required JWT and internal tokens must be supplied explicitly. .env is private but its values remain visible to Docker administrators.
-Enable administrator bootstrap only for initial setup, supply its setup token, then disable it and recreate affected services.
+For initial administrator setup, enable bootstrap on the IAM service and set its setup token. Give the administrator the console URL ending in `/setup/admin` and share the token separately through a secure channel. After verifying login, disable bootstrap, remove the token, and recreate the affected service.
 For offline deployment load every required architecture-matched archive with docker load and omit pull.
 Transfer the APISIX directory and database initialization files along with this directory; relative mounts are required.
 Before upgrades record old image digests and take a consistent database backup. Initialization SQL only runs on empty database volumes.

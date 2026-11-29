@@ -30,9 +30,9 @@ import {
   useSetLocale,
   useTranslate,
 } from "@refinedev/core";
-import { Bell, Check, Globe2, LogOutIcon, Server } from "lucide-react";
+import { Bell, Check, CircleUserRound, Globe2, LogOutIcon, Server } from "lucide-react";
 import { useEffect, useMemo, useRef } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 export const Header = () => {
   const { isMobile } = useSidebar();
@@ -149,6 +149,7 @@ function MobileHeader() {
         <ModuleSwitcher compact />
         <LanguageSwitcher compact />
         <ThemeToggle className={cn("h-8", "w-8")} />
+        <UserDropdown />
       </div>
     </header>
   );
@@ -418,6 +419,12 @@ const UserDropdown = () => {
         <UserAvatar />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
+        <DropdownMenuItem asChild>
+          <Link to="/account/profile" className="cursor-pointer gap-2">
+            <CircleUserRound className="h-4 w-4" />
+            <span>{translate("account.profile.title", "Personal profile")}</span>
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuItem
           className={cn(
             "cursor-pointer",

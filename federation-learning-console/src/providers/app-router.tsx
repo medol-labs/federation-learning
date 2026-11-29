@@ -10,6 +10,7 @@ import { contextRoutes } from "@/contexts/routes";
 import { ErrorComponent } from "@/components/refine-ui/layout/error-component";
 import { Layout } from "@/components/refine-ui/layout/layout";
 import { Dashboard } from "@/pages/dashboard";
+import { AccountProfile } from "@/pages/account/profile";
 import { ForgotPassword } from "@/pages/forgot-password";
 import { Login } from "@/pages/login";
 import { AdminSetup } from "@/pages/setup/admin";
@@ -40,6 +41,7 @@ export const AppRouter = () => {
       >
         <Route index element={<NavigateToResource resource="dashboard" />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/account/profile" element={<AccountProfile />} />
         {contextRoutes}
         <Route path="*" element={<ErrorComponent />} />
       </Route>

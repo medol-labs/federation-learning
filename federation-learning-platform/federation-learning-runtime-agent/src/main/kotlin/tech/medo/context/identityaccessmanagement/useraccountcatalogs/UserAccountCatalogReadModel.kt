@@ -4,8 +4,10 @@ import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import tech.medo.shared.application.metadata.MetadataProjection
 import java.util.UUID
+import tech.medo.identityaccessmanagement.domain.states.UserAccountStateEnum
 import java.time.LocalDateTime
 import tech.jhipster.service.filter.BooleanFilter
+import tech.jhipster.service.filter.Filter
 import tech.jhipster.service.filter.RangeFilter
 import tech.jhipster.service.filter.StringFilter
 
@@ -15,10 +17,12 @@ class UserAccountCatalogReadModelQuery
 class UserAccountCatalogReadModelCriteria {
     var userAccountId: StringFilter? = null
     var username: StringFilter? = null
+    var displayName: StringFilter? = null
+    var contactEmail: StringFilter? = null
     var providerSubject: StringFilter? = null
     var userSource: StringFilter? = null
-    var passwordHash: StringFilter? = null
     var active: BooleanFilter? = null
+    var state: Filter<UserAccountStateEnum>? = null
     var projectionUpdatedAt: RangeFilter<LocalDateTime>? = null
 }
 
@@ -26,10 +30,13 @@ class UserAccountCatalogReadModelCriteria {
 class UserAccountCatalogReadModelProjection : MetadataProjection {
     var userAccountId: UUID? = null
     var username: String? = null
+    var displayName: String? = null
+    var contactEmail: String? = null
     var providerSubject: String? = null
     var userSource: String? = null
     var passwordHash: String? = null
     var active: Boolean? = null
+    var state: UserAccountStateEnum? = null
     var projectionUpdatedAt: LocalDateTime? = null
     var userId: String? = null
     var sessionId: String? = null
@@ -53,10 +60,12 @@ fun UserAccountCatalogReadModelProjection.toReadModel(): UserAccountCatalogReadM
     UserAccountCatalogReadModel(
     userAccountId = userAccountId,
     username = username,
+    displayName = displayName,
+    contactEmail = contactEmail,
     providerSubject = providerSubject,
     userSource = userSource,
-    passwordHash = passwordHash,
     active = active,
+    state = state,
     projectionUpdatedAt = projectionUpdatedAt,
     userId = userId,
     sessionId = sessionId,
@@ -78,10 +87,12 @@ interface UserAccountCatalogReadModelRepository {
 data class UserAccountCatalogReadModel(
     val userAccountId: UUID?,
     val username: String?,
+    val displayName: String?,
+    val contactEmail: String?,
     val providerSubject: String?,
     val userSource: String?,
-    val passwordHash: String?,
     val active: Boolean?,
+    val state: UserAccountStateEnum?,
     val projectionUpdatedAt: LocalDateTime? = null,
     val userId: String? = null,
     val sessionId: String? = null,
