@@ -1,15 +1,13 @@
 package tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.validatedatasetcontract
 
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetBindingLookup
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetBindingMatch
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetFormat
 import org.springframework.beans.factory.annotation.Value
-import org.springframework.data.domain.PageRequest
 import org.springframework.stereotype.Component
-import tech.jhipster.service.filter.StringFilter
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.resolveRuntimeDatasetPath
 import tech.medo.runtimeagentoperations.datasetcapability.DatasetCapabilityReadModel
 import tech.medo.runtimeagentoperations.datasetcapability.DatasetCapabilityReadModelRepository
-import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModel
-import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelCriteria
-import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelRepository
 import tech.medo.runtimeagentoperations.validatedatasetcontract.ValidateDatasetContractInput
 import tech.medo.runtimeagentoperations.validatedatasetcontract.ValidateDatasetContractResult
 import tech.medo.runtimeagentoperations.validatedatasetcontract.ValidateDatasetContractService
@@ -20,7 +18,7 @@ import java.nio.file.Path
 
 @Component
 class ImageFolderValidateDatasetContractAdapter(
-    private val bindingRepository: RuntimeDatasetBindingCatalogReadModelRepository,
+    private val bindingRepository: RuntimeDatasetBindingLookup,
     private val datasetCapabilityRepository: DatasetCapabilityReadModelRepository,
     @Value("\${runtime-agent.local-runtime-engine.dataset-host-root:../../volumes/datasets}")
     private val datasetHostRoot: String = "../../volumes/datasets",
@@ -84,18 +82,8 @@ class ImageFolderValidateDatasetContractAdapter(
             failureReason = reason
         )
 
-    private fun findImageFolderBinding(input: ValidateDatasetContractInput): RuntimeDatasetBindingCatalogReadModel? =
-        bindingRepository.findAllByCriteria(
-            RuntimeDatasetBindingCatalogReadModelCriteria().apply {
-                datasetId = StringFilter().apply { equals = input.datasetId.toString() }
-            },
-            PageRequest.of(0, 20)
-        ).content
-            .filter { it.isImageFolderBinding() }
-            .maxByOrNull { it.configuredAt ?: java.time.LocalDateTime.MIN }
-
-    private fun RuntimeDatasetBindingCatalogReadModel.isImageFolderBinding(): Boolean =
-        dataFormat.normalized() in setOf("image_folder", "imagefolder")
+    private fun findImageFolderBinding(input: ValidateDatasetContractInput): RuntimeDatasetBindingMatch? =
+        bindingRepository.find(input.datasetId, RuntimeDatasetFormat.IMAGE_FOLDER, null)
 
     private fun profileSplit(path: Path): ImageFolderSplitProfile? {
         if (!Files.isDirectory(path) || !Files.isReadable(path)) {

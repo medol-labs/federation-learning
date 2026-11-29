@@ -36,7 +36,8 @@ class PlatformUserOrganizationResolverTest {
             ExpectedCount.once(),
             requestTo(
                 "http://platform:8081/userorganizationmembership/userorganizationmembershipdirectory" +
-                    "?userAccountId.equals=$userAccountId&state.equals=Active&size=20",
+                    "?userAccountId.equals=$userAccountId&state.equals=Active&organizationId.specified=true" +
+                    "&sort=organizationName,asc&sort=organizationId,asc&size=1",
             ),
         )
             .andExpect(method(HttpMethod.GET))

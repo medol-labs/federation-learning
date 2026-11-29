@@ -34,7 +34,10 @@ class PlatformUserOrganizationResolver(
             .fromUriString("$baseUrl/userorganizationmembership/userorganizationmembershipdirectory")
             .queryParam("userAccountId.equals", userAccountId.toString())
             .queryParam("state.equals", STATE_ACTIVE)
-            .queryParam("size", "20")
+            .queryParam("organizationId.specified", true)
+            .queryParam("sort", "organizationName,asc")
+            .queryParam("sort", "organizationId,asc")
+            .queryParam("size", "1")
             .build()
             .toUri()
 
@@ -50,24 +53,13 @@ class PlatformUserOrganizationResolver(
                 .retrieve()
                 .body(PlatformUserOrganizationMembershipPage::class.java)
                 ?.content
-                .orEmpty()
-                .filter { membership -> membership.organizationId != null && isActive(membership.state) }
-                .sortedWith(
-                    compareBy<PlatformUserOrganizationMembership> { it.organizationName ?: "" }
-                        .thenBy { it.organizationId.toString() }
-                )
-                .firstOrNull()
+                ?.firstOrNull()
                 ?.organizationId
         } catch (ex: RestClientException) {
             log.warn("Could not resolve organization membership for user account {}.", userAccountId, ex)
             null
         }
     }
-
-    private fun isActive(state: String?): Boolean =
-        state
-            ?.replace(Regex("[^A-Za-z0-9]"), "")
-            ?.equals(STATE_ACTIVE, ignoreCase = true) == true
 
     companion object {
         private const val STATE_ACTIVE = "Active"

@@ -15,6 +15,7 @@ import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedMode
 import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelCriteria
 import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelProjection
 import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelRepository
+import tech.medo.trainingorchestration.trainingroundprogress.toReadModel
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModel
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModelCriteria
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModelKey
@@ -83,7 +84,10 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
         val targetId = uuid("abababab-abab-4aba-8bab-abababababab")
         val decision = decision(
             configuration = configuration(),
-            personalizedModels = arrayOf(personalizedModel(personalizedModelId, targetId)),
+            personalizedModels = ((2..110).map { newerRound ->
+                personalizedModel(UUID.randomUUID(), targetId).apply { roundNumber = newerRound }
+            } + personalizedModel(personalizedModelId, targetId) +
+                personalizedModel(UUID.randomUUID(), targetId).apply { roundNumber = null }).toTypedArray(),
         )
 
         val event = decision.decide(
@@ -99,6 +103,25 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
         assertEquals(personalizedModelId, event.personalizedBaseModelId)
         assertEquals("file:///models/personalized.json", event.personalizedBaseModelArtifactUri)
         assertEquals("sha256:personalized", event.personalizedBaseModelArtifactDigest)
+    }
+
+    @Test
+    fun fallsBackToLegacyPersonalizedModelWithoutRoundNumber() {
+        val modelId = UUID.randomUUID()
+        val targetId = UUID.randomUUID()
+        val decision = decision(
+            configuration = configuration(),
+            personalizedModels = arrayOf(personalizedModel(modelId, targetId).apply { roundNumber = null }),
+        )
+
+        val event = decision.decide(command(
+            roundNumber = 2,
+            personalizationMode = "LOCAL_FINE_TUNE",
+            personalizationTargetType = "PARTICIPANT",
+            personalizationTargetId = targetId,
+        )).single() as ParticipantExecutionPlanGeneratedEvent
+
+        assertEquals(modelId, event.personalizedBaseModelId)
     }
 
     private fun decision(
@@ -243,8 +266,13 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
             override fun findAllByCriteria(
                 criteria: TrainingRoundProgressReadModelCriteria?,
                 pageable: Pageable,
-            ): Page<TrainingRoundProgressReadModel> =
-                findAll(pageable)
+            ): Page<TrainingRoundProgressReadModel> = PageImpl(
+                projections.filter { row ->
+                    row.trainingJobId.toString() == criteria?.trainingJobId?.equals &&
+                        (row.roundNumber ?: Int.MAX_VALUE) < (criteria?.roundNumber?.lessThan ?: Int.MAX_VALUE) &&
+                        row.aggregatedModelId != null
+                }.sortedByDescending { it.roundNumber }.take(pageable.pageSize).map { it.toReadModel() },
+            )
 
             override fun findById(id: TrainingRoundProgressReadModelKey): TrainingRoundProgressReadModel? = null
 
@@ -298,7 +326,10 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
                 criteria: PersonalizedModelCatalogReadModelCriteria?,
                 pageable: Pageable,
             ): Page<PersonalizedModelCatalogReadModel> =
-                PageImpl(projections.map { it.toReadModel() })
+                PageImpl(projections.filter {
+                    if (criteria?.roundNumber?.specified == false) it.roundNumber == null
+                    else (it.roundNumber ?: Int.MAX_VALUE) < (criteria?.roundNumber?.lessThan ?: Int.MAX_VALUE)
+                }.sortedByDescending { it.roundNumber }.take(pageable.pageSize).map { it.toReadModel() })
 
             override fun findById(id: UUID): PersonalizedModelCatalogReadModel? = null
 

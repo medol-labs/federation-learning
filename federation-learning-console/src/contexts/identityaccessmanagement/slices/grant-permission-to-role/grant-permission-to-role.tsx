@@ -1,7 +1,7 @@
 // Generated from config.json by the refine generator.
 import { useParsed, useList } from "@refinedev/core";
 import { useTranslate } from "@refinedev/core";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import type { Control } from "react-hook-form";
 import { useFieldArray } from "react-hook-form";
@@ -169,12 +169,15 @@ export const RoleCatalogGrantPermissionToRole = () => {
       resolver: zodResolver(GrantPermissionToRoleCommandSchema) as never,
     },
   });
+  const permissionCodesTarget = form.watch("roleId" as never) as unknown;
+  const permissionCodesPreviousTarget = useRef(permissionCodesTarget);
   const permissionCodesHistory = useList<Record<string, unknown>>({
     resource: "role_permission_grant_catalog",
     dataProviderName: "federation-learning-support",
-    pagination: { currentPage: 1, pageSize: 1000, mode: "server" },
-    filters: defaultValues.roleId
-      ? [{ field: "roleId", operator: "eq", value: defaultValues.roleId }]
+    pagination: { mode: "off" },
+    sorters: [{ field: "permissionCode", order: "asc" }],
+    filters: permissionCodesTarget
+      ? [{ field: "roleId", operator: "eq", value: permissionCodesTarget }]
       : [],
     meta: {
       tableName: "role_permission_grant_catalog_read_model_entity",
@@ -185,19 +188,30 @@ export const RoleCatalogGrantPermissionToRole = () => {
       queryFields: ["roleId","permissionCode"],
     },
     queryOptions: {
-      enabled: Boolean(defaultValues.roleId),
+      enabled: Boolean(permissionCodesTarget),
+      placeholderData: () => undefined,
     },
   });
 
   useEffect(() => {
-    const values = (permissionCodesHistory.result.data ?? [])
-      .map((item: Record<string, unknown>) => item.permissionCode)
-      .filter((value: unknown): value is string => typeof value === "string" && value.trim().length > 0);
-    const current = form.getValues("permissionCodes" as never) as unknown;
-    if (values.length > 0 && (!Array.isArray(current) || current.length === 0)) {
-      form.setValue("permissionCodes" as never, Array.from(new Set(values)) as never, { shouldDirty: false });
+    const name = "permissionCodes" as never;
+    if (permissionCodesPreviousTarget.current !== permissionCodesTarget) {
+      permissionCodesPreviousTarget.current = permissionCodesTarget;
+      form.resetField(name, { defaultValue: [] as never });
     }
-  }, [permissionCodesHistory.result.data, form]);
+    if (!permissionCodesTarget || form.getFieldState(name).isDirty) return;
+
+    const current = form.getValues(name) as unknown;
+    if (Array.isArray(current) && current.length > 0) return;
+
+    const values = (permissionCodesHistory.result.data ?? [])
+      .filter((item) => String(item.roleId) === String(permissionCodesTarget))
+      .map((item) => item.permissionCode)
+      .filter((value): value is string => typeof value === "string" && value.trim().length > 0);
+    if (values.length > 0) {
+      form.resetField(name, { defaultValue: Array.from(new Set(values)) as never });
+    }
+  }, [permissionCodesTarget, permissionCodesHistory.result.data, form]);
 
   async function onSubmit(values: GrantPermissionToRoleCommandInput) {
     const result = await runFormBehavior<GrantPermissionToRoleCommandInput>(

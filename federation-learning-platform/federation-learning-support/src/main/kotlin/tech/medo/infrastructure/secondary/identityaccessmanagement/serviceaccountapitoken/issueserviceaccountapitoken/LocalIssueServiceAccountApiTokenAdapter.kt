@@ -4,7 +4,6 @@ import java.security.MessageDigest
 import java.time.Instant
 import javax.crypto.spec.SecretKeySpec
 import com.nimbusds.jose.jwk.source.ImmutableSecret
-import org.springframework.data.domain.PageRequest
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm
 import org.springframework.security.oauth2.jwt.JwsHeader
 import org.springframework.security.oauth2.jwt.JwtClaimsSet
@@ -12,23 +11,16 @@ import org.springframework.security.oauth2.jwt.JwtEncoder
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder
 import org.springframework.stereotype.Component
-import tech.jhipster.service.filter.StringFilter
 import tech.medo.identityaccessmanagement.issueserviceaccountapitoken.IssueServiceAccountApiTokenInput
 import tech.medo.identityaccessmanagement.issueserviceaccountapitoken.IssueServiceAccountApiTokenResult
 import tech.medo.identityaccessmanagement.issueserviceaccountapitoken.IssueServiceAccountApiTokenService
-import tech.medo.identityaccessmanagement.rolepermissiongrantcatalog.RolePermissionGrantCatalogReadModelCriteria
-import tech.medo.identityaccessmanagement.rolepermissiongrantcatalog.RolePermissionGrantCatalogReadModelRepository
-import tech.medo.identityaccessmanagement.useraccountcatalogs.UserAccountCatalogReadModelRepository
-import tech.medo.identityaccessmanagement.userroleassignmentcatalog.UserRoleAssignmentCatalogReadModelCriteria
-import tech.medo.identityaccessmanagement.userroleassignmentcatalog.UserRoleAssignmentCatalogReadModelRepository
+import tech.medo.iam.infrastructure.security.AuthIdentityRepository
 import tech.medo.shared.security.MedolSecurityProperties
 
 @Component
 class LocalIssueServiceAccountApiTokenAdapter(
     private val properties: MedolSecurityProperties,
-    private val userAccounts: UserAccountCatalogReadModelRepository,
-    private val userRoleAssignments: UserRoleAssignmentCatalogReadModelRepository,
-    private val rolePermissionGrants: RolePermissionGrantCatalogReadModelRepository,
+    private val identities: AuthIdentityRepository,
 ) : IssueServiceAccountApiTokenService {
     private val jwtEncoder: JwtEncoder by lazy {
         NimbusJwtEncoder(
@@ -44,39 +36,35 @@ class LocalIssueServiceAccountApiTokenAdapter(
     override fun supports(input: IssueServiceAccountApiTokenInput): Boolean = true
 
     override fun execute(input: IssueServiceAccountApiTokenInput): IssueServiceAccountApiTokenResult {
-        val user = userAccounts.findById(input.userAccountId)
+        val user = identities.findForServiceAccount(input.userAccountId)
             ?: error("Service account user was not found: ${input.userAccountId}.")
-        require(user.active == true) {
+        require(user.active) {
             "Service account user must be active."
         }
 
-        val roles = roleCodesForUser(input.userAccountId)
+        val roles = user.roles.sorted()
         require(SERVICE_ACCOUNT_ROLE in roles) {
             "API tokens can only be issued for users with SERVICE_ACCOUNT role."
         }
 
-        val permissions = roles
-            .flatMap(::permissionsForRoleCode)
-            .filter { it.isNotBlank() }
-            .toSortedSet()
-            .toList()
+        val permissions = user.permissions.sorted()
         val issuedAt = Instant.now()
         val tokenPrefix = "medol_sat_${input.apiTokenId.toString().take(8)}"
         val apiToken = encodeJwt(
             input = input,
-            username = user.username ?: input.userAccountId.toString(),
+            username = user.username,
             tokenPrefix = tokenPrefix,
             issuedAt = issuedAt,
-            roles = roles.sorted(),
+            roles = roles,
             permissions = permissions,
         )
 
         return IssueServiceAccountApiTokenResult.Succeeded(
-            username = user.username ?: input.userAccountId.toString(),
+            username = user.username,
             tokenPrefix = tokenPrefix,
             tokenDigest = "sha256:${sha256Hex(apiToken)}",
             issuedAt = issuedAt.toString(),
-            roles = roles.sorted(),
+            roles = roles,
             permissions = permissions,
             apiToken = apiToken,
         )
@@ -105,41 +93,12 @@ class LocalIssueServiceAccountApiTokenAdapter(
         return jwtEncoder.encode(JwtEncoderParameters.from(header, claims)).tokenValue
     }
 
-    private fun roleCodesForUser(userAccountId: java.util.UUID): Set<String> =
-        userRoleAssignments.findAllByCriteria(
-            UserRoleAssignmentCatalogReadModelCriteria().apply {
-                this.userAccountId = exact(userAccountId.toString())
-            },
-            PageRequest.of(0, MAX_AUTH_ITEMS),
-        )
-            .content
-            .mapNotNull { it.roleCode }
-            .filter { it.isNotBlank() }
-            .toSet()
-
-    private fun permissionsForRoleCode(roleCode: String): List<String> =
-        rolePermissionGrants.findAllByCriteria(
-            RolePermissionGrantCatalogReadModelCriteria().apply {
-                this.roleCode = exact(roleCode)
-            },
-            PageRequest.of(0, MAX_AUTH_ITEMS),
-        )
-            .content
-            .mapNotNull { it.permissionCode }
-            .filter { it.isNotBlank() }
-
-    private fun exact(value: String): StringFilter =
-        StringFilter().apply {
-            equals = value
-        }
-
     private fun sha256Hex(value: String): String =
         MessageDigest.getInstance("SHA-256")
             .digest(value.toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it) }
 
     companion object {
-        private const val MAX_AUTH_ITEMS = 1000
         private const val SERVICE_ACCOUNT_ROLE = "SERVICE_ACCOUNT"
     }
 }

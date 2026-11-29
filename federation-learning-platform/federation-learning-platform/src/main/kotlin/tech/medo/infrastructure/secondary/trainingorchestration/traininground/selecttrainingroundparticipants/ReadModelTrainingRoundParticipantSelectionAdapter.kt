@@ -1,11 +1,7 @@
 package tech.medo.infrastructure.secondary.trainingorchestration.traininground.selecttrainingroundparticipants
 
-import jakarta.persistence.EntityManager
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
-import tech.medo.datasetgovernance.infrastructure.secondary.persistence.runtimedatasetmetadatacatalogreadmodel.RuntimeDatasetMetadataCatalogReadModelEntity
-import tech.medo.federationmanagement.federationmembershipdirectory.FederationMembershipDirectoryReadModelRepository
-import tech.medo.runtimegovernance.infrastructure.secondary.persistence.runtimeidentitycatalogreadmodel.RuntimeIdentityCatalogReadModelEntity
 import tech.medo.trainingorchestration.domain.types.TrainingRoundParticipant
 import tech.medo.trainingorchestration.selecttrainingroundparticipants.SelectTrainingRoundParticipantsInput
 import tech.medo.trainingorchestration.selecttrainingroundparticipants.SelectTrainingRoundParticipantsResult
@@ -13,15 +9,13 @@ import tech.medo.trainingorchestration.selecttrainingroundparticipants.SelectTra
 import tech.medo.trainingorchestration.trainingjobdashboard.TrainingJobDashboardReadModelRepository
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelRepository
 import java.math.BigDecimal
-import java.time.LocalDateTime
 import java.util.UUID
 
 @Component
 class ReadModelTrainingRoundParticipantSelectionAdapter(
     private val trainingJobDashboard: TrainingJobDashboardReadModelRepository,
     private val trainingRunConfigurationCatalog: TrainingRunConfigurationCatalogReadModelRepository,
-    private val membershipDirectory: FederationMembershipDirectoryReadModelRepository,
-    private val entityManager: EntityManager
+    private val participantQuery: TrainingRoundParticipantQuery
 ) : SelectTrainingRoundParticipantsService {
     private val log = LoggerFactory.getLogger(ReadModelTrainingRoundParticipantSelectionAdapter::class.java)
 
@@ -103,93 +97,21 @@ class ReadModelTrainingRoundParticipantSelectionAdapter(
             )
         }
 
-        val federationMemberships = membershipDirectory.findProjectionsByFederationId(federationId)
-        val joinedOrganizationIds = federationMemberships
-            .filter { it.organizationId != null }
-            .filter { it.membershipStatus.isJoinedLike() }
-            .mapNotNull { it.organizationId }
-            .toSet()
-
-        if (joinedOrganizationIds.isEmpty()) {
-            val failureReason =
+        val selection = participantQuery.select(federationId, featureSchemaId)
+        val eligibilityFailure = when {
+            selection.joinedCount == 0L ->
                 "Federation $federationId has no joined organizations available for participant selection."
-            log.warn(
-                "Training round participant selection failed federation validation. trainingJobId={}, federationId={}, membershipCount={}, membershipStatuses={}, failureReason={}",
-                input.trainingJobId,
-                federationId,
-                federationMemberships.size,
-                federationMemberships.map { it.membershipStatus },
-                failureReason
-            )
-            return rejected(
-                roundNumber = roundNumber,
-                maxRounds = maxRounds,
-                minimumAccuracy = minimumAccuracy,
-                aggregationAlgorithm = aggregationAlgorithm,
-                minimumNodesPerRound = minimumNodesPerRound,
-                secureAggregationRequired = secureAggregationRequired,
-                failureReason = failureReason
-            )
-        }
-
-        val matchingDatasetMetadata = findMatchingDatasetMetadata(featureSchemaId, joinedOrganizationIds)
-        log.info(
-            "Compatible runtime dataset metadata for participant selection. trainingJobId={}, federationId={}, featureSchemaId={}, joinedOrganizationIds={}, metadata={}",
-            input.trainingJobId,
-            federationId,
-            featureSchemaId,
-            joinedOrganizationIds,
-            matchingDatasetMetadata.map {
-                mapOf(
-                    "runtimeDatasetBindingId" to it.runtimeDatasetBindingId,
-                    "metadataReportId" to it.metadataReportId,
-                    "organizationId" to it.organizationId,
-                    "runtimeId" to it.runtimeId,
-                    "datasetId" to it.datasetId,
-                    "datasetName" to it.datasetName,
-                    "schemaCompatible" to it.schemaCompatible,
-                    "labelCompatible" to it.labelCompatible
-                )
-            }
-        )
-
-        if (matchingDatasetMetadata.isEmpty()) {
-            val failureReason =
+            selection.compatibleCount == 0L ->
                 "No schema-compatible and label-compatible dataset metadata was found for feature schema " +
                     "$featureSchemaId in joined federation organizations."
-            log.warn(
-                "Training round participant selection failed dataset validation. trainingJobId={}, federationId={}, featureSchemaId={}, joinedOrganizationIds={}, failureReason={}",
-                input.trainingJobId,
-                federationId,
-                featureSchemaId,
-                joinedOrganizationIds,
-                failureReason
-            )
-            return rejected(
-                roundNumber = roundNumber,
-                maxRounds = maxRounds,
-                minimumAccuracy = minimumAccuracy,
-                aggregationAlgorithm = aggregationAlgorithm,
-                minimumNodesPerRound = minimumNodesPerRound,
-                secureAggregationRequired = secureAggregationRequired,
-                failureReason = failureReason
-            )
-        }
-
-        val organizationsWithCompatibleDatasets = matchingDatasetMetadata.mapNotNull { it.organizationId }.toSet()
-        val activeRuntimes = findActiveRuntimeIdentities(organizationsWithCompatibleDatasets)
-            .associateBy { it.runtimeId!! }
-
-        if (activeRuntimes.isEmpty()) {
-            val failureReason =
+            selection.activeCount == 0L ->
                 "No active runtime identity was found for organizations with compatible datasets."
+            else -> null
+        }
+        if (eligibilityFailure != null) {
             log.warn(
-                "Training round participant selection failed runtime validation. trainingJobId={}, federationId={}, featureSchemaId={}, organizationIds={}, failureReason={}",
-                input.trainingJobId,
-                federationId,
-                featureSchemaId,
-                organizationsWithCompatibleDatasets,
-                failureReason
+                "Training round participant selection failed. trainingJobId={}, federationId={}, featureSchemaId={}, failureReason={}",
+                input.trainingJobId, federationId, featureSchemaId, eligibilityFailure,
             )
             return rejected(
                 roundNumber = roundNumber,
@@ -198,61 +120,43 @@ class ReadModelTrainingRoundParticipantSelectionAdapter(
                 aggregationAlgorithm = aggregationAlgorithm,
                 minimumNodesPerRound = minimumNodesPerRound,
                 secureAggregationRequired = secureAggregationRequired,
-                failureReason = failureReason
+                failureReason = eligibilityFailure,
             )
         }
 
-        val selectedParticipants = matchingDatasetMetadata
-            .mapNotNull { metadata ->
-                val runtime = activeRuntimes[metadata.runtimeId]
-                val organizationId = runtime?.organizationId
-                val runtimeId = runtime?.runtimeId
-                val datasetId = metadata.datasetId
-                if (organizationId == null || runtimeId == null || datasetId == null || metadata.organizationId != organizationId) {
-                    null
-                } else {
-                    TrainingRoundParticipant(
-                        organizationId = organizationId,
-                        runtimeId = runtimeId,
-                        datasetId = datasetId,
-                        personalizationTargetType = personalizationTargetType(personalizationMode, personalizationScope),
-                        personalizationTargetId = personalizationTargetId(personalizationMode, personalizationScope, organizationId, runtimeId),
-                        personalizationCohortId = null,
-                        personalizationProfileId = null
-                    )
-                }
-            }
-            .distinctBy { it.runtimeId }
-        log.info("Selected training round participants. trainingJobId={}, selectedParticipants={}", input.trainingJobId, selectedParticipants)
+        val selectedParticipants = selection.candidates.map { candidate ->
+            TrainingRoundParticipant(
+                organizationId = candidate.organizationId,
+                runtimeId = candidate.runtimeId,
+                datasetId = candidate.datasetId,
+                personalizationTargetType = personalizationTargetType(personalizationMode, personalizationScope),
+                personalizationTargetId = personalizationTargetId(
+                    personalizationMode, personalizationScope, candidate.organizationId, candidate.runtimeId,
+                ),
+                personalizationCohortId = null,
+                personalizationProfileId = null,
+            )
+        }
         val selectedOrganizationIds = selectedParticipants.map { it.organizationId }.distinct()
-        val selectedRuntimeIds = selectedParticipants.map { it.runtimeId }.distinct()
+        val selectedRuntimeIds = selectedParticipants.map { it.runtimeId }
 
         log.info(
-            "Selected participant candidates from read models. trainingJobId={}, federationId={}, featureSchemaId={}, joinedOrganizationCount={}, activeRuntimeCount={}, matchingDatasetMetadataCount={}, selectedRuntimeCount={}, minimumNodesPerRound={}",
-            input.trainingJobId,
-            federationId,
-            featureSchemaId,
-            joinedOrganizationIds.size,
-            activeRuntimes.size,
-            matchingDatasetMetadata.size,
-            selectedRuntimeIds.size,
-            minimumNodesPerRound
+            "Selected training round participants. trainingJobId={}, federationId={}, featureSchemaId={}, joinedOrganizationCount={}, activeRuntimeCount={}, matchingDatasetMetadataCount={}, selectedRuntimeCount={}, minimumNodesPerRound={}",
+            input.trainingJobId, federationId, featureSchemaId, selection.joinedCount, selection.activeCount,
+            selection.compatibleCount, selection.selectedRuntimeCount, minimumNodesPerRound,
         )
 
-        if (selectedRuntimeIds.size < minimumNodesPerRound) {
-            val unmatchedDatasetRuntimeIds = matchingDatasetMetadata.mapNotNull { it.runtimeId }
-                .filterNot(activeRuntimes::containsKey)
-                .distinct()
+        if (selection.selectedRuntimeCount < minimumNodesPerRound) {
             val failureReason =
-                "Selected runtime count ${selectedRuntimeIds.size} is below minimum nodes per round " +
+                "Selected runtime count ${selection.selectedRuntimeCount} is below minimum nodes per round " +
                     "$minimumNodesPerRound after exact runtime-to-dataset matching. " +
-                    "Unmatched dataset runtime IDs: $unmatchedDatasetRuntimeIds."
+                    "Unmatched dataset runtime count: ${selection.unmatchedCount}."
             log.warn(
                 "Training round participant selection failed below quorum. trainingJobId={}, federationId={}, featureSchemaId={}, selectedRuntimeCount={}, minimumNodesPerRound={}, failureReason={}",
                 input.trainingJobId,
                 federationId,
                 featureSchemaId,
-                selectedRuntimeIds.size,
+                selection.selectedRuntimeCount,
                 minimumNodesPerRound,
                 failureReason
             )
@@ -266,8 +170,8 @@ class ReadModelTrainingRoundParticipantSelectionAdapter(
                 selectedOrganizationIds = selectedOrganizationIds,
                 selectedRuntimeIds = selectedRuntimeIds,
                 selectedParticipants = selectedParticipants,
-                selectedOrganizationCount = selectedOrganizationIds.size,
-                selectedRuntimeCount = selectedRuntimeIds.size,
+                selectedOrganizationCount = selection.selectedOrganizationCount,
+                selectedRuntimeCount = selection.selectedRuntimeCount,
                 failureReason = failureReason
             )
         }
@@ -287,13 +191,10 @@ class ReadModelTrainingRoundParticipantSelectionAdapter(
             selectedOrganizationIds = selectedOrganizationIds,
             selectedRuntimeIds = selectedRuntimeIds,
             selectedParticipants = selectedParticipants,
-            selectedOrganizationCount = selectedOrganizationIds.size,
-            selectedRuntimeCount = selectedRuntimeIds.size
+            selectedOrganizationCount = selection.selectedOrganizationCount,
+            selectedRuntimeCount = selection.selectedRuntimeCount
         )
     }
-
-    private fun String?.isJoinedLike(): Boolean =
-        this == null || equals("Joined", ignoreCase = true) || equals("Approved", ignoreCase = true) || equals("Active", ignoreCase = true)
 
     private fun personalizationTargetType(personalizationMode: String?, personalizationScope: String?): String? {
         if (personalizationMode.equals("GLOBAL_ONLY", ignoreCase = true)) {
@@ -322,51 +223,6 @@ class ReadModelTrainingRoundParticipantSelectionAdapter(
             else -> null
         }
     }
-
-    private fun findActiveRuntimeIdentities(organizationIds: Set<UUID>): List<RuntimeIdentityCatalogReadModelEntity> =
-        entityManager.criteriaBuilder.let { cb ->
-            val query = cb.createQuery(RuntimeIdentityCatalogReadModelEntity::class.java)
-            val root = query.from(RuntimeIdentityCatalogReadModelEntity::class.java)
-            query.select(root).where(
-                cb.and(
-                    cb.isNotNull(root.get<UUID>("runtimeId")),
-                    cb.isNotNull(root.get<UUID>("organizationId")),
-                    root.get<UUID>("organizationId").`in`(organizationIds),
-                    cb.or(
-                        cb.isNull(root.get<String>("identityStatus")),
-                        cb.equal(cb.lower(root.get("identityStatus")), "active")
-                    )
-                )
-            )
-            entityManager.createQuery(query).resultList
-        }
-
-    private fun findMatchingDatasetMetadata(
-        featureSchemaId: UUID,
-        organizationIds: Set<UUID>
-    ): List<RuntimeDatasetMetadataCatalogReadModelEntity> =
-        entityManager.criteriaBuilder.let { cb ->
-            val query = cb.createQuery(RuntimeDatasetMetadataCatalogReadModelEntity::class.java)
-            val root = query.from(RuntimeDatasetMetadataCatalogReadModelEntity::class.java)
-            query.select(root).where(
-                cb.and(
-                    cb.equal(root.get<UUID>("featureSchemaId"), featureSchemaId),
-                    root.get<UUID>("organizationId").`in`(organizationIds),
-                    cb.isNotNull(root.get<UUID>("runtimeId")),
-                    cb.isNotNull(root.get<UUID>("datasetId")),
-                    cb.isTrue(root.get("schemaCompatible")),
-                    cb.isTrue(root.get("labelCompatible"))
-                )
-            )
-            // Only metadata reports and reprofiles write this projection; its timestamp is the source event time.
-            val reportTime = cb.coalesce(root.get<LocalDateTime>("profiledAt"), root.get<LocalDateTime>("projectionUpdatedAt"))
-            query.orderBy(
-                cb.asc(cb.selectCase<Int>().`when`(cb.isNull(reportTime), 1).otherwise(0)),
-                cb.desc(reportTime),
-                cb.asc(root.get<UUID>("runtimeDatasetBindingId"))
-            )
-            entityManager.createQuery(query).resultList
-        }
 
     private fun rejected(
         roundNumber: Int,

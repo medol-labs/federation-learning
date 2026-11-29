@@ -2,8 +2,6 @@ package tech.medo.infrastructure.secondary.runtimeprovisioning.runtimeagentendpo
 
 import org.springframework.data.domain.PageRequest
 import org.springframework.stereotype.Component
-import tech.jhipster.service.filter.StringFilter
-import tech.medo.runtimegovernance.runtimeidentitycatalog.RuntimeIdentityCatalogReadModelCriteria
 import tech.medo.runtimegovernance.runtimeidentitycatalog.RuntimeIdentityCatalogReadModelRepository
 import java.util.UUID
 
@@ -18,19 +16,12 @@ class JpaRuntimeAgentEndpointResolver(
 ) : RuntimeAgentEndpointResolver {
     override fun resolveConnectedEndpoint(runtimeId: UUID): String? =
         repository
-            .findFirstByRuntimeIdAndConnectionStatusOrderByConnectedAtDesc(runtimeId, STATUS_CONNECTED)
-            ?.connectedEndpoint()
+            .findUsableEndpoints(runtimeId, STATUS_CONNECTED, PageRequest.of(0, 1))
+            .firstOrNull()
             ?: resolveByRuntimeIdentity(runtimeId)
 
     private fun resolveByRuntimeIdentity(runtimeId: UUID): String? {
-        val identity = runtimeIdentityRepository.findAllByCriteria(
-            RuntimeIdentityCatalogReadModelCriteria().apply {
-                this.runtimeId = StringFilter().apply { equals = runtimeId.toString() }
-            },
-            PageRequest.of(0, 1)
-        ).content.firstOrNull()
-
-        val runtimeAgentId = identity?.runtimeAgentId ?: return null
+        val runtimeAgentId = runtimeIdentityRepository.findByIdWithAccessPolicy(runtimeId)?.runtimeAgentId ?: return null
         return repository
             .findByRuntimeAgentId(runtimeAgentId)
             ?.takeIf { it.connectionStatus == STATUS_CONNECTED }

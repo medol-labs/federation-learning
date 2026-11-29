@@ -1,16 +1,14 @@
 package tech.medo.infrastructure.secondary.runtimeagentoperations.agentdatasetprofile.profileagentdataset
 
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetBindingLookup
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetBindingMatch
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetFormat
 import org.springframework.beans.factory.annotation.Value
-import org.springframework.data.domain.PageRequest
 import org.springframework.stereotype.Component
-import tech.jhipster.service.filter.StringFilter
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.resolveRuntimeDatasetPath
 import tech.medo.runtimeagentoperations.profileagentdataset.ProfileAgentDatasetInput
 import tech.medo.runtimeagentoperations.profileagentdataset.ProfileAgentDatasetResult
 import tech.medo.runtimeagentoperations.profileagentdataset.ProfileAgentDatasetService
-import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModel
-import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelCriteria
-import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelRepository
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.nio.file.Files
@@ -18,7 +16,7 @@ import java.nio.file.Path
 
 @Component
 class ImageFolderProfileAgentDatasetAdapter(
-    private val bindingRepository: RuntimeDatasetBindingCatalogReadModelRepository,
+    private val bindingRepository: RuntimeDatasetBindingLookup,
     @Value("\${runtime-agent.local-runtime-engine.dataset-host-root:../../volumes/datasets}")
     private val datasetHostRoot: String = "../../volumes/datasets",
     @Value("\${runtime-agent.local-runtime-engine.dataset-container-root:/workspace/datasets}")
@@ -63,26 +61,8 @@ class ImageFolderProfileAgentDatasetAdapter(
     private fun rejected(reason: String): ProfileAgentDatasetResult.Rejected =
         ProfileAgentDatasetResult.Rejected(failureReason = reason)
 
-    private fun findImageFolderBinding(input: ProfileAgentDatasetInput): RuntimeDatasetBindingCatalogReadModel? =
-        bindingRepository.findAllByCriteria(
-            RuntimeDatasetBindingCatalogReadModelCriteria().apply {
-                runtimeDatasetBindingId = StringFilter().apply { equals = input.runtimeDatasetBindingId.toString() }
-            },
-            PageRequest.of(0, 20)
-        ).content
-            .ifEmpty {
-                bindingRepository.findAllByCriteria(
-                    RuntimeDatasetBindingCatalogReadModelCriteria().apply {
-                        datasetId = StringFilter().apply { equals = input.datasetId.toString() }
-                    },
-                    PageRequest.of(0, 20)
-                ).content
-            }
-            .filter { it.isImageFolderBinding() }
-            .maxByOrNull { it.configuredAt ?: java.time.LocalDateTime.MIN }
-
-    private fun RuntimeDatasetBindingCatalogReadModel.isImageFolderBinding(): Boolean =
-        dataFormat.normalized() in setOf("image_folder", "imagefolder")
+    private fun findImageFolderBinding(input: ProfileAgentDatasetInput): RuntimeDatasetBindingMatch? =
+        bindingRepository.find(input.datasetId, RuntimeDatasetFormat.IMAGE_FOLDER, input.runtimeDatasetBindingId)
 
     private fun profileSplit(path: Path, splitName: String): ImageFolderSplitProfile? {
         if (!Files.isDirectory(path) || !Files.isReadable(path)) {
@@ -119,9 +99,6 @@ class ImageFolderProfileAgentDatasetAdapter(
         fileName?.toString()
             ?.substringAfterLast('.', missingDelimiterValue = "")
             ?.lowercase() in SUPPORTED_IMAGE_EXTENSIONS
-
-    private fun String?.normalized(): String =
-        this?.trim()?.lowercase()?.replace("-", "_") ?: ""
 
     private data class ImageFolderSplitProfile(
         val splitName: String,

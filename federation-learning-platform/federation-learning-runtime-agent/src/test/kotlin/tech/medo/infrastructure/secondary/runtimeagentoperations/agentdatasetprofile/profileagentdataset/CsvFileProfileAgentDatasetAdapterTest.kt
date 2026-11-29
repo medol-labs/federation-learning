@@ -1,20 +1,16 @@
 package tech.medo.infrastructure.secondary.runtimeagentoperations.agentdatasetprofile.profileagentdataset
 
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetBindingLookup
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetBindingMatch
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import org.springframework.data.domain.Page
-import org.springframework.data.domain.PageImpl
-import org.springframework.data.domain.Pageable
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.CsvDatasetProperties
 import tech.medo.runtimeagentoperations.profileagentdataset.ProfileAgentDatasetInput
 import tech.medo.runtimeagentoperations.profileagentdataset.ProfileAgentDatasetResult
 import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModel
-import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelCriteria
-import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelProjection
-import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelRepository
 import java.math.BigDecimal
 import java.nio.file.Files
 import java.nio.file.Path
@@ -133,29 +129,11 @@ class CsvFileProfileAgentDatasetAdapterTest {
             tenantId = null
         )
 
-    private fun repository(vararg bindings: RuntimeDatasetBindingCatalogReadModel): RuntimeDatasetBindingCatalogReadModelRepository =
-        object : RuntimeDatasetBindingCatalogReadModelRepository {
-            override fun findAll(pageable: Pageable): Page<RuntimeDatasetBindingCatalogReadModel> =
-                PageImpl(bindings.toList())
-
-            override fun findAllByCriteria(
-                criteria: RuntimeDatasetBindingCatalogReadModelCriteria?,
-                pageable: Pageable
-            ): Page<RuntimeDatasetBindingCatalogReadModel> =
-                findAll(pageable)
-
-            override fun findById(id: UUID): RuntimeDatasetBindingCatalogReadModel? =
-                bindings.firstOrNull { it.runtimeDatasetBindingId == id }
-
-            override fun findByIdWithAccessPolicy(id: UUID): RuntimeDatasetBindingCatalogReadModel? =
-                findById(id)
-
-            override fun findProjectionById(id: UUID): RuntimeDatasetBindingCatalogReadModelProjection? =
-                null
-
-            override fun save(projection: RuntimeDatasetBindingCatalogReadModelProjection) {
-                error("save is not used by this test repository")
-            }
+    private fun repository(vararg bindings: RuntimeDatasetBindingCatalogReadModel): RuntimeDatasetBindingLookup =
+        RuntimeDatasetBindingLookup { datasetId, format, bindingId ->
+            val selected = bindingId?.let { id -> bindings.firstOrNull { it.runtimeDatasetBindingId == id } }
+            val candidates = selected?.let(::listOf) ?: bindings.filter { it.datasetId == datasetId }
+            candidates.firstOrNull { format.matches(it.dataFormat) }?.let { RuntimeDatasetBindingMatch(it.filePath) }
         }
 
     private fun csvDatasetProperties(): CsvDatasetProperties =

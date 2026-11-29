@@ -1,7 +1,7 @@
 // Generated from config.json by the refine generator.
 import { useParsed, useList } from "@refinedev/core";
 import { useTranslate } from "@refinedev/core";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import type { Control } from "react-hook-form";
 import { useFieldArray } from "react-hook-form";
@@ -168,12 +168,15 @@ export const UserAccountCatalogAssignRoleToUser = () => {
       resolver: zodResolver(AssignRoleToUserCommandSchema) as never,
     },
   });
+  const roleCodesTarget = form.watch("userAccountId" as never) as unknown;
+  const roleCodesPreviousTarget = useRef(roleCodesTarget);
   const roleCodesHistory = useList<Record<string, unknown>>({
     resource: "user_role_assignment_catalog",
     dataProviderName: "federation-learning-runtime-agent",
-    pagination: { currentPage: 1, pageSize: 1000, mode: "server" },
-    filters: defaultValues.userAccountId
-      ? [{ field: "userAccountId", operator: "eq", value: defaultValues.userAccountId }]
+    pagination: { mode: "off" },
+    sorters: [{ field: "roleCode", order: "asc" }],
+    filters: roleCodesTarget
+      ? [{ field: "userAccountId", operator: "eq", value: roleCodesTarget }]
       : [],
     meta: {
       tableName: "user_role_assignment_catalog_read_model_entity",
@@ -184,19 +187,30 @@ export const UserAccountCatalogAssignRoleToUser = () => {
       queryFields: ["userAccountId","roleCode"],
     },
     queryOptions: {
-      enabled: Boolean(defaultValues.userAccountId),
+      enabled: Boolean(roleCodesTarget),
+      placeholderData: () => undefined,
     },
   });
 
   useEffect(() => {
-    const values = (roleCodesHistory.result.data ?? [])
-      .map((item: Record<string, unknown>) => item.roleCode)
-      .filter((value: unknown): value is string => typeof value === "string" && value.trim().length > 0);
-    const current = form.getValues("roleCodes" as never) as unknown;
-    if (values.length > 0 && (!Array.isArray(current) || current.length === 0)) {
-      form.setValue("roleCodes" as never, Array.from(new Set(values)) as never, { shouldDirty: false });
+    const name = "roleCodes" as never;
+    if (roleCodesPreviousTarget.current !== roleCodesTarget) {
+      roleCodesPreviousTarget.current = roleCodesTarget;
+      form.resetField(name, { defaultValue: [] as never });
     }
-  }, [roleCodesHistory.result.data, form]);
+    if (!roleCodesTarget || form.getFieldState(name).isDirty) return;
+
+    const current = form.getValues(name) as unknown;
+    if (Array.isArray(current) && current.length > 0) return;
+
+    const values = (roleCodesHistory.result.data ?? [])
+      .filter((item) => String(item.userAccountId) === String(roleCodesTarget))
+      .map((item) => item.roleCode)
+      .filter((value): value is string => typeof value === "string" && value.trim().length > 0);
+    if (values.length > 0) {
+      form.resetField(name, { defaultValue: Array.from(new Set(values)) as never });
+    }
+  }, [roleCodesTarget, roleCodesHistory.result.data, form]);
 
   async function onSubmit(values: AssignRoleToUserCommandInput) {
     const result = await runFormBehavior<AssignRoleToUserCommandInput>(

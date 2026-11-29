@@ -4,6 +4,7 @@ import org.slf4j.LoggerFactory
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Sort
 import org.springframework.stereotype.Component
+import tech.jhipster.service.filter.IntegerFilter
 import tech.jhipster.service.filter.StringFilter
 import tech.medo.modelrepository.modelartifactcatalog.ModelArtifactCatalogReadModelProjection
 import tech.medo.modelrepository.modelartifactcatalog.ModelArtifactCatalogReadModelRepository
@@ -13,7 +14,8 @@ import tech.medo.trainingorchestration.generateparticipantexecutionplan.Generate
 import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelCriteria
 import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModel
 import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelRepository
-import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModelProjection
+import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModel
+import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModelCriteria
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModelRepository
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelProjection
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelRepository
@@ -142,18 +144,19 @@ class GenerateParticipantExecutionPlanDecisionComponent(
             return null
         }
 
-        val previousRound = trainingRoundProgress.findProjectionsByTrainingJobId(command.trainingJobId)
-            .filter { projection ->
-                val roundNumber = projection.roundNumber
-                roundNumber != null && roundNumber < command.roundNumber
-            }
-            .filter { it.aggregatedModelId != null }
-            .maxByOrNull { it.roundNumber ?: 0 }
+        val criteria = TrainingRoundProgressReadModelCriteria().apply {
+            trainingJobId = command.trainingJobId.asStringFilter()
+            roundNumber = IntegerFilter().apply { lessThan = command.roundNumber }
+            aggregatedModelId = StringFilter().apply { specified = true }
+        }
+        val previousRound = trainingRoundProgress.findAllByCriteria(
+            criteria, PageRequest.of(0, 1, Sort.by(Sort.Order.desc("roundNumber"), Sort.Order.asc("roundId"))),
+        ).content.firstOrNull()
 
         return previousRound?.toBaseModelSnapshot()
     }
 
-    private fun TrainingRoundProgressReadModelProjection.toBaseModelSnapshot(): BaseModelSnapshot? {
+    private fun TrainingRoundProgressReadModel.toBaseModelSnapshot(): BaseModelSnapshot? {
         val modelId = aggregatedModelId ?: return null
         val model = modelArtifactCatalog.findProjectionById(modelId)
             ?: error("Aggregated model $modelId is required to generate the next round execution plan.")
@@ -186,15 +189,21 @@ class GenerateParticipantExecutionPlanDecisionComponent(
             personalizationTargetId = command.personalizationTargetId?.asStringFilter()
             personalizationCohortId = command.personalizationCohortId?.asStringFilter()
             personalizationProfileId = command.personalizationProfileId?.asStringFilter()
+            roundNumber = IntegerFilter().apply { lessThan = command.roundNumber }
         }
-        val pageable = PageRequest.of(0, 100, Sort.by(Sort.Direction.DESC, "roundNumber"))
+        val pageable = PageRequest.of(
+            0, 1, Sort.by(Sort.Order.desc("roundNumber"), Sort.Order.asc("personalizedModelId")),
+        )
 
+        val previous = personalizedModelCatalog.findAllByCriteria(criteria, pageable).content.firstOrNull()
+        if (previous != null) {
+            return previous.toPersonalizedBaseModelSnapshot()
+        }
+
+        // Older projections can lack a round number. Only use them if there is no matching numbered round.
+        criteria.roundNumber = IntegerFilter().apply { specified = false }
         return personalizedModelCatalog.findAllByCriteria(criteria, pageable)
-            .content
-            .asSequence()
-            .filter { model -> (model.roundNumber ?: 0) < command.roundNumber }
-            .firstOrNull()
-            ?.toPersonalizedBaseModelSnapshot()
+            .content.firstOrNull()?.toPersonalizedBaseModelSnapshot()
     }
 
     private fun PersonalizedModelCatalogReadModel.toPersonalizedBaseModelSnapshot(): PersonalizedBaseModelSnapshot =
