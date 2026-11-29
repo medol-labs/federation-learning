@@ -3,8 +3,13 @@ export const defaultLocale = "zh-CN";
 
 export const messages = {
   "en": {
+    "auth.adminSetup.checkingStatus": "Checking administrator setup status…",
+    "auth.adminSetup.firstDeployment": "First deployment · Set up administrator",
     "auth.adminSetup.localDescription": "Initialize the local administrator account",
-    "auth.adminSetup.supabaseDescription": "Bind the current Supabase user as administrator",
+    "auth.adminSetup.retryOriginalAccount": "Retry setup with the original administrator account.",
+    "auth.adminSetup.retryStatus": "Retry",
+    "auth.adminSetup.statusUnavailable": "Could not check administrator setup status.",
+    "auth.adminSetup.supabaseDescription": "Sign in with your existing Supabase account to set it up as administrator",
     "auth.adminSetup.setupToken": "Setup token",
     "auth.adminSetup.confirmPassword": "Confirm password",
     "auth.adminSetup.submit": "Initialize admin",
@@ -14,6 +19,7 @@ export const messages = {
     "auth.adminSetup.passwordMismatchDescription": "Please make sure both password fields contain the same value.",
     "auth.adminSetup.success": "Admin account initialized",
     "auth.adminSetup.localSuccess": "You can now sign in with the administrator account.",
+    "auth.adminSetup.supabaseRefreshPending": "The administrator is initialized. Sign in to continue.",
     "auth.adminSetup.supabaseSuccess": "The current Supabase user is now the administrator.",
     "auth.adminSetup.failed": "Admin setup failed",
     "auth.adminSetup.disabled": "Admin setup is disabled.",
@@ -1261,8 +1267,13 @@ export const messages = {
     "values.boolean.true": "True"
   },
   "zh-CN": {
+    "auth.adminSetup.checkingStatus": "正在确认管理员初始化状态…",
+    "auth.adminSetup.firstDeployment": "首次部署 · 初始化管理员",
     "auth.adminSetup.localDescription": "初始化本地管理员账号",
-    "auth.adminSetup.supabaseDescription": "将当前 Supabase 用户设为管理员",
+    "auth.adminSetup.retryOriginalAccount": "请使用首次提交时的管理员账号重试。",
+    "auth.adminSetup.retryStatus": "重试",
+    "auth.adminSetup.statusUnavailable": "暂时无法确认管理员初始化状态。",
+    "auth.adminSetup.supabaseDescription": "登录已有的 Supabase 账号，并将该账号设为管理员",
     "auth.adminSetup.setupToken": "初始化口令",
     "auth.adminSetup.confirmPassword": "确认密码",
     "auth.adminSetup.submit": "初始化管理员",
@@ -1272,6 +1283,7 @@ export const messages = {
     "auth.adminSetup.passwordMismatchDescription": "请在两个密码框中输入相同的密码。",
     "auth.adminSetup.success": "管理员账号初始化成功",
     "auth.adminSetup.localSuccess": "现在可以使用管理员账号登录。",
+    "auth.adminSetup.supabaseRefreshPending": "管理员已初始化，请登录后继续。",
     "auth.adminSetup.supabaseSuccess": "当前 Supabase 用户已设为管理员。",
     "auth.adminSetup.failed": "管理员初始化失败",
     "auth.adminSetup.disabled": "管理员初始化功能未启用。",

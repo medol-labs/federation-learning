@@ -26,7 +26,7 @@ vi .env
 | POSTGRES_PASSWORD | 自行设置的数据库密码 |
 | MEDOL_SECURITY_INTERNAL_TOKEN | 两端一致的服务间 Token |
 | MEDOL_SECURITY_JWT_SECRET | 随机签名密钥，HS256 至少 32 字节 |
-| MEDOL_SECURITY_ADMIN_BOOTSTRAP_ENABLED | 首次创建管理员时 true，完成后 false |
+| MEDOL_SECURITY_ADMIN_BOOTSTRAP_ENABLED | 首次创建管理员时设为 true，可在完成后关闭 |
 | MEDOL_SECURITY_ADMIN_BOOTSTRAP_SETUP_TOKEN | 自行设置的管理员初始化口令 |
 | MEDOL_SECURITY_ALLOWED_ORIGINS | 浏览器访问本站点的实际 Origin，含协议、端口 |
 | GATEWAY_PORT | 默认 9080；同机不同站点用不同端口 |
@@ -79,7 +79,7 @@ docker compose --env-file .env -f docker-compose.yml -f runtime.yml ps
 docker compose --env-file .env -f docker-compose.yml -f runtime.yml logs --tail=100
 ```
 
-浏览器访问 http://本站点主机:9080，创建管理员并登录，然后关闭管理员初始化开关，再执行 up -d。
+浏览器访问 http://本站点主机:9080，在登录页点「首次部署 · 初始化管理员」。创建完成后返回登录页，初始化入口会自动消失。已完成初始化的站点可关闭开关并移除初始化口令。
 人工接入 Runtime Agent，不在平台选择 K3s 托管部署。训练引擎使用 prestarted 模式，Agent 镜像须支持该模式，执行计划镜像须与 PARTICIPANT_ENGINE_IMAGE 一致。
 先验证一轮训练到聚合；安全聚合密钥另行配置。
 
