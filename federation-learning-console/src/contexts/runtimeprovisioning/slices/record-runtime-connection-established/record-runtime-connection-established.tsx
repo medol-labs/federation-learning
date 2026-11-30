@@ -117,7 +117,7 @@ export const RuntimeAgentEndpointCatalogRecordRuntimeConnectionEstablished = () 
             rules={{ required: "Runtime Agent Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.runtimeAgentId.label", "Runtime Agent Id")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.runtimeAgentId.label", "Runtime Agent Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="runtime_agent_endpoint_catalog"
@@ -146,7 +146,7 @@ export const RuntimeAgentEndpointCatalogRecordRuntimeConnectionEstablished = () 
             rules={{ required: "Runtime Agent Endpoint is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.runtimeAgentEndpoint.label", "Runtime Agent Endpoint")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.runtimeAgentEndpoint.label", "Runtime Agent Endpoint")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -164,7 +164,7 @@ export const RuntimeAgentEndpointCatalogRecordRuntimeConnectionEstablished = () 
             rules={{ required: "Endpoint Scope is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.endpointScope.label", "Endpoint Scope")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_agent_endpoint_catalog.commands.recordRuntimeConnectionEstablished.fields.endpointScope.label", "Endpoint Scope")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"

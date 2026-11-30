@@ -97,7 +97,7 @@ export const TrainingJobDashboardPauseTrainingJob = () => {
             rules={{ required: "Pause Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_job_dashboard.commands.pauseTrainingJob.fields.pauseReason.label", "Pause Reason")}</FormLabel>
+                <FormLabel required>{t("resources.training_job_dashboard.commands.pauseTrainingJob.fields.pauseReason.label", "Pause Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

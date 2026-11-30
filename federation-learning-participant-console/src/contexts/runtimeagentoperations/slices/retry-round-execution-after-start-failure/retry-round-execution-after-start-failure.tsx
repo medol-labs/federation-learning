@@ -110,7 +110,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Execution Session Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.executionSessionId.label", "Execution Session Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.executionSessionId.label", "Execution Session Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -128,7 +128,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Execution Plan Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.executionPlanId.label", "Execution Plan Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.executionPlanId.label", "Execution Plan Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -146,7 +146,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Training Job Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.trainingJobId.label", "Training Job Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.trainingJobId.label", "Training Job Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -164,7 +164,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Training Run Configuration Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.trainingRunConfigurationId.label", "Training Run Configuration Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.trainingRunConfigurationId.label", "Training Run Configuration Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -182,7 +182,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Round Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.roundId.label", "Round Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.roundId.label", "Round Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -200,7 +200,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Round Number is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.roundNumber.label", "Round Number")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.roundNumber.label", "Round Number")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -219,7 +219,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Runtime Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.runtimeId.label", "Runtime Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.runtimeId.label", "Runtime Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="agent_runtime_identity_catalog"
@@ -248,7 +248,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Organization Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.organizationId.label", "Organization Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.organizationId.label", "Organization Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="agent_organization_directory"
@@ -277,7 +277,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Feature Schema Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.featureSchemaId.label", "Feature Schema Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.featureSchemaId.label", "Feature Schema Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="agent_feature_schema_catalog"
@@ -306,7 +306,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Base Model Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.baseModelId.label", "Base Model Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.baseModelId.label", "Base Model Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -324,7 +324,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Runtime Engine Job Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.runtimeEngineJobId.label", "Runtime Engine Job Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.runtimeEngineJobId.label", "Runtime Engine Job Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -342,7 +342,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
             rules={{ required: "Retry Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.retryReason.label", "Retry Reason")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.retryReason.label", "Retry Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

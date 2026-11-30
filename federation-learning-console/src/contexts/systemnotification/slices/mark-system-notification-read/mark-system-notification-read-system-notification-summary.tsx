@@ -99,7 +99,7 @@ export const SystemNotificationSummaryMarkSystemNotificationRead = () => {
             rules={{ required: "Recipient User Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_summary.commands.markSystemNotificationRead.fields.recipientUserId.label", "Recipient User Id")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_summary.commands.markSystemNotificationRead.fields.recipientUserId.label", "Recipient User Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="system_notification_summary"
@@ -128,7 +128,7 @@ export const SystemNotificationSummaryMarkSystemNotificationRead = () => {
             rules={{ required: "Read At is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_summary.commands.markSystemNotificationRead.fields.readAt.label", "Read At")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_summary.commands.markSystemNotificationRead.fields.readAt.label", "Read At")}</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"

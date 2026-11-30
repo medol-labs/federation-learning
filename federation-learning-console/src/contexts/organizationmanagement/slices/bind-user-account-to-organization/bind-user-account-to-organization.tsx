@@ -105,7 +105,7 @@ export const UserOrganizationMembershipDirectoryBindUserAccountToOrganization = 
             rules={{ required: "User Account Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.userAccountId.label", "User Account Id")}</FormLabel>
+                <FormLabel required>{t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.userAccountId.label", "User Account Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="user_account_catalog"
@@ -139,7 +139,7 @@ export const UserOrganizationMembershipDirectoryBindUserAccountToOrganization = 
             rules={{ required: "Organization Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.organizationId.label", "Organization Id")}</FormLabel>
+                <FormLabel required>{t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.organizationId.label", "Organization Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="organization_directory"

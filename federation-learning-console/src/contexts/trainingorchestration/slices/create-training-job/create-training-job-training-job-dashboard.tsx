@@ -113,7 +113,7 @@ export const TrainingJobDashboardCreateTrainingJob = () => {
             rules={{ required: "Federation Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_job_dashboard.commands.createTrainingJob.fields.federationId.label", "Federation Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_job_dashboard.commands.createTrainingJob.fields.federationId.label", "Federation Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="federation_overview"
@@ -149,7 +149,7 @@ export const TrainingJobDashboardCreateTrainingJob = () => {
             rules={{ required: "Training Run Configuration Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_job_dashboard.commands.createTrainingJob.fields.trainingRunConfigurationId.label", "Training Run Configuration Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_job_dashboard.commands.createTrainingJob.fields.trainingRunConfigurationId.label", "Training Run Configuration Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="training_run_configuration_catalog"
@@ -195,7 +195,7 @@ export const TrainingJobDashboardCreateTrainingJob = () => {
             rules={{ required: "Objective is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_job_dashboard.commands.createTrainingJob.fields.objective.label", "Objective")}</FormLabel>
+                <FormLabel required>{t("resources.training_job_dashboard.commands.createTrainingJob.fields.objective.label", "Objective")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

@@ -119,7 +119,7 @@ export const FederationOverviewSuspendParticipant = () => {
             rules={{ required: "Organization Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_overview.commands.suspendParticipant.fields.organizationId.label", "Organization Id")}</FormLabel>
+                <FormLabel required>{t("resources.federation_overview.commands.suspendParticipant.fields.organizationId.label", "Organization Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="organization_directory"
@@ -166,7 +166,7 @@ export const FederationOverviewSuspendParticipant = () => {
             rules={{ required: "Suspension Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_overview.commands.suspendParticipant.fields.suspensionReason.label", "Suspension Reason")}</FormLabel>
+                <FormLabel required>{t("resources.federation_overview.commands.suspendParticipant.fields.suspensionReason.label", "Suspension Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

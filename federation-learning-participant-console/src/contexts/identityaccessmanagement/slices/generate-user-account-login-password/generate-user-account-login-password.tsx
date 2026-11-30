@@ -112,7 +112,7 @@ export const UserAccountCatalogGenerateUserAccountLoginPassword = () => {
             rules={{}}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.user_account_catalog.commands.generateUserAccountLoginPassword.fields.passwordResetRequired.label", "Password Reset Required")}</FormLabel>
+                <FormLabel required>{t("resources.user_account_catalog.commands.generateUserAccountLoginPassword.fields.passwordResetRequired.label", "Password Reset Required")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value === "true")}

@@ -95,7 +95,7 @@ export const RoleCatalogRegisterRole = () => {
             rules={{ required: "Role Code is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.role_catalog.commands.registerRole.fields.roleCode.label", "Role Code")}</FormLabel>
+                <FormLabel required>{t("resources.role_catalog.commands.registerRole.fields.roleCode.label", "Role Code")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -113,7 +113,7 @@ export const RoleCatalogRegisterRole = () => {
             rules={{ required: "Role Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.role_catalog.commands.registerRole.fields.roleName.label", "Role Name")}</FormLabel>
+                <FormLabel required>{t("resources.role_catalog.commands.registerRole.fields.roleName.label", "Role Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

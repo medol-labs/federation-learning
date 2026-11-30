@@ -97,7 +97,7 @@ export const UserAccountCatalogDeactivateUserAccount = () => {
             rules={{ required: "Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.user_account_catalog.commands.deactivateUserAccount.fields.reason.label", "Reason")}</FormLabel>
+                <FormLabel required>{t("resources.user_account_catalog.commands.deactivateUserAccount.fields.reason.label", "Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

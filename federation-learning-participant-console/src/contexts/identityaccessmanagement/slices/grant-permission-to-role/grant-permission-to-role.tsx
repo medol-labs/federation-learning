@@ -39,6 +39,7 @@ type ScalarArrayFieldProps = {
   control: Control<any>;
   name: string;
   label: string;
+  required?: boolean;
   inputType?: string | null;
   itemDefaultValue: string | number | boolean;
   options?: Array<{ value: string; label: string }>;
@@ -48,6 +49,7 @@ function ScalarArrayField({
   control,
   name,
   label,
+  required,
   inputType,
   itemDefaultValue,
   options,
@@ -65,7 +67,7 @@ function ScalarArrayField({
         return (
           <FormItem>
             <div className="flex items-center justify-between gap-2">
-              <FormLabel>{label}</FormLabel>
+              <FormLabel required={required}>{label}</FormLabel>
               <Button
                 type="button"
                 variant="outline"
@@ -238,7 +240,7 @@ export const RoleCatalogGrantPermissionToRole = () => {
             rules={{ required: "Role Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.role_catalog.commands.grantPermissionToRole.fields.roleId.label", "Role Id")}</FormLabel>
+                <FormLabel required>{t("resources.role_catalog.commands.grantPermissionToRole.fields.roleId.label", "Role Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="role_catalog"
@@ -267,7 +269,7 @@ export const RoleCatalogGrantPermissionToRole = () => {
             rules={{ required: "Role Code is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.role_catalog.commands.grantPermissionToRole.fields.roleCode.label", "Role Code")}</FormLabel>
+                <FormLabel required>{t("resources.role_catalog.commands.grantPermissionToRole.fields.roleCode.label", "Role Code")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="role_catalog"
@@ -296,7 +298,7 @@ export const RoleCatalogGrantPermissionToRole = () => {
             rules={{ required: "Permission Codes is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.role_catalog.commands.grantPermissionToRole.fields.permissionCodes.label", "Permission Codes")}</FormLabel>
+                <FormLabel required>{t("resources.role_catalog.commands.grantPermissionToRole.fields.permissionCodes.label", "Permission Codes")}</FormLabel>
                 <ResourceMultiSelect
                   withFormControl
                   resource="permission_catalog"

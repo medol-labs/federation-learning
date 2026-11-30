@@ -38,6 +38,7 @@ type ScalarArrayFieldProps = {
   control: Control<any>;
   name: string;
   label: string;
+  required?: boolean;
   inputType?: string | null;
   itemDefaultValue: string | number | boolean;
   options?: Array<{ value: string; label: string }>;
@@ -47,6 +48,7 @@ function ScalarArrayField({
   control,
   name,
   label,
+  required,
   inputType,
   itemDefaultValue,
   options,
@@ -64,7 +66,7 @@ function ScalarArrayField({
         return (
           <FormItem>
             <div className="flex items-center justify-between gap-2">
-              <FormLabel>{label}</FormLabel>
+              <FormLabel required={required}>{label}</FormLabel>
               <Button
                 type="button"
                 variant="outline"
@@ -204,7 +206,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
             rules={{ required: "Feature Domain is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.featureDomain.label", "Feature Domain")}</FormLabel>
+                <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.featureDomain.label", "Feature Domain")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -222,7 +224,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
             rules={{ required: "Version is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.version.label", "Version")}</FormLabel>
+                <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.version.label", "Version")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -240,7 +242,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
             rules={{ required: "Data Modality is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.dataModality.label", "Data Modality")}</FormLabel>
+                <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.dataModality.label", "Data Modality")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"
@@ -270,7 +272,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
           />
           <div className="space-y-4 rounded-md border p-4">
             <div className="flex items-center justify-between gap-2">
-              <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.label", "Features")}</FormLabel>
+              <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.label", "Features")}</FormLabel>
               <Button
                 type="button"
                 variant="outline"
@@ -312,7 +314,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     rules={{ required: "Feature Name is required" }}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.featureName.label", "Feature Name")}</FormLabel>
+                        <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.featureName.label", "Feature Name")}</FormLabel>
                         <FormControl>
                           <Input
                             {...field}
@@ -330,7 +332,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     rules={{ required: "Data Type is required" }}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.dataType.label", "Data Type")}</FormLabel>
+                        <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.dataType.label", "Data Type")}</FormLabel>
                         <FormControl>
                           <Input
                             {...field}
@@ -348,7 +350,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     rules={{}}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.required.label", "Required")}</FormLabel>
+                        <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.required.label", "Required")}</FormLabel>
                         <Select
                           value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                           onValueChange={(value) => field.onChange(value === "true")}
@@ -373,7 +375,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     rules={{}}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.nullable.label", "Nullable")}</FormLabel>
+                        <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.nullable.label", "Nullable")}</FormLabel>
                         <Select
                           value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                           onValueChange={(value) => field.onChange(value === "true")}
@@ -415,6 +417,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     control={form.control}
                     name={`features.${index}.validationRules`}
                     label={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.validationRules.label", "Validation Rules")}
+                    required
                     inputType={null}
                     itemDefaultValue={""}
                     options={undefined}
@@ -443,7 +446,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     rules={{}}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.isIdentifier.label", "Is Identifier")}</FormLabel>
+                        <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.isIdentifier.label", "Is Identifier")}</FormLabel>
                         <Select
                           value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                           onValueChange={(value) => field.onChange(value === "true")}
@@ -468,7 +471,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     rules={{}}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.isSensitive.label", "Is Sensitive")}</FormLabel>
+                        <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.isSensitive.label", "Is Sensitive")}</FormLabel>
                         <Select
                           value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                           onValueChange={(value) => field.onChange(value === "true")}
@@ -509,6 +512,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     control={form.control}
                     name={`features.${index}.featureTags`}
                     label={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.features.fields.featureTags.label", "Feature Tags")}
+                    required
                     inputType={null}
                     itemDefaultValue={""}
                     options={undefined}
@@ -558,7 +562,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     rules={{ required: "Label Name is required" }}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.labelName.label", "Label Name")}</FormLabel>
+                        <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.labelName.label", "Label Name")}</FormLabel>
                         <FormControl>
                           <Input
                             {...field}
@@ -576,7 +580,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     rules={{ required: "Data Type is required" }}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.dataType.label", "Data Type")}</FormLabel>
+                        <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.dataType.label", "Data Type")}</FormLabel>
                         <FormControl>
                           <Input
                             {...field}
@@ -594,7 +598,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     rules={{ required: "Cardinality is required" }}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.cardinality.label", "Cardinality")}</FormLabel>
+                        <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.cardinality.label", "Cardinality")}</FormLabel>
                         <FormControl>
                           <Input
                             type="number"
@@ -621,7 +625,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     rules={{}}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.isMultilabel.label", "Is Multilabel")}</FormLabel>
+                        <FormLabel required>{t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.isMultilabel.label", "Is Multilabel")}</FormLabel>
                         <Select
                           value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                           onValueChange={(value) => field.onChange(value === "true")}
@@ -663,6 +667,7 @@ export const FeatureSchemaCatalogDefineFeatureSchema = () => {
                     control={form.control}
                     name={`labels.${index}.validationRules`}
                     label={t("resources.feature_schema_catalog.commands.defineFeatureSchema.fields.labels.fields.validationRules.label", "Validation Rules")}
+                    required
                     inputType={null}
                     itemDefaultValue={""}
                     options={undefined}

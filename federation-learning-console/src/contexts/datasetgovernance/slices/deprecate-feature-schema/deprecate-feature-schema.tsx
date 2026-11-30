@@ -105,7 +105,7 @@ export const FeatureSchemaCatalogDeprecateFeatureSchema = () => {
             rules={{ required: "Deprecation Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.feature_schema_catalog.commands.deprecateFeatureSchema.fields.deprecationReason.label", "Deprecation Reason")}</FormLabel>
+                <FormLabel required>{t("resources.feature_schema_catalog.commands.deprecateFeatureSchema.fields.deprecationReason.label", "Deprecation Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

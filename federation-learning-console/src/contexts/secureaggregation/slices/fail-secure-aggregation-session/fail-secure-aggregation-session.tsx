@@ -98,7 +98,7 @@ export const SecureAggregationSessionCatalogFailSecureAggregationSession = () =>
             rules={{ required: "Failure Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.secure_aggregation_session_catalog.commands.failSecureAggregationSession.fields.failureReason.label", "Failure Reason")}</FormLabel>
+                <FormLabel required>{t("resources.secure_aggregation_session_catalog.commands.failSecureAggregationSession.fields.failureReason.label", "Failure Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

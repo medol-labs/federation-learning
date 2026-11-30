@@ -102,7 +102,7 @@ export const DictionaryCatalogArchiveDictionary = () => {
             rules={{ required: "Archive Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dictionary_catalog.commands.archiveDictionary.fields.archiveReason.label", "Archive Reason")}</FormLabel>
+                <FormLabel required>{t("resources.dictionary_catalog.commands.archiveDictionary.fields.archiveReason.label", "Archive Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

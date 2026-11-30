@@ -103,7 +103,7 @@ export const DictionaryCatalogUpdateDictionary = () => {
             rules={{ required: "Dictionary Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dictionary_catalog.commands.updateDictionary.fields.dictionaryName.label", "Dictionary Name")}</FormLabel>
+                <FormLabel required>{t("resources.dictionary_catalog.commands.updateDictionary.fields.dictionaryName.label", "Dictionary Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

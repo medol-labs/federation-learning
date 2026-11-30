@@ -110,7 +110,7 @@ export const DatasetCapabilityDeclareDataset = () => {
             rules={{ required: "Organization Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dataset_capability.commands.declareDataset.fields.organizationId.label", "Organization Id")}</FormLabel>
+                <FormLabel required>{t("resources.dataset_capability.commands.declareDataset.fields.organizationId.label", "Organization Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="agent_organization_directory"
@@ -144,7 +144,7 @@ export const DatasetCapabilityDeclareDataset = () => {
             rules={{ required: "Feature Schema Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dataset_capability.commands.declareDataset.fields.featureSchemaId.label", "Feature Schema Id")}</FormLabel>
+                <FormLabel required>{t("resources.dataset_capability.commands.declareDataset.fields.featureSchemaId.label", "Feature Schema Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="agent_feature_schema_catalog"
@@ -183,7 +183,7 @@ export const DatasetCapabilityDeclareDataset = () => {
             rules={{ required: "Dataset Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dataset_capability.commands.declareDataset.fields.datasetName.label", "Dataset Name")}</FormLabel>
+                <FormLabel required>{t("resources.dataset_capability.commands.declareDataset.fields.datasetName.label", "Dataset Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -201,7 +201,7 @@ export const DatasetCapabilityDeclareDataset = () => {
             rules={{ required: "Dataset Usage is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dataset_capability.commands.declareDataset.fields.datasetUsage.label", "Dataset Usage")}</FormLabel>
+                <FormLabel required>{t("resources.dataset_capability.commands.declareDataset.fields.datasetUsage.label", "Dataset Usage")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

@@ -101,7 +101,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
             rules={{ required: "Profile Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.profileName.label", "Profile Name")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.profileName.label", "Profile Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -119,7 +119,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
             rules={{ required: "Plugin Profile is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.pluginProfile.label", "Plugin Profile")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.pluginProfile.label", "Plugin Profile")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"
@@ -153,7 +153,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
             rules={{ required: "Runtime Engine Image is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.runtimeEngineImage.label", "Runtime Engine Image")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.runtimeEngineImage.label", "Runtime Engine Image")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -227,7 +227,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
             rules={{}}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.active.label", "Active")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_engine_profile_catalog.commands.registerRuntimeEngineProfile.fields.active.label", "Active")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value === "true")}

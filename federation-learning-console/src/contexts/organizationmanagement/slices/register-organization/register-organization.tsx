@@ -95,7 +95,7 @@ export const OrganizationDirectoryRegisterOrganization = () => {
             rules={{ required: "Organization Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.organization_directory.commands.registerOrganization.fields.organizationName.label", "Organization Name")}</FormLabel>
+                <FormLabel required>{t("resources.organization_directory.commands.registerOrganization.fields.organizationName.label", "Organization Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -113,7 +113,7 @@ export const OrganizationDirectoryRegisterOrganization = () => {
             rules={{ required: "Organization Type is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.organization_directory.commands.registerOrganization.fields.organizationType.label", "Organization Type")}</FormLabel>
+                <FormLabel required>{t("resources.organization_directory.commands.registerOrganization.fields.organizationType.label", "Organization Type")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={field.onChange}
@@ -141,7 +141,7 @@ export const OrganizationDirectoryRegisterOrganization = () => {
             rules={{ required: "Contact Email is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.organization_directory.commands.registerOrganization.fields.contactEmail.label", "Contact Email")}</FormLabel>
+                <FormLabel required>{t("resources.organization_directory.commands.registerOrganization.fields.contactEmail.label", "Contact Email")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

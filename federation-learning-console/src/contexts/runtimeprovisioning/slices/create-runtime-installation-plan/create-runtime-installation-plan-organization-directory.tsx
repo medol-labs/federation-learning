@@ -111,7 +111,7 @@ export const OrganizationDirectoryCreateRuntimeInstallationPlan = () => {
             rules={{ required: "Organization Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.organizationId.label", "Organization Id")}</FormLabel>
+                <FormLabel required>{t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.organizationId.label", "Organization Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="organization_directory"
@@ -147,7 +147,7 @@ export const OrganizationDirectoryCreateRuntimeInstallationPlan = () => {
             rules={{ required: "Runtime Infrastructure Package Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.runtimeInfrastructurePackageId.label", "Runtime Infrastructure Package Id")}</FormLabel>
+                <FormLabel required>{t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.runtimeInfrastructurePackageId.label", "Runtime Infrastructure Package Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="runtime_infrastructure_package_catalog"
@@ -193,7 +193,7 @@ export const OrganizationDirectoryCreateRuntimeInstallationPlan = () => {
             rules={{ required: "Runtime Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.runtimeName.label", "Runtime Name")}</FormLabel>
+                <FormLabel required>{t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.runtimeName.label", "Runtime Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -211,7 +211,7 @@ export const OrganizationDirectoryCreateRuntimeInstallationPlan = () => {
             rules={{ required: "Agent Install Mode is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.agentInstallMode.label", "Agent Install Mode")}</FormLabel>
+                <FormLabel required>{t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.agentInstallMode.label", "Agent Install Mode")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"
@@ -245,7 +245,7 @@ export const OrganizationDirectoryCreateRuntimeInstallationPlan = () => {
             rules={{ required: "Expected Node Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.expectedNodeCount.label", "Expected Node Count")}</FormLabel>
+                <FormLabel required>{t("resources.organization_directory.commands.createRuntimeInstallationPlan.fields.expectedNodeCount.label", "Expected Node Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"

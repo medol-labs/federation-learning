@@ -116,7 +116,7 @@ export const RuntimeInfrastructureAccessViewConfirmRuntimeInfrastructurePrepared
             rules={{ required: "Organization Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.organizationId.label", "Organization Id")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.organizationId.label", "Organization Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="organization_directory"
@@ -163,7 +163,7 @@ export const RuntimeInfrastructureAccessViewConfirmRuntimeInfrastructurePrepared
             rules={{ required: "Runtime Infrastructure Package Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeInfrastructurePackageId.label", "Runtime Infrastructure Package Id")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeInfrastructurePackageId.label", "Runtime Infrastructure Package Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="runtime_infrastructure_package_catalog"
@@ -262,7 +262,7 @@ export const RuntimeInfrastructureAccessViewConfirmRuntimeInfrastructurePrepared
             rules={{ required: "Runtime Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeName.label", "Runtime Name")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.runtimeName.label", "Runtime Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -280,7 +280,7 @@ export const RuntimeInfrastructureAccessViewConfirmRuntimeInfrastructurePrepared
             rules={{ required: "Agent Install Mode is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.agentInstallMode.label", "Agent Install Mode")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.agentInstallMode.label", "Agent Install Mode")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"
@@ -314,7 +314,7 @@ export const RuntimeInfrastructureAccessViewConfirmRuntimeInfrastructurePrepared
             rules={{ required: "Expected Node Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.expectedNodeCount.label", "Expected Node Count")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.expectedNodeCount.label", "Expected Node Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -333,7 +333,7 @@ export const RuntimeInfrastructureAccessViewConfirmRuntimeInfrastructurePrepared
             rules={{ required: "Prepared Node Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.preparedNodeCount.label", "Prepared Node Count")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_infrastructure_access_view.commands.confirmRuntimeInfrastructurePrepared.fields.preparedNodeCount.label", "Prepared Node Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"

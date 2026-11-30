@@ -105,7 +105,7 @@ export const FeatureSchemaCatalogRetireFeatureSchema = () => {
             rules={{ required: "Retirement Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.feature_schema_catalog.commands.retireFeatureSchema.fields.retirementReason.label", "Retirement Reason")}</FormLabel>
+                <FormLabel required>{t("resources.feature_schema_catalog.commands.retireFeatureSchema.fields.retirementReason.label", "Retirement Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

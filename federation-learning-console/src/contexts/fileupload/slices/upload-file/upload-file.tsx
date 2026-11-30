@@ -165,7 +165,7 @@ export const UploadedFileCatalogUploadFile = () => {
             rules={{ required: "Uploaded File is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.uploaded_file_catalog.commands.uploadFile.fields.uploadedFile.label", "Uploaded File")}</FormLabel>
+                <FormLabel required>{t("resources.uploaded_file_catalog.commands.uploadFile.fields.uploadedFile.label", "Uploaded File")}</FormLabel>
                 <FormControl>
                   <Input
                     type="file"
@@ -185,7 +185,7 @@ export const UploadedFileCatalogUploadFile = () => {
             rules={{ required: "Purpose is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.uploaded_file_catalog.commands.uploadFile.fields.purpose.label", "Purpose")}</FormLabel>
+                <FormLabel required>{t("resources.uploaded_file_catalog.commands.uploadFile.fields.purpose.label", "Purpose")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

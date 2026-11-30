@@ -107,7 +107,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
             rules={{ required: "Runtime Agent Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.runtimeAgentId.label", "Runtime Agent Id")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.runtimeAgentId.label", "Runtime Agent Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="runtime_agent_lifecycle_catalog"
@@ -274,7 +274,7 @@ export const AgentRuntimeTelemetryLatestReportAgentRuntimeTelemetry = () => {
             rules={{ required: "Telemetry Retention Policy is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_telemetry_latest.commands.reportAgentRuntimeTelemetry.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

@@ -115,7 +115,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Runtime Agent Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runtimeAgentId.label", "Runtime Agent Id")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runtimeAgentId.label", "Runtime Agent Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="runtime_agent_lifecycle_catalog"
@@ -191,7 +191,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{}}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.nodeReady.label", "Node Ready")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.nodeReady.label", "Node Ready")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value === "true")}
@@ -216,7 +216,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Allocatable Cpu Cores is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatableCpuCores.label", "Allocatable Cpu Cores")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatableCpuCores.label", "Allocatable Cpu Cores")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -235,7 +235,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Allocatable Memory Gb is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatableMemoryGb.label", "Allocatable Memory Gb")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatableMemoryGb.label", "Allocatable Memory Gb")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -254,7 +254,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Allocatable Gpu Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatableGpuCount.label", "Allocatable Gpu Count")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatableGpuCount.label", "Allocatable Gpu Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -273,7 +273,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Allocated Cpu Cores is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatedCpuCores.label", "Allocated Cpu Cores")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatedCpuCores.label", "Allocated Cpu Cores")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -292,7 +292,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Allocated Memory Gb is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatedMemoryGb.label", "Allocated Memory Gb")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatedMemoryGb.label", "Allocated Memory Gb")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -311,7 +311,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Allocated Gpu Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatedGpuCount.label", "Allocated Gpu Count")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.allocatedGpuCount.label", "Allocated Gpu Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -330,7 +330,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Available Cpu Cores is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.availableCpuCores.label", "Available Cpu Cores")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.availableCpuCores.label", "Available Cpu Cores")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -349,7 +349,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Available Memory Gb is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.availableMemoryGb.label", "Available Memory Gb")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.availableMemoryGb.label", "Available Memory Gb")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -368,7 +368,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Available Gpu Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.availableGpuCount.label", "Available Gpu Count")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.availableGpuCount.label", "Available Gpu Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -387,7 +387,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Running Workload Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runningWorkloadCount.label", "Running Workload Count")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.runningWorkloadCount.label", "Running Workload Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -406,7 +406,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Workload Capacity is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.workloadCapacity.label", "Workload Capacity")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.workloadCapacity.label", "Workload Capacity")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -425,7 +425,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Observed At is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.observedAt.label", "Observed At")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.observedAt.label", "Observed At")}</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"
@@ -444,7 +444,7 @@ export const AgentRuntimeNodeResourceLatestReportAgentRuntimeNodeResourceTelemet
             rules={{ required: "Telemetry Retention Policy is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy")}</FormLabel>
+                <FormLabel required>{t("resources.agent_runtime_node_resource_latest.commands.reportAgentRuntimeNodeResourceTelemetry.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

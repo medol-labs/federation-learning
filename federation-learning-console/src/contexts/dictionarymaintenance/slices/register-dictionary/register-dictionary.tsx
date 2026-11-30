@@ -96,7 +96,7 @@ export const DictionaryCatalogRegisterDictionary = () => {
             rules={{ required: "Dictionary Code is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dictionary_catalog.commands.registerDictionary.fields.dictionaryCode.label", "Dictionary Code")}</FormLabel>
+                <FormLabel required>{t("resources.dictionary_catalog.commands.registerDictionary.fields.dictionaryCode.label", "Dictionary Code")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -114,7 +114,7 @@ export const DictionaryCatalogRegisterDictionary = () => {
             rules={{ required: "Dictionary Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dictionary_catalog.commands.registerDictionary.fields.dictionaryName.label", "Dictionary Name")}</FormLabel>
+                <FormLabel required>{t("resources.dictionary_catalog.commands.registerDictionary.fields.dictionaryName.label", "Dictionary Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

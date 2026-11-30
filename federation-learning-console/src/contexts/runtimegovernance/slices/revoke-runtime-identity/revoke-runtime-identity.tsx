@@ -97,7 +97,7 @@ export const RuntimeIdentityCatalogRevokeRuntimeIdentity = () => {
             rules={{ required: "Revocation Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_identity_catalog.commands.revokeRuntimeIdentity.fields.revocationReason.label", "Revocation Reason")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_identity_catalog.commands.revokeRuntimeIdentity.fields.revocationReason.label", "Revocation Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

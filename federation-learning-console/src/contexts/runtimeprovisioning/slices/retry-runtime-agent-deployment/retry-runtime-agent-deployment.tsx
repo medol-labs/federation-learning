@@ -141,7 +141,7 @@ export const RuntimeInstallationPlanCatalogRetryRuntimeAgentDeployment = () => {
             rules={{ required: "Retry Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_installation_plan_catalog.commands.retryRuntimeAgentDeployment.fields.retryReason.label", "Retry Reason")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_installation_plan_catalog.commands.retryRuntimeAgentDeployment.fields.retryReason.label", "Retry Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

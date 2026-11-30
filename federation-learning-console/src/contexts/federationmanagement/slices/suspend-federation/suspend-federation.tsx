@@ -101,7 +101,7 @@ export const FederationOverviewSuspendFederation = () => {
             rules={{ required: "Suspension Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_overview.commands.suspendFederation.fields.suspensionReason.label", "Suspension Reason")}</FormLabel>
+                <FormLabel required>{t("resources.federation_overview.commands.suspendFederation.fields.suspensionReason.label", "Suspension Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

@@ -119,7 +119,7 @@ export const FederationMembershipDirectoryRevokeParticipantInvitation = () => {
             rules={{ required: "Organization Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_membership_directory.commands.revokeParticipantInvitation.fields.organizationId.label", "Organization Id")}</FormLabel>
+                <FormLabel required>{t("resources.federation_membership_directory.commands.revokeParticipantInvitation.fields.organizationId.label", "Organization Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="organization_directory"
@@ -166,7 +166,7 @@ export const FederationMembershipDirectoryRevokeParticipantInvitation = () => {
             rules={{ required: "Revoke Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_membership_directory.commands.revokeParticipantInvitation.fields.revokeReason.label", "Revoke Reason")}</FormLabel>
+                <FormLabel required>{t("resources.federation_membership_directory.commands.revokeParticipantInvitation.fields.revokeReason.label", "Revoke Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

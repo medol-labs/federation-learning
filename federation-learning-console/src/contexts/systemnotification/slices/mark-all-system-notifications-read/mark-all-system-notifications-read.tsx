@@ -97,7 +97,7 @@ export const SystemNotificationSummaryMarkAllSystemNotificationsRead = () => {
             rules={{ required: "Read At is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_summary.commands.markAllSystemNotificationsRead.fields.readAt.label", "Read At")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_summary.commands.markAllSystemNotificationsRead.fields.readAt.label", "Read At")}</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"

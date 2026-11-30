@@ -159,7 +159,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Configuration Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.configurationName.label", "Configuration Name")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.configurationName.label", "Configuration Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -177,7 +177,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Federation Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.federationId.label", "Federation Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.federationId.label", "Federation Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="federation_overview"
@@ -213,7 +213,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Feature Schema Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.featureSchemaId.label", "Feature Schema Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.featureSchemaId.label", "Feature Schema Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="feature_schema_catalog"
@@ -254,7 +254,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Initial Model Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.initialModelId.label", "Initial Model Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.initialModelId.label", "Initial Model Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="model_artifact_catalog"
@@ -300,7 +300,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Runtime Engine Profile Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.runtimeEngineProfileId.label", "Runtime Engine Profile Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.runtimeEngineProfileId.label", "Runtime Engine Profile Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="runtime_engine_profile_catalog"
@@ -351,7 +351,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Strategy Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.strategyName.label", "Strategy Name")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.strategyName.label", "Strategy Name")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"
@@ -385,7 +385,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Aggregation Algorithm is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.aggregationAlgorithm.label", "Aggregation Algorithm")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.aggregationAlgorithm.label", "Aggregation Algorithm")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"
@@ -573,7 +573,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Max Rounds is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.maxRounds.label", "Max Rounds")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.maxRounds.label", "Max Rounds")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -592,7 +592,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Minimum Nodes Per Round is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.minimumNodesPerRound.label", "Minimum Nodes Per Round")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.minimumNodesPerRound.label", "Minimum Nodes Per Round")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -611,7 +611,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Round Timeout Seconds is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.roundTimeoutSeconds.label", "Round Timeout Seconds")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.roundTimeoutSeconds.label", "Round Timeout Seconds")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -630,7 +630,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Node Response Timeout Seconds is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.nodeResponseTimeoutSeconds.label", "Node Response Timeout Seconds")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.nodeResponseTimeoutSeconds.label", "Node Response Timeout Seconds")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -649,7 +649,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Local Epochs is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.localEpochs.label", "Local Epochs")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.localEpochs.label", "Local Epochs")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -668,7 +668,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Batch Size is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.batchSize.label", "Batch Size")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.batchSize.label", "Batch Size")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -687,7 +687,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Learning Rate is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.learningRate.label", "Learning Rate")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.learningRate.label", "Learning Rate")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -705,7 +705,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Optimizer is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.optimizer.label", "Optimizer")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.optimizer.label", "Optimizer")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"
@@ -739,7 +739,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Loss Function is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.lossFunction.label", "Loss Function")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.lossFunction.label", "Loss Function")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"
@@ -791,7 +791,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{}}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.secureAggregationRequired.label", "Secure Aggregation Required")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.secureAggregationRequired.label", "Secure Aggregation Required")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value === "true")}
@@ -816,7 +816,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
             rules={{ required: "Minimum Accuracy is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.minimumAccuracy.label", "Minimum Accuracy")}</FormLabel>
+                <FormLabel required>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.minimumAccuracy.label", "Minimum Accuracy")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

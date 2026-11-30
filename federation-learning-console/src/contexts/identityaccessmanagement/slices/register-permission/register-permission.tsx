@@ -96,7 +96,7 @@ export const PermissionCatalogRegisterPermission = () => {
             rules={{ required: "Permission Code is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.permission_catalog.commands.registerPermission.fields.permissionCode.label", "Permission Code")}</FormLabel>
+                <FormLabel required>{t("resources.permission_catalog.commands.registerPermission.fields.permissionCode.label", "Permission Code")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -114,7 +114,7 @@ export const PermissionCatalogRegisterPermission = () => {
             rules={{ required: "Permission Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.permission_catalog.commands.registerPermission.fields.permissionName.label", "Permission Name")}</FormLabel>
+                <FormLabel required>{t("resources.permission_catalog.commands.registerPermission.fields.permissionName.label", "Permission Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

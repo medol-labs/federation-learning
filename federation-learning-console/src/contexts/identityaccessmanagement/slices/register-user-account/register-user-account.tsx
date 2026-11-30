@@ -106,7 +106,7 @@ export const UserAccountCatalogRegisterUserAccount = () => {
             rules={{ required: "Username is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.user_account_catalog.commands.registerUserAccount.fields.username.label", "Username")}</FormLabel>
+                <FormLabel required>{t("resources.user_account_catalog.commands.registerUserAccount.fields.username.label", "Username")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

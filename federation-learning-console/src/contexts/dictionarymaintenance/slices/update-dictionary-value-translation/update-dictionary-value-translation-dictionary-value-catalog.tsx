@@ -104,7 +104,7 @@ export const DictionaryValueCatalogUpdateDictionaryValueTranslation = () => {
             rules={{ required: "Dictionary Value Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryValueId.label", "Dictionary Value Id")}</FormLabel>
+                <FormLabel required>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryValueId.label", "Dictionary Value Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"
@@ -134,7 +134,7 @@ export const DictionaryValueCatalogUpdateDictionaryValueTranslation = () => {
             rules={{ required: "Dictionary Code is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryCode.label", "Dictionary Code")}</FormLabel>
+                <FormLabel required>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryCode.label", "Dictionary Code")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -152,7 +152,7 @@ export const DictionaryValueCatalogUpdateDictionaryValueTranslation = () => {
             rules={{ required: "Value Code is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.valueCode.label", "Value Code")}</FormLabel>
+                <FormLabel required>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.valueCode.label", "Value Code")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -170,7 +170,7 @@ export const DictionaryValueCatalogUpdateDictionaryValueTranslation = () => {
             rules={{ required: "Locale is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.locale.label", "Locale")}</FormLabel>
+                <FormLabel required>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.locale.label", "Locale")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -188,7 +188,7 @@ export const DictionaryValueCatalogUpdateDictionaryValueTranslation = () => {
             rules={{ required: "Display Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.displayName.label", "Display Name")}</FormLabel>
+                <FormLabel required>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.displayName.label", "Display Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

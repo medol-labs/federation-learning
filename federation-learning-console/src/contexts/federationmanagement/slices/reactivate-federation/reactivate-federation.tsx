@@ -101,7 +101,7 @@ export const FederationOverviewReactivateFederation = () => {
             rules={{ required: "Reactivation Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_overview.commands.reactivateFederation.fields.reactivationReason.label", "Reactivation Reason")}</FormLabel>
+                <FormLabel required>{t("resources.federation_overview.commands.reactivateFederation.fields.reactivationReason.label", "Reactivation Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

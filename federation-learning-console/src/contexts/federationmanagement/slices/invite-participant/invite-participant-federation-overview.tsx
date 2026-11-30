@@ -106,7 +106,7 @@ export const FederationOverviewInviteParticipant = () => {
             rules={{ required: "Federation Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_overview.commands.inviteParticipant.fields.federationId.label", "Federation Id")}</FormLabel>
+                <FormLabel required>{t("resources.federation_overview.commands.inviteParticipant.fields.federationId.label", "Federation Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="federation_overview"
@@ -143,7 +143,7 @@ export const FederationOverviewInviteParticipant = () => {
             rules={{ required: "Organization Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_overview.commands.inviteParticipant.fields.organizationId.label", "Organization Id")}</FormLabel>
+                <FormLabel required>{t("resources.federation_overview.commands.inviteParticipant.fields.organizationId.label", "Organization Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="organization_directory"
@@ -179,7 +179,7 @@ export const FederationOverviewInviteParticipant = () => {
             rules={{ required: "Invitation Note is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_overview.commands.inviteParticipant.fields.invitationNote.label", "Invitation Note")}</FormLabel>
+                <FormLabel required>{t("resources.federation_overview.commands.inviteParticipant.fields.invitationNote.label", "Invitation Note")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

@@ -122,7 +122,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
             rules={{ required: "Execution Session Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.executionSessionId.label", "Execution Session Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.executionSessionId.label", "Execution Session Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -140,7 +140,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
             rules={{ required: "Execution Plan Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.executionPlanId.label", "Execution Plan Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.executionPlanId.label", "Execution Plan Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -158,7 +158,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
             rules={{ required: "Training Job Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.trainingJobId.label", "Training Job Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.trainingJobId.label", "Training Job Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -176,7 +176,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
             rules={{ required: "Training Run Configuration Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.trainingRunConfigurationId.label", "Training Run Configuration Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.trainingRunConfigurationId.label", "Training Run Configuration Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -194,7 +194,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
             rules={{ required: "Round Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.roundId.label", "Round Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.roundId.label", "Round Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -212,7 +212,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
             rules={{ required: "Runtime Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.runtimeId.label", "Runtime Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.runtimeId.label", "Runtime Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="agent_runtime_identity_catalog"
@@ -241,7 +241,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
             rules={{ required: "Runtime Engine Job Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.runtimeEngineJobId.label", "Runtime Engine Job Id")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.runtimeEngineJobId.label", "Runtime Engine Job Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -259,7 +259,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
             rules={{ required: "Retry Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.retryReason.label", "Retry Reason")}</FormLabel>
+                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.retryReason.label", "Retry Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

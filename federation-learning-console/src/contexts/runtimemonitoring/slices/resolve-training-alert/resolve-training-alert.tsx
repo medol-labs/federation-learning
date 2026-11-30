@@ -98,7 +98,7 @@ export const TrainingAlertCatalogResolveTrainingAlert = () => {
             rules={{ required: "Resolution Summary is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_alert_catalog.commands.resolveTrainingAlert.fields.resolutionSummary.label", "Resolution Summary")}</FormLabel>
+                <FormLabel required>{t("resources.training_alert_catalog.commands.resolveTrainingAlert.fields.resolutionSummary.label", "Resolution Summary")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

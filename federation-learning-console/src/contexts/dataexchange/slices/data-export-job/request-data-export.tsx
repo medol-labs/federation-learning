@@ -104,7 +104,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
             rules={{ required: "Data Export Job Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.dataExportJobId.label", "Data Export Job Id")}</FormLabel>
+                <FormLabel required>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.dataExportJobId.label", "Data Export Job Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -122,7 +122,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
             rules={{ required: "Resource Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.resourceName.label", "Resource Name")}</FormLabel>
+                <FormLabel required>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.resourceName.label", "Resource Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -140,7 +140,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
             rules={{ required: "Criteria Json is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.criteriaJson.label", "Criteria Json")}</FormLabel>
+                <FormLabel required>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.criteriaJson.label", "Criteria Json")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -158,7 +158,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
             rules={{ required: "Sort Json is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.sortJson.label", "Sort Json")}</FormLabel>
+                <FormLabel required>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.sortJson.label", "Sort Json")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -176,7 +176,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
             rules={{ required: "Columns Json is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.columnsJson.label", "Columns Json")}</FormLabel>
+                <FormLabel required>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.columnsJson.label", "Columns Json")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -212,7 +212,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
             rules={{ required: "Requested At is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.requestedAt.label", "Requested At")}</FormLabel>
+                <FormLabel required>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.requestedAt.label", "Requested At")}</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"
@@ -231,7 +231,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
             rules={{ required: "Snapshot Upper Bound is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.snapshotUpperBound.label", "Snapshot Upper Bound")}</FormLabel>
+                <FormLabel required>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.snapshotUpperBound.label", "Snapshot Upper Bound")}</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"
@@ -250,7 +250,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
             rules={{ required: "Request Hash is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.requestHash.label", "Request Hash")}</FormLabel>
+                <FormLabel required>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.requestHash.label", "Request Hash")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -268,7 +268,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
             rules={{ required: "File Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.fileName.label", "File Name")}</FormLabel>
+                <FormLabel required>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.fileName.label", "File Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -286,7 +286,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
             rules={{ required: "Status is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.status.label", "Status")}</FormLabel>
+                <FormLabel required>{t("resources.data_export_job_catalog.commands.requestDataExport.fields.status.label", "Status")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

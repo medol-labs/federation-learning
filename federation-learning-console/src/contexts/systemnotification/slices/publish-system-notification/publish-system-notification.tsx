@@ -107,7 +107,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
             rules={{ required: "Recipient User Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.recipientUserId.label", "Recipient User Id")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.recipientUserId.label", "Recipient User Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="system_notification_summary"
@@ -154,7 +154,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
             rules={{ required: "Category is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.category.label", "Category")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.category.label", "Category")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={field.onChange}
@@ -182,7 +182,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
             rules={{ required: "Severity is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.severity.label", "Severity")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.severity.label", "Severity")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={field.onChange}
@@ -209,7 +209,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
             rules={{ required: "Message Key is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.messageKey.label", "Message Key")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.messageKey.label", "Message Key")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -245,7 +245,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
             rules={{ required: "Fallback Title is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.fallbackTitle.label", "Fallback Title")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.fallbackTitle.label", "Fallback Title")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -335,7 +335,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
             rules={{ required: "Toast Policy is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.toastPolicy.label", "Toast Policy")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.toastPolicy.label", "Toast Policy")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={field.onChange}
@@ -361,7 +361,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
             rules={{ required: "Published At is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.publishedAt.label", "Published At")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.publishedAt.label", "Published At")}</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"
@@ -380,7 +380,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
             rules={{ required: "Status is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.status.label", "Status")}</FormLabel>
+                <FormLabel required>{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.status.label", "Status")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

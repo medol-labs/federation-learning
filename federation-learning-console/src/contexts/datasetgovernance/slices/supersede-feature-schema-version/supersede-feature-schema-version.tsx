@@ -106,7 +106,7 @@ export const FeatureSchemaCatalogSupersedeFeatureSchemaVersion = () => {
             rules={{ required: "Superseded By Feature Schema Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.feature_schema_catalog.commands.supersedeFeatureSchemaVersion.fields.supersededByFeatureSchemaId.label", "Superseded By Feature Schema Id")}</FormLabel>
+                <FormLabel required>{t("resources.feature_schema_catalog.commands.supersedeFeatureSchemaVersion.fields.supersededByFeatureSchemaId.label", "Superseded By Feature Schema Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

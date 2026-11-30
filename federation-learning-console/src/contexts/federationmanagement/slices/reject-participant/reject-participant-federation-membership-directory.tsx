@@ -119,7 +119,7 @@ export const FederationMembershipDirectoryRejectParticipant = () => {
             rules={{ required: "Organization Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_membership_directory.commands.rejectParticipant.fields.organizationId.label", "Organization Id")}</FormLabel>
+                <FormLabel required>{t("resources.federation_membership_directory.commands.rejectParticipant.fields.organizationId.label", "Organization Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="organization_directory"
@@ -166,7 +166,7 @@ export const FederationMembershipDirectoryRejectParticipant = () => {
             rules={{ required: "Rejection Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_membership_directory.commands.rejectParticipant.fields.rejectionReason.label", "Rejection Reason")}</FormLabel>
+                <FormLabel required>{t("resources.federation_membership_directory.commands.rejectParticipant.fields.rejectionReason.label", "Rejection Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

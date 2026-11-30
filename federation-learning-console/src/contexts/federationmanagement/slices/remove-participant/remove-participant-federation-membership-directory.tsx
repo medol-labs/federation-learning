@@ -119,7 +119,7 @@ export const FederationMembershipDirectoryRemoveParticipant = () => {
             rules={{ required: "Organization Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_membership_directory.commands.removeParticipant.fields.organizationId.label", "Organization Id")}</FormLabel>
+                <FormLabel required>{t("resources.federation_membership_directory.commands.removeParticipant.fields.organizationId.label", "Organization Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="organization_directory"
@@ -166,7 +166,7 @@ export const FederationMembershipDirectoryRemoveParticipant = () => {
             rules={{ required: "Removal Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_membership_directory.commands.removeParticipant.fields.removalReason.label", "Removal Reason")}</FormLabel>
+                <FormLabel required>{t("resources.federation_membership_directory.commands.removeParticipant.fields.removalReason.label", "Removal Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

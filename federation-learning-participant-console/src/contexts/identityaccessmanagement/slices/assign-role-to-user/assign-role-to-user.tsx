@@ -39,6 +39,7 @@ type ScalarArrayFieldProps = {
   control: Control<any>;
   name: string;
   label: string;
+  required?: boolean;
   inputType?: string | null;
   itemDefaultValue: string | number | boolean;
   options?: Array<{ value: string; label: string }>;
@@ -48,6 +49,7 @@ function ScalarArrayField({
   control,
   name,
   label,
+  required,
   inputType,
   itemDefaultValue,
   options,
@@ -65,7 +67,7 @@ function ScalarArrayField({
         return (
           <FormItem>
             <div className="flex items-center justify-between gap-2">
-              <FormLabel>{label}</FormLabel>
+              <FormLabel required={required}>{label}</FormLabel>
               <Button
                 type="button"
                 variant="outline"
@@ -237,7 +239,7 @@ export const UserAccountCatalogAssignRoleToUser = () => {
             rules={{ required: "User Account Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.user_account_catalog.commands.assignRoleToUser.fields.userAccountId.label", "User Account Id")}</FormLabel>
+                <FormLabel required>{t("resources.user_account_catalog.commands.assignRoleToUser.fields.userAccountId.label", "User Account Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="user_account_catalog"
@@ -266,7 +268,7 @@ export const UserAccountCatalogAssignRoleToUser = () => {
             rules={{ required: "Role Codes is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.user_account_catalog.commands.assignRoleToUser.fields.roleCodes.label", "Role Codes")}</FormLabel>
+                <FormLabel required>{t("resources.user_account_catalog.commands.assignRoleToUser.fields.roleCodes.label", "Role Codes")}</FormLabel>
                 <ResourceMultiSelect
                   withFormControl
                   resource="role_catalog"

@@ -109,7 +109,7 @@ export const DatasetCapabilityRevokeDatasetTrainingApproval = () => {
             rules={{ required: "Revoke Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dataset_capability.commands.revokeDatasetTrainingApproval.fields.revokeReason.label", "Revoke Reason")}</FormLabel>
+                <FormLabel required>{t("resources.dataset_capability.commands.revokeDatasetTrainingApproval.fields.revokeReason.label", "Revoke Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

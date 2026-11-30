@@ -95,7 +95,7 @@ export const FederationOverviewCreateFederation = () => {
             rules={{ required: "Federation Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_overview.commands.createFederation.fields.federationName.label", "Federation Name")}</FormLabel>
+                <FormLabel required>{t("resources.federation_overview.commands.createFederation.fields.federationName.label", "Federation Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -113,7 +113,7 @@ export const FederationOverviewCreateFederation = () => {
             rules={{ required: "Description is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_overview.commands.createFederation.fields.description.label", "Description")}</FormLabel>
+                <FormLabel required>{t("resources.federation_overview.commands.createFederation.fields.description.label", "Description")}</FormLabel>
                 <FormControl>
                   <Textarea
                     {...field}
@@ -132,7 +132,7 @@ export const FederationOverviewCreateFederation = () => {
             rules={{ required: "Minimum Participant Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.federation_overview.commands.createFederation.fields.minimumParticipantCount.label", "Minimum Participant Count")}</FormLabel>
+                <FormLabel required>{t("resources.federation_overview.commands.createFederation.fields.minimumParticipantCount.label", "Minimum Participant Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"

@@ -101,7 +101,7 @@ export const OrganizationDirectoryReactivateOrganization = () => {
             rules={{ required: "Reactivation Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.organization_directory.commands.reactivateOrganization.fields.reactivationReason.label", "Reactivation Reason")}</FormLabel>
+                <FormLabel required>{t("resources.organization_directory.commands.reactivateOrganization.fields.reactivationReason.label", "Reactivation Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

@@ -99,7 +99,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Execution Session Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.executionSessionId.label", "Execution Session Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.executionSessionId.label", "Execution Session Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -117,7 +117,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Execution Plan Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.executionPlanId.label", "Execution Plan Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.executionPlanId.label", "Execution Plan Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -135,7 +135,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Training Job Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingJobId.label", "Training Job Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingJobId.label", "Training Job Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="training_job_dashboard"
@@ -164,7 +164,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Training Run Configuration Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingRunConfigurationId.label", "Training Run Configuration Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingRunConfigurationId.label", "Training Run Configuration Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="training_run_configuration_catalog"
@@ -193,7 +193,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Round Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.roundId.label", "Round Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.roundId.label", "Round Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -211,7 +211,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Round Execution Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.roundExecutionId.label", "Round Execution Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.roundExecutionId.label", "Round Execution Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -229,7 +229,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Runtime Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.runtimeId.label", "Runtime Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.runtimeId.label", "Runtime Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="runtime_identity_catalog"
@@ -258,7 +258,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Feature Schema Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.featureSchemaId.label", "Feature Schema Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.featureSchemaId.label", "Feature Schema Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="feature_schema_catalog"
@@ -449,7 +449,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{}}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.secureAggregationRequired.label", "Secure Aggregation Required")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.secureAggregationRequired.label", "Secure Aggregation Required")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value === "true")}
@@ -539,7 +539,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Local Model Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.localModelId.label", "Local Model Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.localModelId.label", "Local Model Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -557,7 +557,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Update Artifact Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.updateArtifactId.label", "Update Artifact Id")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.updateArtifactId.label", "Update Artifact Id")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -575,7 +575,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Artifact Ref is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.artifactRef.label", "Artifact Ref")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.artifactRef.label", "Artifact Ref")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -593,7 +593,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Artifact Digest is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.artifactDigest.label", "Artifact Digest")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.artifactDigest.label", "Artifact Digest")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -611,7 +611,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Update Protection Type is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.updateProtectionType.label", "Update Protection Type")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.updateProtectionType.label", "Update Protection Type")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -629,7 +629,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{ required: "Training Loss is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingLoss.label", "Training Loss")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.trainingLoss.label", "Training Loss")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -647,7 +647,7 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
             rules={{}}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedArtifactAvailable.label", "Personalized Artifact Available")}</FormLabel>
+                <FormLabel required>{t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedArtifactAvailable.label", "Personalized Artifact Available")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value === "true")}

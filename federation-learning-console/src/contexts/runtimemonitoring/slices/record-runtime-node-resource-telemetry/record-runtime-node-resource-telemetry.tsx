@@ -116,7 +116,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Runtime Agent Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runtimeAgentId.label", "Runtime Agent Id")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runtimeAgentId.label", "Runtime Agent Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="runtime_agent_endpoint_catalog"
@@ -192,7 +192,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{}}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.nodeReady.label", "Node Ready")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.nodeReady.label", "Node Ready")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value === "true")}
@@ -217,7 +217,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Allocatable Cpu Cores is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatableCpuCores.label", "Allocatable Cpu Cores")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatableCpuCores.label", "Allocatable Cpu Cores")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -236,7 +236,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Allocatable Memory Gb is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatableMemoryGb.label", "Allocatable Memory Gb")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatableMemoryGb.label", "Allocatable Memory Gb")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -255,7 +255,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Allocatable Gpu Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatableGpuCount.label", "Allocatable Gpu Count")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatableGpuCount.label", "Allocatable Gpu Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -274,7 +274,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Allocated Cpu Cores is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatedCpuCores.label", "Allocated Cpu Cores")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatedCpuCores.label", "Allocated Cpu Cores")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -293,7 +293,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Allocated Memory Gb is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatedMemoryGb.label", "Allocated Memory Gb")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatedMemoryGb.label", "Allocated Memory Gb")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -312,7 +312,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Allocated Gpu Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatedGpuCount.label", "Allocated Gpu Count")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.allocatedGpuCount.label", "Allocated Gpu Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -331,7 +331,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Available Cpu Cores is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.availableCpuCores.label", "Available Cpu Cores")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.availableCpuCores.label", "Available Cpu Cores")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -350,7 +350,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Available Memory Gb is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.availableMemoryGb.label", "Available Memory Gb")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.availableMemoryGb.label", "Available Memory Gb")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -369,7 +369,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Available Gpu Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.availableGpuCount.label", "Available Gpu Count")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.availableGpuCount.label", "Available Gpu Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -388,7 +388,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Running Workload Count is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runningWorkloadCount.label", "Running Workload Count")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.runningWorkloadCount.label", "Running Workload Count")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -407,7 +407,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Workload Capacity is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.workloadCapacity.label", "Workload Capacity")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.workloadCapacity.label", "Workload Capacity")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -426,7 +426,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Observed At is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.observedAt.label", "Observed At")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.observedAt.label", "Observed At")}</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"
@@ -445,7 +445,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Last Resource Snapshot At is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.lastResourceSnapshotAt.label", "Last Resource Snapshot At")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.lastResourceSnapshotAt.label", "Last Resource Snapshot At")}</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"
@@ -464,7 +464,7 @@ export const RuntimeNodeResourceLatestRecordRuntimeNodeResourceTelemetry = () =>
             rules={{ required: "Telemetry Retention Policy is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_node_resource_latest.commands.recordRuntimeNodeResourceTelemetry.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

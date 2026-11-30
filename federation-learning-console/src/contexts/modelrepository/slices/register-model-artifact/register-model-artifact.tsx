@@ -137,7 +137,7 @@ export const ModelArtifactCatalogRegisterModelArtifact = () => {
             rules={{ required: "Model Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.model_artifact_catalog.commands.registerModelArtifact.fields.modelName.label", "Model Name")}</FormLabel>
+                <FormLabel required>{t("resources.model_artifact_catalog.commands.registerModelArtifact.fields.modelName.label", "Model Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -155,7 +155,7 @@ export const ModelArtifactCatalogRegisterModelArtifact = () => {
             rules={{ required: "Model Plugin is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.model_artifact_catalog.commands.registerModelArtifact.fields.modelPlugin.label", "Model Plugin")}</FormLabel>
+                <FormLabel required>{t("resources.model_artifact_catalog.commands.registerModelArtifact.fields.modelPlugin.label", "Model Plugin")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"
@@ -189,7 +189,7 @@ export const ModelArtifactCatalogRegisterModelArtifact = () => {
             rules={{ required: "Model Version is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.model_artifact_catalog.commands.registerModelArtifact.fields.modelVersion.label", "Model Version")}</FormLabel>
+                <FormLabel required>{t("resources.model_artifact_catalog.commands.registerModelArtifact.fields.modelVersion.label", "Model Version")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -226,7 +226,7 @@ export const ModelArtifactCatalogRegisterModelArtifact = () => {
             rules={{ required: "Source Type is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.model_artifact_catalog.commands.registerModelArtifact.fields.sourceType.label", "Source Type")}</FormLabel>
+                <FormLabel required>{t("resources.model_artifact_catalog.commands.registerModelArtifact.fields.sourceType.label", "Source Type")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"

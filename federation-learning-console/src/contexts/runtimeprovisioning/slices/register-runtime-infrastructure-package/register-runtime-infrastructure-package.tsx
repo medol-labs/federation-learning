@@ -97,7 +97,7 @@ export const RuntimeInfrastructurePackageCatalogRegisterRuntimeInfrastructurePac
             rules={{ required: "Package Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_infrastructure_package_catalog.commands.registerRuntimeInfrastructurePackage.fields.packageName.label", "Package Name")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_infrastructure_package_catalog.commands.registerRuntimeInfrastructurePackage.fields.packageName.label", "Package Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -115,7 +115,7 @@ export const RuntimeInfrastructurePackageCatalogRegisterRuntimeInfrastructurePac
             rules={{ required: "Package Version is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_infrastructure_package_catalog.commands.registerRuntimeInfrastructurePackage.fields.packageVersion.label", "Package Version")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_infrastructure_package_catalog.commands.registerRuntimeInfrastructurePackage.fields.packageVersion.label", "Package Version")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -133,7 +133,7 @@ export const RuntimeInfrastructurePackageCatalogRegisterRuntimeInfrastructurePac
             rules={{ required: "Runtime Environment Type is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_infrastructure_package_catalog.commands.registerRuntimeInfrastructurePackage.fields.runtimeEnvironmentType.label", "Runtime Environment Type")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_infrastructure_package_catalog.commands.registerRuntimeInfrastructurePackage.fields.runtimeEnvironmentType.label", "Runtime Environment Type")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dictionary_value_catalog"

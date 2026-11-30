@@ -124,7 +124,7 @@ export const DatasetReadinessConfigureRuntimeDatasetBinding = () => {
             rules={{ required: "Dataset Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.datasetId.label", "Dataset Id")}</FormLabel>
+                <FormLabel required>{t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.datasetId.label", "Dataset Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="dataset_capability"
@@ -183,7 +183,7 @@ export const DatasetReadinessConfigureRuntimeDatasetBinding = () => {
             rules={{ required: "Runtime Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.runtimeId.label", "Runtime Id")}</FormLabel>
+                <FormLabel required>{t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.runtimeId.label", "Runtime Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="agent_runtime_identity_catalog"
@@ -217,7 +217,7 @@ export const DatasetReadinessConfigureRuntimeDatasetBinding = () => {
             rules={{ required: "File Path is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.filePath.label", "File Path")}</FormLabel>
+                <FormLabel required>{t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.filePath.label", "File Path")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -235,7 +235,7 @@ export const DatasetReadinessConfigureRuntimeDatasetBinding = () => {
             rules={{ required: "Data Format is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.dataFormat.label", "Data Format")}</FormLabel>
+                <FormLabel required>{t("resources.dataset_readiness.commands.configureRuntimeDatasetBinding.fields.dataFormat.label", "Data Format")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="agent_dictionary_value_catalog"

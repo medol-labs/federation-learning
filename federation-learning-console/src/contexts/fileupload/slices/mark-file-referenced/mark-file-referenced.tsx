@@ -100,7 +100,7 @@ export const UploadedFileCatalogMarkFileReferenced = () => {
             rules={{ required: "Referenced By Context is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.uploaded_file_catalog.commands.markFileReferenced.fields.referencedByContext.label", "Referenced By Context")}</FormLabel>
+                <FormLabel required>{t("resources.uploaded_file_catalog.commands.markFileReferenced.fields.referencedByContext.label", "Referenced By Context")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -118,7 +118,7 @@ export const UploadedFileCatalogMarkFileReferenced = () => {
             rules={{ required: "Referenced By Command is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.uploaded_file_catalog.commands.markFileReferenced.fields.referencedByCommand.label", "Referenced By Command")}</FormLabel>
+                <FormLabel required>{t("resources.uploaded_file_catalog.commands.markFileReferenced.fields.referencedByCommand.label", "Referenced By Command")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

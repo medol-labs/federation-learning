@@ -111,7 +111,7 @@ export const ServiceAccountApiTokenCatalogIssueServiceAccountApiToken = () => {
             rules={{ required: "User Account Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.service_account_api_token_catalog.commands.issueServiceAccountApiToken.fields.userAccountId.label", "User Account Id")}</FormLabel>
+                <FormLabel required>{t("resources.service_account_api_token_catalog.commands.issueServiceAccountApiToken.fields.userAccountId.label", "User Account Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="user_account_catalog"
@@ -140,7 +140,7 @@ export const ServiceAccountApiTokenCatalogIssueServiceAccountApiToken = () => {
             rules={{ required: "Token Name is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.service_account_api_token_catalog.commands.issueServiceAccountApiToken.fields.tokenName.label", "Token Name")}</FormLabel>
+                <FormLabel required>{t("resources.service_account_api_token_catalog.commands.issueServiceAccountApiToken.fields.tokenName.label", "Token Name")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

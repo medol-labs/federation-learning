@@ -105,7 +105,7 @@ export const DictionaryValueCatalogEnableDictionaryValue = () => {
             rules={{ required: "Enable Reason is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.dictionary_value_catalog.commands.enableDictionaryValue.fields.enableReason.label", "Enable Reason")}</FormLabel>
+                <FormLabel required>{t("resources.dictionary_value_catalog.commands.enableDictionaryValue.fields.enableReason.label", "Enable Reason")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}

@@ -122,7 +122,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
             rules={{ required: "Runtime Agent Id is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.runtimeAgentId.label", "Runtime Agent Id")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.runtimeAgentId.label", "Runtime Agent Id")}</FormLabel>
                 <ResourceSelect
                   withFormControl
                   resource="runtime_agent_endpoint_catalog"
@@ -375,7 +375,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
             rules={{}}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.offlineDetectionPending.label", "Offline Detection Pending")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.offlineDetectionPending.label", "Offline Detection Pending")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value === "true")}
@@ -400,7 +400,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
             rules={{}}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.recoveryDetectionPending.label", "Recovery Detection Pending")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.recoveryDetectionPending.label", "Recovery Detection Pending")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value === "true")}
@@ -425,7 +425,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
             rules={{}}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.resourcePressureDetectionPending.label", "Resource Pressure Detection Pending")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.resourcePressureDetectionPending.label", "Resource Pressure Detection Pending")}</FormLabel>
                 <Select
                   value={field.value === undefined || field.value === null ? undefined : String(field.value)}
                   onValueChange={(value) => field.onChange(value === "true")}
@@ -576,7 +576,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
             rules={{ required: "Health Status is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.healthStatus.label", "Health Status")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.healthStatus.label", "Health Status")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -594,7 +594,7 @@ export const RuntimeTelemetryLatestRecordRuntimeTelemetry = () => {
             rules={{ required: "Telemetry Retention Policy is required" }}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy")}</FormLabel>
+                <FormLabel required>{t("resources.runtime_telemetry_latest.commands.recordRuntimeTelemetry.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy")}</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
