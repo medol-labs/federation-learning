@@ -107,7 +107,7 @@ for (const [name, endpoint, inputs, expectedWrites] of [
     assert.equal(report.status,'failed'); assert.match(report.cases[0].error,/binding-ready/); assert.equal(writes,1);
   }
 });
-test('baseline configuration initializes once and resumes without duplicate commands', async () => {
+test('baseline verifies support-seeded dictionaries and never writes them a second time', async () => {
   const plan = approveCases(read('./baseline.json'), 'test');
   const config = read('../../pipelines/preparation-http-executor.json');
   delete config.envFile;
@@ -118,12 +118,18 @@ test('baseline configuration initializes once and resumes without duplicate comm
     let body, status = 200;
     if (url.pathname === '/actuator/health') body = {status: 'UP'};
     else if (url.pathname === '/api/auth/login') {status = initialized ? 200 : 401; body = initialized ? {accessToken: 'secret-token'} : {detail: 'Unauthorized'};}
-    else if (url.pathname === '/api/auth/setup-admin') {initialized = true; body = {}; writes++;}
+    else if (url.pathname === '/api/auth/setup-admin') {
+      initialized = true; body = {}; writes++;
+      created.set('dictionary', {dictionaryCode: 'DEMO', dictionaryId: 'dictionary'});
+      created.set('dictionaryvalue', {dictionaryId: 'dictionary', valueCode: 'VALUE', dictionaryValueId: 'value'});
+      created.set('dictionaryvaluetranslation', {dictionaryValueId: 'value', locale: 'zh-CN'});
+    }
     else {
       assert.equal(options.headers.Authorization, 'Bearer secret-token');
       const resource = url.pathname.split('/')[1];
-      if (options.method === 'POST') {body = JSON.parse(options.body); created.set(resource, body); writes++;}
-      else {const row = created.get(resource); body = {page:{totalElements: row ? 1 : 0}, content: row ? [row] : []};}
+      assert.equal(options.method, 'GET');
+      const row = created.get(resource);
+      body = {page:{totalElements: row ? 1 : 0}, content: row ? [row] : []};
     }
     return {ok: status < 300, status, json: async () => body};
   }});
@@ -133,7 +139,7 @@ test('baseline configuration initializes once and resumes without duplicate comm
     assert.equal(report.cases[0].exports.authentication, 'initialized');
     assert.doesNotMatch(JSON.stringify(report), /secret-password|secret-setup|secret-token/);
   }
-  assert.equal(writes, 4);
+  assert.equal(writes, 1);
 });
 
 test('participant authentication iterates deployed endpoints without bespoke JS actions', async () => {

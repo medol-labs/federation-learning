@@ -3,6 +3,7 @@ name: Medol Generated System
 generators:
   axon5:
     output: federation-learning-platform
+    dictionarySeed: dictionary-init/dictionaries.json
   refine:
     output: federation-learning-console
   operations:

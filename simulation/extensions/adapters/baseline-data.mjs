@@ -36,7 +36,7 @@ export async function prepareBaseline({environment, plan, config}, {root}, depen
     const dictionaryBase = endpoint(environment, config.dictionary?.endpoint);
     if (dictionaryBase !== authBase) throw new Error('Dictionary initialization requires the configured authentication endpoint');
     const catalog = api(dictionaryBase, config.dictionary.catalogPath), values = api(dictionaryBase, config.dictionary.valuesPath);
-    const script = localFile(root, config.dictionary.script), dataFile = localFile(root, config.dictionary.dataFile);
+    const dataFile = localFile(root, config.dictionary.dataFile);
     const dictionaries = JSON.parse(readFileSync(dataFile, 'utf8')).dictionaries;
     if (!Array.isArray(dictionaries) || !dictionaries.length || dictionaries.some(d => !d.dictionaryCode || !Array.isArray(d.values)
         || d.values.some(v => !v.valueCode) || new Set(d.values.map(v => v.valueCode)).size !== d.values.length)
@@ -99,7 +99,9 @@ export async function prepareBaseline({environment, plan, config}, {root}, depen
             }},
             InitializeDictionaries: {kind: 'command', async execute(_step, {signal}) {
                 if (!token) throw new Error('Initialize administrator before dictionaries');
-                await run(script, ['--base-url', dictionaryBase, '--data', dataFile],
+                const script = localFile(root, config.dictionary.script);
+                const fixture = localFile(root, config.dictionary.fixtureFile);
+                await run(script, ['--base-url', dictionaryBase, '--data', fixture, '--insert-only', '--strict'],
                     {...environmentValues, FL_API_TOKEN: token}, signal);
                 return {status: 'initialized'};
             }},

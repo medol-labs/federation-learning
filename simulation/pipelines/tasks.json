@@ -59,7 +59,7 @@
           "path": "simulation/cases/approved/baseline-workflow-v2.json"
         },
         "inputs": {
-          "path": "dictionary-init/dictionaries.json"
+          "path": "federation-learning-platform/federation-learning-support/src/main/resources/dictionary/bootstrap/dictionary-seed.json"
         },
         "config": {
           "path": "simulation/pipelines/preparation-http-executor.json"

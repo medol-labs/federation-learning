@@ -260,6 +260,7 @@ async function ensureAdminUser(baseUrl, label) {
 
     const response = await fetch(url, {
         method: 'POST',
+        signal: AbortSignal.timeout(300000),
         headers: requestHeaders({'content-type': 'application/json'}, url),
         body: JSON.stringify({
             setupToken: adminSetupToken,

@@ -19,7 +19,9 @@ const dataPath = resolve(process.cwd(), args.data ?? resolve(scriptDir, 'diction
 const baseUrl = trimSlash(args['base-url'] ?? process.env.DICTIONARY_API_URL ?? 'http://localhost:8080');
 const dryRun = Boolean(args['dry-run']);
 const force = Boolean(args.force);
+const insertOnly = Boolean(args['insert-only']);
 const strict = Boolean(args.strict);
+if (force && insertOnly) fail('--force cannot be combined with --insert-only.');
 const headers = requestHeaders(args.header);
 const endpoints = {
     registerDictionary: args['register-path'] ?? '/dictionary/registerdictionary',
@@ -51,14 +53,14 @@ console.log(`[dict-init] baseUrl=${baseUrl}, data=${dataPath}`);
 for (const dictionary of dictionaries) {
     const dictionaryCode = dictionary.dictionaryCode;
     const existingDictionary = dryRun || force ? undefined : await findDictionary(dictionaryCode);
-    const dictionaryId = dictionary.dictionaryId ?? existingDictionary?.dictionaryId ?? stableUuid(`dictionary:${dictionaryCode}`);
+    const dictionaryId = existingDictionary?.dictionaryId ?? dictionary.dictionaryId ?? stableUuid(`dictionary:${dictionaryCode}`);
     const registerPayload = registerDictionaryPayload(dictionary, dictionaryId);
     const updatePayload = updateDictionaryPayload(dictionary, dictionaryId);
 
     if (dryRun) {
         printDryRun('RegisterDictionary', endpoints.registerDictionary, registerPayload);
     } else if (existingDictionary && !force) {
-        if (needsDictionaryUpdate(existingDictionary, dictionary)) {
+        if (!insertOnly && needsDictionaryUpdate(existingDictionary, dictionary)) {
             await postCommand('UpdateDictionary', endpoints.updateDictionary, updatePayload);
         } else {
             skipped += 1;
@@ -99,13 +101,16 @@ for (const dictionary of dictionaries) {
                 valueCode,
                 locale: translation.locale
             }));
-            const translationPayload = setDictionaryValueTranslationPayload(dictionary, value, translation, existingTranslation);
-            const updateTranslationPayload = updateDictionaryValueTranslationPayload(dictionary, value, translation, existingTranslation);
+            const translationValue = existingValue?.dictionaryValueId
+                ? {...value, dictionaryValueId: existingValue.dictionaryValueId}
+                : value;
+            const translationPayload = setDictionaryValueTranslationPayload(dictionary, translationValue, translation, existingTranslation);
+            const updateTranslationPayload = updateDictionaryValueTranslationPayload(dictionary, translationValue, translation, existingTranslation);
 
             if (dryRun) {
                 printDryRun('SetDictionaryValueTranslation', endpoints.setDictionaryValueTranslation, translationPayload);
             } else if (existingTranslation && !force) {
-                if (needsDictionaryValueTranslationUpdate(existingTranslation, translation)) {
+                if (!insertOnly && needsDictionaryValueTranslationUpdate(existingTranslation, translation)) {
                     await postCommand('UpdateDictionaryValueTranslation', endpoints.updateDictionaryValueTranslation, updateTranslationPayload);
                 } else {
                     skipped += 1;
@@ -457,6 +462,7 @@ Options:
   --base-url <url>                    Dictionary backend base URL. Defaults to DICTIONARY_API_URL or http://localhost:8080.
   --dry-run                           Print commands without calling the API.
   --force                             Post commands without checking existing read models.
+  --insert-only                       Preserve existing dictionary and translation metadata.
   --strict                            Set a non-zero exit code when a POST command fails.
   --header "Name: value"              Extra HTTP header. Repeatable.
   --internal-token <token>            Send X-MEDOL-INTERNAL-TOKEN for local/internal bootstrap calls.

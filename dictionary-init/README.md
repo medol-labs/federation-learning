@@ -1,6 +1,15 @@
 # Dictionary Init
 
-Standalone dictionary initializer. It does not read `codegen-model.json` and is not wired into the code generator.
+On an empty installation, the support service seeds the system dictionaries during
+first administrator setup. `dictionaries.json` is the maintained source;
+`generators.axon5.dictionarySeed` packages its active entries into support's
+`dictionary/bootstrap/dictionary-seed.json`. Regenerate the Axon 5 skeleton and
+rebuild the support image after changing the seed. Setup can be retried with the
+original administrator account; existing entries and translations are preserved.
+Already initialized deployments are not modified by this change.
+
+The standalone script remains available for explicit maintenance and simulation
+fixtures. Use `--data <fixture.json> --insert-only --strict` for an additive import.
 
 Run a dry run:
 

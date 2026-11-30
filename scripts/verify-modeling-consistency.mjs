@@ -134,6 +134,16 @@ step('Generated CodegenModel is up to date', () => {
 
 step('Dictionary seed remains valid and includes personalized storage locations', () => {
   const dictionaries = parseJsonFile('dictionary-init/dictionaries.json');
+  const packaged = parseJsonFile(
+    'federation-learning-platform/federation-learning-support/src/main/resources/dictionary/bootstrap/dictionary-seed.json',
+  );
+  const expected = dictionaries.dictionaries.map((dictionary) => ({
+    ...dictionary,
+    values: dictionary.values.filter((value) => value.active !== false),
+  }));
+  if (JSON.stringify(packaged.dictionaries) !== JSON.stringify(expected)) {
+    throw new Error('The packaged support dictionary seed is stale. Regenerate the Axon 5 skeleton.');
+  }
   const dictionary = dictionaries.dictionaries?.find(
     (item) => item.dictionaryCode === 'PERSONALIZED_MODEL_STORAGE_LOCATION',
   );

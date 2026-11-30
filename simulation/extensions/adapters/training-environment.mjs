@@ -108,7 +108,7 @@ const recreateCluster = booleanOption(args.recreate ?? process.env.FL_K3D_RECREA
 const rebuildAppImages = booleanOption(args['rebuild-app-images'] ?? process.env.FL_K3D_REBUILD_APP_IMAGES, false);
 const skipCluster = booleanOption(args['skip-cluster'] ?? process.env.FL_K3D_SKIP_CLUSTER, false);
 const skipApply = booleanOption(args['skip-apply'] ?? process.env.FL_K3D_SKIP_APPLY, false);
-const skipDictionary = booleanOption(args['skip-dictionary'] ?? process.env.FL_K3D_SKIP_DICTIONARY, false);
+const dictionaryData = args['dictionary-data'];
 const skipAdminSetup = booleanOption(args['skip-admin-setup'] ?? process.env.FL_K3D_SKIP_ADMIN_SETUP, false);
 const skipRuntimeAgentData = booleanOption(args['skip-runtime-agent-data'] ?? process.env.FL_K3D_SKIP_RUNTIME_AGENT_DATA, false);
 const skipTrainingJob = booleanOption(args['skip-training-job'] ?? process.env.FL_K3D_SKIP_TRAINING_JOB, false);
@@ -142,7 +142,7 @@ console.log(JSON.stringify({
     imageVersion,
     skipCluster,
     skipApply,
-    skipDictionary,
+    dictionaryData,
     skipRuntimeAgentData,
     skipTrainingJob,
     syncDefaultKubeconfig,
@@ -232,19 +232,19 @@ if (skipApply) {
 }
     },
     async bootstrap() {
-if (!skipDictionary) {
-    await initDictionaries();
-}
 if (!skipAdminSetup) {
     await ensureAdminUser(supportUrl, 'support');
 }
-
+await this.prepareTestDictionaries();
+    },
+    async prepareTestDictionaries() {
+        if (dictionaryData) await initDictionaries();
     },
     async verifyBaseline() {
         await waitForHttp(`${supportUrl}/actuator/health`, 'support health');
         await waitForHttp(`${platformUrl}/actuator/health`, 'platform health');
         const dictionaries = await getPage(supportUrl, '/dictionary/dictionarycatalog', {size: 1});
-        if (!dictionaries.content?.length) fail('Baseline dictionaries are missing; run prepare-baseline');
+        if (!dictionaries.content?.length) fail('System dictionaries are missing; check support administrator setup');
     },
     async prepareParticipant(slot) {
     participants.push(await prepareParticipant(slot));
@@ -592,14 +592,11 @@ function ensureRuntimeEngineImageAvailable() {
 
 async function initDictionaries() {
     const dictionaryScript = resolve(repoRoot, 'dictionary-init/init-dictionaries.mjs');
-    if (!existsSync(dictionaryScript)) {
-        console.log(`[k3d-flow] skip missing dictionary init script: ${dictionaryScript}`);
-        return;
-    }
     run('node', [
         dictionaryScript,
         '--base-url', supportUrl,
-        ...(internalToken ? ['--internal-token', internalToken] : [])
+        '--data', resolve(repoRoot, dictionaryData),
+        '--insert-only', '--strict',
     ], {FL_API_TOKEN: await ensureAdminToken()});
 }
 
@@ -608,6 +605,7 @@ async function ensureAdminUser(baseUrl, label) {
     const url = `${baseUrl}/api/auth/setup-admin`;
     const response = await httpRequest(url, {
         method: 'POST',
+        timeoutMs: 300000,
         headers: internalRequestHeaders({'content-type': 'application/json'}),
         body: JSON.stringify({
             setupToken: adminSetupToken,
@@ -981,7 +979,8 @@ async function httpRequest(url, options = {}) {
         return curlHttpRequest(url, options);
     }
     try {
-        return await fetch(url, options);
+        const {timeoutMs, ...requestOptions} = options;
+        return await fetch(url, timeoutMs ? {...requestOptions, signal: AbortSignal.timeout(timeoutMs)} : requestOptions);
     } catch (error) {
         if (!shouldFallbackToCurl(error, url)) {
             throw error;
@@ -1013,7 +1012,7 @@ function curlHttpRequest(url, options = {}) {
     const marker = '__MEDOL_HTTP_STATUS__:';
     const commandArgs = [
         '-sS',
-        '--max-time', '30',
+        '--max-time', String((options.timeoutMs ?? 30000) / 1000),
         '-X', method
     ];
     for (const [name, value] of Object.entries(headers)) {
@@ -1301,7 +1300,7 @@ Options:
   --wait-for-training                  Wait for completion and verify personalized model records.
   --skip-cluster                      Skip cluster create/kubeconfig.
   --skip-apply                        Skip manifest apply and deployment waits.
-  --skip-dictionary                   Skip dictionary bootstrap.
+  --dictionary-data <file>            Import an explicit test dictionary fixture.
   --skip-runtime-agent-data           Skip runtime-agent dataset bootstrap.
   --skip-training-job                 Skip training job submission.
   --runtime-engine-image <image>      Runtime engine image used by managed agents.

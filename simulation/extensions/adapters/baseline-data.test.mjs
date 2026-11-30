@@ -16,8 +16,8 @@ function fixture() {
         environment: {status: 'ready', deploymentId: 'existing', environment: 'test', target: 'docker-compose',
             endpoints: {auth: 'http://auth/api', support: 'http://auth/api', platform: 'http://other/api'}}};
 }
-test('baseline uses existing HTTP endpoints without kubeconfig, nodes or training adapter', async () => {
-    const input = fixture(); let logins = 0, runs = 0;
+test('baseline verifies system dictionaries without running an external initializer', async () => {
+    const input = fixture(); let logins = 0;
     const env = {TEST_USER: 'operator', TEST_PASSWORD: 'private-password', TEST_SETUP: 'private-setup'};
     try {
         const result = await prepareBaseline({...input, plan: originalPlan}, {root: input.root}, {env,
@@ -35,14 +35,9 @@ test('baseline uses existing HTTP endpoints without kubeconfig, nodes or trainin
                 if (url.pathname === '/api/values') return Response.json({content: [{dictionaryId: 'one', valueCode: 'ONE'}]});
                 assert.fail('Unexpected request');
             },
-            run: async (_script, args, variables, signal) => {
-                runs++; assert(!args.join(' ').includes('private-token'));
-                assert.equal(variables.FL_API_TOKEN, 'private-token');
-                assert.equal(signal.aborted, false);
-            }});
+            run: async () => assert.fail('must not initialize system dictionaries')});
         assert.equal(result.status, 'ready');
         assert.equal(result.records[0].dictionaries.valueCount, 1);
-        assert.equal(runs, 1);
         assert(!JSON.stringify(result).includes('private-'));
     } finally { rmSync(input.root, {recursive: true, force: true}); }
 });
@@ -59,11 +54,19 @@ test('unsupported operations and missing credentials cause no HTTP mutation', as
 });
 test('an initializer failure cannot produce a ready baseline', async () => {
     const input = fixture();
+    input.config.dictionary.fixtureFile = 'dictionaries.json';
+    const plan = structuredClone(originalPlan);
+    plan.steps.splice(3, 0, {id: 'test-dictionaries', kind: 'command', operation: 'InitializeDictionaries'});
     try {
-        await assert.rejects(prepareBaseline({...input, plan: originalPlan}, {root: input.root}, {
+        await assert.rejects(prepareBaseline({...input, plan}, {root: input.root}, {
             env: {TEST_USER: 'user', TEST_PASSWORD: 'pass'},
             fetch: async target => String(target).endsWith('/login') ? Response.json({accessToken: 'private-token'}) : Response.json({status: 'UP'}),
-            run: async () => { throw new Error('initializer failed'); }
+            run: async (_script, args, env) => {
+                assert.ok(args.includes('--strict') && args.includes('--insert-only'));
+                assert.equal(env.FL_API_TOKEN, 'private-token');
+                assert.ok(!args.includes('private-token'));
+                throw new Error('initializer failed');
+            }
         }), /initializer failed/);
     } finally { rmSync(input.root, {recursive: true, force: true}); }
 });

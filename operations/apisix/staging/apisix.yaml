@@ -39,6 +39,36 @@ routes:
         regex_uri:
           - "^/api/federation-learning-support/(.*)"
           - "/$1"
+  - id: "federation-learning-support-api-api-auth-setup-admin"
+    name: "Federation Learning Support API /api/auth/setup-admin"
+    uri: "/api/federation-learning-support/api/auth/setup-admin"
+    methods:
+      - "POST"
+    upstream_id: "federation-learning-support"
+    timeout:
+      connect: 5
+      send: 15
+      read: 240
+    plugins:
+      proxy-rewrite:
+        regex_uri:
+          - "^/api/federation-learning-support/(.*)"
+          - "/$1"
+  - id: "federation-learning-support-api-api-auth-setup-supabase-admin"
+    name: "Federation Learning Support API /api/auth/setup-supabase-admin"
+    uri: "/api/federation-learning-support/api/auth/setup-supabase-admin"
+    methods:
+      - "POST"
+    upstream_id: "federation-learning-support"
+    timeout:
+      connect: 5
+      send: 15
+      read: 240
+    plugins:
+      proxy-rewrite:
+        regex_uri:
+          - "^/api/federation-learning-support/(.*)"
+          - "/$1"
 upstreams:
   - id: "federation-learning-console"
     type: "roundrobin"

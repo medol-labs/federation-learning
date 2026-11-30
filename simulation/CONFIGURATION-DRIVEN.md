@@ -36,10 +36,20 @@ Use the explicit private test-configuration task or configured environment secre
 
 `data/baseline-plan.json` declares operation order, HTTP health checks, timeouts
 and readiness evidence. `data/baseline-adapter.json` supplies authentication paths,
-credential variable names and dictionary initializer/catalog inputs. The project
-HTTP adapter initializes the administrator, runs dictionary initialization, then
-verifies every configured dictionary and value through the generated prepareData
-engine. It does not import the training adapter or require kubeconfig/participants.
+credential variable names and dictionary catalog inputs. Support initializes system
+dictionaries during administrator setup; simulation verifies the expected catalog
+and does not import it again. Training scenarios can opt into additional fixtures
+with `--dictionary-data <path>` in their arguments. Custom baseline plans can
+explicitly use `InitializeDictionaries` with `dictionary.fixtureFile`; either
+fixture path imports missing entries only. The baseline adapter does not import the
+training adapter or require kubeconfig/participants.
+
+On a fresh deployment, support administrator setup can wait for dictionary
+projections. Simulation gives that POST a 300-second request budget, and the two
+support setup routes in `operations/config/common.yml` set the APISIX upstream
+read timeout to 240 seconds. Normal HTTP polling retains the 10-second
+per-attempt default. External proxies in front of APISIX must also allow the
+setup request to complete.
 A ready Compose or Kubernetes manifest with the configured HTTP endpoints can be
 used for this stage; that does not imply full training support for both targets.
 

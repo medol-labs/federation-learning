@@ -28,7 +28,7 @@ export function trainingArguments(environment, scenario, requireParticipants = t
 
 export async function enrollParticipants(environment, scenario, baseline, create = createTrainingEnvironment) {
   validateBaselineManifest(baseline, environment);
-  const adapter = await create([...trainingArguments(environment, scenario), '--skip-admin-setup', 'true', '--skip-dictionary', 'true', '--skip-runtime-agent-data', 'true', '--skip-training-job', 'true']);
+  const adapter = await create([...trainingArguments(environment, scenario), '--skip-admin-setup', 'true', '--skip-runtime-agent-data', 'true', '--skip-training-job', 'true']);
   try {
     if (!Number.isInteger(adapter.participantCount) || adapter.participantCount < 1 || adapter.participantCount > environment.participantDeployments.length) throw new Error('Participant count exceeds deployed slots or is invalid');
     await adapter.validateConnection();
@@ -61,13 +61,14 @@ export async function prepareCaseData(environment, scenario, baseline, plan, cre
   checkCases(plan);
   checkApproval(plan);
   const dataPlan = trainingDataPlan(scenario, plan);
-  const adapter = await create([...trainingArguments(environment, scenario), '--skip-admin-setup', 'true', '--skip-dictionary', 'true']);
+  const adapter = await create([...trainingArguments(environment, scenario), '--skip-admin-setup', 'true']);
   try {
     if (!Number.isInteger(adapter.participantCount) || adapter.participantCount < 1) throw new Error('A positive participant count is required');
     if (adapter.participantCount > environment.participantDeployments.length) throw new Error('Participant count exceeds deployed slots');
     await adapter.validateConnection();
     await adapter.waitReady();
     await adapter.verifyBaseline();
+    if (scenario.arguments?.includes('--dictionary-data')) await adapter.prepareTestDictionaries();
     return await prepareData('case', dataPlan, environment, {casePlan: plan, baseline, adapter: {operations: {
       PrepareParticipants: {kind: 'command', async execute() {
         for (let slot = 1; slot <= adapter.participantCount; slot++) await adapter.prepareParticipant(slot);

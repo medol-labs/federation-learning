@@ -44,6 +44,9 @@ networkTopology:
 applications:
   federation-learning-support:
     servicePort: 8080
+    gatewayRouteTimeouts:
+      /api/auth/setup-admin: {connect: 5, send: 15, read: 240}
+      /api/auth/setup-supabase-admin: {connect: 5, send: 15, read: 240}
     resources:
       requests: {cpu: 250m, memory: 512Mi}
       limits: {cpu: "2", memory: 1536Mi}
