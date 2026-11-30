@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="clinical-improvement-loop" name="联邦孪生平台业务闭环">
+    <mxGraphModel grid="1" page="1" pageWidth="1660" pageHeight="1050">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="canvas" value="" style="rounded=0;arcSize=0;fillColor=#F7FAFC;strokeColor=none;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1660" height="1030" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="联邦孪生平台业务闭环" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=42;fontStyle=1;fontColor=#152A3B;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="43" width="1520" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="在多家医疗机构应用，以临床评测反馈和数据不出域的协同训练持续优化模型" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontStyle=0;fontColor=#425C6D;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="105" width="1500" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="divider" value="" style="rounded=0;arcSize=0;fillColor=#DDE6EC;strokeColor=none;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="165" width="1520" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="inputs" value="" style="rounded=1;arcSize=13;fillColor=#FFFFFF;strokeColor=#C4D8D6;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="226" width="434" height="154" as="geometry"/>
+        </mxCell>
+        <mxCell id="input-title" value="应用输入" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=19;fontStyle=1;fontColor=#14665F;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="91" y="240" width="395" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="input-lines" value="持续采集：可穿戴设备监测数据，&#xa;院内诊疗、检查与检验数据&#xa;初始部署：预训练模型" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=17;fontStyle=0;fontColor=#293D4D;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="91" y="274" width="394" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="twin" value="" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#A2CEC6;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="651" y="214" width="358" height="166" as="geometry"/>
+        </mxCell>
+        <mxCell id="assessment" value="" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#AFC9E3;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="610" width="358" height="166" as="geometry"/>
+        </mxCell>
+        <mxCell id="federation" value="" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4BBE4;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="219" y="610" width="358" height="166" as="geometry"/>
+        </mxCell>
+        <mxCell id="twin-to-assessment" value="" style="noEdgeStyle=1;curved=1;endArrow=block;endFill=1;endSize=11;strokeColor=#3B8D83;strokeWidth=4.5;exitX=0.93;exitY=0.9;entryX=0.55;entryY=0;" edge="1" parent="1" source="twin" target="assessment">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1198" y="423"/><mxPoint x="1272" y="508"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="assessment-to-federation" value="" style="noEdgeStyle=1;curved=1;endArrow=block;endFill=1;endSize=11;strokeColor=#4B70A3;strokeWidth=4.5;exitX=0.22;exitY=1;entryX=0.78;entryY=1;" edge="1" parent="1" source="assessment" target="federation">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="967" y="899"/><mxPoint x="831" y="910"/><mxPoint x="690" y="899"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="federation-to-twin" value="" style="noEdgeStyle=1;curved=1;endArrow=block;endFill=1;endSize=11;strokeColor=#66579A;strokeWidth=4.5;exitX=0.45;exitY=0;entryX=0.07;entryY=0.9;" edge="1" parent="1" source="federation" target="twin">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="380" y="491"/><mxPoint x="501" y="425"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="input-to-twin" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;endSize=8;strokeColor=#688F89;strokeWidth=2.3;exitX=1;exitY=0.28;entryX=0;entryY=0.33;" edge="1" parent="1" source="inputs" target="twin">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="565" y="269"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="twin-icon-bg" value="" style="rounded=1;arcSize=18;fillColor=#E5F4EE;strokeColor=none;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="674" y="234" width="49" height="49" as="geometry"/>
+        </mxCell>
+        <mxCell id="twin-icon" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23146B60%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%2236%22%20height%3D%2226%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M17%2041h14M24%2034v7M11%2021h7l4-7%205%2014%204-7h6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="681" y="241" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="twin-name" value="医疗数字孪生" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#146B60;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="737" y="236" width="235" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="twin-index" value="01" style="text;html=0;align=right;verticalAlign=middle;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#146B60;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="955" y="239" width="36" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="twin-description" value="在多家机构部署并运行模型推理&#xa;支持疾病预测、病情推演与辅助诊疗" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=16;fontStyle=0;fontColor=#283D4A;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="674" y="298" width="316" height="61" as="geometry"/>
+        </mxCell>
+        <mxCell id="assessment-icon-bg" value="" style="rounded=1;arcSize=18;fillColor=#E9F2FC;strokeColor=none;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="1098" y="630" width="49" height="49" as="geometry"/>
+        </mxCell>
+        <mxCell id="assessment-icon" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23245D94%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%2230%22%20height%3D%2234%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%225%22%20width%3D%2214%22%20height%3D%228%22%20rx%3D%222%22%20fill%3D%22%23E9F2FC%22%2F%3E%3Cpath%20d%3D%22m15%2025%206%206%2012-13%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="1105" y="637" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="assessment-name" value="系统评测" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#245D94;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1161" y="632" width="235" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="assessment-index" value="02" style="text;html=0;align=right;verticalAlign=middle;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#245D94;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1379" y="635" width="36" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="assessment-description" value="按系统评测方法，结合临床评价&#xa;验证实际效果，识别优化需求" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=16;fontStyle=0;fontColor=#283D4A;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1098" y="694" width="316" height="61" as="geometry"/>
+        </mxCell>
+        <mxCell id="federation-icon-bg" value="" style="rounded=1;arcSize=18;fillColor=#EFEDFA;strokeColor=none;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="242" y="630" width="49" height="49" as="geometry"/>
+        </mxCell>
+        <mxCell id="federation-icon" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2353458A%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2223%22%20r%3D%226%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2237%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2237%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M24%2011v6M19%2027l-8%207m18-7%208%207%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="249" y="637" width="35" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="federation-name" value="联邦学习" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=28;fontStyle=1;fontColor=#53458A;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="305" y="632" width="235" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="federation-index" value="03" style="text;html=0;align=right;verticalAlign=middle;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#53458A;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="523" y="635" width="36" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="federation-description" value="原始数据不出域，多机构协同训练&#xa;开展模型调优与机构个性化训练" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=16;fontStyle=0;fontColor=#283D4A;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="242" y="694" width="316" height="61" as="geometry"/>
+        </mxCell>
+        <mxCell id="center-title" value="应用 · 评测 · 优化" style="text;html=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=31;fontStyle=1;fontColor=#254858;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="585" y="484" width="490" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="center-caption" value="用临床应用效果指导下一轮训练" style="text;html=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=19;fontStyle=0;fontColor=#4A6672;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="585" y="541" width="490" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="twin-to-assessment-title" value="使用效果与临床反馈" style="text;html=0;align=left;verticalAlign=middle;fontFamily=PingFang SC;fontSize=18;fontStyle=1;fontColor=#2C746D;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="425" width="300" height="33" as="geometry"/>
+        </mxCell>
+        <mxCell id="federation-to-twin-title" value="择优部署模型" style="text;html=0;align=right;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontStyle=1;fontColor=#53458A;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="96" y="442" width="260" height="33" as="geometry"/>
+        </mxCell>
+        <mxCell id="federation-to-twin-detail" value="验证训练效果，择优选用模型&#xa;由应用侧部署并投入下一轮应用" style="text;html=0;align=right;verticalAlign=middle;fontFamily=PingFang SC;fontSize=16;fontStyle=0;fontColor=#445667;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="59" y="479" width="297" height="61" as="geometry"/>
+        </mxCell>
+        <mxCell id="assessment-to-federation-title" value="评测结论与优化建议" style="text;html=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=20;fontStyle=1;fontColor=#405F91;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="627" y="775" width="406" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="condition-label-bg" value="" style="rounded=1;arcSize=17;fillColor=#EBF1FA;strokeColor=#C6D5EB;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="410" y="945" width="840" height="61" as="geometry"/>
+        </mxCell>
+        <mxCell id="condition-label" value="启动联邦训练：出现调优需求或引入新模型／算法，且已积累足够训练数据。" style="text;html=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=18;fontStyle=0;fontColor=#3B547D;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="431" y="953" width="798" height="45" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
