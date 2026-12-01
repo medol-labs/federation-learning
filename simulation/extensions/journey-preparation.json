@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "flows": [
+    {
+      "id": "prepare-training-participants",
+      "title": "Prepare training participants and a draft configuration",
+      "binding": {
+        "module": "simulation/extensions/adapters/prepare-training-journey.mjs",
+        "export": "prepareJourneyTraining"
+      },
+      "targets": ["k3d", "k3s", "kubernetes"],
+      "requires": ["environment", "baseline", "cases", "runId"],
+      "dataRequirements": ["participants", "csv"],
+      "inputs": {
+        "participantCount": {"type": "Int", "minimum": 1},
+        "roundCount": {"type": "Int", "minimum": 1}
+      },
+      "outputs": {
+        "trainingRunConfigurationId": {"type": "UUID"},
+        "participants": {"items": {"runtimeId": {"type": "UUID"}, "slot": {"type": "Int"}}}
+      }
+    }
+  ]
+}

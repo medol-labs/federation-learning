@@ -1,0 +1,14 @@
+{
+  "model": ".medol/codegen-model.json",
+  "bundle": "simulation/cases/examples/journey-cases.json-example",
+  "contracts": [
+    "federation-learning-platform/federation-learning-platform/src/main/resources/META-INF/medol/journey-interface.json",
+    "federation-learning-platform/federation-learning-runtime-agent/src/main/resources/META-INF/medol/journey-interface.json"
+  ],
+  "preparation": "simulation/extensions/journey-preparation.json",
+  "endpoints": {
+    "FederationLearningPlatform": {"alias": "platform", "repeated": false},
+    "FederationLearningRuntimeAgent": {"alias": "participant", "repeated": true}
+  },
+  "select": [{"id": "two-round-global-model-lineage", "version": 1}]
+}

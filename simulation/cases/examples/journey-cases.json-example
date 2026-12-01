@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "model": {
+    "sourceSha256": "db7beeea73ca787a5c98690f41cc515e6922118ee2fa522659e7054ea69391ea",
+    "workspaceId": "federation-learning-example",
+    "versionId": "model-snapshot-example"
+  },
+  "cases": [
+    {
+      "id": "two-round-global-model-lineage",
+      "version": 1,
+      "title": "Participants inherit the previous global aggregate",
+      "intent": "Verify global model lineage across training rounds. Participant count is supplied by a parameter set.",
+      "parameters": {
+        "participantCount": {
+          "type": "Int",
+          "minimum": 1
+        }
+      },
+      "given": [
+        {
+          "id": "prepare",
+          "kind": "prepare",
+          "flow": "prepare-training-participants",
+          "inputs": {
+            "participantCount": {
+              "parameter": "participantCount"
+            },
+            "roundCount": {
+              "literal": 2
+            }
+          }
+        },
+        {
+          "id": "configuration",
+          "kind": "observe",
+          "elementId": "readmodel-9145e101",
+          "match": [
+            {
+              "field": "trainingRunConfigurationId",
+              "value": {
+                "output": {
+                  "step": "prepare",
+                  "path": [
+                    "trainingRunConfigurationId"
+                  ]
+                }
+              }
+            }
+          ],
+          "count": {
+            "literal": 1
+          },
+          "fields": {
+            "state": {
+              "literal": "Draft"
+            }
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "id": "create-job",
+          "kind": "command",
+          "elementId": "command-a3478fed",
+          "inputs": {
+            "federationId": {
+              "output": {
+                "step": "configuration",
+                "path": [
+                  "federationId"
+                ]
+              }
+            },
+            "trainingRunConfigurationId": {
+              "output": {
+                "step": "prepare",
+                "path": [
+                  "trainingRunConfigurationId"
+                ]
+              }
+            },
+            "objective": {
+              "literal": "Verify model lineage"
+            }
+          }
+        },
+        {
+          "id": "job-visible",
+          "kind": "observe",
+          "elementId": "readmodel-37cc6ebd",
+          "match": [
+            {
+              "field": "trainingJobId",
+              "value": {
+                "output": {
+                  "step": "create-job",
+                  "path": [
+                    "trainingJobId"
+                  ]
+                }
+              }
+            }
+          ],
+          "count": {
+            "literal": 1
+          },
+          "timeoutMs": 60000
+        }
+      ],
+      "when": [
+        {
+          "id": "submit",
+          "kind": "command",
+          "elementId": "command-703c1eed",
+          "inputs": {
+            "trainingJobId": {
+              "output": {
+                "step": "create-job",
+                "path": [
+                  "trainingJobId"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "then": [
+        {
+          "id": "completed",
+          "kind": "observe",
+          "elementId": "readmodel-37cc6ebd",
+          "match": [
+            {
+              "field": "trainingJobId",
+              "value": {
+                "output": {
+                  "step": "create-job",
+                  "path": [
+                    "trainingJobId"
+                  ]
+                }
+              }
+            }
+          ],
+          "count": {
+            "literal": 1
+          },
+          "fields": {
+            "state": {
+              "literal": "Completed"
+            }
+          },
+          "timeoutMs": 1800000
+        },
+        {
+          "id": "round-count",
+          "kind": "observe",
+          "elementId": "readmodel-b866abe9",
+          "match": [
+            {
+              "field": "trainingJobId",
+              "value": {
+                "output": {
+                  "step": "create-job",
+                  "path": [
+                    "trainingJobId"
+                  ]
+                }
+              }
+            }
+          ],
+          "count": {
+            "literal": 2
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "id": "first-round",
+          "kind": "observe",
+          "elementId": "readmodel-b866abe9",
+          "match": [
+            {
+              "field": "trainingJobId",
+              "value": {
+                "output": {
+                  "step": "create-job",
+                  "path": [
+                    "trainingJobId"
+                  ]
+                }
+              }
+            },
+            {
+              "field": "roundNumber",
+              "value": {
+                "literal": 1
+              }
+            }
+          ],
+          "count": {
+            "literal": 1
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "id": "second-round",
+          "kind": "observe",
+          "elementId": "readmodel-b866abe9",
+          "match": [
+            {
+              "field": "trainingJobId",
+              "value": {
+                "output": {
+                  "step": "create-job",
+                  "path": [
+                    "trainingJobId"
+                  ]
+                }
+              }
+            },
+            {
+              "field": "roundNumber",
+              "value": {
+                "literal": 2
+              }
+            }
+          ],
+          "count": {
+            "literal": 1
+          },
+          "timeoutMs": 60000
+        },
+        {
+          "id": "each-participant",
+          "kind": "foreach",
+          "items": {
+            "output": {
+              "step": "prepare",
+              "path": [
+                "participants"
+              ]
+            }
+          },
+          "rows": [
+            {
+              "id": "execution",
+              "kind": "observe",
+              "elementId": "readmodel-5686facf",
+              "match": [
+                {
+                  "field": "trainingJobId",
+                  "value": {
+                    "output": {
+                      "step": "create-job",
+                      "path": [
+                        "trainingJobId"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "field": "roundId",
+                  "value": {
+                    "output": {
+                      "step": "second-round",
+                      "path": [
+                        "roundId"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "field": "runtimeId",
+                  "value": {
+                    "item": [
+                      "runtimeId"
+                    ]
+                  }
+                },
+                {
+                  "field": "updateArtifactId",
+                  "operator": "specified",
+                  "value": {
+                    "literal": true
+                  }
+                }
+              ],
+              "count": {
+                "literal": 1
+              },
+              "target": {
+                "item": [
+                  "slot"
+                ]
+              },
+              "timeoutMs": 60000,
+              "nonNullFields": [
+                "updateArtifactId"
+              ]
+            },
+            {
+              "id": "compare-models",
+              "kind": "compare",
+              "left": {
+                "output": {
+                  "step": "execution",
+                  "path": [
+                    "baseModelId"
+                  ]
+                }
+              },
+              "right": {
+                "output": {
+                  "step": "first-round",
+                  "path": [
+                    "aggregatedModelId"
+                  ]
+                }
+              },
+              "operator": "equals",
+              "nonNull": true
+            }
+          ]
+        }
+      ],
+      "approval": {
+        "reviewer": "example-fixture",
+        "fingerprint": "0936bd56b7b694ec19512c9fb57aebc07e2e247cef3c28461d4190c8445eb373",
+        "reviewedAt": "2000-01-01T00:00:00Z"
+      }
+    }
+  ],
+  "parameterSets": [
+    {
+      "id": "local-example",
+      "version": 1,
+      "caseId": "two-round-global-model-lineage",
+      "caseVersion": 1,
+      "values": {
+        "participantCount": 2
+      }
+    }
+  ]
+}
