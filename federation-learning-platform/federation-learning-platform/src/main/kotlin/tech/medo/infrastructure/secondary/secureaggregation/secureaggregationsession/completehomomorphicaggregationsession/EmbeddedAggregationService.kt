@@ -3,7 +3,7 @@ package tech.medo.infrastructure.secondary.secureaggregation.secureaggregationse
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
-import java.util.Base64
+import java.net.URI
 import java.util.UUID
 
 @Component
@@ -23,44 +23,42 @@ class EmbeddedAggregationService(
         aggregationAlgorithm: String,
         secureAggregation: Boolean
     ): EmbeddedAggregationResult {
-        require(artifactRefs.isNotEmpty()) {
-            "At least one model update artifact is required for embedded aggregation."
+        require(artifactRefs.size == 1 && !secureAggregation) {
+            "Embedded aggregation only supports one plaintext update. Configure runtime-engine aggregation."
         }
-        val updates = artifactRefs.map { ref ->
-            ref to artifactClient.download(properties.supportEndpoint, ref)
-        }
-        val pytorchStateDictAggregation = isPytorchStateDictAggregation(aggregationAlgorithm)
-        require(!pytorchStateDictAggregation || updates.size == 1) {
-            "Embedded PyTorch state_dict aggregation supports a single local update only. " +
-                "Use runtime-engine aggregation for multiple PyTorch updates."
-        }
-        val modelBytes = if (updates.size == 1) {
-            updates.single().second
+        val ref = artifactRefs.single()
+        val update = artifactClient.download(properties.supportEndpoint, ref)
+        val model = if (looksLikeJson(update)) {
+            val document = objectMapper.readTree(update)
+            if (document.path("format").asText() == "PYTORCH_STATE_DICT") {
+                val weights = URI.create(document.path("weightArtifact").asText())
+                val source = URI.create(ref)
+                require(weights.scheme in setOf("http", "https") && weights.scheme == source.scheme &&
+                    weights.rawAuthority == source.rawAuthority) { "Expected managed weights on the update file service." }
+                AggregatedModelContent("PYTORCH_STATE_DICT", artifactClient.download(properties.supportEndpoint, weights.toString()))
+            } else {
+                require(document.has("weights") && document.has("bias")) { "Unsupported embedded update format." }
+                AggregatedModelContent("JSON", update)
+            }
         } else {
-            objectMapper.writeValueAsBytes(
-                mapOf(
-                    "aggregationMode" to "embedded",
-                    "aggregationAlgorithm" to aggregationAlgorithm,
-                    "updateCount" to updates.size,
-                    "updates" to updates.map { (ref, bytes) ->
-                        mapOf(
-                            "artifactRef" to ref,
-                            "contentBase64" to Base64.getEncoder().encodeToString(bytes)
-                        )
-                    }
-                )
-            )
+            // Older agents submitted the weight file directly for single-participant development.
+            require(aggregationAlgorithm in legacyTorchAlgorithms) { "Unsupported binary update for embedded aggregation." }
+            AggregatedModelContent("PYTORCH_STATE_DICT", update)
         }
-        require(!pytorchStateDictAggregation || !looksLikeJson(modelBytes)) {
-            "Embedded PyTorch state_dict aggregation expected a .pt model update artifact, but received JSON content."
+        val compatible = when (aggregationAlgorithm) {
+            "FED_AVG", "FEDERATED_AVERAGING", "WEIGHTED_FED_AVG" -> true
+            "FED_AVG_JSON" -> model.format == "JSON"
+            in legacyTorchAlgorithms -> model.format == "PYTORCH_STATE_DICT"
+            else -> false
         }
+        require(compatible) { "Embedded aggregation cannot apply $aggregationAlgorithm to ${model.format}." }
         val uploadedFile = fileUploadClient.upload(
             supportEndpoint = properties.supportEndpoint,
             internalToken = properties.internalToken,
             fileId = aggregatedModelId,
-            fileName = aggregatedModelFileName(aggregatedModelId, pytorchStateDictAggregation),
-            contentType = aggregatedModelContentType(pytorchStateDictAggregation),
-            content = modelBytes
+            fileName = model.fileName(aggregatedModelId),
+            contentType = model.contentType,
+            content = model.bytes
         )
 
         log.info(
@@ -68,13 +66,14 @@ class EmbeddedAggregationService(
             trainingJobId,
             roundNumber,
             aggregatedModelId,
-            updates.size,
+            artifactRefs.size,
             secureAggregation,
             uploadedFile.artifactUri,
             uploadedFile.digest,
             uploadedFile.sizeBytes
         )
         return EmbeddedAggregationResult(
+            modelFormat = model.format,
             artifactUri = uploadedFile.artifactUri,
             registryRef = uploadedFile.registryRef,
             digest = uploadedFile.digest,
@@ -82,29 +81,17 @@ class EmbeddedAggregationService(
         )
     }
 
-    private fun aggregatedModelFileName(aggregatedModelId: UUID, pytorchStateDictAggregation: Boolean): String =
-        if (pytorchStateDictAggregation) {
-            "$aggregatedModelId.global_model_state_dict.pt"
-        } else {
-            "$aggregatedModelId.global_model.json"
-        }
-
-    private fun aggregatedModelContentType(pytorchStateDictAggregation: Boolean): String =
-        if (pytorchStateDictAggregation) {
-            "application/octet-stream"
-        } else {
-            "application/json"
-        }
-
-    private fun isPytorchStateDictAggregation(aggregationAlgorithm: String): Boolean =
-        aggregationAlgorithm.contains("PYTORCH", ignoreCase = true) ||
-            aggregationAlgorithm.contains("TORCH", ignoreCase = true)
+    private val legacyTorchAlgorithms = setOf(
+        "FED_AVG_PYTORCH_STATE_DICT", "PYTORCH_STATE_DICT_FED_AVG",
+        "FED_AVG_TORCH_STATE_DICT", "WEIGHTED_FED_AVG_PYTORCH_STATE_DICT"
+    )
 
     private fun looksLikeJson(bytes: ByteArray): Boolean =
         bytes.firstOrNull { !it.toInt().toChar().isWhitespace() } == '{'.code.toByte()
 }
 
 data class EmbeddedAggregationResult(
+    val modelFormat: String,
     val artifactUri: String,
     val registryRef: String,
     val digest: String,

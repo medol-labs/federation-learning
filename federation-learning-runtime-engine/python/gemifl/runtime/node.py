@@ -8,6 +8,7 @@ import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from uuid import UUID
 from urllib.parse import urlparse
 
 log = logging.getLogger("gemifl.runtime.node")
@@ -224,6 +225,17 @@ class RuntimeHandler(BaseHTTPRequestHandler):
         if not job:
             raise KeyError(job_id)
         artifact_path = job.get("output", {}).get(artifact_name)
+        if not artifact_path and artifact_name.startswith("participant-") and job["output"].get("weightArtifact"):
+            try:
+                runtime_id = UUID(artifact_name.removeprefix("participant-"))
+            except ValueError:
+                raise KeyError(artifact_name)
+            if job["process"].poll() != 0:
+                raise KeyError(artifact_name)
+            manifest = json.loads(Path(job["output"]["globalModel"]).read_text())
+            if str(runtime_id) not in manifest.get("participantRuntimeIds", []):
+                raise KeyError(artifact_name)
+            artifact_path = Path(job["output"]["weightArtifact"]).parent / f"participant-{runtime_id}.pt"
         if not artifact_path:
             raise KeyError(artifact_name)
         path = Path(artifact_path).resolve()

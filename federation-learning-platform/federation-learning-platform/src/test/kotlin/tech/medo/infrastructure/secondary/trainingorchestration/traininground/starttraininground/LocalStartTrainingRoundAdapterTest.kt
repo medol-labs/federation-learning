@@ -1,6 +1,7 @@
 package tech.medo.infrastructure.secondary.trainingorchestration.traininground.starttraininground
 
 import org.junit.jupiter.api.Assertions.assertTrue
+import tech.medo.infrastructure.secondary.secureaggregation.secureaggregationsession.completehomomorphicaggregationsession.AggregationRuntimeProperties
 import org.junit.jupiter.api.Test
 import tech.medo.trainingorchestration.starttraininground.StartTrainingRoundInput
 import tech.medo.trainingorchestration.starttraininground.StartTrainingRoundResult
@@ -8,7 +9,7 @@ import java.math.BigDecimal
 import java.util.UUID
 
 class LocalStartTrainingRoundAdapterTest {
-    private val adapter = LocalStartTrainingRoundAdapter()
+    private val adapter = LocalStartTrainingRoundAdapter(AggregationRuntimeProperties(mode = "runtime-engine"))
 
     @Test
     fun startsRoundWhenSelectedRuntimeCountMeetsQuorum() {
@@ -22,6 +23,14 @@ class LocalStartTrainingRoundAdapterTest {
         val result = adapter.execute(input(selectedRuntimeCount = 1, minimumNodesPerRound = 2))
 
         assertTrue(result is StartTrainingRoundResult.Rejected)
+    }
+
+    @Test
+    fun rejectsUnsupportedEmbeddedRoundsBeforeExecution() {
+        val embedded = LocalStartTrainingRoundAdapter(AggregationRuntimeProperties())
+        assertTrue(embedded.execute(input(1, 1)) is StartTrainingRoundResult.Rejected)
+        assertTrue(embedded.execute(input(2, 1).copy(secureAggregationRequired = false)) is StartTrainingRoundResult.Rejected)
+        assertTrue(embedded.execute(input(1, 1).copy(secureAggregationRequired = false)) is StartTrainingRoundResult.Succeeded)
     }
 
     private fun input(

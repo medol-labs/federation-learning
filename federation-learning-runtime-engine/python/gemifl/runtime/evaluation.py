@@ -11,18 +11,12 @@ from pathlib import Path
 
 
 def evaluate(request):
-    if request["modelPlugin"] not in ("linear.LogisticRegression", "SKLEARN_LOGISTIC_REGRESSION"):
-        raise ValueError("Evaluation is implemented only for binary logistic regression")
+    if request["modelPlugin"] not in ("linear.LogisticRegression", "SKLEARN_LOGISTIC_REGRESSION", "HARMOFGL_MLP"):
+        raise ValueError("Unsupported model plugin for binary holdout evaluation")
     raw = base64.b64decode(request["modelContent"], validate=True)
     digest = hashlib.sha256(raw).hexdigest()
     if digest != request["modelArtifactDigest"].lower().removeprefix("sha256:"):
         raise ValueError("Aggregated model SHA-256 mismatch")
-    model = json.loads(raw)
-    weights = model["weights"]
-    bias = model["bias"]
-    if not weights or not all(math.isfinite(v) for v in [bias, *weights]):
-        raise ValueError("Invalid logistic regression weights")
-
     # A custom holdout must declare the ordered features used by training.
     configured = os.environ.get("RUNTIME_ENGINE_EVALUATION_CONFIG")
     if not configured:
@@ -37,12 +31,32 @@ def evaluate(request):
         raise ValueError("Invalid validation dataset version or SHA-256")
     features, label = config["features"], config["label"]
     rows = csv.DictReader(io.StringIO(data.decode("utf-8-sig")))
-    if (len(features) != len(weights) or len(set(features + [label])) != len(features) + 1
-            or not set(features + [label]).issubset(rows.fieldnames or [])):
+    if len(set(features + [label])) != len(features) + 1 or not set(features + [label]).issubset(rows.fieldnames or []):
         raise ValueError("Validation schema does not match model")
+    if request["modelPlugin"] == "HARMOFGL_MLP":
+        import torch
+        from .plugins.harmofgl.runtime import build_model
+        checkpoint = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
+        if checkpoint["schema"]["classes"] != 2 or checkpoint["schema"]["features"] != features:
+            raise ValueError("HarmoFGL binary holdout must match the ordered model features")
+        network = build_model(features, 2)
+        network.load_state_dict(checkpoint["state_dict"])
+        network.eval()
+
+        @torch.no_grad()
+        def predict(values):
+            return network(torch.tensor([values], dtype=torch.float32))["logits"].item()
+    else:
+        model = json.loads(raw)
+        weights, bias = model["weights"], model["bias"]
+        if len(weights) != len(features) or not weights or not all(math.isfinite(v) for v in [bias, *weights]):
+            raise ValueError("Invalid logistic regression weights or feature schema")
+
+        def predict(values):
+            return bias + sum(w * v for w, v in zip(weights, values))
     counts = [[0, 0], [0, 0]]
     for row in rows:
-        score = bias + sum(w * float(row[f]) for w, f in zip(weights, features))
+        score = predict([float(row[f]) for f in features])
         if row[label] not in ("0", "1") or not math.isfinite(score):
             raise ValueError("Invalid validation row")
         counts[int(row[label])][int(score >= 0)] += 1

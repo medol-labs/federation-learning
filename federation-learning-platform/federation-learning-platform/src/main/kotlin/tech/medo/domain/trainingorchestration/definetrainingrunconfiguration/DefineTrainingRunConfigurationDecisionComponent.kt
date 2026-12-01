@@ -1,5 +1,6 @@
 package tech.medo.domain.trainingorchestration.definetrainingrunconfiguration
 
+import tech.medo.domain.trainingorchestration.validateHarmoFGL
 import org.springframework.stereotype.Component
 import tech.medo.modelrepository.modelartifactcatalog.ModelArtifactCatalogReadModelRepository
 import tech.medo.trainingorchestration.definetrainingrunconfiguration.DefineTrainingRunConfigurationDecision
@@ -14,6 +15,8 @@ class DefineTrainingRunConfigurationDecisionComponent(
         val model = modelArtifactCatalog.findProjectionById(command.initialModelId)
             ?: error("Initial model ${command.initialModelId} is required to define a training run configuration.")
 
+        validateHarmoFGL(command.aggregationAlgorithm, model.modelPlugin, command.runtimeEnginePluginProfile,
+            command.secureAggregationRequired, command.personalizationMode)
         return listOf(
             TrainingRunConfigurationDefinedEvent(
                 trainingRunConfigurationId = command.trainingRunConfigurationId,

@@ -30,6 +30,9 @@ PROFILE_ALIASES = {
 
 
 MODEL_PLUGIN_REGISTRY = (
+    PluginRegistration(code="HARMOFGL_MLP", aliases=(), module="gemifl.runtime.plugins.harmofgl.runtime",
+                       class_name="HarmoFGLTrainingPlugin", supported_formats=("PYTORCH_STATE_DICT",), supported_tasks=("BINARY_CLASSIFICATION", "MULTICLASS_CLASSIFICATION"),
+                       profiles=("pytorch-tabular", "full")),
     PluginRegistration(
         code="SKLEARN_LOGISTIC_REGRESSION",
         aliases=("linear.LogisticRegression", "SKLEARN_LOGISTIC_REGRESSION"),
@@ -123,6 +126,9 @@ MODEL_PLUGIN_REGISTRY = (
 )
 
 AGGREGATION_PLUGIN_REGISTRY = (
+    PluginRegistration(code="HARMOFGL_V2", aliases=(), module="gemifl.runtime.plugins.harmofgl.runtime",
+                       class_name="HarmoFGLAggregationPlugin", supported_update_formats=("PYTORCH_STATE_DICT",),
+                       profiles=("pytorch-tabular", "full")),
     PluginRegistration(
         code="FED_AVG_JSON",
         aliases=("FED_AVG", "FEDERATED_AVERAGING", "WEIGHTED_FED_AVG"),

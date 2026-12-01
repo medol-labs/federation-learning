@@ -8,6 +8,7 @@ import tech.medo.infrastructure.secondary.runtimeagentoperations.roundexecution.
 import tech.medo.runtimeagentoperations.submitagentlocalmodelupdate.SubmitAgentLocalModelUpdateInput
 import tech.medo.runtimeagentoperations.submitagentlocalmodelupdate.SubmitAgentLocalModelUpdateResult
 import tech.medo.runtimeagentoperations.submitagentlocalmodelupdate.SubmitAgentLocalModelUpdateService
+import java.util.UUID
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -24,11 +25,7 @@ class PlatformSubmitAgentLocalModelUpdateAdapter(
     override fun supports(input: SubmitAgentLocalModelUpdateInput): Boolean = properties.enabled
 
     override fun execute(input: SubmitAgentLocalModelUpdateInput): SubmitAgentLocalModelUpdateResult {
-        val localArtifactPath = modelUpdateUploadPath(input)
-        require(Files.isRegularFile(localArtifactPath)) {
-            "Local model update artifact is not readable: $localArtifactPath"
-        }
-        val uploadedFile = fileUploadClient.upload(input.updateArtifactId, localArtifactPath)
+        val uploadedFile = uploadUpdate(input)
         val request = SubmitModelUpdateSubmissionRequest(
             modelUpdateSubmissionId = input.modelUpdateSubmissionId,
             executionSessionId = input.executionSessionId,
@@ -100,38 +97,41 @@ class PlatformSubmitAgentLocalModelUpdateAdapter(
         }
     }
 
-    private fun modelUpdateUploadPath(input: SubmitAgentLocalModelUpdateInput): Path {
-        val descriptorPath = toReadablePath(input.artifactRef)
-        if (!shouldUploadWeightArtifact(input, descriptorPath)) {
-            return descriptorPath
+    private fun uploadUpdate(input: SubmitAgentLocalModelUpdateInput): UploadedFile {
+        val path = toReadablePath(input.artifactRef)
+        require(Files.isRegularFile(path)) { "Local update is not readable: $path" }
+        if (input.secureAggregationRequired || !input.updateProtectionType.equals("PLAIN", true) ||
+            !path.fileName.toString().endsWith(".json", true)) {
+            return fileUploadClient.upload(input.updateArtifactId, path)
         }
-        val descriptor = runCatching {
-            objectMapper.readTree(descriptorPath.toFile())
-        }.getOrNull() ?: return descriptorPath
-        val weightArtifact = descriptor.get("weightArtifact")?.asText()
-            ?.takeIf { it.isNotBlank() }
-            ?: return descriptorPath
-        val weightArtifactPath = toReadablePath(weightArtifact)
-        return if (Files.isRegularFile(weightArtifactPath)) {
-            weightArtifactPath
-        } else {
-            log.info(
-                "Plain model update weight artifact is not readable; uploading descriptor instead. descriptorPath={}, weightArtifactPath={}",
-                descriptorPath,
-                weightArtifactPath
-            )
-            descriptorPath
+        val descriptor = objectMapper.readTree(path.toFile())
+        if (!descriptor.has("weightArtifact") && descriptor.path("format").asText() != "PYTORCH_STATE_DICT") {
+            return fileUploadClient.upload(input.updateArtifactId, path)
+        }
+        val size = descriptor.get("train_size") ?: descriptor.get("trainSize")
+        require(size != null && size.isIntegralNumber && size.canConvertToLong() && size.asLong() > 0) {
+            "A PyTorch update requires a positive training sample count."
+        }
+        val weightPath = toReadablePath(descriptor.path("weightArtifact").asText())
+        require(Files.isRegularFile(weightPath) && weightPath.toRealPath().parent == path.toRealPath().parent) {
+            "Expected a readable weight artifact in the local update directory."
+        }
+        val weightId = UUID.nameUUIDFromBytes("weights:${input.updateArtifactId}".toByteArray())
+        val weights = fileUploadClient.upload(weightId, weightPath)
+        val portable = objectMapper.createObjectNode().apply {
+            put("format", "PYTORCH_STATE_DICT")
+            put("train_size", size.asLong())
+            put("runtimeId", input.runtimeId.toString())
+            put("weightArtifact", weights.artifactUri)
+        }
+        val directory = Files.createTempDirectory("fl-update-")
+        val manifest = directory.resolve("local_update.json")
+        try {
+            objectMapper.writeValue(manifest.toFile(), portable)
+            return fileUploadClient.upload(input.updateArtifactId, manifest)
+        } finally {
+            Files.deleteIfExists(manifest)
+            Files.deleteIfExists(directory)
         }
     }
-
-    private fun shouldUploadWeightArtifact(input: SubmitAgentLocalModelUpdateInput, descriptorPath: Path): Boolean =
-        properties.preferWeightArtifactForPlainUpdates &&
-            !input.secureAggregationRequired &&
-            input.updateProtectionType.equals(PROTECTION_PLAIN, ignoreCase = true) &&
-            descriptorPath.fileName.toString().endsWith(".json", ignoreCase = true)
-
-    private companion object {
-        private const val PROTECTION_PLAIN = "PLAIN"
-    }
-
 }

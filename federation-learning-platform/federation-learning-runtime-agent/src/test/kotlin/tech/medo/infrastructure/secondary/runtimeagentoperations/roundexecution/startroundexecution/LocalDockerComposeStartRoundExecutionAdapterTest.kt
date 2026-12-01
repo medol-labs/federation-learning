@@ -66,7 +66,8 @@ class LocalDockerComposeStartRoundExecutionAdapterTest {
         val image = "registry.example/engine:v1"
         val adapter = LocalDockerComposeStartRoundExecutionAdapter(
             LocalRuntimeEngineProperties(mode = "prestarted", endpoint = "http://training-engine:8080", prestartedImage = image),
-            runner, client, bindingRepository(listOf(binding(filePath = "/workspace/datasets/alice.csv")))
+            runner, client, bindingRepository(listOf(binding(filePath = "/workspace/datasets/alice.csv"))),
+            PlatformTrainingParametersClient { ExecutionTrainingParameters(1, .001) }
         )
         val plan = input().copy(runtimeEngineImage = image, runtimeEngineImageDigest = null)
         assertTrue(adapter.supports(plan))
@@ -184,7 +185,8 @@ class LocalDockerComposeStartRoundExecutionAdapterTest {
             ),
             commandRunner = runner,
             runtimeEngineClient = client,
-            bindingRepository = bindingRepository(bindings)
+            bindingRepository = bindingRepository(bindings),
+            trainingParameters = PlatformTrainingParametersClient { ExecutionTrainingParameters(1, .001) }
         )
 
     private fun input(): StartRoundExecutionInput =

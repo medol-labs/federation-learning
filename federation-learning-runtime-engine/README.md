@@ -212,9 +212,20 @@ HTTP(S) URL returned by Support FileUpload storage:
 
 When an update reference is HTTP(S), Runtime Engine sends
 `X-MEDOL-INTERNAL-TOKEN` using `MEDOL_SECURITY_INTERNAL_TOKEN`. After an
-aggregation job completes, the platform downloads `globalModel` from
-`GET /jobs/{jobId}/artifacts/globalModel`, uploads it to Support, and records the
-returned immutable artifact URI and digest in the model artifact catalog.
+aggregation job completes, the platform reads the `globalModel` JSON. For
+`format: PYTORCH_STATE_DICT` it downloads and registers the binary
+`weightArtifact`. For JSON models it registers the JSON itself.
+
+For plaintext PyTorch updates the agent uploads the weights to Support and
+submits a JSON descriptor with `format`, a positive `train_size`, and a managed
+`weightArtifact` URL. The aggregator can read both files without access to the
+participant volume. A legacy raw weight upload lacks the sample count needed
+for weighted aggregation. Regenerate such updates for multi-participant jobs.
+
+Embedded mode supports a single plaintext FedAvg participant. Multi-participant
+rounds require runtime-engine mode. Encrypted updates require an aggregation
+plugin that explicitly supports `HOMOMORPHIC_ENCRYPTED`; both built-in FedAvg
+plugins accept plaintext.
 
 `RUNTIME_ENGINE_FILE_ACCESS_BASE_URL` can replace the origin of HTTP(S) file
 references while preserving their path and query string. The local Docker
@@ -650,3 +661,46 @@ manifest path. Use `python/gemifl/runtime/holdout.json` as the format; set
 and pin the CSV SHA-256. Do not include validation records in participant
 training data or change the manifest between rounds. Predictions use a 0.5
 threshold. Fairness is not evaluated.
+
+### HarmoFGL v2
+
+Select the built-in `HARMOFGL_MLP` initial model, `HARMOFGL` training strategy and
+`HARMOFGL_V2` aggregation algorithm. Run both engines with the `pytorch-tabular`
+or `full` plugin profile and matching images. The platform requires
+`FL_AGGREGATION_MODE=runtime-engine`. Use plaintext updates and leave local
+adaptation disabled (`GLOBAL_ONLY`). The server computes the personalized models.
+
+For the CSV development scenario, pass
+`--scenario csv --aggregation-algorithm HARMOFGL_V2` to
+`scripts/init-training-prerequisites.mjs`. The default CSV scenario continues
+to select logistic regression and FedAvg. Existing installations can import
+the added dictionary entries with the additive import in the dictionary-init README.
+
+Each participant supplies a preprocessed numeric CSV with the same ordered
+feature columns, units and preprocessing, a configured label column, and an
+optional ID column excluded from training. The platform training and holdout
+evaluation use binary labels 0/1. The standalone engine can also use the delivery's
+four-class head with `modelParameter.numClasses=4`; the platform's binary
+confusion-matrix evaluation cannot score this mode. Supply a fixed evaluation
+manifest with matching feature order and preprocessing to the aggregation engine.
+Raw hospital CSV preprocessing and patient-level splitting belong upstream.
+
+The algorithm core in `plugins/harmofgl/model.py` and `aggregation.py` comes
+from the supplied HarmoFGL v2 20261028 r1 release. Each round uses sample-weighted
+shared parameters, similarity mixing of IFC factors (64 reproducible probes,
+FedPub softmax temperature 10), and each participant's own layer coefficients.
+Server coefficient optimization and HSIC are disabled as in the delivery
+configuration. Feature rank is capped below the input dimension for small tables.
+Training uses Adam, sparsity regularization and uniform class weights by default;
+the standalone engine accepts shared `classWeights` and `binaryFeatures`
+in modelParameter. The distributed engine never pools participant labels to
+calculate class weights.
+
+The platform records one checkpoint per contributing runtime. A returning
+runtime receives its checkpoint from the immediately preceding round. The agent sends
+its runtime ID and the trainer verifies the owner stored in the checkpoint before
+loading the weights. A plan for a later round requires the preceding aggregate to
+be visible to the platform. A new runtime uses
+the sample-weighted public reference model, which is also the artifact scored
+by the platform. That accuracy describes the reference model; evaluating a
+participant's personalized checkpoint requires its own validation set.

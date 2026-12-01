@@ -249,6 +249,7 @@ class HomoGcn:
         self.train_dataloader = load_data(
             self.config.get_nodes_parameter(self.my_node_name)["data_source"]["train"])
 
+        self.data_sizes = {"train": len(self.train_dataloader["y"])}
         self.test_dataloader = load_data(
             self.config.nodes_parameter[self.my_node_name]["data_source"]["val"])
 

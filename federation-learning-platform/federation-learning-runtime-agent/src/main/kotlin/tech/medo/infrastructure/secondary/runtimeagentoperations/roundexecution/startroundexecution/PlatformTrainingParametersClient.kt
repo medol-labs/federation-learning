@@ -16,8 +16,8 @@ fun interface PlatformTrainingParametersClient {
     fun get(@PathVariable("id") id: UUID): ExecutionTrainingParameters
 }
 
-data class ExecutionTrainingParameters(val localEpochs: Int, val learningRate: Double) {
+data class ExecutionTrainingParameters(val localEpochs: Int, val learningRate: Double, val batchSize: Int = 32) {
     init {
-        require(localEpochs > 0 && learningRate.isFinite() && learningRate > 0)
+        require(batchSize > 0 && localEpochs > 0 && learningRate.isFinite() && learningRate > 0)
     }
 }

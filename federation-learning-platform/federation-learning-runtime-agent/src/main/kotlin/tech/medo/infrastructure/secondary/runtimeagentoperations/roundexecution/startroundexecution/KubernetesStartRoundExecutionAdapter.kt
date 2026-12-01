@@ -105,6 +105,7 @@ class KubernetesStartRoundExecutionAdapter(
                 "process" to "train",
                 "epochs" to parameters.localEpochs,
                 "epoch" to parameters.localEpochs,
+                "batchSize" to parameters.batchSize,
                 "learningRate" to parameters.learningRate
             ) + input.personalizationParameters(),
             jobParameter = mapOf("encryptMethod" to "plain", "loggerLevel" to "INFO"),

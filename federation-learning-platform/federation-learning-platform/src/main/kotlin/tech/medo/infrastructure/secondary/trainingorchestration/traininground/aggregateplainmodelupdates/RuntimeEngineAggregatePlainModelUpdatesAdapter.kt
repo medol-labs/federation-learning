@@ -10,6 +10,7 @@ import tech.medo.infrastructure.secondary.secureaggregation.secureaggregationses
 import tech.medo.trainingorchestration.aggregateplainmodelupdates.AggregatePlainModelUpdatesInput
 import tech.medo.trainingorchestration.aggregateplainmodelupdates.AggregatePlainModelUpdatesResult
 import tech.medo.trainingorchestration.aggregateplainmodelupdates.AggregatePlainModelUpdatesService
+import tech.medo.infrastructure.secondary.secureaggregation.secureaggregationsession.completehomomorphicaggregationsession.downloadModel
 import java.time.Instant
 
 @Component
@@ -17,7 +18,8 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapter(
     private val runtimeEngineClient: AggregationRuntimeEngineClient,
     private val fileUploadClient: AggregatedModelFileUploadClient,
     private val embeddedAggregationService: EmbeddedAggregationService,
-    private val properties: AggregationRuntimeProperties
+    private val properties: AggregationRuntimeProperties,
+    private val participantAggregates: ParticipantAggregateStore
 ) : AggregatePlainModelUpdatesService {
     private val log = LoggerFactory.getLogger(javaClass)
 
@@ -44,7 +46,7 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapter(
                 modelSourceType = "FEDERATED_TRAINING",
                 aggregatedModelArtifactUri = aggregated.artifactUri,
                 aggregatedModelRegistryRef = aggregated.registryRef,
-                modelFormat = modelFormat(input.aggregationAlgorithm),
+                modelFormat = aggregated.modelFormat,
                 modelArtifactDigest = aggregated.digest,
                 aggregatedModelSignatureUri = null,
                 aggregatedModelSizeBytes = aggregated.sizeBytes
@@ -77,20 +79,24 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapter(
         )
         awaitCompletion(jobId, runtimeEngineEndpoint)
 
-        val artifactName = aggregatedArtifactOutputName(input.aggregationAlgorithm)
-        val modelBytes = runtimeEngineClient.downloadArtifact(
-            runtimeEngineEndpoint,
-            jobId,
-            artifactName
-        )
-        val fileName = aggregatedArtifactFileName(input.aggregatedModelId.toString(), input.aggregationAlgorithm)
+        val model = runtimeEngineClient.downloadModel(runtimeEngineEndpoint, jobId)
+        if (input.aggregationAlgorithm == "HARMOFGL_V2") {
+            require(model.participants.size == input.modelUpdateArtifactRefs.size) { "Missing participant aggregates." }
+            for (runtimeId in model.participants) {
+                val id = java.util.UUID.nameUUIDFromBytes("participant:${input.aggregatedModelId}:$runtimeId".toByteArray())
+                val weights = runtimeEngineClient.downloadArtifact(runtimeEngineEndpoint, jobId, "participant-$runtimeId")
+                val stored = fileUploadClient.upload(properties.supportEndpoint, properties.internalToken, id,
+                    "$id.pt", "application/octet-stream", weights)
+                participantAggregates.record(input.aggregatedModelId, runtimeId, ParticipantAggregate(id, stored.artifactUri, stored.digest))
+            }
+        }
         val uploadedFile = fileUploadClient.upload(
             supportEndpoint = properties.supportEndpoint,
             internalToken = properties.internalToken,
             fileId = input.aggregatedModelId,
-            fileName = fileName,
-            contentType = aggregatedArtifactContentType(input.aggregationAlgorithm),
-            content = modelBytes
+            fileName = model.fileName(input.aggregatedModelId),
+            contentType = model.contentType,
+            content = model.bytes
         )
 
         log.info(
@@ -109,7 +115,7 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapter(
             modelSourceType = "FEDERATED_TRAINING",
             aggregatedModelArtifactUri = uploadedFile.artifactUri,
             aggregatedModelRegistryRef = uploadedFile.registryRef,
-            modelFormat = modelFormat(input.aggregationAlgorithm),
+            modelFormat = model.format,
             modelArtifactDigest = uploadedFile.digest,
             aggregatedModelSignatureUri = null,
             aggregatedModelSizeBytes = uploadedFile.sizeBytes?.let(Math::toIntExact)
@@ -128,42 +134,5 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapter(
             Thread.sleep(properties.pollInterval.toMillis().coerceAtLeast(100))
         }
         error("Plain aggregation runtime job $jobId did not complete within ${properties.jobTimeout}.")
-    }
-
-    private fun modelFormat(aggregationAlgorithm: String): String =
-        if (aggregationAlgorithm.contains("PYTORCH", ignoreCase = true)) {
-            "PYTORCH_STATE_DICT"
-        } else {
-            "JSON"
-        }
-
-    private fun aggregatedArtifactOutputName(aggregationAlgorithm: String): String =
-        if (isPytorchStateDictAggregation(aggregationAlgorithm)) {
-            WEIGHT_ARTIFACT_OUTPUT
-        } else {
-            GLOBAL_MODEL_OUTPUT
-        }
-
-    private fun aggregatedArtifactFileName(modelId: String, aggregationAlgorithm: String): String =
-        if (isPytorchStateDictAggregation(aggregationAlgorithm)) {
-            "$modelId.global_model_state_dict.pt"
-        } else {
-            "$modelId.global_model.json"
-        }
-
-    private fun aggregatedArtifactContentType(aggregationAlgorithm: String): String =
-        if (isPytorchStateDictAggregation(aggregationAlgorithm)) {
-            "application/octet-stream"
-        } else {
-            "application/json"
-        }
-
-    private fun isPytorchStateDictAggregation(aggregationAlgorithm: String): Boolean =
-        aggregationAlgorithm.contains("PYTORCH", ignoreCase = true) ||
-            aggregationAlgorithm.contains("TORCH", ignoreCase = true)
-
-    private companion object {
-        private const val GLOBAL_MODEL_OUTPUT = "globalModel"
-        private const val WEIGHT_ARTIFACT_OUTPUT = "weightArtifact"
     }
 }

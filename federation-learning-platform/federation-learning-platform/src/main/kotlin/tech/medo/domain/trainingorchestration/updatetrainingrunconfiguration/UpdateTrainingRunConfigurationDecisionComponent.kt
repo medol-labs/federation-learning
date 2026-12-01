@@ -1,5 +1,6 @@
 package tech.medo.domain.trainingorchestration.updatetrainingrunconfiguration
 
+import tech.medo.domain.trainingorchestration.validateHarmoFGL
 import org.springframework.stereotype.Component
 import tech.medo.modelrepository.modelartifactcatalog.ModelArtifactCatalogReadModelRepository
 import tech.medo.trainingorchestration.domain.states.TrainingRunConfigurationStateEnum
@@ -19,6 +20,8 @@ class UpdateTrainingRunConfigurationDecisionComponent(
         val model = modelArtifactCatalog.findProjectionById(command.initialModelId)
             ?: error("Initial model ${command.initialModelId} is required to update a training run configuration.")
 
+        validateHarmoFGL(command.aggregationAlgorithm, model.modelPlugin, command.runtimeEnginePluginProfile,
+            command.secureAggregationRequired, command.personalizationMode)
         return listOf(
             TrainingRunConfigurationUpdatedEvent(
                 trainingRunConfigurationId = command.trainingRunConfigurationId,

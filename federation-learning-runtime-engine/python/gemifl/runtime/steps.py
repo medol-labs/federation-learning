@@ -29,6 +29,9 @@ def train(config: dict) -> None:
 
 def aggregate(config: dict) -> None:
     plugin = get_aggregation_plugin(_aggregation_plugin_code(config))
+    protection = config.get("modelParameter", {}).get("updateProtectionType", "PLAIN")
+    if protection not in getattr(plugin, "supported_protection_types", ("PLAIN",)):
+        raise ValueError(f"Aggregation plugin {plugin.code} does not support {protection} updates")
     log.info("Resolved aggregation plugin jobId=%s plugin=%s", config.get("jobId"), plugin.code)
     plugin.aggregate(config)
 

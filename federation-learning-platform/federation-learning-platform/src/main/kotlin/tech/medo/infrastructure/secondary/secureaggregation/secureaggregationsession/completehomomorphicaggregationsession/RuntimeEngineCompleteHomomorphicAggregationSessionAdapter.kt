@@ -48,7 +48,7 @@ class RuntimeEngineCompleteHomomorphicAggregationSessionAdapter(
                 modelSourceType = "FEDERATED_TRAINING",
                 aggregatedModelArtifactUri = aggregated.artifactUri,
                 aggregatedModelRegistryRef = aggregated.registryRef,
-                modelFormat = modelFormat(algorithm),
+                modelFormat = aggregated.modelFormat,
                 modelArtifactDigest = aggregated.digest,
                 aggregatedModelSignatureUri = null,
                 aggregatedModelSizeBytes = aggregated.sizeBytes
@@ -64,6 +64,7 @@ class RuntimeEngineCompleteHomomorphicAggregationSessionAdapter(
             input = mapOf("updates" to input.encryptedUpdateArtifactRefs),
             modelParameter = mapOf(
                 "aggregationPlugin" to algorithm,
+                "updateProtectionType" to "HOMOMORPHIC_ENCRYPTED",
                 "engine" to "python"
             )
         )
@@ -79,19 +80,14 @@ class RuntimeEngineCompleteHomomorphicAggregationSessionAdapter(
         runtimeEngineClient.submit(runtimeEngineEndpoint, request)
         awaitCompletion(jobId, runtimeEngineEndpoint)
 
-        val modelBytes = runtimeEngineClient.downloadArtifact(
-            runtimeEngineEndpoint,
-            jobId,
-            GLOBAL_MODEL_OUTPUT
-        )
-        val fileName = "${input.aggregatedModelId}.global_model.json"
+        val model = runtimeEngineClient.downloadModel(runtimeEngineEndpoint, jobId)
         val uploadedFile = fileUploadClient.upload(
             supportEndpoint = properties.supportEndpoint,
             internalToken = properties.internalToken,
             fileId = input.aggregatedModelId,
-            fileName = fileName,
-            contentType = "application/json",
-            content = modelBytes
+            fileName = model.fileName(input.aggregatedModelId),
+            contentType = model.contentType,
+            content = model.bytes
         )
 
         log.info(
@@ -109,7 +105,7 @@ class RuntimeEngineCompleteHomomorphicAggregationSessionAdapter(
             modelSourceType = "FEDERATED_TRAINING",
             aggregatedModelArtifactUri = uploadedFile.artifactUri,
             aggregatedModelRegistryRef = uploadedFile.registryRef,
-            modelFormat = "JSON",
+            modelFormat = model.format,
             modelArtifactDigest = uploadedFile.digest,
             aggregatedModelSignatureUri = null,
             aggregatedModelSizeBytes = uploadedFile.sizeBytes?.let(Math::toIntExact)
@@ -130,15 +126,4 @@ class RuntimeEngineCompleteHomomorphicAggregationSessionAdapter(
         }
         error("Aggregation runtime job $jobId did not complete within ${properties.jobTimeout}.")
     }
-
-    private companion object {
-        private const val GLOBAL_MODEL_OUTPUT = "globalModel"
-    }
-
-    private fun modelFormat(aggregationAlgorithm: String): String =
-        if (aggregationAlgorithm.contains("PYTORCH", ignoreCase = true)) {
-            "PYTORCH_STATE_DICT"
-        } else {
-            "JSON"
-        }
 }

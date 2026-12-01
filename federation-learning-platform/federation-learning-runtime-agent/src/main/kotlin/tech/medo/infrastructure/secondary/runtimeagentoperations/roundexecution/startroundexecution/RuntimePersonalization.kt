@@ -17,6 +17,7 @@ internal fun StartRoundExecutionInput.personalizationParameters(): Map<String, A
         }
     }
     return mapOf(
+        "runtimeId" to runtimeId.toString(),
         "personalizationMode" to mode,
         "personalizationScope" to personalizationScope,
         "personalizedArtifactPolicy" to personalizedArtifactPolicy,

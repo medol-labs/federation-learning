@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import io
 import logging
+from urllib.parse import urlsplit
 from pathlib import Path
 
 import torch
 
-from gemifl.runtime.plugins.io import default_artifact_path, read_json, write_json
+from gemifl.runtime.plugins.io import default_artifact_path, read_artifact_bytes, read_json, write_json
 
 
 log = logging.getLogger("gemifl.runtime.plugins.fed_avg_pytorch_state_dict")
@@ -37,10 +39,19 @@ class FedAvgPytorchStateDictAggregationPlugin:
         total_size = 0
         for update_path in updates:
             update = read_json(update_path)
-            train_size = int(update.get("train_size", update.get("trainSize", 1)))
+            train_size = update.get("train_size", update.get("trainSize"))
+            if type(train_size) is not int or train_size <= 0:
+                raise ValueError("PyTorch update requires a positive integer train_size")
             artifact_path = self._artifact_path(update.get("weightArtifact") or update.get("modelUpdateArtifact"))
             if not artifact_path:
                 raise ValueError(f"PyTorch update descriptor must include weightArtifact: {update_path}")
+            source = urlsplit(str(update_path))
+            if source.scheme in {"http", "https"}:
+                weight = urlsplit(artifact_path)
+                if (weight.scheme, weight.netloc) != (source.scheme, source.netloc):
+                    raise ValueError("Managed weights must use the update descriptor file service")
+                if not weight.path.startswith(source.path.rsplit("/", 2)[0] + "/") or not weight.path.endswith("/content"):
+                    raise ValueError("Expected a managed weight content URL")
             state_dict = self._load_state_dict(artifact_path)
             if weighted_state is None:
                 weighted_state = self._empty_weighted_state(state_dict)
@@ -91,7 +102,8 @@ class FedAvgPytorchStateDictAggregationPlugin:
         return artifact
 
     def _load_state_dict(self, artifact_path: str) -> dict:
-        payload = torch.load(artifact_path, map_location="cpu")
+        source = io.BytesIO(read_artifact_bytes(artifact_path)) if artifact_path.startswith(("https://", "http://")) else artifact_path
+        payload = torch.load(source, map_location="cpu", weights_only=True)
         if isinstance(payload, dict) and "state_dict" in payload:
             payload = payload["state_dict"]
         if not isinstance(payload, dict):

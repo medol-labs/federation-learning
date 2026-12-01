@@ -90,20 +90,19 @@ class PlatformSubmitAgentLocalModelUpdateAdapterTest {
     }
 
     @Test
-    fun uploadsWeightArtifactForPlainModelUpdatesWhenEnabled(@TempDir tempDir: Path) {
+    fun uploadsWeightsAndSubmitsPortableDescriptor(@TempDir tempDir: Path) {
         val descriptorPath = tempDir.resolve("job-1/local-runtime/local_update.json")
         val weightArtifactPath = tempDir.resolve("job-1/local-runtime/model_state_dict.pt")
         Files.createDirectories(descriptorPath.parent)
         Files.writeString(
             descriptorPath,
-            """{"weightArtifact":"/workspace/tmp/runtime-engine/job-1/local-runtime/model_state_dict.pt","format":"PYTORCH_STATE_DICT"}"""
+            """{"weightArtifact":"/workspace/tmp/runtime-engine/job-1/local-runtime/model_state_dict.pt","format":"PYTORCH_STATE_DICT","train_size":3}"""
         )
         Files.writeString(weightArtifactPath, "pt-state-dict")
         val fileUploadClient = RecordingFileUploadClient()
         val adapter = adapter(
             client = RecordingClient(),
             fileUploadClient = fileUploadClient,
-            properties = LocalModelUpdateSubmissionProperties(preferWeightArtifactForPlainUpdates = true),
             runtimeEngineProperties = LocalRuntimeEngineProperties(
                 runtimeRoot = "/workspace/tmp/runtime-engine",
                 runtimeRootHostRoot = tempDir.toString()
@@ -121,7 +120,11 @@ class PlatformSubmitAgentLocalModelUpdateAdapterTest {
             )
         )
 
-        assertEquals(weightArtifactPath, fileUploadClient.paths.single())
+        assertEquals(weightArtifactPath, fileUploadClient.paths.first())
+        assertEquals(2, fileUploadClient.paths.size)
+        val descriptor = ObjectMapper().readTree(fileUploadClient.contents.last())
+        assertTrue(descriptor["weightArtifact"].asText().startsWith("http://support/api/files/"))
+        assertEquals(3, descriptor["train_size"].asInt())
     }
 
     private fun adapter(
@@ -199,9 +202,11 @@ class PlatformSubmitAgentLocalModelUpdateAdapterTest {
 
     private class RecordingFileUploadClient : SupportFileUploadClient {
         val paths = mutableListOf<Path>()
+        val contents = mutableListOf<ByteArray>()
 
         override fun upload(fileId: UUID, path: Path): UploadedFile {
             paths.add(path)
+            contents.add(Files.readAllBytes(path))
             return UploadedFile(
                 fileId = fileId,
                 fileLocation = "http://support/api/files/$fileId/content",

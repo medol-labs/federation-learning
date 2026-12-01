@@ -27,6 +27,13 @@ const pollIntervalMs = positiveInt(args['poll-interval'], 800);
 const maxRounds = positiveInt(args['max-rounds'] ?? process.env.FL_MAX_ROUNDS, 1);
 const trainingScenario = normalizeScenario(args.scenario ?? args['training-scenario'] ?? process.env.FL_TRAINING_SCENARIO ?? 'densenet');
 const federationMode = normalizeFederationMode(args['federation-mode'] ?? process.env.FL_FEDERATION_MODE ?? 'global');
+const defaultAlgorithm = trainingScenario === 'csv' ? 'FED_AVG_JSON' : 'FED_AVG_PYTORCH_STATE_DICT';
+const aggregationAlgorithm = args['aggregation-algorithm'] ?? defaultAlgorithm;
+const useHarmoFGL = aggregationAlgorithm === 'HARMOFGL_V2';
+if (useHarmoFGL ? trainingScenario !== 'csv' || federationMode !== 'global' : aggregationAlgorithm !== defaultAlgorithm) {
+    fail('Select HARMOFGL_V2 with --scenario csv and without local adaptation, or use the scenario default.');
+}
+const runScope = useHarmoFGL ? 'csv-harmofgl' : trainingScenario;
 const trainingRunKey = nullableString(args['training-run-key'] ?? process.env.FL_TRAINING_RUN_KEY);
 const initTarget = normalizeInitTarget(args.target ?? args['init-target'] ?? process.env.FL_INIT_TRAINING_TARGET ?? 'all');
 const participantKey = normalizeParticipantKey(args['participant-key'] ?? args.participant ?? process.env.FL_PARTICIPANT_KEY ?? 'participant-1');
@@ -90,14 +97,14 @@ seed.trainingRunConfiguration.minimumNodesPerRound = positiveInt(
     seed.trainingRunConfiguration.minimumNodesPerRound
 );
 if (trainingRunKey) {
-    seed.trainingRunConfiguration.trainingRunConfigurationId = stableUuid(`fl-dev:configuration:${trainingScenario}:${federationMode}:${trainingRunKey}`);
+    seed.trainingRunConfiguration.trainingRunConfigurationId = stableUuid(`fl-dev:configuration:${runScope}:${federationMode}:${trainingRunKey}`);
     seed.trainingRunConfiguration.configurationName += ` ${trainingRunKey}`;
     seed.trainingJob.trainingRunConfigurationId = seed.trainingRunConfiguration.trainingRunConfigurationId;
     seed.trainingJob.configurationName = seed.trainingRunConfiguration.configurationName;
-    seed.trainingJob.trainingJobId = stableUuid(`fl-dev:training-job:${trainingScenario}:${federationMode}:${trainingRunKey}`);
+    seed.trainingJob.trainingJobId = stableUuid(`fl-dev:training-job:${runScope}:${federationMode}:${trainingRunKey}`);
 }
 if (args['training-job-key']) {
-    seed.trainingJob.trainingJobId = stableUuid(`fl-dev:training-job:${trainingScenario}:${federationMode}:${args['training-job-key']}`);
+    seed.trainingJob.trainingJobId = stableUuid(`fl-dev:training-job:${runScope}:${federationMode}:${args['training-job-key']}`);
 }
 const authTokensByBaseUrl = new Map();
 // A run may supply scenario-specific data without changing participant identities.
@@ -193,6 +200,8 @@ function seedSummary(seedValue) {
         runtimeName: seedValue.runtime.runtimeName,
         datasetId: seedValue.dataset.datasetId,
         modelId: seedValue.model.modelId,
+        modelPlugin: seedValue.model.modelPlugin,
+        aggregationAlgorithm: seedValue.trainingRunConfiguration.aggregationAlgorithm,
         runtimeEngineProfileId: seedValue.runtimeEngineProfile.runtimeEngineProfileId,
         trainingRunConfigurationId: seedValue.trainingRunConfiguration.trainingRunConfigurationId,
         federationMode,
@@ -905,11 +914,13 @@ function buildCsvSeed(datasetPathValue, runtimeAgentEndpoint, runtimeEngineEndpo
     const federationName = 'Medical Readmission Risk Federation';
     const featureDomain = 'hospital-readmission-risk';
     const featureSchemaVersion = 'v1';
-    const modelName = 'Hospital Readmission Logistic Regression Baseline';
-    const modelPlugin = 'SKLEARN_LOGISTIC_REGRESSION';
+    const modelName = useHarmoFGL ? 'HarmoFGL Readmission MLP' : 'Hospital Readmission Logistic Regression Baseline';
+    const modelPlugin = useHarmoFGL ? 'HARMOFGL_MLP' : 'SKLEARN_LOGISTIC_REGRESSION';
+    const profile = useHarmoFGL ? 'pytorch-tabular' : 'sklearn';
+    const profileName = useHarmoFGL ? 'HarmoFGL Tabular Runtime Engine' : 'Scikit-learn Runtime Engine';
     const modelVersion = 'v1';
-    const configurationName = 'Hospital Readmission Risk Local Dev';
-    const runtimeEngineProfileId = stableUuid('fl-dev:runtime-engine-profile:sklearn:v1');
+    const configurationName = useHarmoFGL ? 'Hospital Readmission HarmoFGL' : 'Hospital Readmission Risk Local Dev';
+    const runtimeEngineProfileId = stableUuid(`fl-dev:runtime-engine-profile:${profile}:v1`);
     const organizationId = stableUuid('fl-dev:organization:local-hospital');
     const federationId = stableUuid('fl-dev:federation:medical-readmission-risk');
     const featureSchemaId = stableUuid('fl-dev:feature-schema:hospital-readmission-risk:v1');
@@ -925,9 +936,9 @@ function buildCsvSeed(datasetPathValue, runtimeAgentEndpoint, runtimeEngineEndpo
     const datasetId = stableUuid('fl-dev:dataset:hospital-readmission-risk-csv');
     const runtimeDatasetBindingId = stableUuid('fl-dev:dataset-binding:hospital-readmission-risk-local-runtime');
     const datasetAccessValidationId = stableUuid('fl-dev:dataset-access-validation:hospital-readmission-risk-local-runtime');
-    const modelId = stableUuid('fl-dev:model:hospital-readmission-logistic-regression:v1');
-    const trainingRunConfigurationId = stableUuid('fl-dev:training-run-configuration:hospital-readmission-risk:v1');
-    const trainingJobId = stableUuid('fl-dev:training-job:hospital-readmission-risk');
+    const modelId = stableUuid(useHarmoFGL ? 'fl-dev:model:harmofgl:v1' : 'fl-dev:model:hospital-readmission-logistic-regression:v1');
+    const trainingRunConfigurationId = stableUuid(useHarmoFGL ? 'fl-dev:training-run-configuration:harmofgl:v1' : 'fl-dev:training-run-configuration:hospital-readmission-risk:v1');
+    const trainingJobId = stableUuid(useHarmoFGL ? 'fl-dev:training-job:harmofgl' : 'fl-dev:training-job:hospital-readmission-risk');
 
     return {
         trainingScenario: 'csv',
@@ -1141,19 +1152,19 @@ function buildCsvSeed(datasetPathValue, runtimeAgentEndpoint, runtimeEngineEndpo
             modelName,
             modelPlugin,
             modelVersion,
-            modelDescription: 'Development baseline logistic regression model for synthetic hospital readmission risk training.',
+            modelDescription: `Development ${modelPlugin} model for synthetic hospital readmission risk training.`,
             sourceType: 'BUILT_IN',
             fileId: null,
-            modelFormat: 'JSON'
+            modelFormat: useHarmoFGL ? 'PYTORCH_STATE_DICT' : 'JSON'
         },
         runtimeEngineProfile: {
             runtimeEngineProfileId,
-            profileName: 'Scikit-learn Runtime Engine',
-            pluginProfile: 'sklearn',
+            profileName,
+            pluginProfile: profile,
             runtimeEngineImage: runtimeOptions.runtimeEngineImage,
             imageDigest: runtimeOptions.runtimeEngineImageDigest,
-            supportedModelPluginsDescription: 'Scikit-learn logistic regression plugin.',
-            supportedAggregationAlgorithmsDescription: 'FED_AVG_JSON',
+            supportedModelPluginsDescription: modelPlugin,
+            supportedAggregationAlgorithmsDescription: aggregationAlgorithm,
             active: true
         },
         trainingRunConfiguration: {
@@ -1169,23 +1180,23 @@ function buildCsvSeed(datasetPathValue, runtimeAgentEndpoint, runtimeEngineEndpo
             initialModelPlugin: modelPlugin,
             initialModelVersion: modelVersion,
             runtimeEngineProfileId,
-            runtimeEngineProfileName: 'Scikit-learn Runtime Engine',
-            runtimeEnginePluginProfile: 'sklearn',
+            runtimeEngineProfileName: profileName,
+            runtimeEnginePluginProfile: profile,
             runtimeEngineImage: runtimeOptions.runtimeEngineImage,
             runtimeEngineImageDigest: runtimeOptions.runtimeEngineImageDigest,
-            strategyName: 'LOCAL_DEV',
-            aggregationAlgorithm: 'FED_AVG_JSON',
+            strategyName: useHarmoFGL ? 'HARMOFGL' : 'LOCAL_DEV',
+            aggregationAlgorithm,
             maxRounds,
             minimumNodesPerRound: 1,
             roundTimeoutSeconds: 600,
             nodeResponseTimeoutSeconds: 300,
             localEpochs: 1,
             batchSize: 32,
-            learningRate: 0.1,
-            optimizer: 'SGD',
+            learningRate: useHarmoFGL ? 0.001 : 0.1,
+            optimizer: useHarmoFGL ? 'ADAM' : 'SGD',
             lossFunction: 'LOG_LOSS',
             gradientClippingNorm: null,
-            secureAggregationRequired: true,
+            secureAggregationRequired: !useHarmoFGL,
             minimumAccuracy: 0.0,
             minimumFairnessScore: null
         },
@@ -1463,7 +1474,7 @@ function defaultRuntimePackageName(environmentType) {
 
 function defaultRuntimeEngineImage(scenario) {
     const imageVersion = String(process.env.IMAGE_VERSION ?? '0.0.1-SNAPSHOT');
-    const profile = defaultRuntimeEnginePluginProfile(scenario);
+    const profile = useHarmoFGL ? 'pytorch-tabular' : defaultRuntimeEnginePluginProfile(scenario);
     const imagePrefix = String(process.env.DOCKER_IMAGE_PREFIX ?? 'fl').replace(/\/+$/, '');
     return `${imagePrefix}/federation-learning-runtime-engine:${runtimeEngineImageVersion(profile, imageVersion)}`;
 }

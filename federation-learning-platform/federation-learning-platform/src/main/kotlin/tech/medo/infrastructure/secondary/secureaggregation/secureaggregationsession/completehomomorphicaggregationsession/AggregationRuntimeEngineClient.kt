@@ -64,3 +64,22 @@ data class AggregationRuntimeJobResponse(
     val exitCode: Int? = null,
     val output: Map<String, Any?> = emptyMap()
 )
+
+internal data class AggregatedModelContent(val format: String, val bytes: ByteArray, val participants: Set<java.util.UUID> = emptySet()) {
+    val contentType get() = if (format == "JSON") "application/json" else "application/octet-stream"
+    fun fileName(id: java.util.UUID) =
+        if (format == "JSON") "$id.global_model.json" else "$id.global_model_state_dict.pt"
+}
+
+internal fun AggregationRuntimeEngineClient.downloadModel(endpoint: String, jobId: String): AggregatedModelContent {
+    val json = downloadArtifact(endpoint, jobId, "globalModel")
+    val document = aggregationMapper.readTree(json)
+    return when (val format = document.path("format").asText("JSON")) {
+        "JSON" -> AggregatedModelContent(format, json)
+        "PYTORCH_STATE_DICT" -> AggregatedModelContent(format, downloadArtifact(endpoint, jobId, "weightArtifact"),
+            document.path("participantRuntimeIds").map { java.util.UUID.fromString(it.textValue()) }.toSet())
+        else -> error("Unsupported global model format: $format")
+    }
+}
+
+private val aggregationMapper = com.fasterxml.jackson.databind.ObjectMapper()

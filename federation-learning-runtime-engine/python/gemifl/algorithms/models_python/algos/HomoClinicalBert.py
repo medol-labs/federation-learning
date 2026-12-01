@@ -89,6 +89,7 @@ class HomoClinicalBert:
         self.get_data()
 
         self.model.train()
+        self.data_sizes = {"train": len(self.data_loader.train_loader.sampler)}
         for step, tmp_batch in enumerate(self.data_loader.train_loader):
             tmp_ids = tmp_batch[0].to(self.device)
             tmp_mask = tmp_batch[1].to(self.device)

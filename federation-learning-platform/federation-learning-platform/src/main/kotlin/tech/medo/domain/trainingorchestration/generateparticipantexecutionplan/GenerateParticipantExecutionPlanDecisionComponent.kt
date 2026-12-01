@@ -19,6 +19,7 @@ import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgre
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModelRepository
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelProjection
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelRepository
+import tech.medo.infrastructure.secondary.trainingorchestration.traininground.aggregateplainmodelupdates.ParticipantAggregateStore
 import java.util.UUID
 
 @Component
@@ -26,6 +27,7 @@ class GenerateParticipantExecutionPlanDecisionComponent(
     private val trainingRunConfigurationCatalog: TrainingRunConfigurationCatalogReadModelRepository,
     private val trainingRoundProgress: TrainingRoundProgressReadModelRepository,
     private val modelArtifactCatalog: ModelArtifactCatalogReadModelRepository,
+    private val participantAggregates: ParticipantAggregateStore,
     private val personalizedModelCatalog: PersonalizedModelCatalogReadModelRepository,
 ) : GenerateParticipantExecutionPlanDecision {
     private val log = LoggerFactory.getLogger(javaClass)
@@ -37,7 +39,11 @@ class GenerateParticipantExecutionPlanDecisionComponent(
             )
         val baseModel = resolveBaseModel(command, configuration)
         val runtimeEngineProfile = resolveRuntimeEngineProfile(command, configuration)
-        val personalizedBaseModel = resolvePersonalizedBaseModel(command)
+        val personalizedBaseModel = if (configuration.aggregationAlgorithm == "HARMOFGL_V2" && command.roundNumber > 1) {
+            participantAggregates.find(baseModel.baseModelId, command.runtimeId)?.let {
+                PersonalizedBaseModelSnapshot(it.fileId, it.uri, it.digest)
+            }
+        } else resolvePersonalizedBaseModel(command)
         log.info(
             "Generated participant execution plan. trainingJobId={}, roundId={}, roundNumber={}, runtimeId={}, baseModelId={}, personalizedBaseModelId={}, artifactUri={}",
             command.trainingJobId,
@@ -103,7 +109,9 @@ class GenerateParticipantExecutionPlanDecisionComponent(
         command: GenerateParticipantExecutionPlanCommand,
         configuration: TrainingRunConfigurationCatalogReadModelProjection,
     ): BaseModelSnapshot {
-        previousRoundSnapshot(command)?.let { return it }
+        val needsPreviousRound = command.roundNumber > 1 && configuration.aggregationAlgorithm == "HARMOFGL_V2"
+        previousRoundSnapshot(command, needsPreviousRound)?.let { return it }
+        check(!needsPreviousRound) { "HarmoFGL requires the completed aggregate from round ${command.roundNumber - 1}." }
 
         return BaseModelSnapshot(
             baseModelId = configuration.initialModelId
@@ -139,14 +147,16 @@ class GenerateParticipantExecutionPlanDecisionComponent(
             runtimeEngineImageDigest = configuration.runtimeEngineImageDigest,
         )
 
-    private fun previousRoundSnapshot(command: GenerateParticipantExecutionPlanCommand): BaseModelSnapshot? {
+    private fun previousRoundSnapshot(command: GenerateParticipantExecutionPlanCommand, exactRound: Boolean): BaseModelSnapshot? {
         if (command.roundNumber <= 1) {
             return null
         }
 
         val criteria = TrainingRoundProgressReadModelCriteria().apply {
             trainingJobId = command.trainingJobId.asStringFilter()
-            roundNumber = IntegerFilter().apply { lessThan = command.roundNumber }
+            roundNumber = IntegerFilter().apply {
+                if (exactRound) equals = command.roundNumber - 1 else lessThan = command.roundNumber
+            }
             aggregatedModelId = StringFilter().apply { specified = true }
         }
         val previousRound = trainingRoundProgress.findAllByCriteria(

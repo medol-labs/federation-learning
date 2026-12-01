@@ -23,6 +23,7 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapterTest {
         val runtimeClient = PlainAggregationRuntimeClient()
         val uploadClient = PlainAggregationUploadClient()
         val adapter = RuntimeEngineAggregatePlainModelUpdatesAdapter(
+            participantAggregates = org.mockito.Mockito.mock(ParticipantAggregateStore::class.java),
             runtimeEngineClient = runtimeClient,
             fileUploadClient = uploadClient,
             embeddedAggregationService = EmbeddedAggregationService(
@@ -76,6 +77,7 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapterTest {
     fun embeddedPyTorchAggregationUploadsThePtArtifactForSingleNodeDevFlow() {
         val uploadClient = PlainAggregationUploadClient()
         val adapter = RuntimeEngineAggregatePlainModelUpdatesAdapter(
+            participantAggregates = org.mockito.Mockito.mock(ParticipantAggregateStore::class.java),
             runtimeEngineClient = PlainAggregationRuntimeClient(),
             fileUploadClient = uploadClient,
             embeddedAggregationService = EmbeddedAggregationService(
@@ -135,6 +137,7 @@ private class PlainAggregationRuntimeClient : AggregationRuntimeEngineClient {
         AggregationRuntimeJobResponse(jobId, "platform-aggregator", "completed", exitCode = 0)
 
     override fun downloadArtifact(endpoint: String, jobId: String, artifactName: String): ByteArray {
+        if (artifactName == "globalModel") return """{"format":"PYTORCH_STATE_DICT"}""".toByteArray()
         assertEquals("weightArtifact", artifactName)
         return "pt-state-dict".toByteArray()
     }

@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import io
 import logging
 from pathlib import Path
 from typing import Type
 
-from gemifl.runtime.plugins.io import default_artifact_path, read_json, write_json
+from gemifl.runtime.plugins.io import default_artifact_path, read_artifact_bytes, read_json, write_json
 from gemifl.utils.config_parser import ConfigParser
 
 
@@ -49,6 +50,7 @@ class LegacyModelPlugin:
             "weightArtifact": legacy_config["model_parameter"]["weight_save"],
             "modelArtifact": legacy_config["model_parameter"]["model_save"],
             "format": "PYTORCH_STATE_DICT",
+            "train_size": int(model.data_sizes["train"]),
         }
         write_json(local_update, local_update_payload)
         write_json(metrics_path, metrics)
@@ -198,12 +200,14 @@ class LegacyModelPlugin:
 
     def _load_state_dict_artifact(self, model, artifact_path: str) -> bool:
         path = Path(artifact_path)
-        if not path.exists() or path.suffix.lower() not in {".pt", ".pth"}:
+        remote = artifact_path.startswith(("https://", "http://"))
+        if not remote and (not path.exists() or path.suffix.lower() not in {".pt", ".pth"}):
             return False
 
         import torch
 
-        payload = torch.load(path, map_location="cpu")
+        source = io.BytesIO(read_artifact_bytes(artifact_path)) if remote else path
+        payload = torch.load(source, map_location="cpu", weights_only=True)
         state_dict = payload.get("state_dict") if isinstance(payload, dict) and "state_dict" in payload else payload
         target = self._state_dict_target(model)
         if not target:

@@ -25,9 +25,13 @@ import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingR
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelCriteria
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelProjection
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelRepository
+import tech.medo.infrastructure.secondary.trainingorchestration.traininground.aggregateplainmodelupdates.ParticipantAggregate
+import tech.medo.infrastructure.secondary.trainingorchestration.traininground.aggregateplainmodelupdates.ParticipantAggregateStore
+import org.mockito.Mockito
 import java.util.UUID
 
 class GenerateParticipantExecutionPlanDecisionComponentTest {
+    private val aggregates = Mockito.mock(ParticipantAggregateStore::class.java)
     private val trainingRunConfigurationId = uuid("11111111-1111-4111-8111-111111111111")
     private val featureSchemaId = uuid("22222222-2222-4222-8222-222222222222")
     private val trainingJobId = uuid("33333333-3333-4333-8333-333333333333")
@@ -76,6 +80,33 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
         assertEquals(aggregatedModelId, event.baseModelId)
         assertEquals("file:///models/aggregated.json", event.baseModelArtifactUri)
         assertEquals("sha256:aggregated", event.baseModelArtifactDigest)
+    }
+
+    @Test
+    fun routesPreviousServerAggregateOnlyToItsRuntime() {
+        val plan = command(roundNumber = 2)
+        val global = UUID.randomUUID()
+        val artifact = ParticipantAggregate(UUID.randomUUID(), "http://support/personal", "sha256:personal")
+        Mockito.`when`(aggregates.find(global, plan.runtimeId)).thenReturn(artifact)
+        val component = decision(
+            configuration = configuration().apply { aggregationAlgorithm = "HARMOFGL_V2" },
+            progress = arrayOf(TrainingRoundProgressReadModelProjection().apply {
+                trainingJobId = plan.trainingJobId
+                roundId = UUID.randomUUID()
+                roundNumber = 1
+                aggregatedModelId = global
+            }),
+            modelArtifacts = arrayOf(aggregatedModel(global))
+        )
+        val assigned = component.decide(plan).single() as ParticipantExecutionPlanGeneratedEvent
+        assertEquals(global, assigned.baseModelId)
+        assertEquals(artifact.uri, assigned.personalizedBaseModelArtifactUri)
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException::class.java) {
+            component.decide(plan.copy(roundNumber = 3))
+        }
+        val newcomer = component.decide(plan.copy(runtimeId = UUID.randomUUID())).single() as ParticipantExecutionPlanGeneratedEvent
+        assertEquals(global, newcomer.baseModelId)
+        assertEquals(null, newcomer.personalizedBaseModelArtifactUri)
     }
 
     @Test
@@ -134,6 +165,7 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
             trainingRunConfigurationCatalog = configurationRepository(configuration),
             trainingRoundProgress = progressRepository(*progress),
             modelArtifactCatalog = modelArtifactRepository(*modelArtifacts),
+            participantAggregates = aggregates,
             personalizedModelCatalog = personalizedModelRepository(*personalizedModels),
         )
 
@@ -270,6 +302,7 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
                 projections.filter { row ->
                     row.trainingJobId.toString() == criteria?.trainingJobId?.equals &&
                         (row.roundNumber ?: Int.MAX_VALUE) < (criteria?.roundNumber?.lessThan ?: Int.MAX_VALUE) &&
+                        (criteria?.roundNumber?.equals == null || row.roundNumber == criteria.roundNumber!!.equals) &&
                         row.aggregatedModelId != null
                 }.sortedByDescending { it.roundNumber }.take(pageable.pageSize).map { it.toReadModel() },
             )

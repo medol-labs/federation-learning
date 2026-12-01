@@ -10,7 +10,8 @@ interface AggregatedModelUpdateArtifactClient {
 
 @Component
 class RestClientAggregatedModelUpdateArtifactClient(
-    restClientBuilder: RestClient.Builder
+    restClientBuilder: RestClient.Builder,
+    private val properties: AggregationRuntimeProperties
 ) : AggregatedModelUpdateArtifactClient {
     private val restClient = restClientBuilder.build()
 
@@ -18,19 +19,16 @@ class RestClientAggregatedModelUpdateArtifactClient(
         requireNotNull(
             restClient.get()
                 .uri(resolveArtifactUri(supportEndpoint, artifactRef))
+                .header("X-MEDOL-INTERNAL-TOKEN", properties.internalToken)
                 .retrieve()
                 .body(ByteArray::class.java)
         ) { "Support returned an empty model update artifact for $artifactRef." }
 
     private fun resolveArtifactUri(supportEndpoint: String, artifactRef: String): URI {
         val ref = URI.create(artifactRef)
-        if (!ref.isAbsolute) {
-            return URI.create("${supportEndpoint.trimEnd('/')}/${artifactRef.trimStart('/')}")
-        }
-        if (ref.host == "localhost" || ref.host == "127.0.0.1") {
-            val support = URI.create(supportEndpoint.trimEnd('/'))
-            return URI.create("${support.scheme}://${support.authority}${ref.rawPath}${ref.rawQuery?.let { "?$it" } ?: ""}")
-        }
-        return ref
+        val fileId = ref.path.substringAfterLast("/api/files/").substringBefore('/')
+        java.util.UUID.fromString(fileId)
+        require(ref.path.endsWith("/api/files/$fileId/content")) { "Expected a managed update artifact URI." }
+        return URI.create("${supportEndpoint.trimEnd('/')}/api/files/$fileId/content")
     }
 }

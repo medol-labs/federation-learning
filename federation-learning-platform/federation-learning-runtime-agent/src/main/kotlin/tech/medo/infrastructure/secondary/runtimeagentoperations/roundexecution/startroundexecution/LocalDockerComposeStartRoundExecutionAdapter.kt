@@ -17,7 +17,8 @@ class LocalDockerComposeStartRoundExecutionAdapter(
     private val properties: LocalRuntimeEngineProperties,
     private val commandRunner: LocalRuntimeEngineCommandRunner,
     private val runtimeEngineClient: RuntimeEngineClient,
-    private val bindingRepository: RuntimeDatasetBindingCatalogReadModelRepository
+    private val bindingRepository: RuntimeDatasetBindingCatalogReadModelRepository,
+    private val trainingParameters: PlatformTrainingParametersClient
 ) : StartRoundExecutionService {
     private val log = LoggerFactory.getLogger(javaClass)
 
@@ -76,8 +77,10 @@ class LocalDockerComposeStartRoundExecutionAdapter(
             )
         }
 
-        val request = buildJobRequest(input, runtimeEngineJobId, modelPlugin, datasetPath)
         val response = try {
+            val parameters = if (modelPlugin == "HARMOFGL_MLP") trainingParameters.get(input.trainingRunConfigurationId)
+                else ExecutionTrainingParameters(properties.epoch, properties.learningRate)
+            val request = buildJobRequest(input, runtimeEngineJobId, modelPlugin, datasetPath, parameters)
             log.info("Submitting runtime engine job. endpoint={}, request={}", endpoint, request)
             runtimeEngineClient.startJob(endpoint, request)
         } catch (ex: Exception) {
@@ -131,7 +134,8 @@ class LocalDockerComposeStartRoundExecutionAdapter(
         input: StartRoundExecutionInput,
         runtimeEngineJobId: String,
         modelPlugin: String,
-        datasetPath: String
+        datasetPath: String,
+        parameters: ExecutionTrainingParameters
     ): RuntimeEngineJobRequest {
         val localUpdatePath = "${properties.runtimeRoot}/$runtimeEngineJobId/${properties.nodeName}/local_update.json"
         val metricsPath = "${properties.runtimeRoot}/$runtimeEngineJobId/${properties.nodeName}/metrics.json"
@@ -166,9 +170,10 @@ class LocalDockerComposeStartRoundExecutionAdapter(
                 "modelPlugin" to modelPlugin,
                 "engine" to "python",
                 "process" to "train",
-                "epochs" to properties.epoch,
-                "epoch" to properties.epoch,
-                "learningRate" to properties.learningRate,
+                "epochs" to parameters.localEpochs,
+                "epoch" to parameters.localEpochs,
+                "batchSize" to parameters.batchSize,
+                "learningRate" to parameters.learningRate,
             ) + input.personalizationParameters(),
             jobParameter = mapOf(
                 "encryptMethod" to "plain",

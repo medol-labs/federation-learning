@@ -324,6 +324,14 @@
           "displayOrder": 40,
           "description": "Federated strategy using control variates to reduce client drift.",
           "active": true
+        },
+        {
+          "valueCode": "HARMOFGL",
+          "displayName": "HarmoFGL 个性化联邦训练",
+          "displayOrder": 50,
+          "description": "Participant-specific server aggregation for tabular classification.",
+          "active": true,
+          "displayNameEn": "HarmoFGL Personalized Training"
         }
       ]
     },
@@ -347,6 +355,14 @@
           "displayOrder": 20,
           "description": "Federated averaging for PyTorch state_dict model update artifacts. Aliases: PYTORCH_STATE_DICT_FED_AVG, FED_AVG_TORCH_STATE_DICT, WEIGHTED_FED_AVG_PYTORCH_STATE_DICT.",
           "active": true
+        },
+        {
+          "valueCode": "HARMOFGL_V2",
+          "displayName": "HarmoFGL v2 个性化聚合",
+          "displayOrder": 30,
+          "description": "Sample-weighted shared parameters and probe-similarity IFC mixing for HarmoFGL MLP.",
+          "active": true,
+          "displayNameEn": "HarmoFGL v2 Personalized Aggregation"
         }
       ]
     },
@@ -834,6 +850,14 @@
           "displayOrder": 100,
           "description": "Graph and molecular graph classification plugin. Aliases: GCN, HOMO_GCN, HomoGcn.",
           "active": true
+        },
+        {
+          "valueCode": "HARMOFGL_MLP",
+          "displayName": "HarmoFGL 表格分类模型",
+          "displayOrder": 105,
+          "description": "FedOUR MLP for standardized tabular features with shared bases and personalized IFC.",
+          "active": true,
+          "displayNameEn": "HarmoFGL Tabular Classifier"
         }
       ]
     },
