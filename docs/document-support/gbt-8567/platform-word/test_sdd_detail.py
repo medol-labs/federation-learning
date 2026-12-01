@@ -44,6 +44,21 @@ class DetailTranslationTests(unittest.TestCase):
         self.assertIn("LBLS-GN-LBXX-SN-F0175", ids)
         self.assertIn("LBLS-GN-LBXX-TRAIN-SEL-F0066", ids)
 
+    def test_data_elements_present_real_model_fields_and_roles(self):
+        tables = {}
+        detail_markdown(field_tables=tables)
+        config = tables["LBLS-GN-LBXX-TRAIN-F0053"][1]
+        self.assertIn(("输入", "initialModelId", "UUID", "否"), [row[:4] for row in config])
+        self.assertIn(("输入", "secureAggregationRequired", "Boolean", "否"), [row[:4] for row in config])
+        query = tables["LBLS-GN-LBXX-TRAIN-F0059"][1]
+        self.assertIn(("查询结果", "currentRoundNumber", "Int", "否"), [row[:4] for row in query])
+        encrypt = tables["LBLS-GN-LBXX-AGG-F0104"][1]
+        self.assertIn(("输入", "encryptedUpdateDigest", "String", "否"), [row[:4] for row in encrypt])
+        self.assertIn(("输入", "organizationId", "UUID", "否"),
+                      [row[:4] for row in tables["LBLS-GN-LBXX-ORG-F0002"][1]])
+        self.assertNotIn("LBLS-GN-LBXX-TRAIN-EVAL-F0064", tables)
+        self.assertEqual(len(tables), 191)
+
     def test_shared_identifiers_preserve_other_modules_and_interface_ids(self):
         source = "FL-SU-UI-P；FL-U-C-TRAIN、FL-U-SEL；LBLS-GN-SZR-HOME；E-5355FEFC；G09"
         expected = ("LBLS-GN-LBXX-DEP-UI-P；LBLS-GN-LBXX-TRAIN、LBLS-GN-LBXX-TRAIN-SEL；"

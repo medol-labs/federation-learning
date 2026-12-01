@@ -197,8 +197,9 @@ def build(bundle, output, *, interfaces=False):
         from sdd_io_decisions import revise_io_decisions
         from sdd_physical_storage import revise_physical_storage
         from sdd_trace import revise_trace
+        from sdd_twin_io_decisions import revise_twin_io_decisions
         for revise in (revise_io_decisions, revise_chapter3_decisions, revise_physical_storage, insert_interfaces,
-                       revise_detail, revise_trace, revise_identifiers):
+                       revise_detail, revise_trace, revise_identifiers, revise_twin_io_decisions):
             result = revise(result)
 
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -258,12 +259,15 @@ def main():
     generation.add_argument("--output", type=Path, required=True, help="新的 Word 路径")
     generation.add_argument("--base-only", action="store_true", help="仅还原版式包，不附加软设接口章节")
     for name, description in (
-        ("revise-io-decisions", "只更新现有软设 Word 的 3.1.1 联邦学习输入/输出设计决策"),
+        ("revise-io-decisions", "更新现有软设 Word 的 3.1 平台边界及联邦学习输入/输出设计决策"),
+        ("revise-twin-io-decisions", "整理 3.1.2 至 3.1.4，并迁移关联图表与追溯落点"),
         ("revise-chapter3-decisions", "更新现有软设 Word 中 3.2 至 3.4 的联邦学习设计决策"),
         ("revise-federation-decisions", "只补充现有软设 Word 中联邦学习行为和数据呈现决策"),
+        ("revise-security-decisions", "只更新现有软设 Word 的 3.3 安全性/保密性决策"),
         ("remove-security-decisions", "移除现有软设 Word 的 3.3.1 联邦学习安全与保密设计决策及目录项"),
-        ("revise-maintainability-decisions", "只更新现有软设 Word 的 3.4.1 联邦学习扩展性、可维护性与故障恢复"),
+        ("revise-maintainability-decisions", "只整理现有软设 Word 的 3.4 其它设计决策，移除旧 3.4.1"),
         ("revise-physical-storage", "只补充现有软设 Word 的联邦学习物理存储清单"),
+        ("revise-execution", "更新联邦学习执行概念、图 72-3 与状态方式追溯"),
         ("revise-interfaces", "更新现有软设 Word 的接口分类、清单和契约"),
         ("classify-interfaces", "调整现有软设 Word 的接口归类与引用，保留联邦学习契约正文"),
         ("revise-interface-outline", "只调整现有软设 Word 的 4.5 标题与目录层级"),
@@ -275,6 +279,7 @@ def main():
         ("revise-performance", "只更新现有软设 Word 的联邦学习模块性能设计"),
         ("restore-detail", "只补全现有软设 Word 中空缺的联邦学习模块详细设计"),
         ("revise-detail", "只更新现有软设 Word 的联邦学习模块详细设计"),
+        ("revise-detail-fields", "更新 5.1 的详细设计与数据元素，保留现有追溯表"),
         ("revise-detail-review", "更新现有软设 Word 的联邦学习接口、详细设计及追溯"),
     ):
         revision = commands.add_parser(name, help=description)
@@ -297,12 +302,18 @@ def main():
             elif args.command == "revise-io-decisions":
                 from sdd_io_decisions import revise_io_decisions
                 revise = revise_io_decisions
+            elif args.command == "revise-twin-io-decisions":
+                from sdd_twin_io_decisions import revise_twin_io_decisions
+                revise = revise_twin_io_decisions
             elif args.command == "revise-chapter3-decisions":
                 from sdd_chapter3 import revise_chapter3_decisions
                 revise = revise_chapter3_decisions
             elif args.command == "revise-federation-decisions":
                 from sdd_federation_decisions import revise_federation_decisions
                 revise = revise_federation_decisions
+            elif args.command == "revise-security-decisions":
+                from sdd_chapter3 import revise_security_decisions
+                revise = revise_security_decisions
             elif args.command == "remove-security-decisions":
                 from sdd_chapter3 import remove_security_decisions
                 revise = remove_security_decisions
@@ -312,9 +323,15 @@ def main():
             elif args.command == "revise-physical-storage":
                 from sdd_physical_storage import revise_physical_storage
                 revise = revise_physical_storage
+            elif args.command == "revise-execution":
+                from sdd_execution import revise_execution
+                revise = revise_execution
             elif args.command == "restore-detail":
                 from sdd_detail import revise_detail
                 revise = revise_detail
+            elif args.command == "revise-detail-fields":
+                from sdd_detail import revise_detail_fields
+                revise = revise_detail_fields
             elif args.command == "revise-detail":
                 from sdd_detail import revise_detail
                 from sdd_trace import revise_trace

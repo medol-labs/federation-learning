@@ -22,7 +22,7 @@
         <mxCell id="training-lane" value="" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#F5F9F6;strokeColor=#456E58;strokeWidth=1.4;fontColor=#263B48;fontSize=21;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="548" y="54" width="237" height="841" as="geometry" />
         </mxCell>
-        <mxCell id="training-header" value="机构侧训练引擎" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#E0F0E7;strokeColor=#456E58;strokeWidth=1.4;fontColor=#263B48;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="training-header" value="参与机构侧训练引擎" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#E0F0E7;strokeColor=#456E58;strokeWidth=1.4;fontColor=#263B48;fontSize=23;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="548" y="54" width="237" height="48" as="geometry" />
         </mxCell>
         <mxCell id="support-lane" value="" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#F5F9FC;strokeColor=#3F6785;strokeWidth=1.4;fontColor=#263B48;fontSize=21;fontStyle=0;" vertex="1" parent="1">
@@ -34,16 +34,16 @@
         <mxCell id="aggregation-lane" value="" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#FAF7FB;strokeColor=#68577D;strokeWidth=1.4;fontColor=#263B48;fontSize=21;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="1024" y="54" width="252" height="841" as="geometry" />
         </mxCell>
-        <mxCell id="aggregation-header" value="平台侧聚合引擎" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#EEE9F3;strokeColor=#68577D;strokeWidth=1.4;fontColor=#263B48;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="aggregation-header" value="联邦学习平台侧聚合引擎" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#EEE9F3;strokeColor=#68577D;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="1024" y="54" width="252" height="48" as="geometry" />
         </mxCell>
         <mxCell id="accepted" value="训练作业受理" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#E0EDF6;strokeColor=#3F6785;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="120" width="190" height="51" as="geometry" />
         </mxCell>
-        <mxCell id="prepare" value="选择参与运行时&#10;生成并下发执行计划" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#FFFFFF;strokeColor=#3F6785;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
+        <mxCell id="prepare" value="选择多个合格运行时&#10;分别下发执行计划" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#FFFFFF;strokeColor=#3F6785;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="204" width="190" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="validate" value="校验计划与本地数据&#10;接受后调度训练作业" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#FFFFFF;strokeColor=#456E58;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
+        <mxCell id="validate" value="各机构独立校验&#10;接受后并行执行" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#FFFFFF;strokeColor=#456E58;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="332" y="204" width="193" height="64" as="geometry" />
         </mxCell>
         <mxCell id="train" value="读取本地数据&#10;训练并产出更新" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#FFFFFF;strokeColor=#456E58;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
@@ -61,7 +61,7 @@
         <mxCell id="approve" value="校验并验收模型更新" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#FFFFFF;strokeColor=#3F6785;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="490" width="190" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="ready" value="达到轮次推进条件后&#10;按配置选择聚合方式" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#FFFFFF;strokeColor=#3F6785;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
+        <mxCell id="ready" value="按轮次判断有效更新&#10;是否满足聚合条件" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#FFFFFF;strokeColor=#3F6785;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="80" y="597" width="190" height="65" as="geometry" />
         </mxCell>
         <mxCell id="aggregate" value="执行聚合作业&#10;生成全局模型工件" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=#FFFFFF;strokeColor=#68577D;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
@@ -112,10 +112,10 @@
         <mxCell id="verify" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#3F6785;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontFamily=PingFang SC;fontSize=19;fontColor=#3F6785;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="approve" target="ready">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="wait-label" value="未达到条件时继续收集有效更新" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=none;strokeColor=none;strokeWidth=1.4;fontColor=#263B48;fontSize=18;fontStyle=0;" vertex="1" parent="1">
-          <mxGeometry x="319" y="558" width="325" height="30" as="geometry" />
+        <mxCell id="wait-label" value="未满足时，继续收集或按轮次规则处置" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=none;strokeColor=none;strokeWidth=1.4;fontColor=#263B48;fontSize=18;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="319" y="558" width="442" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="aggregation-request" value="普通聚合 / 安全聚合" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#68577D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=PingFang SC;fontSize=19;fontColor=#68577D;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ready" target="aggregate">
+        <mxCell id="aggregation-request" value="满足：发起普通聚合或安全聚合" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#68577D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=PingFang SC;fontSize=19;fontColor=#68577D;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ready" target="aggregate">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="aggregation-result" value="全局模型工件" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#68577D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;fontFamily=PingFang SC;fontSize=19;fontColor=#68577D;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="aggregate" target="evaluate">
@@ -147,7 +147,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="note" value="同一轮次的参与机构可并行执行。图中展示一条成功路径；分支失败及资源释放见正文。" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=none;strokeColor=none;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
+        <mxCell id="note" value="每个参与机构独立执行；平台汇合已验收更新，按本轮规则判断是否聚合，不以全部机构返回为默认条件。" style="fontFamily=PingFang SC;html=0;whiteSpace=wrap;spacing=4;fillColor=none;strokeColor=none;strokeWidth=1.4;fontColor=#263B48;fontSize=20;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="0" y="906" width="1290" height="34" as="geometry" />
         </mxCell>
       </root>

@@ -41,7 +41,9 @@ docs/generated/platform-word-venv/bin/python -B \
 
 每次生成指定新的输出路径。修改标题或正文导致分页变化时，在 Word 中更新目录及交叉引用并保存。
 
-3.1.1 的联邦学习输入/输出决策表维护在 `sdd-io-decisions.json`。对现有软设 Word 可运行 `platform_word.py revise-io-decisions --input 已有软设.docx --output 修订软设.docx`，只替换该节正文。
+3.1 的平台输入/输出边界和 3.1.1 的联邦学习输入/输出决策维护在 `sdd-io-decisions.json`。对现有软设 Word 可运行 `platform_word.py revise-io-decisions --input 已有软设.docx --output 修订软设.docx`，保留原有表号，3.1.2 至 3.1.4 不变。旧版式包若没有平台总体输入/输出表，只插入边界说明，不占用已有表号。
+
+3.1.2 至 3.1.4 的模块级决策维护在 `sdd-twin-io-decisions.json`。使用 `platform_word.py revise-twin-io-decisions --input 已有软设.docx --output 修订软设.docx`，将原逐功能图表移到第 5 章同标识的设计，按所在小节重编迁移图表的编号，并同步更新第 6 章双向设计引用。完整生成软设时自动应用。
 
 第 3 章其余联邦学习决策及共用表述的范围修正维护在 `sdd-chapter3-decisions.json`。对现有 Word 用 `platform_word.py revise-chapter3-decisions --input 已有软设.docx --output 修订软设.docx` 更新 3.2 至 3.4；3.1.1 与第 4 章以后的内容不受影响。
 
@@ -49,9 +51,15 @@ docs/generated/platform-word-venv/bin/python -B \
 
 从已有软设 Word 中删除旧 3.3.1 联邦学习安全与保密设计决策及目录项时，使用 `platform_word.py remove-security-decisions --input 已有软设.docx --output 修订软设.docx`。3.3 的其他内容和 4.5 接口契约保留。
 
-仅更新联邦学习 3.4.1 扩展性、可维护性与故障恢复时，使用 `platform_word.py revise-maintainability-decisions --input 已有软设.docx --output 修订软设.docx`。
+仅更新 3.3 时使用 `platform_word.py revise-security-decisions --input 已有软设.docx --output 修订软设.docx`。安全性、保密性和私密性措施统一维护在 `sdd-chapter3-decisions.json` 的 `security` 部分，重建软设时自动应用，不增加 3.3.1。
+
+仅整理 3.4「其它设计决策」时，使用 `platform_word.py revise-maintainability-decisions --input 已有软设.docx --output 修订软设.docx`。扩展性、可维护性、故障恢复及运行环境决策在 `sdd-chapter3-decisions.json` 的 `other_decisions` 中维护，直接列在 3.4 下；原 3.4.1 标题及目录项不再生成，已有运行环境表及编号保留。
 
 联邦学习物理存储清单随软设生成，也可运行 `platform_word.py revise-physical-storage --input 已有软设.docx --output 修订软设.docx` 单独补充。清单按部署单元区分 PostgreSQL、UmaDB 和文件存储，完整表结构引用数据库设计说明 4.3.1；新增题注使用前一张表的子编号，不重排既有图表。
+
+对含图 72-1 至 72-4 和需规 3.1 双向追溯条目的软设总稿，先用 `python3 docs/diagrams/drawio.py export docs/438c/merge/figures/federation-learning-training-execution.drawio` 导出图 72-3，再用 `platform_word.py revise-execution --input 已有软设.docx --output 修订软设.docx` 更新联邦学习执行概念、训练泳道图和正逆向运行约束追溯。其他模块和原图表编号不变。
+
+从同版总稿合并医疗数字人、风险动态评估与管理、系统管理的执行方案，使用 `python3 sdd_merge_other_execution.py --input 当前软设.docx --donor 更新来源.docx --output 合并软设.docx`。只替换这三个方案，保留现有联邦学习方案、其它章节和目录书签；插图随来源正文导入。
 
 软设中的联邦学习接口在生成 Word 时单独填充到 4.5.3.4。首次构建或更新接口图后，先导出两张图：
 
@@ -83,9 +91,17 @@ python3 docs/diagrams/drawio.py export \
 
 更新正文包里的联邦学习模块性能设计后，可用 `platform_word.py revise-performance --input 已有软设.docx --output 修订软设.docx`，只将 4.7 的这四段回填到已有 Word。
 
-5.1 以已有软件单元、功能登记和当前模型为来源，按原设计标识组织正文；八个关键处理单元的现状审校维护在 `sdd-detail-units.json`。生成时不重复接口字段表和数据库表。对已有 Word，可用 `platform_word.py restore-detail --input 已有软设.docx --output 修订软设.docx` 补全空缺的 5.1；若该节已有正文，命令会拒绝覆盖。
+5.1 以已有软件单元、功能登记和当前模型为来源，按原设计标识组织正文；八个关键处理单元的现状审校维护在 `sdd-detail-units.json`。操作采用「数据元素」「所用逻辑」版式；无独立字段时不生成数据表。重点字段的选列及用途维护在 `sdd-detail-fields.json`，其余按模型选取关键字段，不重复完整接口报文和数据库表。使用 `platform_word.py revise-detail-fields --input 已有软设.docx --output 修订软设.docx` 单独更新 5.1，不重建追溯。空缺章节可用 `restore-detail` 补全。
 
 生成总稿时，联邦学习功能追溯由 `sdd-trace-design-map.json` 指定操作标识，从现行需规读取功能名称，从 5.1 正文推导设计章节号；逆向追溯使用同一份对应关系。在完整的既有 Word 上同步接口、详细设计及其追溯时使用 `platform_word.py revise-detail-review --input 已有软设.docx --output 修订软设.docx`。
+
+交付总稿的第 6 章使用 `sdd_trace_summary.py --input 完整软设.docx --requirements 同版本需规.docx --output 修订软设.docx` 生成双向追溯。详细设计追到功能组小节（如 5.1.1 组织管理），不展开具体操作。两张表共用 `sdd-trace-summary.json`，从正文标题读取节号，不依赖缓存的目录页码。该修订放在章节更改和合并之后执行，不替换第 3 至第 5 章。
+
+仅追溯模块能力需求与详细设计时，加 `--capability-only`。该模式只保留需规 3.4.1 至 3.4.4 到软设第 5 章功能组的对应关系，不列性能需求或其他设计章节。
+
+当前追溯配置对照需规 V0.8(14)。使用 `python3 sdd_align_capabilities.py --input 当前软设.docx --requirements 最新需规.docx --output 修订软设.docx` 补齐疾病信息及查询状态反馈的详细设计，并重生成能力需求双向追溯。
+
+加 `--numbered-requirements-output 修订需规.docx` 可将查询通用要求调整为与运行时代理操作同级的编号标题，并以修订后的需规节号生成两张追溯表。条文内容保持不变。
 
 ## 将 Word 中的手工修改回存到项目
 

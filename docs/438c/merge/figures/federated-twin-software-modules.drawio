@@ -14,23 +14,50 @@
         <mxCell id="federation-children" value="" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=#4D7898;strokeWidth=1.6;" vertex="1" parent="1">
           <mxGeometry x="24" y="190" width="246" height="292" as="geometry" />
         </mxCell>
-        <mxCell id="federation-1" value="联邦组织管理" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=20;" vertex="1" parent="1">
-          <mxGeometry x="41" y="202" width="212" height="31" as="geometry" />
+        <mxCell id="federation-1" value="联邦组织管理" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="33" y="202" width="110" height="31" as="geometry" />
         </mxCell>
-        <mxCell id="federation-2" value="联邦管理" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=20;" vertex="1" parent="1">
-          <mxGeometry x="41" y="235" width="212" height="31" as="geometry" />
+        <mxCell id="federation-2" value="联邦管理" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="33" y="235" width="110" height="31" as="geometry" />
         </mxCell>
-        <mxCell id="federation-3" value="数据集治理" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=20;" vertex="1" parent="1">
-          <mxGeometry x="41" y="268" width="212" height="31" as="geometry" />
+        <mxCell id="federation-3" value="数据集治理" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="33" y="268" width="110" height="31" as="geometry" />
         </mxCell>
-        <mxCell id="federation-4" value="训练编排" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=20;" vertex="1" parent="1">
-          <mxGeometry x="41" y="301" width="212" height="31" as="geometry" />
+        <mxCell id="federation-6" value="模型仓库" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="33" y="301" width="110" height="31" as="geometry" />
         </mxCell>
-        <mxCell id="federation-5" value="安全聚合" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=20;" vertex="1" parent="1">
-          <mxGeometry x="41" y="334" width="212" height="31" as="geometry" />
+        <mxCell id="federation-4" value="训练编排" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="33" y="334" width="110" height="31" as="geometry" />
         </mxCell>
-        <mxCell id="federation-6" value="模型仓库" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=20;" vertex="1" parent="1">
-          <mxGeometry x="41" y="367" width="212" height="31" as="geometry" />
+        <mxCell id="federation-7" value="运行时监控" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="33" y="367" width="110" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="federation-8" value="运行时治理" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="33" y="400" width="110" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="federation-5" value="安全聚合" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="33" y="433" width="110" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="federation-9" value="运行时预配" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="151" y="202" width="110" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="federation-10" value="运行时代理操作" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="151" y="235" width="110" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="federation-11" value="身份访问管理" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="151" y="268" width="110" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="federation-12" value="字典维护" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="151" y="301" width="110" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="federation-13" value="文件上传" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="151" y="334" width="110" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="federation-14" value="数据交换" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="151" y="367" width="110" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="federation-15" value="系统通知" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5FB;strokeColor=none;fontSize=16;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="151" y="400" width="110" height="31" as="geometry" />
         </mxCell>
         <mxCell id="digital-human" value="医疗数字人" style="fontFamily=PingFang SC;fontColor=#243440;html=0;whiteSpace=wrap;rounded=0;fillColor=#EDF5F1;strokeColor=#458374;strokeWidth=1.6;fontSize=21;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="278" y="135" width="246" height="55" as="geometry" />

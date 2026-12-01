@@ -4,15 +4,21 @@ import json
 import re
 import sys
 from io import BytesIO
+from itertools import takewhile
 from pathlib import Path
 
 from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt
+from docx.shared import Cm, Pt
+from docx.table import Table
+from docx.text.paragraph import Paragraph
 
+from sdd_detail_fields import HEADERS, detail_fields, load_field_selection
 from sdd_interfaces import save_section
 from sdd_identifiers import DESIGN_ID, MODULE_CODES, NESTED_UNITS, STEP_CODES, normalize_identifiers
+from sdd_io_decisions import compact
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -23,11 +29,19 @@ SOURCE = ROOT / "docs/438c/merge"
 START = "联邦学习模块详细设计"
 DESIGN_TITLE = f"{START}/{DESIGN_ID}"
 END = "医疗数字人模块详细设计"
+DATA_SCOPE = (
+    "数据元素列出各操作实际使用的关键字段；可空性按字段所在的模型结构定义，不同处理分支返回的字段可能不同。"
+    "完整接口报文见4.5，持久化结构见数据库设计说明。"
+)
+DATA_TITLE = "数据元素"
+LOGIC_TITLE = "所用逻辑"
+ALGORITHM_TITLE = "所用算法"
+OPERATION_ID = re.compile(r"^LBLS-GN-LBXX-[A-Z0-9-]+-F\d{4}$")
+DATA_CAPTION = re.compile(r"^表 5\.1-\d+ .+数据元素$")
 OPENING = (
     "本节按业务模块组织详细设计，模块内分别说明处理流程、数据、控制移交和异常处置。"
     "同一作业、轮次、计划、代理执行和引擎作业分别用各自标识关联。",
-    "跨单元接口的报文、权限及返回约定见4.5，持久化结构见数据库设计说明。"
-    "本节的查询结果由事件更新后可见，接口受理不代表后续处理已经完成。",
+    DATA_SCOPE + "本节的查询结果由事件更新后可见，接口受理不代表后续处理已经完成。",
 )
 CONSOLE_DESIGN = (
     "**联邦学习平台侧控制台/FL-SU-UI-P：**面向平台运营人员，接收用户操作、筛选条件和分页参数；"
@@ -91,15 +105,30 @@ REVIEWED_OPERATIONS = {
 }
 
 
-def operation_text(groups, nested=False, *, level=4, parent_id):
+def operation_text(groups, nested=False, *, level=4, parent_id, field_selection, field_tables, field_summaries):
     parts = []
     for group in groups:
         for row in group["rows"]:
             function_id = row["requirementId"].rsplit("-", 1)[1]
-            parts.append(f'{"#" * level} {row["title"]}/{parent_id}-{function_id}')
+            identifier = f"{parent_id}-{function_id}"
+            parts.append(f'{"#" * level} {row["title"]}/{identifier}')
+            elements = detail_fields(row, field_selection.get(function_id), tabulate=field_tables is not None)
+            if isinstance(elements, list):
+                if field_tables is not None and elements:
+                    field_tables[identifier] = (row["title"], elements)
+                    data_text = ""
+                else:
+                    data_text = "；".join(f"{role} {name}（{value_type}）" for role, name, value_type, _, _ in elements)
+            else:
+                data_text = elements
+            if data_text and field_summaries is not None:
+                field_summaries[identifier] = data_text
             if reviewed := REVIEWED_OPERATIONS.get(row["id"]):
-                for label, value in zip(("触发与输入", "处理逻辑", "结果与异常"), reviewed, strict=True):
-                    parts.append(f"**{label}：**{value}")
+                input_, process, result = reviewed
+                parts.append(f"**触发与输入：**{input_}")
+                if data_text:
+                    parts.append(f"**数据元素：**{data_text}。")
+                parts.extend((f"**处理逻辑：**{process}", f"**结果与异常：**{result}"))
                 continue
             query = bool(row["slice"]["readmodels"] and not row["slice"]["commands"]
                          and not row["slice"]["events"])
@@ -107,7 +136,10 @@ def operation_text(groups, nested=False, *, level=4, parent_id):
             if query:
                 process = "从本服务查询视图按授权范围执行筛选、排序和分页；列表和总数使用相同条件。"
                 result = "返回查询记录或空结果；查询失败不改变业务状态，可按原条件重新查询。"
-            parts.extend([f"**触发与输入：**{input_}", f"**处理逻辑：**{process}"])
+            parts.append(f"**触发与输入：**{input_}")
+            if data_text:
+                parts.append(f"**数据元素：**{data_text}。")
+            parts.append(f"**处理逻辑：**{process}")
             changes = []
             for transition in row["transitions"]:
                 label = row["translations"].get
@@ -124,7 +156,7 @@ def operation_text(groups, nested=False, *, level=4, parent_id):
     return "\n\n".join(parts)
 
 
-def arrange_detail_units(units, unit_aliases):
+def arrange_detail_units(units, unit_aliases, render_operations):
     by_code = {entry[0]: entry for entry in units}
     moved = {}
     child_codes = {code for codes in NESTED_UNITS.values() for code in codes}
@@ -149,7 +181,7 @@ def arrange_detail_units(units, unit_aliases):
         for child in NESTED_UNITS.get(code, ()):
             parts.extend(render(by_code[child], level + 1, identifier))
         if rows:
-            parts.append(operation_text([{"rows": rows}], level=level + 1, parent_id=identifier))
+            parts.append(render_operations([{"rows": rows}], level=level + 1, parent_id=identifier))
         return parts
 
     parts = []
@@ -177,7 +209,7 @@ def detail_translations(model):
     return translations
 
 
-def detail_markdown(unit_aliases=None):
+def detail_markdown(unit_aliases=None, field_tables=None, field_summaries=None):
     if unit_aliases is None:
         unit_aliases = {}
     model = json.loads((ROOT / ".medol/codegen-model.json").read_text(encoding="utf-8"))
@@ -185,6 +217,10 @@ def detail_markdown(unit_aliases=None):
     register = json.loads((SOURCE / "3.3.1-function-register.json").read_text(encoding="utf-8"))
     groups = operation_rows(model, register, (SOURCE / "3.3.1-federation-learning.md").read_text(encoding="utf-8"),
                             include_field_shapes=False)
+    selection = load_field_selection()
+    function_ids = {r["requirementId"].rsplit("-", 1)[1] for group in groups for r in group["rows"]}
+    if missing := selection.keys() - function_ids:
+        raise ValueError(f"Unknown operation in detail field selection: {sorted(missing)}")
     blocks = json.loads((SOURCE / "software-design-sections.json").read_text(encoding="utf-8"))["sections"]["detailed"]
     reviewed = json.loads(Path(__file__).with_name("sdd-detail-units.json").read_text(encoding="utf-8"))
     additions = json.loads(Path(__file__).with_name("sdd-detail-extensions.json").read_text(encoding="utf-8"))
@@ -201,20 +237,156 @@ def detail_markdown(unit_aliases=None):
         extensions = [f"**{label}：**{value}" for label, value in additions.get(code, [])]
         return [f"**软件单元标识：**{code}。", *details, *extensions]
 
+    def render_operations(*args, **kwargs):
+        return operation_text(*args, **kwargs, field_selection=selection,
+                              field_tables=field_tables, field_summaries=field_summaries)
+
     return normalize_identifiers(detailed_units(
-        blocks, groups, operation_text, render_unit=render_unit, opening=OPENING,
-        arrange_units=lambda units: arrange_detail_units(units, unit_aliases),
+        blocks, groups, render_operations, render_unit=render_unit, opening=OPENING,
+        arrange_units=lambda units: arrange_detail_units(units, unit_aliases, render_operations),
     ))
+
+
+def data_elements_table(doc, target, number, title, fields):
+    caption = target.insert_paragraph_before()
+    if "RS-表-题注" in doc.styles:
+        caption.style = "RS-表-题注"
+    compact(caption)
+    caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    caption.paragraph_format.keep_with_next = True
+    caption.add_run(f"表 5.1-{number} {title}-数据元素").font.size = Pt(12)
+    widths = tuple(map(Cm, (1.95, 5.05, 2.95, 1.4, 4.5)))
+    table = doc.add_table(rows=0, cols=len(widths))
+    target._p.addprevious(table._tbl)
+    table.style = "Table Grid"
+    table.autofit = False
+    for column, width in zip(table.columns, widths, strict=True):
+        column.width = width
+    for index, values in enumerate((HEADERS, *fields)):
+        row = table.add_row()
+        props = row._tr.get_or_add_trPr()
+        props.append(OxmlElement("w:cantSplit"))
+        if index == 0:
+            props.append(OxmlElement("w:tblHeader"))
+        for i, (cell, value, width) in enumerate(zip(row.cells, values, widths, strict=True)):
+            cell.width = width
+            p = cell.paragraphs[0]
+            compact(p)
+            p.paragraph_format.line_spacing = Pt(14)
+            p.paragraph_format.keep_with_next = index == 0
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER if index == 0 or i in (0, 3) else WD_ALIGN_PARAGRAPH.LEFT
+            run = p.add_run(value)
+            run.font.name = "Times New Roman"
+            run.font.size = Pt(10 if index and i in (1, 2) else 10.5)
+            run.bold = index == 0
+
+
+def detail_anchors(doc):
+    anchors = [p for p in doc.paragraphs if p.text.strip() in (START, DESIGN_TITLE, END)]
+    if len(anchors) != 2 or anchors[0].text.strip() not in (START, DESIGN_TITLE) or anchors[1].text.strip() != END:
+        raise ValueError("Missing or ambiguous section 5.1 boundaries")
+    return anchors
+
+
+def detail_paragraph(target, line):
+    p = target.insert_paragraph_before()
+    fmt = p.paragraph_format
+    fmt.line_spacing = 1.35
+    fmt.space_before, fmt.space_after = Pt(0), Pt(3)
+    grid = OxmlElement("w:snapToGrid")
+    grid.set(qn("w:val"), "0")
+    p._p.get_or_add_pPr().insert_element_before(grid, "w:spacing")
+    if line.startswith("**"):
+        label, value = line[2:].split("**", 1)
+        p.add_run(label).bold = True
+        p.add_run(value)
+    else:
+        p.add_run(line)
+    return p
+
+
+def detail_label(target, value, *, level=None):
+    p = (target.insert_paragraph_before(value, style=f"Heading {level}") if level is not None
+         else detail_paragraph(target, f"**{value}**"))
+    p.paragraph_format.keep_with_next = True
+    p.paragraph_format.space_before = Pt(4)
+    p.paragraph_format.space_after = Pt(2)
+    return p
+
+
+def format_detail_operations(doc, head, tail, tables):
+    paragraphs = doc.paragraphs
+    start = next(i for i, p in enumerate(paragraphs) if p._p is head._p)
+    end = next(i for i, p in enumerate(paragraphs) if p._p is tail._p)
+    block = paragraphs[start + 1:end]
+    headings = [p for p in block if p.style.name.startswith("Heading")
+                and p.text.strip() not in (DATA_TITLE, LOGIC_TITLE)]
+    table_count = 0
+    for heading, after in zip(headings, [*headings[1:], tail], strict=True):
+        identifier = heading.text.strip().rsplit("/", 1)[-1]
+        if not OPERATION_ID.fullmatch(identifier):
+            continue
+        logic = None
+        for node in list(takewhile(lambda item: item is not after._p, heading._p.itersiblings())):
+            if node.tag == qn("w:tbl"):
+                fields_table = Table(node, doc._body)
+                if tuple(c.text for c in fields_table.rows[0].cells) != HEADERS:
+                    raise ValueError(f"Unexpected table in operation {identifier}")
+                node.getparent().remove(node)
+            elif node.tag == qn("w:p"):
+                p = Paragraph(node, doc._body)
+                value = p.text.strip()
+                if (value in (DATA_TITLE, LOGIC_TITLE) or value.startswith("数据元素：")
+                        or DATA_CAPTION.fullmatch(value)):
+                    node.getparent().remove(node)
+                elif value.startswith("触发与输入："):
+                    logic = p
+        if logic is None:
+            raise ValueError(f"Missing operation logic: {identifier}")
+        logic.paragraph_format.keep_with_next = False
+        sublevel = int(heading.style.name.rsplit(" ", 1)[-1]) + 1
+        if sublevel not in (5, 6):
+            raise ValueError(f"Unexpected operation heading level for {identifier}")
+        if identifier in tables:
+            table_count += 1
+            title, fields = tables[identifier]
+            detail_label(logic, DATA_TITLE, level=sublevel)
+            data_elements_table(doc, logic, table_count, title, fields)
+        detail_label(logic, LOGIC_TITLE, level=sublevel)
+    if table_count != len(tables):
+        raise ValueError("Not all operation data element tables have a design heading")
+    if not any(p.text.startswith(DATA_SCOPE) for p in block):
+        detail_paragraph(block[0], DATA_SCOPE)
+    for p in block:
+        if p.text.startswith(("当前训练插件：", "当前聚合插件：")):
+            previous = p._p.getprevious()
+            if previous is None or previous.tag != qn("w:p") or Paragraph(previous, doc._body).text != ALGORITHM_TITLE:
+                detail_label(p, ALGORITHM_TITLE)
+        if p.text.startswith("跨单元接口的报文、权限及返回约定见4.5，持久化结构见数据库设计说明。"):
+            suffix = p.text.split("数据库设计说明。", 1)[1]
+            if suffix:
+                for run in p.runs:
+                    run.text = ""
+                p.add_run(suffix)
+            else:
+                p._p.getparent().remove(p._p)
+
+
+def revise_detail_fields(source):
+    doc = Document(BytesIO(source))
+    head, tail = detail_anchors(doc)
+    tables = {}
+    detail_markdown(field_tables=tables)
+    format_detail_operations(doc, head, tail, tables)
+    return save_section(source, doc)
 
 
 def revise_detail(source, *, refresh=False):
     doc = Document(BytesIO(source))
-    anchors = [p for p in doc.paragraphs if p.text.strip() in (START, DESIGN_TITLE, END)]
-    if len(anchors) != 2 or anchors[0].text.strip() not in (START, DESIGN_TITLE) or anchors[1].text.strip() != END:
-        raise ValueError("Missing or ambiguous section 5.1 boundaries")
-    head, tail = anchors
+    head, tail = detail_anchors(doc)
     unit_aliases = {}
-    design = detail_markdown(unit_aliases).splitlines()
+    field_tables = {}
+    design = detail_markdown(unit_aliases, field_tables).splitlines()
     expected_units = set(unit_aliases.values())
     if len(expected_units) != len(unit_aliases):
         raise ValueError("Duplicate federation learning software unit identifiers")
@@ -239,7 +411,9 @@ def revise_detail(source, *, refresh=False):
             raise ValueError("Existing section 5.1 does not match the generated unit headings")
     block = head._p.getnext()
     while block is not tail._p:
-        if block is None or block.tag != qn("w:p") or any(block.iter(qn("w:drawing"))):
+        is_generated_table = (block is not None and block.tag == qn("w:tbl") and refresh
+                              and tuple(c.text for c in Table(block, doc._body).rows[0].cells) == HEADERS)
+        if block is None or (block.tag != qn("w:p") and not is_generated_table) or any(block.iter(qn("w:drawing"))):
             raise ValueError("Section 5.1 is not empty; refusing to replace existing detailed design")
         following = block.getnext()
         if refresh:
@@ -290,19 +464,8 @@ def revise_detail(source, *, refresh=False):
                     end.set(qn("w:id"), str(bookmark_id))
                     p._p.append(end)
             continue
-        p = tail.insert_paragraph_before()
-        fmt = p.paragraph_format
-        fmt.line_spacing = 1.35
-        fmt.space_before, fmt.space_after = Pt(0), Pt(3)
-        grid = OxmlElement("w:snapToGrid")
-        grid.set(qn("w:val"), "0")
-        p._p.get_or_add_pPr().insert_element_before(grid, "w:spacing")
-        if line.startswith("**"):
-            label, value = line[2:].split("**", 1)
-            p.add_run(label).bold = True
-            p.add_run(value)
-        else:
-            p.add_run(line)
+        detail_paragraph(tail, line)
+    format_detail_operations(doc, head, tail, field_tables)
     if set(references) - unit_ids:
         raise ValueError("Software unit headings no longer match the existing table of contents")
     if toc_entries:
