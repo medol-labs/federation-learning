@@ -11,6 +11,7 @@ from torch import nn, optim
 from torch.utils.data import DataLoader
 from torchvision import datasets, models, transforms
 from gemifl.runtime.device import resolve_torch_device
+from .parameter_groups import head_name, set_training_phase
 
 from gemifl.runtime.plugins.io import default_artifact_path, read_artifact_bytes, read_json, write_json
 
@@ -66,7 +67,9 @@ class TorchvisionDenseNet121ClassifierPlugin:
         device = self._device(model_parameter)
         model = self._create_model(model_parameter, class_count)
         model.to(device)
-        self._load_initial_model(model, input_config.get("globalModel"), device)
+        personal = input_config.get("personalizedBaseModel") if model_parameter.get("personalizationMode", "GLOBAL_ONLY") == "GLOBAL_ONLY" else None
+        self._load_initial_model(model, personal or input_config.get("globalModel"), device,
+                                 owner=model_parameter.get("runtimeId") if personal else None)
         trainable_parameter_count = sum(parameter.numel() for parameter in model.parameters() if parameter.requires_grad)
         log.info(
             "Initialized torchvision DenseNet121 model jobId=%s trainableParameters=%s device=%s",
@@ -89,7 +92,13 @@ class TorchvisionDenseNet121ClassifierPlugin:
 
         model.train()
         last_loss = 0.0
-        for epoch_index in range(epochs):
+        phased = model_parameter.get("aggregationAlgorithm") == "FEDREP"
+        if phased and (model_parameter.get("personalizationMode", "GLOBAL_ONLY") != "GLOBAL_ONLY" or epochs < 1):
+            raise ValueError("FEDREP requires GLOBAL_ONLY and positive shared epochs")
+        total_epochs = epochs + int(phased)
+        for epoch_index in range(total_epochs):
+            if phased:
+                set_training_phase(model, head_name(self.code), "personal" if epoch_index == 0 else "shared")
             epoch_started_at = time.monotonic()
             epoch_loss = 0.0
             processed_samples = 0
@@ -97,7 +106,7 @@ class TorchvisionDenseNet121ClassifierPlugin:
                 "DenseNet121 epoch started jobId=%s epoch=%s/%s batches=%s learningRate=%s",
                 config.get("jobId"),
                 epoch_index + 1,
-                epochs,
+                total_epochs,
                 len(train_loader),
                 optimizer.param_groups[0]["lr"],
             )
@@ -117,7 +126,7 @@ class TorchvisionDenseNet121ClassifierPlugin:
                     "processedSamples=%s loss=%.6f",
                     config.get("jobId"),
                     epoch_index + 1,
-                    epochs,
+                    total_epochs,
                     batch_index,
                     len(train_loader),
                     processed_samples,
@@ -128,7 +137,7 @@ class TorchvisionDenseNet121ClassifierPlugin:
                 "DenseNet121 epoch completed jobId=%s epoch=%s/%s samples=%s averageLoss=%.6f durationSeconds=%.2f",
                 config.get("jobId"),
                 epoch_index + 1,
-                epochs,
+                total_epochs,
                 processed_samples,
                 average_epoch_loss,
                 time.monotonic() - epoch_started_at,
@@ -178,6 +187,7 @@ class TorchvisionDenseNet121ClassifierPlugin:
                 "format": "PYTORCH_STATE_DICT",
                 "train_size": len(train_dataset),
                 "classes": train_dataset.classes,
+                **({"trainingPolicy": "FEDREP"} if phased else {}),
             },
         )
         write_json(metrics_path, metrics)
@@ -206,7 +216,7 @@ class TorchvisionDenseNet121ClassifierPlugin:
         model.classifier = nn.Linear(model.classifier.in_features, class_count)
         return model
 
-    def _load_initial_model(self, model, global_model, device) -> None:
+    def _load_initial_model(self, model, global_model, device, owner=None) -> None:
         artifact_path = self._artifact_path(global_model)
         if not artifact_path:
             return
@@ -216,6 +226,8 @@ class TorchvisionDenseNet121ClassifierPlugin:
             if not artifact_path:
                 raise ValueError("Initial model JSON must contain weightArtifact or modelArtifact")
         payload = torch.load(io.BytesIO(read_artifact_bytes(artifact_path)), map_location=device, weights_only=True)
+        if owner is not None and payload.get("runtimeId") != owner:
+            raise ValueError("Participant aggregate does not belong to this runtime")
         state_dict = payload.get("state_dict") if isinstance(payload, dict) and "state_dict" in payload else payload
         model.load_state_dict(state_dict)
         log.info("Loaded initial torchvision DenseNet121 artifact=%s", artifact_path)

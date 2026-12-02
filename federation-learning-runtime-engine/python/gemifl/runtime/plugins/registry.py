@@ -15,6 +15,9 @@ class PluginRegistration:
     supported_tasks: tuple[str, ...] = ()
     supported_update_formats: tuple[str, ...] = ()
     profiles: tuple[str, ...] = ("full",)
+    provides: tuple[str, ...] = ()
+    requires: tuple[str, ...] = ()
+    participant_checkpoints: bool = False
 
 
 PROFILE_ALIASES = {
@@ -31,6 +34,7 @@ PROFILE_ALIASES = {
 
 MODEL_PLUGIN_REGISTRY = (
     PluginRegistration(code="HARMOFGL_MLP", aliases=(), module="gemifl.runtime.plugins.harmofgl.runtime",
+                       provides=("probeRepresentation",),
                        class_name="HarmoFGLTrainingPlugin", supported_formats=("PYTORCH_STATE_DICT",), supported_tasks=("BINARY_CLASSIFICATION", "MULTICLASS_CLASSIFICATION"),
                        profiles=("pytorch-tabular", "full")),
     PluginRegistration(
@@ -53,6 +57,7 @@ MODEL_PLUGIN_REGISTRY = (
     ),
     PluginRegistration(
         code="PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER",
+        provides=("parameterGroups", "probeRepresentation", "phasedTraining"),
         aliases=("TORCHVISION_DENSENET121", "DENSENET121", "PYTORCH_DENSENET121_CLASSIFIER"),
         module="gemifl.runtime.plugins.torchvision_densenet",
         class_name="TorchvisionDenseNet121ClassifierPlugin",
@@ -62,6 +67,7 @@ MODEL_PLUGIN_REGISTRY = (
     ),
     PluginRegistration(
         code="PYTORCH_RESNET_CLASSIFIER",
+        provides=("parameterGroups", "probeRepresentation"),
         aliases=("RESNET", "HOMO_RESNET", "HomoResNet"),
         module="gemifl.runtime.plugins.resnet",
         class_name="ResNetPlugin",
@@ -126,9 +132,20 @@ MODEL_PLUGIN_REGISTRY = (
 )
 
 AGGREGATION_PLUGIN_REGISTRY = (
-    PluginRegistration(code="HARMOFGL_V2", aliases=(), module="gemifl.runtime.plugins.harmofgl.runtime",
+    *(PluginRegistration(code=code, aliases=(), module="gemifl.runtime.plugins.partitioned",
+                         participant_checkpoints=True, requires=needs,
+                         class_name=cls, supported_update_formats=("PYTORCH_STATE_DICT",),
+                         profiles=("pytorch-vision", "full"))
+      for code, cls, needs in (("FEDPER", "FedPerPlugin", ("parameterGroups",)),
+                               ("FEDREP", "FedRepPlugin", ("parameterGroups", "phasedTraining")))),
+    PluginRegistration(code="FEDAMP", aliases=(), module="gemifl.runtime.plugins.fedamp",
+                       participant_checkpoints=True,
+                       class_name="FedAmpPlugin", supported_update_formats=("PYTORCH_STATE_DICT",),
+                       profiles=("pytorch-vision", "pytorch-tabular", "pytorch-graph", "pytorch-nlp", "full")),
+    PluginRegistration(code="HARMOFGL_V2", aliases=(), module="gemifl.runtime.plugins.harmofgl.aggregate_plugin",
+                       participant_checkpoints=True, requires=("probeRepresentation",),
                        class_name="HarmoFGLAggregationPlugin", supported_update_formats=("PYTORCH_STATE_DICT",),
-                       profiles=("pytorch-tabular", "full")),
+                       profiles=("pytorch-vision", "pytorch-tabular", "pytorch-graph", "pytorch-nlp", "full")),
     PluginRegistration(
         code="FED_AVG_JSON",
         aliases=("FED_AVG", "FEDERATED_AVERAGING", "WEIGHTED_FED_AVG"),
@@ -187,6 +204,7 @@ def model_plugin_capabilities() -> list[dict]:
             "aliases": list(registration.aliases),
             "supportedFormats": list(registration.supported_formats),
             "supportedTasks": list(registration.supported_tasks),
+            "provides": list(registration.provides),
             "profiles": list(registration.profiles),
         }
         for registration in _enabled_model_registrations()
@@ -199,6 +217,8 @@ def aggregation_plugin_capabilities() -> list[dict]:
             "code": registration.code,
             "aliases": list(registration.aliases),
             "supportedUpdateFormats": list(registration.supported_update_formats),
+            "requires": list(registration.requires),
+            "participantCheckpoints": registration.participant_checkpoints,
             "profiles": list(registration.profiles),
         }
         for registration in _enabled_aggregation_registrations()
@@ -210,6 +230,20 @@ def _find_registration(code: str, registry: tuple[PluginRegistration, ...]) -> P
         if code == registration.code or code in registration.aliases:
             return registration
     return None
+
+
+def compatible_pair(model_code, algorithm):
+    """Resolve declarations without importing a trainer into an aggregation image."""
+    model = _find_registration(model_code, MODEL_PLUGIN_REGISTRY)
+    aggregation = _find_registration(algorithm, AGGREGATION_PLUGIN_REGISTRY)
+    if model is None or aggregation is None:
+        raise ValueError(f"Unknown model or aggregation plugin: {model_code}, {algorithm}")
+    if not set(model.supported_formats).intersection(aggregation.supported_update_formats):
+        raise ValueError(f"{model.code} does not produce a supported update format for {aggregation.code}")
+    missing = set(aggregation.requires).difference(model.provides)
+    if missing:
+        raise ValueError(f"{aggregation.code} requires {model.code} to provide: {', '.join(sorted(missing))}")
+    return model, aggregation
 
 
 def plugin_profile() -> str:

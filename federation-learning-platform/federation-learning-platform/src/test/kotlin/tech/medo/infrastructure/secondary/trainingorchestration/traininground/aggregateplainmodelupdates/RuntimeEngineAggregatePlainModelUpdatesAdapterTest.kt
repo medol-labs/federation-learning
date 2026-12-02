@@ -23,6 +23,7 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapterTest {
         val runtimeClient = PlainAggregationRuntimeClient()
         val uploadClient = PlainAggregationUploadClient()
         val adapter = RuntimeEngineAggregatePlainModelUpdatesAdapter(
+            descriptors = PlainAggregatedModelUpdateArtifactClient(),
             participantAggregates = org.mockito.Mockito.mock(ParticipantAggregateStore::class.java),
             runtimeEngineClient = runtimeClient,
             fileUploadClient = uploadClient,
@@ -77,6 +78,7 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapterTest {
     fun embeddedPyTorchAggregationUploadsThePtArtifactForSingleNodeDevFlow() {
         val uploadClient = PlainAggregationUploadClient()
         val adapter = RuntimeEngineAggregatePlainModelUpdatesAdapter(
+            descriptors = PlainAggregatedModelUpdateArtifactClient(),
             participantAggregates = org.mockito.Mockito.mock(ParticipantAggregateStore::class.java),
             runtimeEngineClient = PlainAggregationRuntimeClient(),
             fileUploadClient = uploadClient,

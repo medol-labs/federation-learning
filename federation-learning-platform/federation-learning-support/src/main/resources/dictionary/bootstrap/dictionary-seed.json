@@ -360,9 +360,19 @@
           "valueCode": "HARMOFGL_V2",
           "displayName": "HarmoFGL v2 个性化聚合",
           "displayOrder": 30,
-          "description": "Sample-weighted shared parameters and probe-similarity IFC mixing for HarmoFGL MLP.",
+          "description": "Plaintext aggregation using sample counts, a common probe representation and parameter groups.",
           "active": true,
           "displayNameEn": "HarmoFGL v2 Personalized Aggregation"
+        },
+        {
+          "valueCode": "FEDAMP", "displayOrder": 40, "active": true,
+          "displayName": "FedAMP 个性化聚合", "displayNameEn": "FedAMP Personalized Aggregation",
+          "description": "Plaintext attentive mixing of compatible participant PyTorch state dictionaries."
+        },
+        {
+          "valueCode": "FEDPER", "displayOrder": 50, "active": true,
+          "displayName": "FedPer 个性化聚合", "displayNameEn": "FedPer Personalized Aggregation",
+          "description": "Sample-weighted shared backbone with participant-specific classification heads; plaintext checkpoints."
         }
       ]
     },

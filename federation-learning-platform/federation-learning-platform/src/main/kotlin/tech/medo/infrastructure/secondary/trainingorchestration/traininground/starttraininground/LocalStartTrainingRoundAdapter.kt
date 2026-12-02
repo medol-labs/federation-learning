@@ -1,5 +1,7 @@
 package tech.medo.infrastructure.secondary.trainingorchestration.traininground.starttraininground
 
+import tech.medo.domain.trainingorchestration.hasParticipantAggregates
+
 import tech.medo.infrastructure.secondary.secureaggregation.secureaggregationsession.completehomomorphicaggregationsession.AggregationRuntimeProperties
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
@@ -19,7 +21,7 @@ class LocalStartTrainingRoundAdapter(private val aggregation: AggregationRuntime
                 failureReason = "Selected runtime count ${input.selectedRuntimeCount} is below required quorum ${input.minimumNodesPerRound}."
             )
         }
-        if (aggregation.usesEmbedded() && (input.selectedRuntimeCount != 1 || input.secureAggregationRequired || input.aggregationAlgorithm == "HARMOFGL_V2")) {
+        if (aggregation.usesEmbedded() && (input.selectedRuntimeCount != 1 || input.secureAggregationRequired || hasParticipantAggregates(input.aggregationAlgorithm))) {
             return StartTrainingRoundResult.Rejected(
                 failureReason = "Embedded aggregation requires one plaintext participant. Configure runtime-engine aggregation."
             )

@@ -1,6 +1,7 @@
 import logging
 
 from gemifl.runtime.plugins import get_aggregation_plugin, get_model_plugin
+from gemifl.runtime.plugins.registry import compatible_pair
 
 
 log = logging.getLogger("gemifl.runtime.steps")
@@ -8,6 +9,16 @@ log = logging.getLogger("gemifl.runtime.steps")
 
 def run_platform_step(config: dict) -> None:
     operation = config.get("operation")
+    model, algorithm = _model_plugin_code(config), _aggregation_plugin_code(config)
+    if model and algorithm:
+        model, algorithm = compatible_pair(model, algorithm)
+        params = config.get("modelParameter", {})
+        if algorithm.participant_checkpoints and (
+            (params.get("personalizationMode") or "GLOBAL_ONLY") != "GLOBAL_ONLY"
+            or (params.get("updateProtectionType") or "PLAIN") != "PLAIN"
+        ):
+            raise ValueError(f"{algorithm.code} requires GLOBAL_ONLY and plaintext updates")
+        config = {**config, "modelParameter": {**params, "modelPlugin": model.code, "aggregationAlgorithm": algorithm.code}}
     log.info("Running platform step jobId=%s operation=%s nodeName=%s", config.get("jobId"), operation, config.get("nodeName"))
     if operation == "train":
         train(config)

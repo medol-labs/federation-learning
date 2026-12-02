@@ -1,5 +1,7 @@
 package tech.medo.domain.trainingorchestration.generateparticipantexecutionplan
 
+import tech.medo.domain.trainingorchestration.hasParticipantAggregates
+
 import org.slf4j.LoggerFactory
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Sort
@@ -39,7 +41,7 @@ class GenerateParticipantExecutionPlanDecisionComponent(
             )
         val baseModel = resolveBaseModel(command, configuration)
         val runtimeEngineProfile = resolveRuntimeEngineProfile(command, configuration)
-        val personalizedBaseModel = if (configuration.aggregationAlgorithm == "HARMOFGL_V2" && command.roundNumber > 1) {
+        val personalizedBaseModel = if (hasParticipantAggregates(configuration.aggregationAlgorithm) && command.roundNumber > 1) {
             participantAggregates.find(baseModel.baseModelId, command.runtimeId)?.let {
                 PersonalizedBaseModelSnapshot(it.fileId, it.uri, it.digest)
             }
@@ -109,9 +111,9 @@ class GenerateParticipantExecutionPlanDecisionComponent(
         command: GenerateParticipantExecutionPlanCommand,
         configuration: TrainingRunConfigurationCatalogReadModelProjection,
     ): BaseModelSnapshot {
-        val needsPreviousRound = command.roundNumber > 1 && configuration.aggregationAlgorithm == "HARMOFGL_V2"
+        val needsPreviousRound = command.roundNumber > 1 && hasParticipantAggregates(configuration.aggregationAlgorithm)
         previousRoundSnapshot(command, needsPreviousRound)?.let { return it }
-        check(!needsPreviousRound) { "HarmoFGL requires the completed aggregate from round ${command.roundNumber - 1}." }
+        check(!needsPreviousRound) { "Participant aggregation requires the completed aggregate from round ${command.roundNumber - 1}." }
 
         return BaseModelSnapshot(
             baseModelId = configuration.initialModelId

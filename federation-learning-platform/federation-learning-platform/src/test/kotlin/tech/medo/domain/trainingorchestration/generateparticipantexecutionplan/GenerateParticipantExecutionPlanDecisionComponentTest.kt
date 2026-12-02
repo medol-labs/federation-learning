@@ -82,14 +82,15 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
         assertEquals("sha256:aggregated", event.baseModelArtifactDigest)
     }
 
-    @Test
-    fun routesPreviousServerAggregateOnlyToItsRuntime() {
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings = ["HARMOFGL_V2", "FEDAMP"])
+    fun routesPreviousServerAggregateOnlyToItsRuntime(algorithm: String) {
         val plan = command(roundNumber = 2)
         val global = UUID.randomUUID()
         val artifact = ParticipantAggregate(UUID.randomUUID(), "http://support/personal", "sha256:personal")
         Mockito.`when`(aggregates.find(global, plan.runtimeId)).thenReturn(artifact)
         val component = decision(
-            configuration = configuration().apply { aggregationAlgorithm = "HARMOFGL_V2" },
+            configuration = configuration().apply { aggregationAlgorithm = algorithm },
             progress = arrayOf(TrainingRoundProgressReadModelProjection().apply {
                 trainingJobId = plan.trainingJobId
                 roundId = UUID.randomUUID()

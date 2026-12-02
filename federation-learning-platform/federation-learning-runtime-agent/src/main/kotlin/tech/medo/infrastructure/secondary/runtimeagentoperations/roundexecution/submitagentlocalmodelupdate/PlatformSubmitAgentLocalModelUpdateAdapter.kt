@@ -122,6 +122,10 @@ class PlatformSubmitAgentLocalModelUpdateAdapter(
             put("format", "PYTORCH_STATE_DICT")
             put("train_size", size.asLong())
             put("runtimeId", input.runtimeId.toString())
+            descriptor.get("classes")?.let { labels ->
+                require(labels.isArray && labels.all { it.isTextual }) { "Expected ordered class labels." }
+                set<com.fasterxml.jackson.databind.JsonNode>("classes", labels)
+            }
             put("weightArtifact", weights.artifactUri)
         }
         val directory = Files.createTempDirectory("fl-update-")

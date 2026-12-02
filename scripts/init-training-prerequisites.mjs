@@ -29,11 +29,15 @@ const trainingScenario = normalizeScenario(args.scenario ?? args['training-scena
 const federationMode = normalizeFederationMode(args['federation-mode'] ?? process.env.FL_FEDERATION_MODE ?? 'global');
 const defaultAlgorithm = trainingScenario === 'csv' ? 'FED_AVG_JSON' : 'FED_AVG_PYTORCH_STATE_DICT';
 const aggregationAlgorithm = args['aggregation-algorithm'] ?? defaultAlgorithm;
-const useHarmoFGL = aggregationAlgorithm === 'HARMOFGL_V2';
-if (useHarmoFGL ? trainingScenario !== 'csv' || federationMode !== 'global' : aggregationAlgorithm !== defaultAlgorithm) {
-    fail('Select HARMOFGL_V2 with --scenario csv and without local adaptation, or use the scenario default.');
+const useHarmoFGL = aggregationAlgorithm === 'HARMOFGL_V2' && trainingScenario === 'csv';
+const imageHarmo = aggregationAlgorithm === 'HARMOFGL_V2' && trainingScenario === 'densenet';
+const useFedAMP = aggregationAlgorithm === 'FEDAMP';
+if (aggregationAlgorithm !== defaultAlgorithm && !(federationMode === 'global' && (
+    useHarmoFGL || imageHarmo || (useFedAMP && trainingScenario === 'densenet')
+))) {
+    fail('Use the scenario default, HARMOFGL_V2 with global CSV or DenseNet, or FEDAMP with global DenseNet.');
 }
-const runScope = useHarmoFGL ? 'csv-harmofgl' : trainingScenario;
+const runScope = useHarmoFGL ? 'csv-harmofgl' : imageHarmo ? 'densenet-harmofgl' : useFedAMP ? 'densenet-fedamp' : trainingScenario;
 const trainingRunKey = nullableString(args['training-run-key'] ?? process.env.FL_TRAINING_RUN_KEY);
 const initTarget = normalizeInitTarget(args.target ?? args['init-target'] ?? process.env.FL_INIT_TRAINING_TARGET ?? 'all');
 const participantKey = normalizeParticipantKey(args['participant-key'] ?? args.participant ?? process.env.FL_PARTICIPANT_KEY ?? 'participant-1');
@@ -613,7 +617,7 @@ function buildDensenetSeed(datasetPathValue, runtimeAgentEndpoint, runtimeEngine
     const modelName = 'Tiny ImageNet DenseNet121 Baseline';
     const modelPlugin = 'PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER';
     const modelVersion = 'v1';
-    const configurationName = 'Tiny ImageNet DenseNet Local Dev';
+    const configurationName = imageHarmo ? 'Tiny ImageNet DenseNet HarmoFGL' : useFedAMP ? 'Tiny ImageNet DenseNet FedAMP' : 'Tiny ImageNet DenseNet Local Dev';
     const runtimeEngineProfileId = stableUuid('fl-dev:runtime-engine-profile:pytorch-vision:v1');
     const organizationId = stableUuid('fl-dev:organization:local-vision-lab');
     const federationId = stableUuid('fl-dev:federation:tiny-imagenet-densenet');
@@ -631,8 +635,9 @@ function buildDensenetSeed(datasetPathValue, runtimeAgentEndpoint, runtimeEngine
     const runtimeDatasetBindingId = stableUuid('fl-dev:dataset-binding:tiny-imagenet-densenet-local-runtime');
     const datasetAccessValidationId = stableUuid('fl-dev:dataset-access-validation:tiny-imagenet-densenet-local-runtime');
     const modelId = stableUuid('fl-dev:model:torchvision-densenet121:v1');
-    const trainingRunConfigurationId = stableUuid('fl-dev:training-run-configuration:tiny-imagenet-densenet:v1');
-    const trainingJobId = stableUuid('fl-dev:training-job:tiny-imagenet-densenet');
+    const suffix = imageHarmo ? ':harmofgl' : useFedAMP ? ':fedamp' : '';
+    const trainingRunConfigurationId = stableUuid('fl-dev:training-run-configuration:tiny-imagenet-densenet:v1' + suffix);
+    const trainingJobId = stableUuid('fl-dev:training-job:tiny-imagenet-densenet' + suffix);
 
     return {
         trainingScenario: 'densenet',
@@ -856,7 +861,7 @@ function buildDensenetSeed(datasetPathValue, runtimeAgentEndpoint, runtimeEngine
             runtimeEngineImage: runtimeOptions.runtimeEngineImage,
             imageDigest: runtimeOptions.runtimeEngineImageDigest,
             supportedModelPluginsDescription: 'DenseNet, TorchVision DenseNet121, ResNet, UNet image plugins.',
-            supportedAggregationAlgorithmsDescription: 'FED_AVG_PYTORCH_STATE_DICT',
+            supportedAggregationAlgorithmsDescription: aggregationAlgorithm,
             active: true
         },
         trainingRunConfiguration: {
@@ -877,7 +882,7 @@ function buildDensenetSeed(datasetPathValue, runtimeAgentEndpoint, runtimeEngine
             runtimeEngineImage: runtimeOptions.runtimeEngineImage,
             runtimeEngineImageDigest: runtimeOptions.runtimeEngineImageDigest,
             strategyName: 'LOCAL_DEV_DENSENET',
-            aggregationAlgorithm: 'FED_AVG_PYTORCH_STATE_DICT',
+            aggregationAlgorithm,
             maxRounds,
             minimumNodesPerRound: 1,
             roundTimeoutSeconds: 600,

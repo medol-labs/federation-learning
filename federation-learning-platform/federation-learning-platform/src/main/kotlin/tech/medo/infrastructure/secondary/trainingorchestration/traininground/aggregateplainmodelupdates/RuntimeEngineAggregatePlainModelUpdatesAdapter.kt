@@ -1,5 +1,7 @@
 package tech.medo.infrastructure.secondary.trainingorchestration.traininground.aggregateplainmodelupdates
 
+import tech.medo.domain.trainingorchestration.hasParticipantAggregates
+
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
 import tech.medo.infrastructure.secondary.secureaggregation.secureaggregationsession.completehomomorphicaggregationsession.AggregatedModelFileUploadClient
@@ -19,6 +21,7 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapter(
     private val fileUploadClient: AggregatedModelFileUploadClient,
     private val embeddedAggregationService: EmbeddedAggregationService,
     private val properties: AggregationRuntimeProperties,
+    private val descriptors: tech.medo.infrastructure.secondary.secureaggregation.secureaggregationsession.completehomomorphicaggregationsession.AggregatedModelUpdateArtifactClient,
     private val participantAggregates: ParticipantAggregateStore
 ) : AggregatePlainModelUpdatesService {
     private val log = LoggerFactory.getLogger(javaClass)
@@ -72,6 +75,7 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapter(
                 operation = "aggregate",
                 input = mapOf("updates" to input.modelUpdateArtifactRefs),
                 modelParameter = mapOf(
+                    "modelPlugin" to input.modelPlugin,
                     "aggregationAlgorithm" to input.aggregationAlgorithm,
                     "engine" to "python"
                 )
@@ -80,8 +84,14 @@ class RuntimeEngineAggregatePlainModelUpdatesAdapter(
         awaitCompletion(jobId, runtimeEngineEndpoint)
 
         val model = runtimeEngineClient.downloadModel(runtimeEngineEndpoint, jobId)
-        if (input.aggregationAlgorithm == "HARMOFGL_V2") {
-            require(model.participants.size == input.modelUpdateArtifactRefs.size) { "Missing participant aggregates." }
+        if (hasParticipantAggregates(input.aggregationAlgorithm)) {
+            val mapper = com.fasterxml.jackson.databind.ObjectMapper()
+            val contributors = input.modelUpdateArtifactRefs.map { ref ->
+                java.util.UUID.fromString(mapper.readTree(descriptors.download(properties.supportEndpoint, ref)).path("runtimeId").asText())
+            }
+            require(contributors.distinct().size == contributors.size && contributors.toSet() == model.participants) {
+                "Participant aggregate owners must match accepted update descriptors."
+            }
             for (runtimeId in model.participants) {
                 val id = java.util.UUID.nameUUIDFromBytes("participant:${input.aggregatedModelId}:$runtimeId".toByteArray())
                 val weights = runtimeEngineClient.downloadArtifact(runtimeEngineEndpoint, jobId, "participant-$runtimeId")

@@ -42,21 +42,11 @@ class FedAvgPytorchStateDictAggregationPlugin:
             train_size = update.get("train_size", update.get("trainSize"))
             if type(train_size) is not int or train_size <= 0:
                 raise ValueError("PyTorch update requires a positive integer train_size")
-            artifact_path = self._artifact_path(update.get("weightArtifact") or update.get("modelUpdateArtifact"))
-            if not artifact_path:
-                raise ValueError(f"PyTorch update descriptor must include weightArtifact: {update_path}")
-            source = urlsplit(str(update_path))
-            if source.scheme in {"http", "https"}:
-                weight = urlsplit(artifact_path)
-                if (weight.scheme, weight.netloc) != (source.scheme, source.netloc):
-                    raise ValueError("Managed weights must use the update descriptor file service")
-                if not weight.path.startswith(source.path.rsplit("/", 2)[0] + "/") or not weight.path.endswith("/content"):
-                    raise ValueError("Expected a managed weight content URL")
-            state_dict = self._load_state_dict(artifact_path)
+            state_dict = self._read_update_state(update_path, update)
             if weighted_state is None:
                 weighted_state = self._empty_weighted_state(state_dict)
                 reference_state = state_dict
-            self._accumulate(weighted_state, state_dict, train_size, artifact_path)
+            self._accumulate(weighted_state, state_dict, train_size, update_path)
             total_size += train_size
 
         if total_size == 0:
@@ -91,6 +81,19 @@ class FedAvgPytorchStateDictAggregationPlugin:
             weight_artifact,
             total_size,
         )
+
+    def _read_update_state(self, update_path, update):
+        artifact_path = self._artifact_path(update.get("weightArtifact") or update.get("modelUpdateArtifact"))
+        if not artifact_path:
+            raise ValueError(f"PyTorch update descriptor must include weightArtifact: {update_path}")
+        source = urlsplit(str(update_path))
+        if source.scheme in {"http", "https"}:
+            weight = urlsplit(artifact_path)
+            if (weight.scheme, weight.netloc) != (source.scheme, source.netloc):
+                raise ValueError("Managed weights must use the update descriptor file service")
+            if not weight.path.startswith(source.path.rsplit("/", 2)[0] + "/") or not weight.path.endswith("/content"):
+                raise ValueError("Expected a managed weight content URL")
+        return self._load_state_dict(artifact_path)
 
     def _artifact_path(self, artifact) -> str | None:
         if isinstance(artifact, dict):

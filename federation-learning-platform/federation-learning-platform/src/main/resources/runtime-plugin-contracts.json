@@ -1,0 +1,221 @@
+{
+  "models": [
+    {
+      "code": "HARMOFGL_MLP",
+      "aliases": [],
+      "provides": [
+        "probeRepresentation"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "SKLEARN_LOGISTIC_REGRESSION",
+      "aliases": [
+        "linear.LogisticRegression",
+        "SKLEARN_LOGISTIC_REGRESSION"
+      ],
+      "provides": [],
+      "formats": [
+        "JSON"
+      ]
+    },
+    {
+      "code": "PYTORCH_DENSENET_CLASSIFIER",
+      "aliases": [
+        "DENSENET",
+        "HOMO_DENSENET",
+        "HomoDenseNet"
+      ],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER",
+      "aliases": [
+        "TORCHVISION_DENSENET121",
+        "DENSENET121",
+        "PYTORCH_DENSENET121_CLASSIFIER"
+      ],
+      "provides": [
+        "parameterGroups",
+        "probeRepresentation",
+        "phasedTraining"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "PYTORCH_RESNET_CLASSIFIER",
+      "aliases": [
+        "RESNET",
+        "HOMO_RESNET",
+        "HomoResNet"
+      ],
+      "provides": [
+        "parameterGroups",
+        "probeRepresentation"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_TABNET_CLASSIFIER",
+      "aliases": [
+        "TABNET",
+        "HOMO_TABNET",
+        "HomoTabNetClassifer"
+      ],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_UNET_2D_SEGMENTER",
+      "aliases": [
+        "UNET",
+        "UNET_2D",
+        "HOMO_UNET_2D",
+        "HomoUNet2d"
+      ],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_UNET_3D_SEGMENTER",
+      "aliases": [
+        "UNET_3D",
+        "HOMO_UNET_3D",
+        "HomoUNet3d"
+      ],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_BERT_CLASSIFIER",
+      "aliases": [
+        "BERT",
+        "HOMO_BERT",
+        "HomoBertClassifier"
+      ],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_CLINICAL_BERT_CLASSIFIER",
+      "aliases": [
+        "CLINICAL_BERT",
+        "CLINICALBERT",
+        "HOMO_CLINICAL_BERT",
+        "HomoClinicalBert"
+      ],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_GCN_CLASSIFIER",
+      "aliases": [
+        "GCN",
+        "HOMO_GCN",
+        "HomoGcn"
+      ],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "code": "FEDPER",
+      "aliases": [],
+      "requires": [
+        "parameterGroups"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ],
+      "participantCheckpoints": true
+    },
+    {
+      "code": "FEDREP",
+      "aliases": [],
+      "requires": [
+        "parameterGroups",
+        "phasedTraining"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ],
+      "participantCheckpoints": true
+    },
+    {
+      "code": "FEDAMP",
+      "aliases": [],
+      "requires": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ],
+      "participantCheckpoints": true
+    },
+    {
+      "code": "HARMOFGL_V2",
+      "aliases": [],
+      "requires": [
+        "probeRepresentation"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ],
+      "participantCheckpoints": true
+    },
+    {
+      "code": "FED_AVG_JSON",
+      "aliases": [
+        "FED_AVG",
+        "FEDERATED_AVERAGING",
+        "WEIGHTED_FED_AVG"
+      ],
+      "requires": [],
+      "formats": [
+        "JSON"
+      ],
+      "participantCheckpoints": false
+    },
+    {
+      "code": "FED_AVG_PYTORCH_STATE_DICT",
+      "aliases": [
+        "PYTORCH_STATE_DICT_FED_AVG",
+        "FED_AVG_TORCH_STATE_DICT",
+        "WEIGHTED_FED_AVG_PYTORCH_STATE_DICT"
+      ],
+      "requires": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ],
+      "participantCheckpoints": false
+    }
+  ]
+}

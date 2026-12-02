@@ -664,11 +664,20 @@ threshold. Fairness is not evaluated.
 
 ### HarmoFGL v2
 
-Select the built-in `HARMOFGL_MLP` initial model, `HARMOFGL` training strategy and
+For the reference CSV scenario select the built-in `HARMOFGL_MLP` model, `HARMOFGL` strategy and
 `HARMOFGL_V2` aggregation algorithm. Run both engines with the `pytorch-tabular`
 or `full` plugin profile and matching images. The platform requires
 `FL_AGGREGATION_MODE=runtime-engine`. Use plaintext updates and leave local
 adaptation disabled (`GLOBAL_ONLY`). The server computes the personalized models.
+
+The aggregation plugin itself does not require that trainer. An external producer
+can submit a PyTorch checkpoint with `state_dict` and a `harmofgl` mapping:
+`probeId`, a 1-D floating tensor `embedding`, and string lists `personalKeys`
+and `coefficientKeys` (a subset of personalKeys). Use the same model semantics,
+parameter groups and ordered public probe definition across participants; regenerate
+the embedding from each newly trained state. Arbitrary state dictionaries without
+these inputs are not compatible. The reference MLP checkpoint remains supported.
+Both aggregation plugins run on the PyTorch profiles independently of the trainer.
 
 For the CSV development scenario, pass
 `--scenario csv --aggregation-algorithm HARMOFGL_V2` to
@@ -704,3 +713,72 @@ be visible to the platform. A new runtime uses
 the sample-weighted public reference model, which is also the artifact scored
 by the platform. That accuracy describes the reference model; evaluating a
 participant's personalized checkpoint requires its own validation set.
+
+For image classifiers, the engine also offers an adaptation of HarmoFGL's
+aggregation rule, not a reproduction of the reference IFC training method.
+Select DenseNet121 or the project's default ResNet18 and use plaintext updates.
+The aggregation engine needs the selected model implementation installed.
+Each update descriptor must carry the same ordered class labels. The server
+reconstructs each classifier and compares its logits on the same eight
+deterministic synthetic RGB inputs; no participant images are uploaded.
+The classifier head is personalized, the floating backbone is sample-weighted,
+and each participant retains its own BatchNorm counters. Synthetic-probe
+similarity is a heuristic; evaluate personalized accuracy locally.
+
+To seed a two-round DenseNet integration scenario, pass
+`--scenario densenet --aggregation-algorithm HARMOFGL_V2 --max-rounds 2`
+to `scripts/init-training-prerequisites.mjs`. Both the training and aggregation
+engines need torchvision. To add a compatible classifier, register its factory
+and head in `plugins/image_artifacts.py`; the aggregation formula is shared.
+
+### FedPer and FedRep
+
+Declare model capabilities (`provides`) and aggregation prerequisites
+(`requires`) in the runtime plugin registry. The engine validates explicitly
+selected pairs before training or aggregation. After changing a registration,
+refresh the platform's offline contract snapshot from the engine directory:
+
+```sh
+python3 scripts/export-plugin-contracts.py ../federation-learning-platform/federation-learning-platform/src/main/resources/runtime-plugin-contracts.json
+```
+
+Use the same command with `--check` to detect registry drift. This snapshot
+describes built-in compatibility, not which plugins are installed on a node.
+Platform configuration currently rejects phased training because the execution
+plan does not yet convey that policy to the agent.
+
+The vision engine also registers `FEDPER` and `FEDREP` for plaintext
+PyTorch classifier updates. Set `modelParameter.modelPlugin` on the aggregation
+job and `modelParameter.aggregationAlgorithm` on both training and aggregation
+jobs. FedPer averages the shared backbone by sample count and restores each
+participant's own classifier head. FedRep uses the same merge, with one
+head-only epoch followed by the configured number of shared-only epochs
+(implemented in the torchvision DenseNet121 trainer). The aggregator refuses
+ordinary unphased updates for FedRep. Both use the existing full-checkpoint
+transport: classifier weights are personalized but are visible to the aggregator.
+For round two, supply the matching participant checkpoint as `personalizedBaseModel`.
+
+### FedAMP mixing
+
+Select `FEDAMP` with compatible PyTorch state dictionaries, plaintext updates
+and `GLOBAL_ONLY` training. DenseNet121 is the tested example, not an algorithm
+requirement. The aggregator sees individual weights (and with the explicit HarmoFGL
+contract, embeddings); keeping raw samples local does not hide these from it.
+Neither algorithm supports Paillier updates. FedAMP implements the
+FedStudy server mixing rule, not its client-side optimizer. Use the same
+initial checkpoint and class-to-index mapping on every participant.
+
+For each pair of participants the mixing coefficient is
+`0.1 * exp(-squared_distance / (10 * floating_parameter_count))`; the
+diagonal is one minus the other coefficients. Floating state entries are
+mixed, while integer buffers stay with their owner. The additional
+sample-weighted global checkpoint is a reference for evaluation and
+initialization of newcomers; it is not a participant's FedAMP result.
+
+The training prerequisite script accepts
+`--scenario densenet --aggregation-algorithm FEDAMP --max-rounds 2`.
+Both the training and aggregation engines must include this version; select
+runtime-engine aggregation rather than embedded aggregation on the platform.
+The managed update descriptor must include runtimeId, weightArtifact and
+positive train_size. The platform verifies the set of output owners before
+recording their files and routes them by aggregate model ID and runtime ID.

@@ -37,7 +37,7 @@ class HarmoFGLRoundTest(unittest.TestCase):
                                       personalizedBaseModel=str(global_weights.parent / f"participant-{cid}.pt"))
                     job = dict(operation="train", jobId=folder.parent.name, nodeName=cid,
                                            roundId=number, runtimeRoot=directory, input=inputs,
-                                           modelParameter={"modelPlugin": "HARMOFGL_MLP", "runtimeId": cid})
+                                           modelParameter={"modelPlugin": "HARMOFGL_MLP", "runtimeId": cid, "batchSize": 2})
                     if number == 2:
                         with self.assertRaisesRegex(ValueError, "does not belong"):
                             run_platform_step(dict(job, modelParameter={**job["modelParameter"], "runtimeId": participants[1-i]}))
@@ -73,9 +73,36 @@ class HarmoFGLRoundTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Duplicate runtime"):
                 run_platform_step(dict(config, input={"updates": [updates[0]] * 2}))
 
+    def test_external_checkpoint_contract(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"RUNTIME_ENGINE_PLUGIN_PROFILE": "pytorch-vision"}):
+            root = Path(directory)
+            refs = []
+            for i in (1, 2):
+                owner = str(UUID(int=i))
+                weights = root / f"{owner}.pt"
+                metadata = dict(probeId="fixture-v1", embedding=torch.tensor([1.]), personalKeys=["private"],
+                                coefficientKeys=["private"])
+                checkpoint = dict(state_dict={"shared": torch.tensor(float(i)), "private": torch.tensor(float(i))},
+                                  harmofgl=metadata)
+                torch.save(checkpoint, weights)
+                ref = root / f"{owner}.json"
+                ref.write_text(json.dumps(dict(runtimeId=owner, train_size=1, weightArtifact=str(weights))))
+                refs.append(str(ref))
+            cfg = dict(operation="aggregate", jobId="job", nodeName="server", runtimeRoot=directory,
+                       input={"updates": refs}, modelParameter={"aggregationAlgorithm": "HARMOFGL_V2"})
+            run_platform_step(cfg)
+            result = torch.load(root/"job"/"server"/f"participant-{owner}.pt", weights_only=True)
+            self.assertEqual(result["state_dict"]["shared"].item(), 1.5)
+            self.assertEqual(result["state_dict"]["private"].item(), 2.)
+            metadata["probeId"] = "other-probe"
+            torch.save(checkpoint, weights)
+            with self.assertRaisesRegex(ValueError, "Incompatible"):
+                run_platform_step(cfg)
+
     def test_profile_gate(self):
-        for profile, enabled in (("full", True), ("pytorch-tabular", True), ("pytorch-vision", False), ("sklearn", False)):
+        for profile in ("full", "pytorch-tabular", "pytorch-vision", "pytorch-graph", "pytorch-nlp", "sklearn"):
             with patch.dict(os.environ, {"RUNTIME_ENGINE_PLUGIN_PROFILE": profile}):
                 caps = runtime_capabilities()
                 for category, code in (("modelPlugins", "HARMOFGL_MLP"), ("aggregationPlugins", "HARMOFGL_V2")):
+                    enabled = profile in ("full", "pytorch-tabular") if category == "modelPlugins" else profile != "sklearn"
                     self.assertEqual(enabled, code in {p["code"] for p in caps[category]})

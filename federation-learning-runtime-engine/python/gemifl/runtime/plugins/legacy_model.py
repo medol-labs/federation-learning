@@ -52,6 +52,10 @@ class LegacyModelPlugin:
             "format": "PYTORCH_STATE_DICT",
             "train_size": int(model.data_sizes["train"]),
         }
+        loader = (getattr(model, "dataloaders", None) or {}).get("train")
+        classes = getattr(getattr(loader, "dataset", None), "classes", None)
+        if classes is not None:
+            local_update_payload["classes"] = list(classes)
         write_json(local_update, local_update_payload)
         write_json(metrics_path, metrics)
         log.info(
@@ -127,7 +131,15 @@ class LegacyModelPlugin:
         return str(path)
 
     def _load_initial_model(self, model, config: dict) -> None:
-        initial_model = config.get("input", {}).get("globalModel")
+        inputs = config.get("input", {})
+        params = config.get("modelParameter", {})
+        if inputs.get("personalizedBaseModel") and (params.get("personalizationMode") or "GLOBAL_ONLY") == "GLOBAL_ONLY":
+            owner = params.get("runtimeId")
+            path = self._normalize_artifact_path(inputs["personalizedBaseModel"])
+            if not owner or not path or not self._load_state_dict_artifact(model, path, owner):
+                raise ValueError("Cannot restore participant aggregate for this runtime")
+            return
+        initial_model = inputs.get("globalModel")
         if not initial_model:
             return
 
@@ -198,7 +210,7 @@ class LegacyModelPlugin:
             return artifact.removeprefix("file://")
         return artifact
 
-    def _load_state_dict_artifact(self, model, artifact_path: str) -> bool:
+    def _load_state_dict_artifact(self, model, artifact_path: str, owner=None) -> bool:
         path = Path(artifact_path)
         remote = artifact_path.startswith(("https://", "http://"))
         if not remote and (not path.exists() or path.suffix.lower() not in {".pt", ".pth"}):
@@ -208,6 +220,8 @@ class LegacyModelPlugin:
 
         source = io.BytesIO(read_artifact_bytes(artifact_path)) if remote else path
         payload = torch.load(source, map_location="cpu", weights_only=True)
+        if owner is not None and payload.get("runtimeId") != owner:
+            raise ValueError("Participant aggregate does not belong to this runtime")
         state_dict = payload.get("state_dict") if isinstance(payload, dict) and "state_dict" in payload else payload
         target = self._state_dict_target(model)
         if not target:

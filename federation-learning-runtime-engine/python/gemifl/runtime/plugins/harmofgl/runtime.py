@@ -1,16 +1,12 @@
-"""Distributed round adapters for the HarmoFGL v2 delivery."""
-import io
-from pathlib import Path
-from uuid import UUID
-from urllib.parse import urlsplit
+"""Optional reference trainer for the HarmoFGL v2 CSV example."""
 
 import numpy as np
 import pandas as pd
 import torch
 from torch import nn
 
-from ..io import default_artifact_path, read_artifact_bytes, read_json, write_json
-from .aggregation import aggregate_fedour, weighted_average
+from ..io import write_json
+from .artifact_io import load_checkpoint, output_path
 from .model import FedOURMLP
 
 
@@ -21,16 +17,6 @@ def build_model(features, classes):
     if classes == 4:
         model.head = nn.Linear(model.hidden_sizes[-1], classes)
     return model
-
-
-def load_checkpoint(ref):
-    return torch.load(io.BytesIO(read_artifact_bytes(ref)), map_location="cpu", weights_only=True)
-
-
-def output_path(config, key, filename):
-    path = Path(config.get("output", {}).get(key) or default_artifact_path(config, filename))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    return path
 
 
 class HarmoFGLTrainingPlugin:
@@ -97,54 +83,3 @@ class HarmoFGLTrainingPlugin:
         write_json(output_path(config, "localUpdate", "local_update.json"),
                    dict(format="PYTORCH_STATE_DICT", weightArtifact=str(weights), train_size=len(x)))
         write_json(output_path(config, "metrics", "metrics.json"), dict(loss=total / (epochs * len(x)), samples=len(x)))
-
-
-class HarmoFGLAggregationPlugin:
-    code = "HARMOFGL_V2"
-
-    def aggregate(self, config):
-        states, counts, embeddings = {}, {}, {}
-        schema = None
-        for ref in config["input"]["updates"]:
-            descriptor = read_json(ref)
-            cid = str(UUID(descriptor["runtimeId"]))
-            count = descriptor["train_size"]
-            if cid in states or type(count) is not int or count <= 0:
-                raise ValueError("Duplicate runtime or invalid sample count")
-            weights = descriptor["weightArtifact"]
-            origin, target = urlsplit(str(ref)), urlsplit(weights)
-            if origin.scheme in ("http", "https") and (
-                (origin.scheme, origin.netloc) != (target.scheme, target.netloc)
-                or target.path.rsplit("/", 2)[0] != origin.path.rsplit("/", 2)[0]
-                or target.path.rsplit("/", 1)[-1] != "content"
-            ):
-                raise ValueError("Expected weights on the managed update file service")
-            checkpoint = load_checkpoint(weights)
-            if schema is None:
-                schema = checkpoint["schema"]
-                features = schema["features"]
-                model = build_model(features, schema["classes"])
-                rng = np.random.default_rng(2026 + 777)
-                probe = rng.normal(size=(64, len(features))).astype(np.float32)
-                for name in schema["binaryFeatures"]:
-                    probe[:, features.index(name)] = rng.integers(0, 2, size=len(probe))
-                probes = torch.from_numpy(probe)
-            if checkpoint["schema"] != schema:
-                raise ValueError("Incompatible HarmoFGL participant feature schemas")
-            states[cid] = checkpoint["state_dict"]
-            counts[cid] = count
-            model.load_state_dict(states[cid])
-            with torch.no_grad():
-                embeddings[cid] = model.functional_embedding(probes)
-        if not states:
-            raise ValueError("HarmoFGL requires participant updates")
-        personal, _ = aggregate_fedour(states, counts, personal_keys=model.personal_keys(),
-                                       coefficient_keys=model.coefficient_keys(), embeddings=embeddings,
-                                       mode="fedpub", temperature=10., server_steps=0)
-        weights = output_path(config, "weightArtifact", "global_model_state_dict.pt")
-        torch.save(dict(schema=schema, state_dict=weighted_average(states, counts)), weights)
-        for cid, state in personal.items():
-            torch.save(dict(schema=schema, runtimeId=cid, state_dict=state), weights.parent / f"participant-{cid}.pt")
-        write_json(output_path(config, "globalModel", "global_model.json"), dict(
-            format="PYTORCH_STATE_DICT", weightArtifact=str(weights), participantRuntimeIds=sorted(personal),
-            aggregationPlugin=self.code, train_size=sum(counts.values())))
