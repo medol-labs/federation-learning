@@ -845,6 +845,21 @@
           "active": true
         },
         {
+          "valueCode": "PYTORCH_ELECTROLYTE_BILSTM",
+          "displayName": "Electrolyte Masked BiLSTM",
+          "displayOrder": 46, "active": true
+        },
+        {
+          "valueCode": "PYTORCH_AKI_LSTM",
+          "displayName": "AKI Sequence and Tabular LSTM",
+          "displayOrder": 47, "active": true
+        },
+        {
+          "valueCode": "PYTORCH_AKI_GRU",
+          "displayName": "AKI Sequence and Tabular GRU",
+          "displayOrder": 48, "active": true
+        },
+        {
           "valueCode": "PYTORCH_TABNET_CLASSIFIER",
           "displayName": "PyTorch TabNet Classifier",
           "displayOrder": 50,

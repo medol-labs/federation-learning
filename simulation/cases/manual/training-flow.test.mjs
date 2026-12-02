@@ -6,8 +6,7 @@ import {approveCases} from '../../src/cases.mjs';
 import {executeCases} from '../../src/execute-cases.mjs';
 import {createHttpExecutor} from '../../src/http-case-executor.mjs';
 
-async function run(count, rounds, brokenLink = false) {
-  const name = count === 20 ? 'twenty-participant-training' : 'training';
+async function run(count, rounds, brokenLink = false, name = count === 20 ? 'twenty-participant-training' : 'training', extraConfiguration = {}) {
   const plan = approveCases(JSON.parse(readFileSync(new URL(`./${name}.json`, import.meta.url))), 'unit-test-only');
   const participants = Array.from({length: count}, (_, i) => ({slot: i + 1, runtimeId: `runtime-${i}`, runtimeAgentId: `agent-${i}`, datasetId: `dataset-${i}`, federationId: 'federation', trainingRunConfigurationId: 'config'}));
   const environment = {status: 'ready', environment: 'test', deploymentId: 'test', endpoints: {platform: 'http://platform.test', support: 'http://support.test'}, participantDeployments: participants.map(p => ({slot: p.slot, consoleUrl: `http://participant-${p.slot}.test`}))};
@@ -24,7 +23,7 @@ async function run(count, rounds, brokenLink = false) {
     if (options.method === 'POST') {body = JSON.parse(options.body); jobId = body.trainingJobId;}
     else if (url.pathname === '/actuator/health') body = {status: 'UP'};
     else if (url.pathname === '/model') return {ok: true, status: 200, body: (async function*(){yield content;})()};
-    else if (url.pathname.includes('trainingrunconfigurationcatalog')) body = {page:{totalElements: 1}, content: [{federationId: 'federation', state: 'Draft', maxRounds: rounds, minimumNodesPerRound: count}]};
+    else if (url.pathname.includes('trainingrunconfigurationcatalog')) body = {page:{totalElements: 1}, content: [{federationId: 'federation', state: 'Draft', maxRounds: rounds, minimumNodesPerRound: count, ...extraConfiguration}]};
     else if (url.pathname.includes('runtimeagentendpointcatalog')) {
       const p = participants.find(p => p.runtimeAgentId === url.searchParams.get('runtimeAgentId.equals'));
       body = {page:{totalElements: 1}, content: [{runtimeId: p.runtimeId, runtimeAgentEndpoint: 'http://reachable.test'}]};
@@ -56,4 +55,14 @@ test('a later round using the wrong base model fails', async () => {
   const {report} = await run(20, 2, true);
   assert.equal(report.status, 'failed');
   assert.match(report.cases[0].error, /previous-model/);
+});
+test('AKI requires the clinical runtime before submitting and verifies four executions', async () => {
+  const configuration = {initialModelPlugin:'PYTORCH_AKI_LSTM', aggregationAlgorithm:'FED_AVG_PYTORCH_STATE_DICT',
+    secureAggregationRequired:false, runtimeEngineImage:'192.168.50.2:5000/fl/federation-learning-runtime-engine:pytorch-tabular-aki-sim-20261202'};
+  const ok = await run(2, 2, false, 'aki-training', configuration);
+  assert.equal(ok.report.status, 'passed', JSON.stringify(ok.report));
+  assert.equal(ok.calls.filter(([path]) => path.endsWith('/roundexecutioncatalog')).length, 4);
+  const wrong = await run(2, 2, false, 'aki-training', {...configuration, initialModelPlugin:'SKLEARN_LOGISTIC_REGRESSION'});
+  assert.equal(wrong.report.status, 'failed');
+  assert.equal(wrong.calls.some(([, method]) => method === 'POST'), false);
 });

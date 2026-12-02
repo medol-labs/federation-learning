@@ -1,6 +1,30 @@
 {
   "models": [
     {
+      "code": "PYTORCH_ELECTROLYTE_BILSTM",
+      "aliases": [],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "PYTORCH_AKI_LSTM",
+      "aliases": [],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "PYTORCH_AKI_GRU",
+      "aliases": [],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
       "code": "HARMOFGL_MLP",
       "aliases": [],
       "provides": [

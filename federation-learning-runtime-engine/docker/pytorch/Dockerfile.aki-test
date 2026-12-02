@@ -1,0 +1,7 @@
+# Offline fl-test build: reuse the deployed CPU PyTorch environment without
+# copying workspace artifacts, development configuration or clinical data.
+FROM 192.168.50.2:5000/fl/federation-learning-runtime-engine@sha256:b9e0e45e50045e1fab91acab476156e534af36655705bbcded72d5d185ed9fa1
+COPY python/gemifl/runtime/ /workspace/app/python/gemifl/runtime/
+ENV RUNTIME_ENGINE_PLUGIN_PROFILE=pytorch-tabular \
+    RUNTIME_ENGINE_ENABLED_MODEL_PLUGINS=PYTORCH_AKI_LSTM,PYTORCH_AKI_GRU
+RUN python -c "from gemifl.runtime.plugins import get_model_plugin,get_aggregation_plugin; assert all(get_model_plugin(c).code == c for c in ('PYTORCH_AKI_LSTM','PYTORCH_AKI_GRU')); assert get_aggregation_plugin('FED_AVG_PYTORCH_STATE_DICT')"

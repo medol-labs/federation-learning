@@ -33,6 +33,13 @@ PROFILE_ALIASES = {
 
 
 MODEL_PLUGIN_REGISTRY = (
+    *(PluginRegistration(code=code, aliases=(), module="gemifl.runtime.plugins.clinical_sequence",
+                         class_name=cls, supported_formats=("PYTORCH_STATE_DICT",), supported_tasks=(task,),
+                         profiles=("pytorch-tabular", "full")) for code, cls, task in (
+        ("PYTORCH_ELECTROLYTE_BILSTM", "ElectrolytePlugin", "MULTICLASS_CLASSIFICATION"),
+        ("PYTORCH_AKI_LSTM", "AkiLstmPlugin", "BINARY_CLASSIFICATION"),
+        ("PYTORCH_AKI_GRU", "AkiGruPlugin", "BINARY_CLASSIFICATION"),
+    )),
     PluginRegistration(code="HARMOFGL_MLP", aliases=(), module="gemifl.runtime.plugins.harmofgl.runtime",
                        provides=("probeRepresentation",),
                        class_name="HarmoFGLTrainingPlugin", supported_formats=("PYTORCH_STATE_DICT",), supported_tasks=("BINARY_CLASSIFICATION", "MULTICLASS_CLASSIFICATION"),

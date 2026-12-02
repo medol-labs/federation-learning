@@ -733,6 +733,9 @@ and head in `plugins/image_artifacts.py`; the aggregation formula is shared.
 
 ### FedPer and FedRep
 
+See [Clinical sequence plugins](docs/clinical-sequence.md) for the electrolyte
+BiLSTM and AKI sequence-plus-tabular LSTM/GRU training contracts.
+
 Declare model capabilities (`provides`) and aggregation prerequisites
 (`requires`) in the runtime plugin registry. The engine validates explicitly
 selected pairs before training or aggregation. After changing a registration,
