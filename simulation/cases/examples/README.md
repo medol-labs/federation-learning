@@ -1,6 +1,6 @@
 # 旅程用例交接样例
 
-`journey-cases.json-example` 用于校验新旅程格式、模型来源及应用接口覆盖。v2 与当前 `.medol/codegen-model.json` 和平台、Runtime Agent 的全量契约配对。样例工作区、快照及审核人均为测试标识。可运行用例继续由项目当前用例目录管理。
+`journey-cases.json-example` 用于校验新旅程格式、模型来源及应用接口覆盖。v3 与当前 `.medol/codegen-model.json` 和平台、Runtime Agent 的全量契约配对。样例工作区、快照及审核人均为测试标识。可运行用例继续由项目当前用例目录管理。
 
 样例引用 `simulation/extensions/journey-preparation.json` 中登记的准备流程。该流程复用现有 Kubernetes 训练数据准备，按参数准备参与方和共享训练配置。每轮最低参与方数沿用现有准备流程的规则，与参与方数量相同。流程提供配置 ID 和各参与方的运行时 ID、部署槽位。用例的 Given 随后查询配置并创建任务，When 只负责提交本次任务。
 

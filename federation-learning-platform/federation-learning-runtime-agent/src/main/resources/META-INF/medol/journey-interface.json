@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generator": "axon5",
   "model": {
-    "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad"
+    "sha256": "7d8caed13498000ca73ccb0a49b07194ed1557cd66a11f3f3f01ee8713782c93"
   },
   "application": {
     "domain": "FederationLearningRuntimeAgent",
@@ -13146,5 +13146,5 @@
       }
     }
   ],
-  "fingerprint": "9009f0c3d9222f33547e1ad7c42c66af5dd2fe63779f3f6a0ed8b21eeab7b079"
+  "fingerprint": "b4f28d9c2cdaa4fcc5668a4034db04a1be6288dd66e667cb8d973f2da0ed0354"
 }

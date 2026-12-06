@@ -1,5 +1,6 @@
 package tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.declaredataset
 
+import tech.medo.shared.domain.CommandRejectedException
 import feign.FeignException
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
@@ -38,9 +39,17 @@ class PlatformDeclareDatasetAdapter(
             )
         }
 
-        if (schema.featureSchemaId != null && schema.featureSchemaId != input.featureSchemaId) {
+        if (schema.featureSchemaId != input.featureSchemaId) {
             throw IllegalStateException(
                 "Feature schema lookup returned ${schema.featureSchemaId}, expected ${input.featureSchemaId}."
+            )
+        }
+        if (schema.schemaStatus != "Published") {
+            throw CommandRejectedException(
+                code = "FEATURE_SCHEMA_NOT_PUBLISHED",
+                i18nKey = "errors.runtimeagentoperations.declareDataset.featureSchemaNotPublished",
+                args = mapOf("featureSchemaId" to input.featureSchemaId.toString()),
+                message = "Feature schema ${input.featureSchemaId} must be Published to declare a dataset."
             )
         }
         if (schema.features.isEmpty()) {

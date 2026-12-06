@@ -11,6 +11,11 @@ import tech.medo.runtimeagentoperations.datasetcapability.DatasetCapabilityReadM
 import tech.medo.runtimeagentoperations.validatedatasetcontract.ValidateDatasetContractInput
 import tech.medo.runtimeagentoperations.validatedatasetcontract.ValidateDatasetContractResult
 import tech.medo.runtimeagentoperations.validatedatasetcontract.ValidateDatasetContractService
+import org.apache.commons.csv.CSVFormat
+import java.io.IOException
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.OffsetDateTime
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.nio.file.Files
@@ -56,8 +61,13 @@ class CsvFileValidateDatasetContractAdapter(
             return rejected("CSV dataset file is not readable: $filePath")
         }
 
-        val profile = readCsvProfile(path)
-            ?: return rejected("CSV dataset file is empty: $filePath")
+        val profile = try {
+            readCsvProfile(path, datasetCapability)
+        } catch (_: IOException) {
+            return rejected("CSV dataset could not be read as a valid CSV file.")
+        } catch (_: IllegalStateException) {
+            return rejected("CSV dataset could not be read as a valid CSV file.")
+        } ?: return rejected("CSV dataset file is empty: $filePath")
 
         if (profile.headerColumns.isEmpty()) {
             return rejected("CSV dataset file has no readable header: $filePath")
@@ -66,7 +76,7 @@ class CsvFileValidateDatasetContractAdapter(
             return rejected("CSV dataset file has no readable sample row: $filePath")
         }
 
-        val schemaResult = profile.validateSchema(datasetCapability)
+        val schemaResult = profile.validateSchema()
         val qualityScore = profile.qualityScore()
         val nonIidScore = profile.nonIidScore()
         return if (schemaResult.schemaCompatible && schemaResult.labelCompatible) {
@@ -99,62 +109,74 @@ class CsvFileValidateDatasetContractAdapter(
     private fun findCsvBinding(input: ValidateDatasetContractInput): RuntimeDatasetBindingMatch? =
         bindingRepository.find(input.datasetId, RuntimeDatasetFormat.CSV, null)
 
-    private fun readCsvProfile(path: Path): CsvProfile? {
-        Files.newBufferedReader(path).useLines { lines ->
-            val iterator = lines.iterator()
-            val header = iterator.nextNonBlankLine() ?: return null
-            val headerColumns = header.toCsvColumns().filter { it.isNotBlank() }
-            var sampleRowCount = 0
-            var invalidRowCount = 0
-            var missingCellCount = 0
-            var totalCellCount = 0
-
-            while (iterator.hasNext()) {
-                val row = iterator.next().trim()
-                if (row.isBlank()) {
-                    continue
+    private fun readCsvProfile(path: Path, dataset: DatasetCapabilityReadModel): CsvProfile? {
+        Files.newBufferedReader(path).use { reader ->
+            CSVFormat.DEFAULT.parse(reader).use { parser ->
+                val rows = parser.iterator()
+                if (!rows.hasNext()) return null
+                val header = rows.next().map { it.removePrefix("\uFEFF").trim() }
+                val positions = header.mapIndexed { index, column -> normalize(column) to index }.toMap()
+                val featureErrors = linkedSetOf<String>()
+                val labelErrors = linkedSetOf<String>()
+                if (header.any { it.isBlank() } || positions.size != header.size) {
+                    featureErrors.add("CSV requires nonempty, distinct column names.")
                 }
-                sampleRowCount += 1
-                val cells = row.toCsvColumns()
-                if (cells.size != headerColumns.size) {
-                    invalidRowCount += 1
+                val features = dataset.features.mapNotNull { field ->
+                    val index = positions[normalize(field.featureName)]
+                    if (index == null && field.required) featureErrors.add("CSV dataset is missing feature columns: ${field.featureName}.")
+                    index?.let { it to field }
                 }
-                totalCellCount += headerColumns.size
-                missingCellCount += cells.take(headerColumns.size).count { it.isBlank() }
-                if (cells.size < headerColumns.size) {
-                    missingCellCount += headerColumns.size - cells.size
+                val labels = dataset.labels.mapNotNull { field ->
+                    val index = positions[normalize(field.labelName)]
+                    if (index == null) labelErrors.add("CSV dataset is missing label columns: ${field.labelName}.")
+                    index?.let { it to field }
                 }
+                var rowCount = 0
+                var invalidRows = 0
+                var missingCells = 0
+                while (rows.hasNext()) {
+                    val cells = rows.next()
+                    rowCount++
+                    if (cells.size() != header.size) invalidRows++
+                    missingCells += header.indices.count { it >= cells.size() || cells[it].isBlank() }
+                    for ((index, feature) in features) {
+                        val value = if (index < cells.size()) cells[index].trim() else ""
+                        if ((value.isEmpty() && !feature.nullable) || (value.isNotEmpty() && !matchesType(value, feature.dataType))) {
+                            featureErrors.add("CSV feature ${feature.featureName} has an invalid or missing value.")
+                        }
+                    }
+                    for ((index, label) in labels) {
+                        val value = if (index < cells.size()) cells[index].trim() else ""
+                        if (value.isEmpty() || !matchesType(value, label.dataType)
+                            || (!label.isMultilabel && label.classLabels.isNotEmpty() && value !in label.classLabels)) {
+                            labelErrors.add("CSV label ${label.labelName} has an invalid or missing value.")
+                        }
+                    }
+                }
+                if (invalidRows > 0) featureErrors.add("CSV records do not match the header width.")
+                return CsvProfile(header, rowCount, invalidRows, missingCells, rowCount * header.size, featureErrors, labelErrors)
             }
-
-            return CsvProfile(
-                headerColumns = headerColumns,
-                sampleRowCount = sampleRowCount,
-                invalidRowCount = invalidRowCount,
-                missingCellCount = missingCellCount,
-                totalCellCount = totalCellCount
-            )
         }
     }
 
-    private fun Iterator<String>.nextNonBlankLine(): String? {
-        while (hasNext()) {
-            val line = next().trim()
-            if (line.isNotEmpty()) {
-                return line
-            }
-        }
-        return null
+    private fun matchesType(value: String, type: String): Boolean = when (type.uppercase()) {
+        "INTEGER", "INT", "LONG" -> value.toBigIntegerOrNull() != null
+        "DECIMAL", "DOUBLE", "FLOAT", "NUMBER" -> value.toBigDecimalOrNull() != null
+        "BOOLEAN" -> value.lowercase() in setOf("true", "false", "1", "0")
+        "DATETIME", "DATE" -> runCatching { LocalDate.parse(value) }.isSuccess ||
+            runCatching { LocalDateTime.parse(value) }.isSuccess ||
+            runCatching { OffsetDateTime.parse(value) }.isSuccess
+        else -> true
     }
-
-    private fun String.toCsvColumns(): List<String> =
-        split(',').map { it.trim().trim('"') }
 
     private data class CsvProfile(
         val headerColumns: List<String>,
         val sampleRowCount: Int,
         val invalidRowCount: Int,
         val missingCellCount: Int,
-        val totalCellCount: Int
+        val totalCellCount: Int,
+        val featureErrors: Set<String>,
+        val labelErrors: Set<String>
     ) {
         fun qualityScore(): BigDecimal {
             if (sampleRowCount == 0 || totalCellCount == 0) {
@@ -172,31 +194,8 @@ class CsvFileValidateDatasetContractAdapter(
         fun nonIidScore(): BigDecimal =
             BigDecimal.ZERO.setScale(SCORE_SCALE, RoundingMode.HALF_UP)
 
-        fun validateSchema(datasetCapability: DatasetCapabilityReadModel): SchemaValidationResult {
-            val actualColumns = headerColumns.map { normalize(it) }.toSet()
-            val missingFeatures = datasetCapability.features
-                .map { it.featureName }
-                .filter { it.isNotBlank() }
-                .filterNot { normalize(it) in actualColumns }
-            val missingLabels = datasetCapability.labels
-                .map { it.labelName }
-                .filter { it.isNotBlank() }
-                .filterNot { normalize(it) in actualColumns }
-            val schemaCompatible = missingFeatures.isEmpty()
-            val labelCompatible = missingLabels.isEmpty()
-            return SchemaValidationResult(
-                schemaCompatible = schemaCompatible,
-                labelCompatible = labelCompatible,
-                failureReason = buildList {
-                    if (missingFeatures.isNotEmpty()) {
-                        add("CSV dataset is missing feature columns: ${missingFeatures.joinToString(", ")}.")
-                    }
-                    if (missingLabels.isNotEmpty()) {
-                        add("CSV dataset is missing label columns: ${missingLabels.joinToString(", ")}.")
-                    }
-                }.joinToString(" ")
-            )
-        }
+        fun validateSchema(): SchemaValidationResult =
+            SchemaValidationResult(featureErrors.isEmpty(), labelErrors.isEmpty(), (featureErrors + labelErrors).joinToString(" "))
     }
 
     private data class SchemaValidationResult(

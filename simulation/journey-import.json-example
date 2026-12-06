@@ -10,5 +10,5 @@
     "FederationLearningPlatform": {"alias": "platform", "repeated": false},
     "FederationLearningRuntimeAgent": {"alias": "participant", "repeated": true}
   },
-  "select": [{"id": "two-round-global-model-lineage", "version": 2}]
+  "select": [{"id": "two-round-global-model-lineage", "version": 3}]
 }

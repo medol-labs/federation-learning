@@ -55,6 +55,14 @@ class ImageFolderValidateDatasetContractAdapter(
         val trainProfile = profileSplit(path.resolve("train"))
             ?: return rejected("ImageFolder dataset train directory does not exist or has no readable class images: ${path.resolve("train")}")
         val schemaResult = trainProfile.validateSchema(datasetCapability)
+        val validationPath = path.resolve("val")
+        if (Files.isDirectory(validationPath)) {
+            val validation = profileSplit(validationPath)
+                ?: return rejected("ImageFolder validation split has no readable class images.")
+            if (validation.classCounts.keys != trainProfile.classCounts.keys) {
+                return rejected("ImageFolder train and validation splits must use the same class directories.")
+            }
+        }
         return if (schemaResult.schemaCompatible && schemaResult.labelCompatible) {
             ValidateDatasetContractResult.Succeeded(
                 schemaCompatible = true,
@@ -105,15 +113,12 @@ class ImageFolderValidateDatasetContractAdapter(
     private fun ImageFolderSplitProfile.validateSchema(
         datasetCapability: DatasetCapabilityReadModel
     ): ImageFolderSchemaValidationResult {
-        val actualClasses = classCounts.keys.map { it.normalized() }.toSet()
-        val expectedClasses = datasetCapability.labels
-            .flatMap { it.classLabels }
-            .filter { it.isNotBlank() }
-        val missingClasses = expectedClasses.filterNot { it.normalized() in actualClasses }
-        val labelCompatible = when {
-            expectedClasses.isNotEmpty() -> missingClasses.isEmpty()
-            else -> classCounts.size >= MIN_CLASS_COUNT
-        }
+        val actualClasses = classCounts.keys
+        val expectedClasses = datasetCapability.labels.flatMap { it.classLabels }.filter { it.isNotBlank() }
+        val missingClasses = expectedClasses.toSet() - actualClasses
+        val unexpectedClasses = actualClasses - expectedClasses.toSet()
+        val labelCompatible = expectedClasses.size >= MIN_CLASS_COUNT && expectedClasses == expectedClasses.distinct().sorted()
+            && missingClasses.isEmpty() && unexpectedClasses.isEmpty()
         return ImageFolderSchemaValidationResult(
             schemaCompatible = datasetCapability.features.isNotEmpty(),
             labelCompatible = labelCompatible,
@@ -121,12 +126,11 @@ class ImageFolderValidateDatasetContractAdapter(
                 if (datasetCapability.features.isEmpty()) {
                     add("ImageFolder dataset feature schema snapshot has no features.")
                 }
-                if (expectedClasses.isNotEmpty() && missingClasses.isNotEmpty()) {
-                    add("ImageFolder dataset is missing class directories: ${missingClasses.joinToString(", ")}.")
+                if (expectedClasses.size < MIN_CLASS_COUNT || expectedClasses != expectedClasses.distinct().sorted()) {
+                    add("ImageFolder schema requires at least $MIN_CLASS_COUNT unique class labels in directory sort order.")
                 }
-                if (expectedClasses.isEmpty() && classCounts.size < MIN_CLASS_COUNT) {
-                    add("ImageFolder dataset requires at least $MIN_CLASS_COUNT readable class directories.")
-                }
+                if (missingClasses.isNotEmpty()) add("ImageFolder dataset is missing class directories: ${missingClasses.joinToString(", ")}.")
+                if (unexpectedClasses.isNotEmpty()) add("ImageFolder dataset has undeclared class directories: ${unexpectedClasses.joinToString(", ")}.")
             }.joinToString(" ")
         )
     }
@@ -142,9 +146,6 @@ class ImageFolderValidateDatasetContractAdapter(
         fileName?.toString()
             ?.substringAfterLast('.', missingDelimiterValue = "")
             ?.lowercase() in SUPPORTED_IMAGE_EXTENSIONS
-
-    private fun String?.normalized(): String =
-        this?.trim()?.lowercase()?.replace("-", "_") ?: ""
 
     private data class ImageFolderSplitProfile(
         val classCounts: Map<String, Int>

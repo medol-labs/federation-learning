@@ -1,5 +1,6 @@
 package tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.declaredataset
 
+import tech.medo.shared.domain.CommandRejectedException
 import feign.FeignException
 import feign.Request
 import feign.RequestTemplate
@@ -19,6 +20,7 @@ class PlatformDeclareDatasetAdapterTest {
         val client = FakeFeatureSchemaCatalogClient(
             response = PlatformFeatureSchemaCatalogResponse(
                 featureSchemaId = FEATURE_SCHEMA_ID,
+                schemaStatus = "Published",
                 features = listOf(
                     PlatformFeatureDefinition(
                         featureName = "age",
@@ -97,6 +99,16 @@ class PlatformDeclareDatasetAdapterTest {
         assertTrue(thrown.message!!.contains("has no features"))
     }
 
+    @Test
+    fun throwsWhenFeatureSchemaIsDeprecated() {
+        val adapter = PlatformDeclareDatasetAdapter(
+            FakeFeatureSchemaCatalogClient(response = featureSchema().copy(schemaStatus = "Deprecated")),
+            properties()
+        )
+        val thrown = assertThrows(CommandRejectedException::class.java) { adapter.execute(input()) }
+        assertTrue(thrown.message!!.contains("must be Published"))
+    }
+
     private fun input(): DeclareDatasetInput =
         DeclareDatasetInput(
             datasetId = UUID.fromString("11111111-1111-4111-8111-111111111111"),
@@ -120,6 +132,7 @@ class PlatformDeclareDatasetAdapterTest {
     ): PlatformFeatureSchemaCatalogResponse =
         PlatformFeatureSchemaCatalogResponse(
             featureSchemaId = FEATURE_SCHEMA_ID,
+            schemaStatus = "Published",
             features = features
         )
 

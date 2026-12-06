@@ -48,6 +48,10 @@ class TorchvisionDenseNet121ClassifierPlugin:
         class_count = int(model_parameter.get("numClasses") or model_parameter.get("num_classes") or len(train_dataset.classes))
         if class_count <= 1:
             raise ValueError("Torchvision DenseNet121 requires at least two classes")
+        if class_count != len(train_dataset.classes):
+            raise ValueError("Torchvision DenseNet121 model output count must match the train class count")
+        if val_dataset is not None and val_dataset.class_to_idx != train_dataset.class_to_idx:
+            raise ValueError("Torchvision DenseNet121 train and validation splits must use the same class mapping")
 
         train_loader = DataLoader(train_dataset, batch_size=train_batch_size, shuffle=True)
         val_loader = DataLoader(val_dataset, batch_size=valid_batch_size, shuffle=False) if val_dataset else None

@@ -41,6 +41,22 @@ class CsvFileValidateDatasetContractAdapterTest {
     }
 
     @Test
+    fun rejectsInvalidTypedFeatureAndUndeclaredLabel() {
+        val csv = tempDir.resolve("invalid.csv")
+        Files.writeString(csv, "age,income,label\nwrong,,unknown\n")
+        val adapter = CsvFileValidateDatasetContractAdapter(
+            repository(binding(filePath = csv.toString())),
+            datasetCapabilityRepository(datasetCapability())
+        )
+
+        val result = adapter.execute(input()) as ValidateDatasetContractResult.Rejected
+        assertTrue(!result.schemaCompatible)
+        assertTrue(!result.labelCompatible)
+        assertTrue(result.failureReason.contains("CSV feature age"))
+        assertTrue(result.failureReason.contains("CSV label label"))
+    }
+
+    @Test
     fun rejectsCsvWithoutLabelColumn() {
         val csv = tempDir.resolve("dataset.csv")
         Files.writeString(csv, "age,income\n42,1000\n")

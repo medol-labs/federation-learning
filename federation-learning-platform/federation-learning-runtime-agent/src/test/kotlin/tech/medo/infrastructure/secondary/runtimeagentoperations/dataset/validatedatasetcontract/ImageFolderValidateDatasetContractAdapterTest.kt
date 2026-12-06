@@ -41,6 +41,20 @@ class ImageFolderValidateDatasetContractAdapterTest {
     }
 
     @Test
+    fun rejectsUndeclaredImageClass() {
+        createImageFolderDataset(tempDir)
+        Files.createDirectories(tempDir.resolve("train/undeclared"))
+        Files.writeString(tempDir.resolve("train/undeclared/sample.JPEG"), "image")
+        val adapter = ImageFolderValidateDatasetContractAdapter(
+            repository(binding(filePath = tempDir.toString())),
+            datasetCapabilityRepository(datasetCapability())
+        )
+
+        val result = adapter.execute(input()) as ValidateDatasetContractResult.Rejected
+        assertTrue(result.failureReason.contains("undeclared class"))
+    }
+
+    @Test
     fun rejectsImageFolderWhenExpectedClassIsMissing() {
         Files.createDirectories(tempDir.resolve("train/n01443537/images"))
         Files.writeString(tempDir.resolve("train/n01443537/images/sample.JPEG"), "image")
