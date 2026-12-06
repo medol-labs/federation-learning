@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "model": {
-    "sourceSha256": "db7beeea73ca787a5c98690f41cc515e6922118ee2fa522659e7054ea69391ea",
+    "sourceSha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad",
     "workspaceId": "federation-learning-example",
-    "versionId": "model-snapshot-example"
+    "versionId": "model-snapshot-example-v2"
   },
   "cases": [
     {
       "id": "two-round-global-model-lineage",
-      "version": 1,
+      "version": 2,
       "title": "Participants inherit the previous global aggregate",
       "intent": "Verify global model lineage across training rounds. Participant count is supplied by a parameter set.",
       "parameters": {
@@ -325,7 +325,7 @@
       ],
       "approval": {
         "reviewer": "example-fixture",
-        "fingerprint": "0936bd56b7b694ec19512c9fb57aebc07e2e247cef3c28461d4190c8445eb373",
+        "fingerprint": "7e7144e724207c81eaadbc36fd8a9aafe9fd05438e2cb8e07c161e6d9093ca5c",
         "reviewedAt": "2000-01-01T00:00:00Z"
       }
     }
@@ -335,7 +335,7 @@
       "id": "local-example",
       "version": 1,
       "caseId": "two-round-global-model-lineage",
-      "caseVersion": 1,
+      "caseVersion": 2,
       "values": {
         "participantCount": 2
       }

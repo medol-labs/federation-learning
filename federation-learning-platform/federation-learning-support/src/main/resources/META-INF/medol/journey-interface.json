@@ -2,14 +2,5696 @@
   "schemaVersion": 1,
   "generator": "axon5",
   "model": {
-    "sha256": "5da4b1b538e92d84af58c8214ba6ca8e419c007559f3907e44230088d4761425"
+    "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad"
   },
   "application": {
     "domain": "FederationLearningSupport",
     "module": "federation-learning-support",
     "deployment": "FederationLearningSupport"
   },
-  "coverage": "selected-slices",
-  "operations": [],
-  "fingerprint": "cae4cde8e6f17cac5ee28de1bcb87b52038d10de2f1d79174febc82a3efec65f"
+  "coverage": "full",
+  "operations": [
+    {
+      "elementId": "command-09732d38",
+      "name": "RegisterPermission",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-1bda8ebb",
+      "kind": "command",
+      "method": "POST",
+      "path": "/permission/registerpermission",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "permissionId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": false
+          },
+          {
+            "name": "permissionCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "permissionName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "permissionId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "permissionCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "permissionName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "description",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-0d92bf52",
+      "name": "GenerateUserAccountLoginPassword",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-5da5f728",
+      "kind": "command",
+      "method": "POST",
+      "path": "/useraccount/generateuseraccountloginpassword",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "passwordResetRequired",
+            "type": "Boolean",
+            "wireType": "Boolean",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "opaque"
+      }
+    },
+    {
+      "elementId": "command-1ad3eddc",
+      "name": "MarkAllSystemNotificationsRead",
+      "context": "SystemNotification",
+      "sliceId": "slice-2d5b5cec",
+      "kind": "command",
+      "method": "POST",
+      "path": "/recipientnotificationacknowledgement/markallsystemnotificationsread",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "recipientUserId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "readAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "recipientUserId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "readAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-1c4afee6",
+      "name": "ArchiveDictionary",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-03e241b1",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dictionary/archivedictionary",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dictionaryId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "archiveReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dictionaryId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "archiveReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-33a73df6",
+      "name": "DiscardFile",
+      "context": "FileUpload",
+      "sliceId": "slice-d252b143",
+      "kind": "command",
+      "method": "POST",
+      "path": "/uploadedfile/discardfile",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "fileId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "discardReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "fileId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "discardReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-46fd03fa",
+      "name": "MarkDataImportProcessing",
+      "context": "DataExchange",
+      "sliceId": "slice-b502b08a",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dataimportjob/markdataimportprocessing",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dataImportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "totalRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dataImportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "totalRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-482cb0b6",
+      "name": "EnableDictionaryValue",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-15905637",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dictionaryvalue/enabledictionaryvalue",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "enableReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "DictionaryValueCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "enableReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "DictionaryValueCode",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-4d97d3c2",
+      "name": "ReactivateUserAccount",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-49157835",
+      "kind": "command",
+      "method": "POST",
+      "path": "/useraccount/reactivateuseraccount",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "reason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "reason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-4f06876a",
+      "name": "AssignRoleToUser",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-0766b926",
+      "kind": "command",
+      "method": "POST",
+      "path": "/useraccount/assignroletouser",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "roleCodes",
+            "type": "String",
+            "wireType": "List<String>",
+            "cardinality": "Multiple",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "roleCodes",
+            "type": "String",
+            "wireType": "List<String>",
+            "cardinality": "Multiple",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-520c2ebe",
+      "name": "UpdateDictionary",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-76eb436c",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dictionary/updatedictionary",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dictionaryId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "dictionaryName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dictionaryId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-6d4c655a",
+      "name": "DeactivateUserAccount",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-2f4abaeb",
+      "kind": "command",
+      "method": "POST",
+      "path": "/useraccount/deactivateuseraccount",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "reason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "reason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-70cf3be8",
+      "name": "FailDataExport",
+      "context": "DataExchange",
+      "sliceId": "slice-5d5eeba7",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dataexportjob/faildataexport",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "errorMessage",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "errorMessage",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-79318a5e",
+      "name": "RegisterDictionary",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-b0b0ac18",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dictionary/registerdictionary",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dictionaryId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": false
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "dictionaryName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dictionaryId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-7a960d78",
+      "name": "MarkDataExportProcessing",
+      "context": "DataExchange",
+      "sliceId": "slice-2bd143c9",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dataexportjob/markdataexportprocessing",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-82682774",
+      "name": "CompleteDataImport",
+      "context": "DataExchange",
+      "sliceId": "slice-796e7b6b",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dataimportjob/completedataimport",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dataImportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "totalRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "successRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "failedRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "failureIndexPath",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dataImportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "totalRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "successRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "failedRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "failureIndexPath",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-90777aaa",
+      "name": "RequestDataImport",
+      "context": "DataExchange",
+      "sliceId": "slice-44017ae3",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dataimportjob/requestdataimport",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dataImportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "commandName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "resourceName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "originalFileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "filePath",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "requestedLocale",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "requestedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "requestHash",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dataImportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "commandName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "resourceName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "originalFileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "filePath",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "requestedLocale",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "requestedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "requestHash",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-964f15aa",
+      "name": "DisableDictionaryValue",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-bd12ce54",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dictionaryvalue/disabledictionaryvalue",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "disabledReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "DictionaryValueCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "disabledReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "DictionaryValueCode",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-ab1f69fc",
+      "name": "PublishSystemNotification",
+      "context": "SystemNotification",
+      "sliceId": "slice-314f81ac",
+      "kind": "command",
+      "method": "POST",
+      "path": "/systemnotification/publishsystemnotification",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "notificationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": false
+          },
+          {
+            "name": "recipientUserId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "recipientRole",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "category",
+            "type": "NotificationCategory",
+            "wireType": "NotificationCategory",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "severity",
+            "type": "NotificationSeverity",
+            "wireType": "NotificationSeverity",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "messageKey",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "messageArgsJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "fallbackTitle",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "fallbackBody",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "targetType",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "targetId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "targetRoute",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "toastPolicy",
+            "type": "NotificationToastPolicy",
+            "wireType": "NotificationToastPolicy",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "publishedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "notificationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "recipientUserId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "recipientRole",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "category",
+            "type": "NotificationCategory",
+            "wireType": "NotificationCategory",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "severity",
+            "type": "NotificationSeverity",
+            "wireType": "NotificationSeverity",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "messageKey",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "messageArgsJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "fallbackTitle",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "fallbackBody",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "targetType",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "targetId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "targetRoute",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "toastPolicy",
+            "type": "NotificationToastPolicy",
+            "wireType": "NotificationToastPolicy",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "publishedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-ae512316",
+      "name": "CompleteDataExport",
+      "context": "DataExchange",
+      "sliceId": "slice-223b52ec",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dataexportjob/completedataexport",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "fileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "filePath",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "downloadUri",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "rowCount",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "fileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "filePath",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "downloadUri",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "rowCount",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-b5e111e6",
+      "name": "ExpireFile",
+      "context": "FileUpload",
+      "sliceId": "slice-3c9cf498",
+      "kind": "command",
+      "method": "POST",
+      "path": "/uploadedfile/expirefile",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "fileId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "expiredAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "expirationReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "fileId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "expiredAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "expirationReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-bcdf1e10",
+      "name": "DownloadDataExportFile",
+      "context": "DataExchange",
+      "sliceId": "slice-9af02ded",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dataexportjob/downloaddataexportfile",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "fileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "downloadUri",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "fileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "downloadUri",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-c00913ea",
+      "name": "RegisterUserAccount",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-4fcce762",
+      "kind": "command",
+      "method": "POST",
+      "path": "/useraccount/registeruseraccount",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": false
+          },
+          {
+            "name": "username",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "providerSubject",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "userSource",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "passwordHash",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "username",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "providerSubject",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "userSource",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "passwordHash",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-c293f32c",
+      "name": "MarkSystemNotificationRead",
+      "context": "SystemNotification",
+      "sliceId": "slice-2fbf1194",
+      "kind": "command",
+      "method": "POST",
+      "path": "/systemnotification/marksystemnotificationread",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "notificationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "recipientUserId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "readAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "notificationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "recipientUserId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "readAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-c549ecc2",
+      "name": "FailDataImport",
+      "context": "DataExchange",
+      "sliceId": "slice-38c04448",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dataimportjob/faildataimport",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dataImportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "errorMessage",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dataImportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "errorMessage",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-cc9d4dda",
+      "name": "GrantPermissionToRole",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-1d773a87",
+      "kind": "command",
+      "method": "POST",
+      "path": "/role/grantpermissiontorole",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "roleId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "roleCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "permissionCodes",
+            "type": "String",
+            "wireType": "List<String>",
+            "cardinality": "Multiple",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "roleId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "roleCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "permissionCodes",
+            "type": "String",
+            "wireType": "List<String>",
+            "cardinality": "Multiple",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-de6c6b0e",
+      "name": "IssueServiceAccountApiToken",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-b263007b",
+      "kind": "command",
+      "method": "POST",
+      "path": "/serviceaccountapitoken/issueserviceaccountapitoken",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "apiTokenId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": false
+          },
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "tokenName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "opaque"
+      }
+    },
+    {
+      "elementId": "command-e1f5dd76",
+      "name": "UpdateDictionaryValueTranslation",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-1e01826c",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dictionaryvaluetranslation/updatedictionaryvaluetranslation",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dictionaryValueTranslationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "DictionaryValueCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "locale",
+            "type": "LocaleCode",
+            "wireType": "LocaleCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "displayName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dictionaryValueTranslationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "DictionaryValueCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "locale",
+            "type": "LocaleCode",
+            "wireType": "LocaleCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "displayName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-e3603d8c",
+      "name": "MarkFileReferenced",
+      "context": "FileUpload",
+      "sliceId": "slice-06708c39",
+      "kind": "command",
+      "method": "POST",
+      "path": "/uploadedfile/markfilereferenced",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "fileId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "referencedByContext",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "referencedByCommand",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "referencedByCommandId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "fileId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "referencedByContext",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "referencedByCommand",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "referencedByCommandId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-e63f60d0",
+      "name": "DownloadFile",
+      "context": "FileUpload",
+      "sliceId": "slice-3075787b",
+      "kind": "command",
+      "method": "POST",
+      "path": "/uploadedfile/downloadfile",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "fileId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "fileId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-e8b264a6",
+      "name": "SetDictionaryValueTranslation",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-23aa6f37",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dictionaryvaluetranslation/setdictionaryvaluetranslation",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dictionaryValueTranslationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "DictionaryValueCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "locale",
+            "type": "LocaleCode",
+            "wireType": "LocaleCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "displayName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dictionaryValueTranslationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "DictionaryValueCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "locale",
+            "type": "LocaleCode",
+            "wireType": "LocaleCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "displayName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-ec1dfd06",
+      "name": "RegisterRole",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-7b54b84c",
+      "kind": "command",
+      "method": "POST",
+      "path": "/role/registerrole",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "roleId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": false
+          },
+          {
+            "name": "roleCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "roleName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "roleId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "roleCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "roleName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-f5e35ce0",
+      "name": "RequestDataExport",
+      "context": "DataExchange",
+      "sliceId": "slice-c6e982a6",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dataexportjob/requestdataexport",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "resourceName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "criteriaJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "sortJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "columnsJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "requestedLocale",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "requestedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "snapshotUpperBound",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "requestHash",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "fileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "resourceName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "criteriaJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "sortJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "columnsJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "requestedLocale",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "requestedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "snapshotUpperBound",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "requestHash",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "fileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "command-f6faba10",
+      "name": "AddDictionaryValue",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-70522cbd",
+      "kind": "command",
+      "method": "POST",
+      "path": "/dictionaryvalue/adddictionaryvalue",
+      "request": {
+        "encoding": "json",
+        "fields": [
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": false
+          },
+          {
+            "name": "dictionaryId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "DictionaryValueCode",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "defaultDisplayName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "displayOrder",
+            "type": "DisplayOrder",
+            "wireType": "DisplayOrder",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true,
+            "required": false
+          },
+          {
+            "name": "active",
+            "type": "Boolean",
+            "wireType": "Boolean",
+            "cardinality": "Single",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      "response": {
+        "kind": "command-echo",
+        "fields": [
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "DictionaryCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "DictionaryValueCode",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "defaultDisplayName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": false
+          },
+          {
+            "name": "displayOrder",
+            "type": "DisplayOrder",
+            "wireType": "DisplayOrder",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "active",
+            "type": "Boolean",
+            "wireType": "Boolean",
+            "cardinality": "Single",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-1328bf0c",
+      "name": "DictionaryValueCatalog",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-ef299d7d",
+      "kind": "query",
+      "method": "GET",
+      "path": "/dictionaryvalue/dictionaryvaluecatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "dictionaryValueId",
+            "operator": "equals",
+            "parameter": "dictionaryValueId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dictionaryValueId",
+            "operator": "specified",
+            "parameter": "dictionaryValueId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "dictionaryId",
+            "operator": "equals",
+            "parameter": "dictionaryId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dictionaryId",
+            "operator": "specified",
+            "parameter": "dictionaryId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "dictionaryCode",
+            "operator": "equals",
+            "parameter": "dictionaryCode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dictionaryCode",
+            "operator": "specified",
+            "parameter": "dictionaryCode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "valueCode",
+            "operator": "equals",
+            "parameter": "valueCode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "valueCode",
+            "operator": "specified",
+            "parameter": "valueCode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "defaultDisplayName",
+            "operator": "equals",
+            "parameter": "defaultDisplayName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "defaultDisplayName",
+            "operator": "specified",
+            "parameter": "defaultDisplayName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "displayOrder",
+            "operator": "equals",
+            "parameter": "displayOrder.equals",
+            "wireType": "Int"
+          },
+          {
+            "field": "displayOrder",
+            "operator": "specified",
+            "parameter": "displayOrder.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "description",
+            "operator": "equals",
+            "parameter": "description.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "description",
+            "operator": "specified",
+            "parameter": "description.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "active",
+            "operator": "equals",
+            "parameter": "active.equals",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "active",
+            "operator": "specified",
+            "parameter": "active.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "state",
+            "operator": "equals",
+            "parameter": "state.equals",
+            "wireType": "DictionaryValueStateEnum"
+          },
+          {
+            "field": "state",
+            "operator": "specified",
+            "parameter": "state.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "addedAt",
+            "operator": "equals",
+            "parameter": "addedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "addedAt",
+            "operator": "specified",
+            "parameter": "addedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "updatedAt",
+            "operator": "equals",
+            "parameter": "updatedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "updatedAt",
+            "operator": "specified",
+            "parameter": "updatedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "disabledAt",
+            "operator": "equals",
+            "parameter": "disabledAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "disabledAt",
+            "operator": "specified",
+            "parameter": "disabledAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "disabledReason",
+            "operator": "equals",
+            "parameter": "disabledReason.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "disabledReason",
+            "operator": "specified",
+            "parameter": "disabledReason.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "enabledAt",
+            "operator": "equals",
+            "parameter": "enabledAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "enabledAt",
+            "operator": "specified",
+            "parameter": "enabledAt.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "dictionaryId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "defaultDisplayName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "displayOrder",
+            "type": "DisplayOrder",
+            "wireType": "Int",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "active",
+            "type": "Boolean",
+            "wireType": "Boolean",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "DictionaryValue.State",
+            "wireType": "DictionaryValueStateEnum",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "addedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "updatedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "disabledAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "disabledReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "enabledAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-16e3b3ce",
+      "name": "DictionaryCatalog",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-6907b784",
+      "kind": "query",
+      "method": "GET",
+      "path": "/dictionary/dictionarycatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "dictionaryId",
+            "operator": "equals",
+            "parameter": "dictionaryId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dictionaryId",
+            "operator": "specified",
+            "parameter": "dictionaryId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "dictionaryCode",
+            "operator": "equals",
+            "parameter": "dictionaryCode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dictionaryCode",
+            "operator": "specified",
+            "parameter": "dictionaryCode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "dictionaryName",
+            "operator": "equals",
+            "parameter": "dictionaryName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dictionaryName",
+            "operator": "specified",
+            "parameter": "dictionaryName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "description",
+            "operator": "equals",
+            "parameter": "description.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "description",
+            "operator": "specified",
+            "parameter": "description.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "state",
+            "operator": "equals",
+            "parameter": "state.equals",
+            "wireType": "DictionaryStateEnum"
+          },
+          {
+            "field": "state",
+            "operator": "specified",
+            "parameter": "state.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "registeredAt",
+            "operator": "equals",
+            "parameter": "registeredAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "registeredAt",
+            "operator": "specified",
+            "parameter": "registeredAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "updatedAt",
+            "operator": "equals",
+            "parameter": "updatedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "updatedAt",
+            "operator": "specified",
+            "parameter": "updatedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "archivedAt",
+            "operator": "equals",
+            "parameter": "archivedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "archivedAt",
+            "operator": "specified",
+            "parameter": "archivedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "archiveReason",
+            "operator": "equals",
+            "parameter": "archiveReason.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "archiveReason",
+            "operator": "specified",
+            "parameter": "archiveReason.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "dictionaryId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "dictionaryName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "Dictionary.State",
+            "wireType": "DictionaryStateEnum",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "registeredAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "updatedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "archivedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "archiveReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-240b392e",
+      "name": "DictionaryValueTranslationCatalog",
+      "context": "DictionaryMaintenance",
+      "sliceId": "slice-de89db54",
+      "kind": "query",
+      "method": "GET",
+      "path": "/dictionaryvaluetranslation/dictionaryvaluetranslationcatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "dictionaryValueTranslationId",
+            "operator": "equals",
+            "parameter": "dictionaryValueTranslationId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dictionaryValueTranslationId",
+            "operator": "specified",
+            "parameter": "dictionaryValueTranslationId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "dictionaryValueId",
+            "operator": "equals",
+            "parameter": "dictionaryValueId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dictionaryValueId",
+            "operator": "specified",
+            "parameter": "dictionaryValueId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "dictionaryCode",
+            "operator": "equals",
+            "parameter": "dictionaryCode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dictionaryCode",
+            "operator": "specified",
+            "parameter": "dictionaryCode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "valueCode",
+            "operator": "equals",
+            "parameter": "valueCode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "valueCode",
+            "operator": "specified",
+            "parameter": "valueCode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "locale",
+            "operator": "equals",
+            "parameter": "locale.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "locale",
+            "operator": "specified",
+            "parameter": "locale.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "displayName",
+            "operator": "equals",
+            "parameter": "displayName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "displayName",
+            "operator": "specified",
+            "parameter": "displayName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "description",
+            "operator": "equals",
+            "parameter": "description.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "description",
+            "operator": "specified",
+            "parameter": "description.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "updatedAt",
+            "operator": "equals",
+            "parameter": "updatedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "updatedAt",
+            "operator": "specified",
+            "parameter": "updatedAt.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "dictionaryValueTranslationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "dictionaryValueId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "dictionaryCode",
+            "type": "DictionaryCode",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "valueCode",
+            "type": "DictionaryValueCode",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "locale",
+            "type": "LocaleCode",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "displayName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "description",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "updatedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-30d2c471",
+      "name": "ServiceAccountApiTokenCatalog",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-6047e82e",
+      "kind": "query",
+      "method": "GET",
+      "path": "/serviceaccountapitoken/serviceaccountapitokencatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "apiTokenId",
+            "operator": "equals",
+            "parameter": "apiTokenId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "apiTokenId",
+            "operator": "specified",
+            "parameter": "apiTokenId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "userAccountId",
+            "operator": "equals",
+            "parameter": "userAccountId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "userAccountId",
+            "operator": "specified",
+            "parameter": "userAccountId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "username",
+            "operator": "equals",
+            "parameter": "username.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "username",
+            "operator": "specified",
+            "parameter": "username.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "tokenName",
+            "operator": "equals",
+            "parameter": "tokenName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "tokenName",
+            "operator": "specified",
+            "parameter": "tokenName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "tokenPrefix",
+            "operator": "equals",
+            "parameter": "tokenPrefix.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "tokenPrefix",
+            "operator": "specified",
+            "parameter": "tokenPrefix.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "issuedAt",
+            "operator": "equals",
+            "parameter": "issuedAt.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "issuedAt",
+            "operator": "specified",
+            "parameter": "issuedAt.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "apiTokenId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "username",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "tokenName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "tokenPrefix",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "issuedAt",
+            "type": "LocalDateTime",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "roles",
+            "type": "String",
+            "wireType": "List<String>",
+            "cardinality": "Multiple",
+            "nullable": false
+          },
+          {
+            "name": "permissions",
+            "type": "String",
+            "wireType": "List<String>",
+            "cardinality": "Multiple",
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-55ee69e6",
+      "name": "UserRoleAssignmentCatalog",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-33855446",
+      "kind": "query",
+      "method": "GET",
+      "path": "/userroleassignment/userroleassignmentcatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "userAccountId",
+            "operator": "equals",
+            "parameter": "userAccountId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "userAccountId",
+            "operator": "specified",
+            "parameter": "userAccountId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "username",
+            "operator": "equals",
+            "parameter": "username.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "username",
+            "operator": "specified",
+            "parameter": "username.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "roleCode",
+            "operator": "equals",
+            "parameter": "roleCode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "roleCode",
+            "operator": "specified",
+            "parameter": "roleCode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "roleName",
+            "operator": "equals",
+            "parameter": "roleName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "roleName",
+            "operator": "specified",
+            "parameter": "roleName.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "username",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "roleCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "roleName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-5b4e09f6",
+      "name": "UploadedFileCatalog",
+      "context": "FileUpload",
+      "sliceId": "slice-f1733462",
+      "kind": "query",
+      "method": "GET",
+      "path": "/uploadedfile/uploadedfilecatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "fileId",
+            "operator": "equals",
+            "parameter": "fileId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "fileId",
+            "operator": "specified",
+            "parameter": "fileId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "originalFileName",
+            "operator": "equals",
+            "parameter": "originalFileName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "originalFileName",
+            "operator": "specified",
+            "parameter": "originalFileName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "contentType",
+            "operator": "equals",
+            "parameter": "contentType.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "contentType",
+            "operator": "specified",
+            "parameter": "contentType.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "sizeBytes",
+            "operator": "equals",
+            "parameter": "sizeBytes.equals",
+            "wireType": "Long"
+          },
+          {
+            "field": "sizeBytes",
+            "operator": "specified",
+            "parameter": "sizeBytes.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "purpose",
+            "operator": "equals",
+            "parameter": "purpose.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "purpose",
+            "operator": "specified",
+            "parameter": "purpose.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "fileLocation",
+            "operator": "equals",
+            "parameter": "fileLocation.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "fileLocation",
+            "operator": "specified",
+            "parameter": "fileLocation.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "checksum",
+            "operator": "equals",
+            "parameter": "checksum.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "checksum",
+            "operator": "specified",
+            "parameter": "checksum.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "state",
+            "operator": "equals",
+            "parameter": "state.equals",
+            "wireType": "UploadedFileStateEnum"
+          },
+          {
+            "field": "state",
+            "operator": "specified",
+            "parameter": "state.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "uploadedAt",
+            "operator": "equals",
+            "parameter": "uploadedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "uploadedAt",
+            "operator": "specified",
+            "parameter": "uploadedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "referencedAt",
+            "operator": "equals",
+            "parameter": "referencedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "referencedAt",
+            "operator": "specified",
+            "parameter": "referencedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "referencedByContext",
+            "operator": "equals",
+            "parameter": "referencedByContext.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "referencedByContext",
+            "operator": "specified",
+            "parameter": "referencedByContext.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "referencedByCommand",
+            "operator": "equals",
+            "parameter": "referencedByCommand.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "referencedByCommand",
+            "operator": "specified",
+            "parameter": "referencedByCommand.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "referencedByCommandId",
+            "operator": "equals",
+            "parameter": "referencedByCommandId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "referencedByCommandId",
+            "operator": "specified",
+            "parameter": "referencedByCommandId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "discardedAt",
+            "operator": "equals",
+            "parameter": "discardedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "discardedAt",
+            "operator": "specified",
+            "parameter": "discardedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "discardReason",
+            "operator": "equals",
+            "parameter": "discardReason.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "discardReason",
+            "operator": "specified",
+            "parameter": "discardReason.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "expiresAt",
+            "operator": "equals",
+            "parameter": "expiresAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "expiresAt",
+            "operator": "specified",
+            "parameter": "expiresAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "expiredAt",
+            "operator": "equals",
+            "parameter": "expiredAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "expiredAt",
+            "operator": "specified",
+            "parameter": "expiredAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "expirationReason",
+            "operator": "equals",
+            "parameter": "expirationReason.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "expirationReason",
+            "operator": "specified",
+            "parameter": "expirationReason.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "fileId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "originalFileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "contentType",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "sizeBytes",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "purpose",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "fileLocation",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "checksum",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "UploadedFile.State",
+            "wireType": "UploadedFileStateEnum",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "uploadedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "referencedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "referencedByContext",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "referencedByCommand",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "referencedByCommandId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "discardedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "discardReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "expiresAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "expiredAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "expirationReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-6baaa1f9",
+      "name": "PermissionCatalog",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-9f1bec7a",
+      "kind": "query",
+      "method": "GET",
+      "path": "/permission/permissioncatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "permissionId",
+            "operator": "equals",
+            "parameter": "permissionId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "permissionId",
+            "operator": "specified",
+            "parameter": "permissionId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "permissionCode",
+            "operator": "equals",
+            "parameter": "permissionCode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "permissionCode",
+            "operator": "specified",
+            "parameter": "permissionCode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "permissionName",
+            "operator": "equals",
+            "parameter": "permissionName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "permissionName",
+            "operator": "specified",
+            "parameter": "permissionName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "description",
+            "operator": "equals",
+            "parameter": "description.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "description",
+            "operator": "specified",
+            "parameter": "description.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "permissionId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "permissionCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "permissionName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "description",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-93564934",
+      "name": "SystemNotificationCatalog",
+      "context": "SystemNotification",
+      "sliceId": "slice-e7e1379c",
+      "kind": "query",
+      "method": "GET",
+      "path": "/systemnotification/systemnotificationcatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "notificationId",
+            "operator": "equals",
+            "parameter": "notificationId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "notificationId",
+            "operator": "specified",
+            "parameter": "notificationId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "recipientUserId",
+            "operator": "equals",
+            "parameter": "recipientUserId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "recipientUserId",
+            "operator": "specified",
+            "parameter": "recipientUserId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "recipientRole",
+            "operator": "equals",
+            "parameter": "recipientRole.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "recipientRole",
+            "operator": "specified",
+            "parameter": "recipientRole.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "category",
+            "operator": "equals",
+            "parameter": "category.equals",
+            "wireType": "NotificationCategory"
+          },
+          {
+            "field": "category",
+            "operator": "specified",
+            "parameter": "category.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "severity",
+            "operator": "equals",
+            "parameter": "severity.equals",
+            "wireType": "NotificationSeverity"
+          },
+          {
+            "field": "severity",
+            "operator": "specified",
+            "parameter": "severity.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "messageKey",
+            "operator": "equals",
+            "parameter": "messageKey.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "messageKey",
+            "operator": "specified",
+            "parameter": "messageKey.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "messageArgsJson",
+            "operator": "equals",
+            "parameter": "messageArgsJson.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "messageArgsJson",
+            "operator": "specified",
+            "parameter": "messageArgsJson.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "fallbackTitle",
+            "operator": "equals",
+            "parameter": "fallbackTitle.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "fallbackTitle",
+            "operator": "specified",
+            "parameter": "fallbackTitle.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "fallbackBody",
+            "operator": "equals",
+            "parameter": "fallbackBody.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "fallbackBody",
+            "operator": "specified",
+            "parameter": "fallbackBody.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "targetType",
+            "operator": "equals",
+            "parameter": "targetType.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "targetType",
+            "operator": "specified",
+            "parameter": "targetType.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "targetId",
+            "operator": "equals",
+            "parameter": "targetId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "targetId",
+            "operator": "specified",
+            "parameter": "targetId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "targetRoute",
+            "operator": "equals",
+            "parameter": "targetRoute.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "targetRoute",
+            "operator": "specified",
+            "parameter": "targetRoute.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "toastPolicy",
+            "operator": "equals",
+            "parameter": "toastPolicy.equals",
+            "wireType": "NotificationToastPolicy"
+          },
+          {
+            "field": "toastPolicy",
+            "operator": "specified",
+            "parameter": "toastPolicy.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "publishedAt",
+            "operator": "equals",
+            "parameter": "publishedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "publishedAt",
+            "operator": "specified",
+            "parameter": "publishedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "readAt",
+            "operator": "equals",
+            "parameter": "readAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "readAt",
+            "operator": "specified",
+            "parameter": "readAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "state",
+            "operator": "equals",
+            "parameter": "state.equals",
+            "wireType": "SystemNotificationStateEnum"
+          },
+          {
+            "field": "state",
+            "operator": "specified",
+            "parameter": "state.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "notificationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "recipientUserId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "recipientRole",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "category",
+            "type": "NotificationCategory",
+            "wireType": "NotificationCategory",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "severity",
+            "type": "NotificationSeverity",
+            "wireType": "NotificationSeverity",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "messageKey",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "messageArgsJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "fallbackTitle",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "fallbackBody",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "targetType",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "targetId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "targetRoute",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "toastPolicy",
+            "type": "NotificationToastPolicy",
+            "wireType": "NotificationToastPolicy",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "publishedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "readAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "SystemNotification.State",
+            "wireType": "SystemNotificationStateEnum",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-a27b318f",
+      "name": "RoleCatalog",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-10714181",
+      "kind": "query",
+      "method": "GET",
+      "path": "/role/rolecatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "roleId",
+            "operator": "equals",
+            "parameter": "roleId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "roleId",
+            "operator": "specified",
+            "parameter": "roleId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "roleCode",
+            "operator": "equals",
+            "parameter": "roleCode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "roleCode",
+            "operator": "specified",
+            "parameter": "roleCode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "roleName",
+            "operator": "equals",
+            "parameter": "roleName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "roleName",
+            "operator": "specified",
+            "parameter": "roleName.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "roleId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "roleCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "roleName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-a42b8979",
+      "name": "DataImportJobCatalog",
+      "context": "DataExchange",
+      "sliceId": "slice-44017ae3",
+      "kind": "query",
+      "method": "GET",
+      "path": "/dataimportjob/dataimportjobcatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "dataImportJobId",
+            "operator": "equals",
+            "parameter": "dataImportJobId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dataImportJobId",
+            "operator": "specified",
+            "parameter": "dataImportJobId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "commandName",
+            "operator": "equals",
+            "parameter": "commandName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "commandName",
+            "operator": "specified",
+            "parameter": "commandName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "resourceName",
+            "operator": "equals",
+            "parameter": "resourceName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "resourceName",
+            "operator": "specified",
+            "parameter": "resourceName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "originalFileName",
+            "operator": "equals",
+            "parameter": "originalFileName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "originalFileName",
+            "operator": "specified",
+            "parameter": "originalFileName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "filePath",
+            "operator": "equals",
+            "parameter": "filePath.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "filePath",
+            "operator": "specified",
+            "parameter": "filePath.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "requestedLocale",
+            "operator": "equals",
+            "parameter": "requestedLocale.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "requestedLocale",
+            "operator": "specified",
+            "parameter": "requestedLocale.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "requestedAt",
+            "operator": "equals",
+            "parameter": "requestedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "requestedAt",
+            "operator": "specified",
+            "parameter": "requestedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "requestHash",
+            "operator": "equals",
+            "parameter": "requestHash.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "requestHash",
+            "operator": "specified",
+            "parameter": "requestHash.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "status",
+            "operator": "equals",
+            "parameter": "status.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "status",
+            "operator": "specified",
+            "parameter": "status.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "state",
+            "operator": "equals",
+            "parameter": "state.equals",
+            "wireType": "DataImportJobStateEnum"
+          },
+          {
+            "field": "state",
+            "operator": "specified",
+            "parameter": "state.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "totalRows",
+            "operator": "equals",
+            "parameter": "totalRows.equals",
+            "wireType": "Long"
+          },
+          {
+            "field": "totalRows",
+            "operator": "specified",
+            "parameter": "totalRows.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "successRows",
+            "operator": "equals",
+            "parameter": "successRows.equals",
+            "wireType": "Long"
+          },
+          {
+            "field": "successRows",
+            "operator": "specified",
+            "parameter": "successRows.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "failedRows",
+            "operator": "equals",
+            "parameter": "failedRows.equals",
+            "wireType": "Long"
+          },
+          {
+            "field": "failedRows",
+            "operator": "specified",
+            "parameter": "failedRows.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "failureIndexPath",
+            "operator": "equals",
+            "parameter": "failureIndexPath.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "failureIndexPath",
+            "operator": "specified",
+            "parameter": "failureIndexPath.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "errorMessage",
+            "operator": "equals",
+            "parameter": "errorMessage.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "errorMessage",
+            "operator": "specified",
+            "parameter": "errorMessage.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "dataImportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "commandName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "resourceName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "originalFileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "filePath",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "requestedLocale",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "requestedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "requestHash",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "DataImportJob.State",
+            "wireType": "DataImportJobStateEnum",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "totalRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "successRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "failedRows",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "failureIndexPath",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "errorMessage",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-c7ce1d77",
+      "name": "SystemNotificationSummary",
+      "context": "SystemNotification",
+      "sliceId": "slice-e7e1379c",
+      "kind": "query",
+      "method": "GET",
+      "path": "/systemnotification/systemnotificationsummary",
+      "request": {
+        "filters": [
+          {
+            "field": "recipientUserId",
+            "operator": "equals",
+            "parameter": "recipientUserId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "recipientUserId",
+            "operator": "specified",
+            "parameter": "recipientUserId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "unreadCount",
+            "operator": "equals",
+            "parameter": "unreadCount.equals",
+            "wireType": "Long"
+          },
+          {
+            "field": "unreadCount",
+            "operator": "specified",
+            "parameter": "unreadCount.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "latestNotificationId",
+            "operator": "equals",
+            "parameter": "latestNotificationId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "latestNotificationId",
+            "operator": "specified",
+            "parameter": "latestNotificationId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "latestSeverity",
+            "operator": "equals",
+            "parameter": "latestSeverity.equals",
+            "wireType": "NotificationSeverity"
+          },
+          {
+            "field": "latestSeverity",
+            "operator": "specified",
+            "parameter": "latestSeverity.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "latestPublishedAt",
+            "operator": "equals",
+            "parameter": "latestPublishedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "latestPublishedAt",
+            "operator": "specified",
+            "parameter": "latestPublishedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "messageKey",
+            "operator": "equals",
+            "parameter": "messageKey.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "messageKey",
+            "operator": "specified",
+            "parameter": "messageKey.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "fallbackTitle",
+            "operator": "equals",
+            "parameter": "fallbackTitle.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "fallbackTitle",
+            "operator": "specified",
+            "parameter": "fallbackTitle.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "fallbackBody",
+            "operator": "equals",
+            "parameter": "fallbackBody.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "fallbackBody",
+            "operator": "specified",
+            "parameter": "fallbackBody.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "toastPolicy",
+            "operator": "equals",
+            "parameter": "toastPolicy.equals",
+            "wireType": "NotificationToastPolicy"
+          },
+          {
+            "field": "toastPolicy",
+            "operator": "specified",
+            "parameter": "toastPolicy.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "hasUnreadError",
+            "operator": "equals",
+            "parameter": "hasUnreadError.equals",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "hasUnreadError",
+            "operator": "specified",
+            "parameter": "hasUnreadError.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "recipientUserId",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "unreadCount",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "latestNotificationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "latestSeverity",
+            "type": "NotificationSeverity",
+            "wireType": "NotificationSeverity",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "latestPublishedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "messageKey",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "fallbackTitle",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "fallbackBody",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "toastPolicy",
+            "type": "NotificationToastPolicy",
+            "wireType": "NotificationToastPolicy",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "hasUnreadError",
+            "type": "Boolean",
+            "wireType": "Boolean",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-d509ddb8",
+      "name": "RolePermissionGrantCatalog",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-4d6e3a7f",
+      "kind": "query",
+      "method": "GET",
+      "path": "/rolepermissiongrant/rolepermissiongrantcatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "roleId",
+            "operator": "equals",
+            "parameter": "roleId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "roleId",
+            "operator": "specified",
+            "parameter": "roleId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "roleCode",
+            "operator": "equals",
+            "parameter": "roleCode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "roleCode",
+            "operator": "specified",
+            "parameter": "roleCode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "roleName",
+            "operator": "equals",
+            "parameter": "roleName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "roleName",
+            "operator": "specified",
+            "parameter": "roleName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "permissionCode",
+            "operator": "equals",
+            "parameter": "permissionCode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "permissionCode",
+            "operator": "specified",
+            "parameter": "permissionCode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "permissionName",
+            "operator": "equals",
+            "parameter": "permissionName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "permissionName",
+            "operator": "specified",
+            "parameter": "permissionName.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "roleId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "roleCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "roleName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "permissionCode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "permissionName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-dd0b05e1",
+      "name": "UserAccountCatalog",
+      "context": "IdentityAccessManagement",
+      "sliceId": "slice-425842d5",
+      "kind": "query",
+      "method": "GET",
+      "path": "/useraccount/useraccountcatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "userAccountId",
+            "operator": "equals",
+            "parameter": "userAccountId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "userAccountId",
+            "operator": "specified",
+            "parameter": "userAccountId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "username",
+            "operator": "equals",
+            "parameter": "username.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "username",
+            "operator": "specified",
+            "parameter": "username.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "displayName",
+            "operator": "equals",
+            "parameter": "displayName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "displayName",
+            "operator": "specified",
+            "parameter": "displayName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "contactEmail",
+            "operator": "equals",
+            "parameter": "contactEmail.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "contactEmail",
+            "operator": "specified",
+            "parameter": "contactEmail.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "providerSubject",
+            "operator": "equals",
+            "parameter": "providerSubject.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "providerSubject",
+            "operator": "specified",
+            "parameter": "providerSubject.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "userSource",
+            "operator": "equals",
+            "parameter": "userSource.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "userSource",
+            "operator": "specified",
+            "parameter": "userSource.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "active",
+            "operator": "equals",
+            "parameter": "active.equals",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "active",
+            "operator": "specified",
+            "parameter": "active.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "state",
+            "operator": "equals",
+            "parameter": "state.equals",
+            "wireType": "UserAccountStateEnum"
+          },
+          {
+            "field": "state",
+            "operator": "specified",
+            "parameter": "state.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "userAccountId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "username",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "displayName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "contactEmail",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "providerSubject",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "userSource",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "active",
+            "type": "Boolean",
+            "wireType": "Boolean",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "UserAccount.State",
+            "wireType": "UserAccountStateEnum",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    {
+      "elementId": "readmodel-ffa2d89d",
+      "name": "DataExportJobCatalog",
+      "context": "DataExchange",
+      "sliceId": "slice-c6e982a6",
+      "kind": "query",
+      "method": "GET",
+      "path": "/dataexportjob/dataexportjobcatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "dataExportJobId",
+            "operator": "equals",
+            "parameter": "dataExportJobId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "dataExportJobId",
+            "operator": "specified",
+            "parameter": "dataExportJobId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "resourceName",
+            "operator": "equals",
+            "parameter": "resourceName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "resourceName",
+            "operator": "specified",
+            "parameter": "resourceName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "criteriaJson",
+            "operator": "equals",
+            "parameter": "criteriaJson.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "criteriaJson",
+            "operator": "specified",
+            "parameter": "criteriaJson.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "sortJson",
+            "operator": "equals",
+            "parameter": "sortJson.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "sortJson",
+            "operator": "specified",
+            "parameter": "sortJson.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "columnsJson",
+            "operator": "equals",
+            "parameter": "columnsJson.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "columnsJson",
+            "operator": "specified",
+            "parameter": "columnsJson.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "requestedLocale",
+            "operator": "equals",
+            "parameter": "requestedLocale.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "requestedLocale",
+            "operator": "specified",
+            "parameter": "requestedLocale.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "requestedAt",
+            "operator": "equals",
+            "parameter": "requestedAt.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "requestedAt",
+            "operator": "specified",
+            "parameter": "requestedAt.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "snapshotUpperBound",
+            "operator": "equals",
+            "parameter": "snapshotUpperBound.equals",
+            "wireType": "LocalDateTime"
+          },
+          {
+            "field": "snapshotUpperBound",
+            "operator": "specified",
+            "parameter": "snapshotUpperBound.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "requestHash",
+            "operator": "equals",
+            "parameter": "requestHash.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "requestHash",
+            "operator": "specified",
+            "parameter": "requestHash.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "status",
+            "operator": "equals",
+            "parameter": "status.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "status",
+            "operator": "specified",
+            "parameter": "status.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "state",
+            "operator": "equals",
+            "parameter": "state.equals",
+            "wireType": "DataExportJobStateEnum"
+          },
+          {
+            "field": "state",
+            "operator": "specified",
+            "parameter": "state.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "fileName",
+            "operator": "equals",
+            "parameter": "fileName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "fileName",
+            "operator": "specified",
+            "parameter": "fileName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "filePath",
+            "operator": "equals",
+            "parameter": "filePath.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "filePath",
+            "operator": "specified",
+            "parameter": "filePath.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "downloadUri",
+            "operator": "equals",
+            "parameter": "downloadUri.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "downloadUri",
+            "operator": "specified",
+            "parameter": "downloadUri.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "rowCount",
+            "operator": "equals",
+            "parameter": "rowCount.equals",
+            "wireType": "Long"
+          },
+          {
+            "field": "rowCount",
+            "operator": "specified",
+            "parameter": "rowCount.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "errorMessage",
+            "operator": "equals",
+            "parameter": "errorMessage.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "errorMessage",
+            "operator": "specified",
+            "parameter": "errorMessage.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "dataExportJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "resourceName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "criteriaJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "sortJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "columnsJson",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "requestedLocale",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "requestedAt",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "snapshotUpperBound",
+            "type": "DateTime",
+            "wireType": "LocalDateTime",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "requestHash",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "DataExportJob.State",
+            "wireType": "DataExportJobStateEnum",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "fileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "filePath",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "downloadUri",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "rowCount",
+            "type": "Long",
+            "wireType": "Long",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "errorMessage",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    }
+  ],
+  "fingerprint": "786e737667d40b5c6144ee14d84768b24485536360864e6b3609e287f3e468d8"
 }
