@@ -94,7 +94,7 @@ import {
 import {
   PersonalizedModelCatalogList,
   PersonalizedModelCatalogShow,
-} from "./trainingorchestration/read-models/personalized-model-catalog";
+} from "./modelrepository/read-models/personalized-model-catalog";
 import {
   RoleCatalogList,
   RoleCatalogShow,

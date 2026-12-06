@@ -1,4 +1,4 @@
-package tech.medo.trainingorchestration.infrastructure.secondary.persistence.personalizedmodelcatalogreadmodel
+package tech.medo.modelrepository.infrastructure.secondary.persistence.personalizedmodelcatalogreadmodel
 
 import org.springframework.data.jpa.domain.Specification
 import org.springframework.stereotype.Service
@@ -11,9 +11,8 @@ import java.util.function.Function
 import java.time.LocalDateTime
 import java.util.UUID
 import java.math.BigDecimal
-import tech.medo.trainingorchestration.domain.states.PersonalizedModelResultStateEnum
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelCriteria
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelProjection
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModelCriteria
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModelProjection
 
 @Service
 class PersonalizedModelCatalogReadModelQueryService() : QueryService<PersonalizedModelCatalogReadModelEntity>() {
@@ -44,7 +43,6 @@ class PersonalizedModelCatalogReadModelQueryService() : QueryService<Personalize
             criteria.personalizedMetricsArtifactRef?.let { specification = specification.and(buildSpecification(it, Function<Root<PersonalizedModelCatalogReadModelEntity>, Expression<String>> { root -> root.get("personalizedMetricsArtifactRef") })) }
             criteria.personalizedAccuracy?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<PersonalizedModelCatalogReadModelEntity>, Expression<BigDecimal>> { root -> root.get("personalizedAccuracy") })) }
             criteria.personalizationLift?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<PersonalizedModelCatalogReadModelEntity>, Expression<BigDecimal>> { root -> root.get("personalizationLift") })) }
-            criteria.state?.let { specification = specification.and(buildSpecification(it, Function<Root<PersonalizedModelCatalogReadModelEntity>, Expression<PersonalizedModelResultStateEnum>> { root -> root.get("state") })) }
             criteria.projectionUpdatedAt?.let { specification = specification.and(buildLocalDateTimeRangeSpecification(it, Function<Root<PersonalizedModelCatalogReadModelEntity>, Expression<LocalDateTime>> { root -> root.get("projectionUpdatedAt") })) }
         }
         return specification
@@ -127,7 +125,6 @@ class PersonalizedModelCatalogReadModelQueryService() : QueryService<Personalize
             it.personalizedMetricsArtifactRef = this@toProjection.personalizedMetricsArtifactRef
             it.personalizedAccuracy = this@toProjection.personalizedAccuracy
             it.personalizationLift = this@toProjection.personalizationLift
-            it.state = this@toProjection.state
             it.projectionUpdatedAt = this@toProjection.projectionUpdatedAt
             it.userId = this@toProjection.userId
             it.sessionId = this@toProjection.sessionId

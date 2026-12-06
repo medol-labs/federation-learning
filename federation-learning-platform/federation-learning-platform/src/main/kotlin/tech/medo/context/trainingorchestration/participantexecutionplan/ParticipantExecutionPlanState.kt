@@ -44,6 +44,7 @@ class ParticipantExecutionPlanState @EntityCreator constructor() {
     var baseModelId: UUID? = null
     var baseModelArtifactUri: String? = null
     var baseModelRegistryRef: String? = null
+    var modelInputConfig: String? = null
     var baseModelPlugin: String? = null
     var baseModelFormat: String? = null
     var baseModelArtifactDigest: String? = null
@@ -92,6 +93,7 @@ class ParticipantExecutionPlanState @EntityCreator constructor() {
         baseModelId = event.baseModelId
         baseModelArtifactUri = event.baseModelArtifactUri
         baseModelRegistryRef = event.baseModelRegistryRef
+        modelInputConfig = event.modelInputConfig
         baseModelPlugin = event.baseModelPlugin
         baseModelFormat = event.baseModelFormat
         baseModelArtifactDigest = event.baseModelArtifactDigest
@@ -137,6 +139,7 @@ class ParticipantExecutionPlanState @EntityCreator constructor() {
         baseModelId = event.baseModelId
         baseModelArtifactUri = event.baseModelArtifactUri
         baseModelRegistryRef = event.baseModelRegistryRef
+        modelInputConfig = event.modelInputConfig
         baseModelPlugin = event.baseModelPlugin
         baseModelFormat = event.baseModelFormat
         baseModelArtifactDigest = event.baseModelArtifactDigest

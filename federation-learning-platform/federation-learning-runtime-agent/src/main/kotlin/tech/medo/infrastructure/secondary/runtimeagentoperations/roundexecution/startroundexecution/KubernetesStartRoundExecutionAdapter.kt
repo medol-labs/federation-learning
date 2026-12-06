@@ -98,7 +98,7 @@ class KubernetesStartRoundExecutionAdapter(
                 "metrics" to "$outputRoot/metrics.json",
                 "weightArtifact" to "$outputRoot/model_state_dict.pt",
                 "modelArtifact" to "$outputRoot/model.pt"
-            ) + personalizedOutputs(outputRoot),
+            ) + personalizedOutputs(outputRoot) + input.ciphertextOutput(outputRoot),
             modelParameter = mapOf(
                 "modelPlugin" to modelPlugin,
                 "engine" to "python",
@@ -107,8 +107,10 @@ class KubernetesStartRoundExecutionAdapter(
                 "epoch" to parameters.localEpochs,
                 "batchSize" to parameters.batchSize,
                 "learningRate" to parameters.learningRate
-            ) + input.personalizationParameters(),
-            jobParameter = mapOf("encryptMethod" to "plain", "loggerLevel" to "INFO"),
+            ) + input.personalizationParameters() + input.modelInputConfig?.let {
+                mapOf("modelInputConfig" to com.fasterxml.jackson.databind.ObjectMapper().readTree(it))
+            }.orEmpty(),
+            jobParameter = input.protectionParameters(),
             runtimeRoot = properties.runtimeRoot
         )
     }

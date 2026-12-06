@@ -32,6 +32,7 @@ data class StartRoundExecutionInput(
     val baseModelId: UUID,
     val baseModelArtifactUri: String,
     val baseModelRegistryRef: String,
+    val modelInputConfig: String?,
     val baseModelPlugin: String,
     val baseModelFormat: String,
     val baseModelArtifactDigest: String,
@@ -56,6 +57,7 @@ sealed interface StartRoundExecutionResult {
     data class Succeeded(
         val runtimeEngineJobId: String
     ) : StartRoundExecutionResult
+
 
     data class Rejected(
         val runtimeEngineJobId: String?,

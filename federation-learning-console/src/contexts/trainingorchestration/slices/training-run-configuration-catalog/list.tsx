@@ -18,6 +18,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { useDictionaryTranslation } from "@/lib/dictionary-i18n";
 import { renderFieldOverride, renderSlotExtensions } from "@/platform/composition";
+import { CopyableText } from "@/components/refine-ui/fields/copyable-text";
 
 type TrainingRunConfigurationCatalogRecord = {
   trainingRunConfigurationId: string;
@@ -57,6 +58,7 @@ type TrainingRunConfigurationCatalogRecord = {
   learningRate: string;
   optimizer: string;
   lossFunction: string;
+  modelInputConfig?: string;
   gradientClippingNorm?: string;
   secureAggregationRequired: boolean;
   minimumAccuracy: string;
@@ -1107,6 +1109,32 @@ export const TrainingRunConfigurationCatalogList = () => {
             },
           ) ?? formatValue(getValue(), t, dictionaryLabel, undefined, "TRAINING_LOSS_FUNCTION"),
       }),
+      columnHelper.accessor("modelInputConfig", {
+        id: "modelInputConfig",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_run_configuration_catalog.fields.modelInputConfig.label", "Model Input Config")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_run_configuration_catalog.fields.modelInputConfig.label", "Model Input Config"),
+          variant: "text",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRunConfigurationCatalogRecord>(
+            frontendComposition,
+            "field:training-run-configuration-catalog:display:modelInputConfig",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-run-configuration-catalog",
+              field: "modelInputConfig",
+              view: "display",
+              compact: true,
+            },
+          ) ?? <CopyableText value={getValue()} compact />,
+      }),
       columnHelper.accessor("gradientClippingNorm", {
         id: "gradientClippingNorm",
         header: ({ column }) => (
@@ -1341,6 +1369,7 @@ export const TrainingRunConfigurationCatalogList = () => {
                       learningRate: row.original.learningRate,
                       optimizer: row.original.optimizer,
                       lossFunction: row.original.lossFunction,
+                      modelInputConfig: row.original.modelInputConfig,
                       gradientClippingNorm: row.original.gradientClippingNorm,
                       secureAggregationRequired: row.original.secureAggregationRequired,
                       minimumAccuracy: row.original.minimumAccuracy,
@@ -1390,7 +1419,7 @@ export const TrainingRunConfigurationCatalogList = () => {
         tableName: "training_run_configuration_catalog_read_model_entity",
         idField: "trainingRunConfigurationId",
         idFields: ["trainingRunConfigurationId"],
-        queryFields: ["trainingRunConfigurationId","configurationName","federationId","featureSchemaId","initialModelId","initialModelName","initialModelPlugin","initialModelVersion","federationName","featureDomain","featureSchemaVersion","initialModelArtifactUri","initialModelRegistryRef","initialModelFormat","initialModelArtifactDigest","initialModelSignatureUri","runtimeEngineProfileId","runtimeEngineProfileName","runtimeEnginePluginProfile","runtimeEngineImage","runtimeEngineImageDigest","strategyName","aggregationAlgorithm","personalizationMode","personalizationScope","personalizedArtifactPolicy","personalizationMetric","minimumPersonalizationLift","maxRounds","minimumNodesPerRound","roundTimeoutSeconds","nodeResponseTimeoutSeconds","localEpochs","batchSize","learningRate","optimizer","lossFunction","gradientClippingNorm","secureAggregationRequired","minimumAccuracy","minimumFairnessScore","updateReason","lockedByTrainingJobId","state"],
+        queryFields: ["trainingRunConfigurationId","configurationName","federationId","featureSchemaId","initialModelId","initialModelName","initialModelPlugin","initialModelVersion","federationName","featureDomain","featureSchemaVersion","initialModelArtifactUri","initialModelRegistryRef","initialModelFormat","initialModelArtifactDigest","initialModelSignatureUri","runtimeEngineProfileId","runtimeEngineProfileName","runtimeEnginePluginProfile","runtimeEngineImage","runtimeEngineImageDigest","strategyName","aggregationAlgorithm","personalizationMode","personalizationScope","personalizedArtifactPolicy","personalizationMetric","minimumPersonalizationLift","maxRounds","minimumNodesPerRound","roundTimeoutSeconds","nodeResponseTimeoutSeconds","localEpochs","batchSize","learningRate","optimizer","lossFunction","modelInputConfig","gradientClippingNorm","secureAggregationRequired","minimumAccuracy","minimumFairnessScore","updateReason","lockedByTrainingJobId","state"],
         label: t("resources.training_run_configuration_catalog.label", "Training Run Configuration Catalog"),
         aggregateRoute: "trainingrunconfiguration",
         queryRoute: "trainingrunconfigurationcatalog",

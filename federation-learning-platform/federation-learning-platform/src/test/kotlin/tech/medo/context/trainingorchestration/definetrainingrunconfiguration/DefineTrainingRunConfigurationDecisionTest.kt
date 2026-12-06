@@ -46,6 +46,7 @@ class DefineTrainingRunConfigurationDecisionTest {
             learningRate = java.math.BigDecimal("0.01"),
             optimizer = "SGD",
             lossFunction = "CROSS_ENTROPY",
+            modelInputConfig = null,
             gradientClippingNorm = null,
             secureAggregationRequired = true,
             minimumAccuracy = java.math.BigDecimal("0.9"),
@@ -89,6 +90,7 @@ class DefineTrainingRunConfigurationDecisionTest {
         assertEquals(java.math.BigDecimal("0.01"), event.learningRate)
         assertEquals("SGD", event.optimizer)
         assertEquals("CROSS_ENTROPY", event.lossFunction)
+        assertEquals(command.modelInputConfig, event.modelInputConfig)
         assertEquals(command.gradientClippingNorm, event.gradientClippingNorm)
         assertEquals(true, event.secureAggregationRequired)
         assertEquals(java.math.BigDecimal("0.9"), event.minimumAccuracy)

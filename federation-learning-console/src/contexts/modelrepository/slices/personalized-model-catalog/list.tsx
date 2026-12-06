@@ -21,7 +21,7 @@ import { renderFieldOverride, renderSlotExtensions } from "@/platform/compositio
 
 type PersonalizedModelCatalogRecord = {
   personalizedModelId: string;
-  modelUpdateSubmissionId: string;
+  modelUpdateSubmissionId?: string;
   trainingJobId: string;
   trainingRunConfigurationId: string;
   roundId: string;
@@ -44,7 +44,6 @@ type PersonalizedModelCatalogRecord = {
   personalizedMetricsArtifactRef?: string;
   personalizedAccuracy?: string;
   personalizationLift?: string;
-  state: "PersonalizedResultRecorded";
 };
 
 const normalizeWorkflowState = (value: unknown) =>
@@ -77,6 +76,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -117,7 +117,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizedModelId.label", "Personalized Model Id"),
-          placeholder: "Enter Personalized Model Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -143,7 +142,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.modelUpdateSubmissionId.label", "Model Update Submission Id"),
-          placeholder: "Enter Model Update Submission Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -169,7 +167,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -195,7 +192,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.trainingRunConfigurationId.label", "Training Run Configuration Id"),
-          placeholder: "Enter Training Run Configuration Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -221,7 +217,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.roundId.label", "Round Id"),
-          placeholder: "Enter Round Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -247,7 +242,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.roundNumber.label", "Round Number"),
-          placeholder: "Enter Round Number",
           variant: "number",
           filterOperator: "eq",
         },
@@ -274,7 +268,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.runtimeId.label", "Runtime Id"),
-          placeholder: "Enter Runtime Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -300,7 +293,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -327,7 +319,6 @@ export const PersonalizedModelCatalogList = () => {
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizationMode.label", "Personalization Mode"),
           dictionaryCode: "PERSONALIZATION_MODE",
-          placeholder: "Enter Personalization Mode",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -354,7 +345,6 @@ export const PersonalizedModelCatalogList = () => {
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizationScope.label", "Personalization Scope"),
           dictionaryCode: "PERSONALIZATION_SCOPE",
-          placeholder: "Enter Personalization Scope",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -381,7 +371,6 @@ export const PersonalizedModelCatalogList = () => {
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizedArtifactPolicy.label", "Personalized Artifact Policy"),
           dictionaryCode: "PERSONALIZED_ARTIFACT_POLICY",
-          placeholder: "Enter Personalized Artifact Policy",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -408,7 +397,6 @@ export const PersonalizedModelCatalogList = () => {
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizationMetric.label", "Personalization Metric"),
           dictionaryCode: "MODEL_EVALUATION_METRIC",
-          placeholder: "Enter Personalization Metric",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -434,7 +422,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.minimumPersonalizationLift.label", "Minimum Personalization Lift"),
-          placeholder: "Enter Minimum Personalization Lift",
           variant: "number",
           filterOperator: "eq",
         },
@@ -462,7 +449,6 @@ export const PersonalizedModelCatalogList = () => {
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizationTargetType.label", "Personalization Target Type"),
           dictionaryCode: "PERSONALIZATION_TARGET_TYPE",
-          placeholder: "Enter Personalization Target Type",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -488,7 +474,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizationTargetId.label", "Personalization Target Id"),
-          placeholder: "Enter Personalization Target Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -514,7 +499,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizationCohortId.label", "Personalization Cohort Id"),
-          placeholder: "Enter Personalization Cohort Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -540,7 +524,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizationProfileId.label", "Personalization Profile Id"),
-          placeholder: "Enter Personalization Profile Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -566,7 +549,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizedModelArtifactRef.label", "Personalized Model Artifact Ref"),
-          placeholder: "Enter Personalized Model Artifact Ref",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -592,7 +574,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizedModelArtifactDigest.label", "Personalized Model Artifact Digest"),
-          placeholder: "Enter Personalized Model Artifact Digest",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -619,7 +600,6 @@ export const PersonalizedModelCatalogList = () => {
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizedModelStorageLocation.label", "Personalized Model Storage Location"),
           dictionaryCode: "PERSONALIZED_MODEL_STORAGE_LOCATION",
-          placeholder: "Enter Personalized Model Storage Location",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -645,7 +625,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.platformManagedArtifactRef.label", "Platform Managed Artifact Ref"),
-          placeholder: "Enter Platform Managed Artifact Ref",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -671,7 +650,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizedMetricsArtifactRef.label", "Personalized Metrics Artifact Ref"),
-          placeholder: "Enter Personalized Metrics Artifact Ref",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -697,7 +675,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizedAccuracy.label", "Personalized Accuracy"),
-          placeholder: "Enter Personalized Accuracy",
           variant: "number",
           filterOperator: "eq",
         },
@@ -724,7 +701,6 @@ export const PersonalizedModelCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.personalized_model_catalog.fields.personalizationLift.label", "Personalization Lift"),
-          placeholder: "Enter Personalization Lift",
           variant: "number",
           filterOperator: "eq",
         },
@@ -741,38 +717,6 @@ export const PersonalizedModelCatalogList = () => {
               compact: true,
             },
           ) ?? String(getValue() ?? "-"),
-      }),
-      columnHelper.accessor("state", {
-        id: "state",
-        header: ({ column }) => (
-          <DataTableColumnHeader column={column} label={t("resources.personalized_model_catalog.fields.state.label", "State")} />
-        ),
-        enableSorting: true,
-        enableColumnFilter: true,
-        meta: {
-          label: t("resources.personalized_model_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
-          variant: "multiSelect",
-          filterOperator: "inArray",
-          options: [
-            { label: t("resources.personalized_model_catalog.fields.state.options.PersonalizedResultRecorded", "Personalized Result Recorded"), value: "PersonalizedResultRecorded" },
-          ],
-        },
-        cell: ({ getValue, row }) =>
-          renderFieldOverride<PersonalizedModelCatalogRecord>(
-            frontendComposition,
-            "field:personalized-model-catalog:display:state",
-            {
-              value: getValue(),
-              record: row.original,
-              resource: "personalized-model-catalog",
-              field: "state",
-              view: "display",
-              compact: true,
-            },
-          ) ?? formatValue(getValue(), t, dictionaryLabel, [
-            { label: t("resources.personalized_model_catalog.fields.state.options.PersonalizedResultRecorded", "Personalized Result Recorded"), value: "PersonalizedResultRecorded" },
-          ]),
       }),
       columnHelper.display({
         id: "actions",
@@ -815,9 +759,9 @@ export const PersonalizedModelCatalogList = () => {
         tableName: "personalized_model_catalog_read_model_entity",
         idField: "personalizedModelId",
         idFields: ["personalizedModelId"],
-        queryFields: ["personalizedModelId","modelUpdateSubmissionId","trainingJobId","trainingRunConfigurationId","roundId","roundNumber","runtimeId","featureSchemaId","personalizationMode","personalizationScope","personalizedArtifactPolicy","personalizationMetric","minimumPersonalizationLift","personalizationTargetType","personalizationTargetId","personalizationCohortId","personalizationProfileId","personalizedModelArtifactRef","personalizedModelArtifactDigest","personalizedModelStorageLocation","platformManagedArtifactRef","personalizedMetricsArtifactRef","personalizedAccuracy","personalizationLift","state"],
+        queryFields: ["personalizedModelId","modelUpdateSubmissionId","trainingJobId","trainingRunConfigurationId","roundId","roundNumber","runtimeId","featureSchemaId","personalizationMode","personalizationScope","personalizedArtifactPolicy","personalizationMetric","minimumPersonalizationLift","personalizationTargetType","personalizationTargetId","personalizationCohortId","personalizationProfileId","personalizedModelArtifactRef","personalizedModelArtifactDigest","personalizedModelStorageLocation","platformManagedArtifactRef","personalizedMetricsArtifactRef","personalizedAccuracy","personalizationLift"],
         label: t("resources.personalized_model_catalog.label", "Personalized Model Catalog"),
-        aggregateRoute: "personalizedmodelresult",
+        aggregateRoute: "modelartifact",
         queryRoute: "personalizedmodelcatalog",
         dataProviderName: "federation-learning-platform",
       },

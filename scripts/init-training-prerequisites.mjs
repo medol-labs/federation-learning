@@ -114,7 +114,7 @@ const authTokensByBaseUrl = new Map();
 // A run may supply scenario-specific data without changing participant identities.
 if (args['seed-inputs']) {
     const overrides = JSON.parse(readFileSync(resolve(args['seed-inputs']), 'utf8'));
-    const allowed = ['featureSchema', 'dataset', 'binding', 'accessValidation', 'platformMetadata',
+    const allowed = ['featureSchema', 'dataset', 'binding', 'accessValidation', 'platformMetadata', 'runtimeEngineProfile',
         'model', 'trainingRunConfiguration', 'trainingJob'];
     for (const [record, fields] of Object.entries(overrides)) {
         if (!allowed.includes(record) || !fields || typeof fields !== 'object' || Array.isArray(fields))
@@ -1200,6 +1200,7 @@ function buildCsvSeed(datasetPathValue, runtimeAgentEndpoint, runtimeEngineEndpo
             learningRate: useHarmoFGL ? 0.001 : 0.1,
             optimizer: useHarmoFGL ? 'ADAM' : 'SGD',
             lossFunction: 'LOG_LOSS',
+            modelInputConfig: null,
             gradientClippingNorm: null,
             secureAggregationRequired: !useHarmoFGL,
             minimumAccuracy: 0.0,

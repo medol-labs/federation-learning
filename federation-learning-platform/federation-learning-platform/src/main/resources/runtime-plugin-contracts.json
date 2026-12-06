@@ -2,6 +2,8 @@
   "models": [
     {
       "code": "PYTORCH_ELECTROLYTE_BILSTM",
+      "optimizer": "ADAM",
+      "lossFunction": "CROSS_ENTROPY",
       "aliases": [],
       "provides": [],
       "formats": [
@@ -9,16 +11,26 @@
       ]
     },
     {
-      "code": "PYTORCH_AKI_LSTM",
-      "aliases": [],
+      "code": "PYTORCH_LSTM_CLASSIFIER",
+      "optimizer": "ADAMW",
+      "inputLayout": "sequence-classifier-v1",
+      "lossFunction": "BINARY_CROSS_ENTROPY",
+      "aliases": [
+        "PYTORCH_AKI_LSTM"
+      ],
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT"
       ]
     },
     {
-      "code": "PYTORCH_AKI_GRU",
-      "aliases": [],
+      "code": "PYTORCH_GRU_CLASSIFIER",
+      "optimizer": "ADAMW",
+      "inputLayout": "sequence-classifier-v1",
+      "lossFunction": "BINARY_CROSS_ENTROPY",
+      "aliases": [
+        "PYTORCH_AKI_GRU"
+      ],
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT"

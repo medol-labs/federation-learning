@@ -38,4 +38,11 @@ sealed interface CompleteHomomorphicAggregationSessionResult {
     ) : CompleteHomomorphicAggregationSessionResult
 
 
+    data class Rejected(
+        val failureReason: String
+    ) : CompleteHomomorphicAggregationSessionResult
+
+    data class Unavailable(
+        val failureReason: String
+    ) : CompleteHomomorphicAggregationSessionResult
 }

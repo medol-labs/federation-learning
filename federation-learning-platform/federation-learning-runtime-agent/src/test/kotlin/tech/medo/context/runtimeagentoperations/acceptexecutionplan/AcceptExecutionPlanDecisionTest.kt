@@ -42,6 +42,7 @@ class AcceptExecutionPlanDecisionTest {
             baseModelId = java.util.UUID.randomUUID(),
             baseModelArtifactUri = "",
             baseModelRegistryRef = "",
+            modelInputConfig = null,
             baseModelPlugin = "",
             baseModelFormat = "",
             baseModelArtifactDigest = "",
@@ -87,6 +88,7 @@ class AcceptExecutionPlanDecisionTest {
             baseModelId = java.util.UUID.randomUUID(),
             baseModelArtifactUri = "",
             baseModelRegistryRef = "",
+            modelInputConfig = null,
             baseModelPlugin = "",
             baseModelFormat = "",
             baseModelArtifactDigest = "",
@@ -147,6 +149,7 @@ class AcceptExecutionPlanDecisionTest {
         assertEquals(command.baseModelId, event.baseModelId)
         assertEquals(command.baseModelArtifactUri, event.baseModelArtifactUri)
         assertEquals(command.baseModelRegistryRef, event.baseModelRegistryRef)
+        assertEquals(command.modelInputConfig, event.modelInputConfig)
         assertEquals(command.baseModelPlugin, event.baseModelPlugin)
         assertEquals(command.baseModelFormat, event.baseModelFormat)
         assertEquals(command.baseModelArtifactDigest, event.baseModelArtifactDigest)
@@ -195,6 +198,7 @@ class AcceptExecutionPlanDecisionTest {
             baseModelId = java.util.UUID.randomUUID(),
             baseModelArtifactUri = "",
             baseModelRegistryRef = "",
+            modelInputConfig = null,
             baseModelPlugin = "",
             baseModelFormat = "",
             baseModelArtifactDigest = "",
@@ -240,6 +244,7 @@ class AcceptExecutionPlanDecisionTest {
             baseModelId = java.util.UUID.randomUUID(),
             baseModelArtifactUri = "",
             baseModelRegistryRef = "",
+            modelInputConfig = null,
             baseModelPlugin = "",
             baseModelFormat = "",
             baseModelArtifactDigest = "",
@@ -301,6 +306,7 @@ class AcceptExecutionPlanDecisionTest {
         assertEquals(command.baseModelId, event.baseModelId)
         assertEquals(command.baseModelArtifactUri, event.baseModelArtifactUri)
         assertEquals(command.baseModelRegistryRef, event.baseModelRegistryRef)
+        assertEquals(command.modelInputConfig, event.modelInputConfig)
         assertEquals(command.baseModelPlugin, event.baseModelPlugin)
         assertEquals(command.baseModelFormat, event.baseModelFormat)
         assertEquals(command.baseModelArtifactDigest, event.baseModelArtifactDigest)

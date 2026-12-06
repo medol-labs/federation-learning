@@ -32,6 +32,7 @@ data class AcceptExecutionPlanInput(
     val baseModelId: UUID,
     val baseModelArtifactUri: String,
     val baseModelRegistryRef: String,
+    val modelInputConfig: String?,
     val baseModelPlugin: String,
     val baseModelFormat: String,
     val baseModelArtifactDigest: String,
@@ -63,6 +64,7 @@ sealed interface AcceptExecutionPlanResult {
         val runtimeResourceAvailable: Boolean,
         val runtimeAgentIdle: Boolean
     ) : AcceptExecutionPlanResult
+
 
     data class Rejected(
         val localExecutionRequirementsSatisfied: Boolean,

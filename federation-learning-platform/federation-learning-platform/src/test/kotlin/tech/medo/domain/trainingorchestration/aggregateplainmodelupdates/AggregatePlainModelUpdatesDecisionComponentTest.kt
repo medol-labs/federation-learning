@@ -11,6 +11,9 @@ import org.mockito.Mockito.`when`
 import tech.medo.trainingorchestration.aggregateplainmodelupdates.AggregatePlainModelUpdatesCommand
 import tech.medo.trainingorchestration.aggregateplainmodelupdates.AggregatePlainModelUpdatesResult
 import tech.medo.trainingorchestration.events.PlainModelAggregationCompletedEvent
+import tech.medo.trainingorchestration.events.PersonalizedModelResultRecordedEvent
+import tech.medo.infrastructure.secondary.trainingorchestration.traininground.aggregateplainmodelupdates.ParticipantAggregate
+import tech.medo.infrastructure.secondary.trainingorchestration.traininground.aggregateplainmodelupdates.ParticipantAggregateStore
 import tech.medo.trainingorchestration.traininground.TrainingRoundState
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelProjection
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelRepository
@@ -18,7 +21,8 @@ import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingR
 class AggregatePlainModelUpdatesDecisionComponentTest {
     private val configurationId = UUID.randomUUID()
     private val repository = mock(TrainingRunConfigurationCatalogReadModelRepository::class.java)
-    private val decision = AggregatePlainModelUpdatesDecisionComponent(repository)
+    private val artifacts = mock(ParticipantAggregateStore::class.java)
+    private val decision = AggregatePlainModelUpdatesDecisionComponent(repository, artifacts)
     private val command = AggregatePlainModelUpdatesCommand(
         trainingJobId = UUID.randomUUID(), trainingRunConfigurationId = configurationId,
         trainingJobObjective = "Multi-round training", featureSchemaId = UUID.randomUUID(),
@@ -37,6 +41,31 @@ class AggregatePlainModelUpdatesDecisionComponentTest {
             as PlainModelAggregationCompletedEvent
         assertEquals("SKLEARN_LOGISTIC_REGRESSION", event.modelPlugin)
         assertEquals(command.aggregatedModelId, event.aggregatedModelId)
+    }
+
+    @Test
+    fun `participant aggregation records each uploaded model with its owner`() {
+        configuration("PYTORCH_LSTM")
+        val owners = List(2) { UUID.randomUUID() }
+        val state = TrainingRoundState().apply { acceptedRuntimeIds = owners }
+        val fedamp = command.copy(aggregationAlgorithm = "FEDAMP", modelUpdateArtifactRefs = listOf("first", "second"))
+        val uploaded = owners.map { ParticipantAggregate(UUID.randomUUID(), "https://support/$it", "sha256:$it") }
+        assertThrows(IllegalStateException::class.java) { decision.decide(fedamp, state, result, LocalDateTime.now()) }
+        owners.zip(uploaded).forEach { (owner, artifact) ->
+            `when`(artifacts.find(command.aggregatedModelId, owner)).thenReturn(artifact)
+        }
+        val events = decision.decide(fedamp, state, result, LocalDateTime.now())
+        assertEquals(3, events.size)
+        assertEquals(owners, events.filterIsInstance<PersonalizedModelResultRecordedEvent>().map { event ->
+            val artifact = uploaded[owners.indexOf(event.runtimeId)]
+            assertEquals(artifact.fileId, event.personalizedModelId)
+            assertEquals(artifact.uri, event.platformManagedArtifactRef)
+            assertEquals(artifact.digest, event.personalizedModelArtifactDigest)
+            assertEquals("PARTICIPANT", event.personalizationScope)
+            assertEquals("PLATFORM_MANAGED", event.personalizedModelStorageLocation)
+            assertEquals(null, event.modelUpdateSubmissionId)
+            event.personalizationTargetId
+        })
     }
 
     @Test

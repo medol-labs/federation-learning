@@ -40,7 +40,7 @@ const configuredLiveProvider = isSupabaseConfigured()
 
 function RefineApplication() {
   const [localeVersion, setLocaleVersion] = useState(0);
-  const projectTitle = i18nProvider.translate("app.brand.title", {}, "Federation Learning Platform");
+  const projectTitle = i18nProvider.translate("app.brand.title", {}, "Federation Learning Participant Console");
   const extensions = useAppExtensions();
   const visibleBackendModules = extensions.filterBackendModules(backendModules);
   const visibleResources = extensions.filterResources(resources);

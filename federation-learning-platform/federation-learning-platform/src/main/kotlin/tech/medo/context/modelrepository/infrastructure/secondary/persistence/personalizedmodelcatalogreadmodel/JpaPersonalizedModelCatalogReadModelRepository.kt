@@ -1,4 +1,4 @@
-package tech.medo.trainingorchestration.infrastructure.secondary.persistence.personalizedmodelcatalogreadmodel
+package tech.medo.modelrepository.infrastructure.secondary.persistence.personalizedmodelcatalogreadmodel
 
 import org.springframework.data.jpa.domain.Specification
 import org.springframework.data.domain.Page
@@ -7,15 +7,15 @@ import org.springframework.stereotype.Repository
 
 import java.util.UUID;
 import java.math.BigDecimal;
-import tech.medo.trainingorchestration.domain.states.PersonalizedModelResultStateEnum;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModel
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelCriteria
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelProjection
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelRepository
-import tech.medo.trainingorchestration.personalizedmodelcatalog.toReadModel
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModel
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModelCriteria
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModelProjection
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModelRepository
+import tech.medo.modelrepository.personalizedmodelcatalog.toReadModel
 
 @Repository
 class JpaPersonalizedModelCatalogReadModelRepository(
@@ -49,12 +49,9 @@ class JpaPersonalizedModelCatalogReadModelRepository(
 
     private fun accessSpecification(): Specification<PersonalizedModelCatalogReadModelEntity> =
         accessPolicyFilter.specification(
-            contextName = "TrainingOrchestration",
+            contextName = "ModelRepository",
             readModelName = "PersonalizedModelCatalog",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun PersonalizedModelCatalogReadModelEntity.toProjection(): PersonalizedModelCatalogReadModelProjection =
@@ -83,7 +80,6 @@ class JpaPersonalizedModelCatalogReadModelRepository(
             it.personalizedMetricsArtifactRef = this@toProjection.personalizedMetricsArtifactRef
             it.personalizedAccuracy = this@toProjection.personalizedAccuracy
             it.personalizationLift = this@toProjection.personalizationLift
-            it.state = this@toProjection.state
             it.projectionUpdatedAt = this@toProjection.projectionUpdatedAt
             it.userId = this@toProjection.userId
             it.sessionId = this@toProjection.sessionId
@@ -119,7 +115,6 @@ class JpaPersonalizedModelCatalogReadModelRepository(
             it.personalizedMetricsArtifactRef = this@toEntity.personalizedMetricsArtifactRef
             it.personalizedAccuracy = this@toEntity.personalizedAccuracy
             it.personalizationLift = this@toEntity.personalizationLift
-            it.state = this@toEntity.state
             it.projectionUpdatedAt = this@toEntity.projectionUpdatedAt
             it.userId = this@toEntity.userId
             it.sessionId = this@toEntity.sessionId

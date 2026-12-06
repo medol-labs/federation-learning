@@ -21,10 +21,16 @@ class CompleteHomomorphicAggregationSessionServiceRouter(private val adapters: O
             1 -> try {
                 candidates.first().execute(input)
             } catch (ex: Exception) {
-                throw ex
+                CompleteHomomorphicAggregationSessionResult.Unavailable(
+                    failureReason = ex.message ?: "CompleteHomomorphicAggregationSessionService is unavailable."
+                )
             }
-            0 -> error("No CompleteHomomorphicAggregationSessionService adapter supports the requested input.")
-            else -> error("Multiple CompleteHomomorphicAggregationSessionService adapters support the requested input.")
+            0 -> CompleteHomomorphicAggregationSessionResult.Unavailable(
+                failureReason = "No CompleteHomomorphicAggregationSessionService adapter supports the requested input."
+            )
+            else -> CompleteHomomorphicAggregationSessionResult.Unavailable(
+                failureReason = "Multiple CompleteHomomorphicAggregationSessionService adapters support the requested input."
+            )
         }
     }
 }

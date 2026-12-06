@@ -1,4 +1,4 @@
-package tech.medo.trainingorchestration.personalizedmodelcatalog
+package tech.medo.modelrepository.personalizedmodelcatalog
 
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
@@ -14,7 +14,7 @@ import java.util.UUID
 
 @CrossOrigin
 @RestController
-@RequestMapping("/personalizedmodelresult/personalizedmodelcatalog")
+@RequestMapping("/modelartifact/personalizedmodelcatalog")
 class PersonalizedModelCatalogReadModelResource(
     private val repository: PersonalizedModelCatalogReadModelRepository
 ) {

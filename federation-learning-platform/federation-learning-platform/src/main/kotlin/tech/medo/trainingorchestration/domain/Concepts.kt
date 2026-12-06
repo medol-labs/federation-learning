@@ -21,13 +21,13 @@ object Concepts {
 
     data object TrainingRound {
         const val NAME = "TrainingRound"
-        val slices = listOf("SelectTrainingRoundParticipants", "RetryTrainingRoundParticipantSelection", "StartTrainingRound", "SubmitModelUpdateSubmission", "EvaluateModelUpdateSubmission", "AggregatePlainModelUpdates", "RequestSecureAggregation", "CompleteModelAggregation", "SubmitGlobalModelEvaluation", "CompleteTrainingRound", "FailTrainingRound", "TrainingRoundProgress")
+        val slices = listOf("SelectTrainingRoundParticipants", "RecoverHistoricalTrainingRound", "RetryTrainingRoundParticipantSelection", "StartTrainingRound", "SubmitModelUpdateSubmission", "EvaluateModelUpdateSubmission", "AggregatePlainModelUpdates", "RequestSecureAggregation", "CompleteModelAggregation", "SubmitGlobalModelEvaluation", "CompleteTrainingRound", "FailTrainingRound", "TrainingRoundProgress")
         val states = listOf("ParticipantsSelected", "Running", "CollectingUpdates", "Aggregating", "EvaluatingGlobalModel", "Completed", "Failed")
     }
 
     data object PersonalizedModelResult {
         const val NAME = "PersonalizedModelResult"
-        val slices = listOf("RecordPersonalizedModelResult", "PersonalizedModelCatalog")
+        val slices = listOf("RecordPersonalizedModelResult")
         val states = listOf("PersonalizedResultRecorded")
     }
 

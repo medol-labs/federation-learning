@@ -27,8 +27,9 @@ class CompleteHomomorphicAggregationSessionCommandHandler(
 
         val input = CompleteHomomorphicAggregationSessionInput(secureAggregationSessionId = command.secureAggregationSessionId, trainingJobId = command.trainingJobId, trainingRunConfigurationId = command.trainingRunConfigurationId, trainingJobObjective = command.trainingJobObjective, featureSchemaId = command.featureSchemaId, roundId = command.roundId, roundNumber = command.roundNumber, maxRounds = command.maxRounds, minimumAccuracy = command.minimumAccuracy, modelPlugin = command.modelPlugin, aggregatedModelId = command.aggregatedModelId, encryptedUpdateArtifactRefs = command.encryptedUpdateArtifactRefs)
         val portResult = completeHomomorphicAggregationSessionService.execute(input)
+        val now = java.time.LocalDateTime.now()
 
-        eventAppender.append(decision.decide(command, state, portResult))
+        eventAppender.append(decision.decide(command, state, portResult, now))
 
     }
 }

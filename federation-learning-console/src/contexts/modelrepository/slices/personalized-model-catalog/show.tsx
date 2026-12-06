@@ -26,6 +26,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -40,7 +41,7 @@ export const PersonalizedModelCatalogShow = () => {
       tableName: "personalized_model_catalog_read_model_entity",
       idField: "personalizedModelId",
       label: t("resources.personalized_model_catalog.label", "Personalized Model Catalog"),
-      aggregateRoute: "personalizedmodelresult",
+      aggregateRoute: "modelartifact",
       queryRoute: "personalizedmodelcatalog",
       dataProviderName: "federation-learning-platform",
     },
@@ -173,13 +174,6 @@ export const PersonalizedModelCatalogShow = () => {
             <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.personalized_model_catalog.fields.personalizationLift.label", "Personalization Lift")}</h4>
               {renderFieldOverride(frontendComposition, "field:personalized-model-catalog:display:personalizationLift", { value: record?.personalizationLift, record, resource: "personalized-model-catalog", field: "personalizationLift", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.personalizationLift, t, dictionaryLabel, undefined)}</p>}
-            </div>
-            <Separator />
-            <div>
-              <h4 className="mb-2 text-sm font-medium">{t("resources.personalized_model_catalog.fields.state.label", "State")}</h4>
-              {renderFieldOverride(frontendComposition, "field:personalized-model-catalog:display:state", { value: record?.state, record, resource: "personalized-model-catalog", field: "state", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.state, t, dictionaryLabel, [
-                { label: t("resources.personalized_model_catalog.fields.state.options.PersonalizedResultRecorded", "Personalized Result Recorded"), value: "PersonalizedResultRecorded" },
-              ])}</p>}
             </div>
             <Separator />
           </CardContent>

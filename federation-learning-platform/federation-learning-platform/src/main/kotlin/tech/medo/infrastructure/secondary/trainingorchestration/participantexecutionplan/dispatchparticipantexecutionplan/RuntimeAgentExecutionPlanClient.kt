@@ -61,6 +61,7 @@ data class ReceiveParticipantExecutionPlanRequest(
     val baseModelArtifactUri: String,
     val baseModelRegistryRef: String,
     val baseModelPlugin: String,
+    val modelInputConfig: String? = null,
     val baseModelFormat: String,
     val baseModelArtifactDigest: String,
     val baseModelSignatureUri: String?,

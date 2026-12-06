@@ -1,4 +1,4 @@
-package tech.medo.trainingorchestration.infrastructure.secondary.persistence.personalizedmodelcatalogreadmodel
+package tech.medo.modelrepository.infrastructure.secondary.persistence.personalizedmodelcatalogreadmodel
 
 import jakarta.persistence.Entity
 import jakarta.persistence.Column
@@ -11,7 +11,6 @@ import jakarta.persistence.Table
 import tech.medo.shared.application.metadata.MetadataProjection
 import java.util.UUID
 import java.math.BigDecimal
-import tech.medo.trainingorchestration.domain.states.PersonalizedModelResultStateEnum
 import java.time.LocalDateTime
 
 @Entity
@@ -30,6 +29,7 @@ class PersonalizedModelCatalogReadModelEntity : MetadataProjection {
     var personalizationScope: String? = null
     var personalizedArtifactPolicy: String? = null
     var personalizationMetric: String? = null
+    @Column(columnDefinition = "numeric")
     var minimumPersonalizationLift: BigDecimal? = null
     var personalizationTargetType: String? = null
     var personalizationTargetId: UUID? = null
@@ -40,10 +40,10 @@ class PersonalizedModelCatalogReadModelEntity : MetadataProjection {
     var personalizedModelStorageLocation: String? = null
     var platformManagedArtifactRef: String? = null
     var personalizedMetricsArtifactRef: String? = null
+    @Column(columnDefinition = "numeric")
     var personalizedAccuracy: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var personalizationLift: BigDecimal? = null
-    @Enumerated(EnumType.STRING)
-    var state: PersonalizedModelResultStateEnum? = null
     var projectionUpdatedAt: LocalDateTime? = null
     var userId: String? = null
     var sessionId: String? = null

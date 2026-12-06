@@ -57,6 +57,7 @@ class TrainingRunConfigurationCatalogReadModelQueryService() : QueryService<Trai
             criteria.learningRate?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingRunConfigurationCatalogReadModelEntity>, Expression<BigDecimal>> { root -> root.get("learningRate") })) }
             criteria.optimizer?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRunConfigurationCatalogReadModelEntity>, Expression<String>> { root -> root.get("optimizer") })) }
             criteria.lossFunction?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRunConfigurationCatalogReadModelEntity>, Expression<String>> { root -> root.get("lossFunction") })) }
+            criteria.modelInputConfig?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRunConfigurationCatalogReadModelEntity>, Expression<String>> { root -> root.get("modelInputConfig") })) }
             criteria.gradientClippingNorm?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingRunConfigurationCatalogReadModelEntity>, Expression<BigDecimal>> { root -> root.get("gradientClippingNorm") })) }
             criteria.secureAggregationRequired?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRunConfigurationCatalogReadModelEntity>, Expression<Boolean>> { root -> root.get("secureAggregationRequired") })) }
             criteria.minimumAccuracy?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingRunConfigurationCatalogReadModelEntity>, Expression<BigDecimal>> { root -> root.get("minimumAccuracy") })) }
@@ -159,6 +160,7 @@ class TrainingRunConfigurationCatalogReadModelQueryService() : QueryService<Trai
             it.learningRate = this@toProjection.learningRate
             it.optimizer = this@toProjection.optimizer
             it.lossFunction = this@toProjection.lossFunction
+            it.modelInputConfig = this@toProjection.modelInputConfig
             it.gradientClippingNorm = this@toProjection.gradientClippingNorm
             it.secureAggregationRequired = this@toProjection.secureAggregationRequired
             it.minimumAccuracy = this@toProjection.minimumAccuracy

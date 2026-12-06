@@ -1,6 +1,7 @@
 package tech.medo.domain.trainingorchestration.updatetrainingrunconfiguration
 
 import tech.medo.domain.trainingorchestration.validatePluginCombination
+import tech.medo.domain.trainingorchestration.validateTrainingOptions
 import org.springframework.stereotype.Component
 import tech.medo.modelrepository.modelartifactcatalog.ModelArtifactCatalogReadModelRepository
 import tech.medo.trainingorchestration.domain.states.TrainingRunConfigurationStateEnum
@@ -12,6 +13,9 @@ import tech.medo.trainingorchestration.updatetrainingrunconfiguration.UpdateTrai
 @Component
 class UpdateTrainingRunConfigurationDecisionComponent(
     private val modelArtifactCatalog: ModelArtifactCatalogReadModelRepository,
+    private val inputConfigs: tech.medo.domain.trainingorchestration.ModelInputConfigs,
+    @org.springframework.beans.factory.annotation.Value("\${secure-aggregation.paillier-enabled:false}")
+    private val paillierEnabled: Boolean = false,
 ) : UpdateTrainingRunConfigurationDecision {
     override fun decide(command: UpdateTrainingRunConfigurationCommand, state: TrainingRunConfigurationState): List<Any> {
         require(state.currentState == TrainingRunConfigurationStateEnum.Draft) {
@@ -20,8 +24,10 @@ class UpdateTrainingRunConfigurationDecisionComponent(
         val model = modelArtifactCatalog.findProjectionById(command.initialModelId)
             ?: error("Initial model ${command.initialModelId} is required to update a training run configuration.")
 
+        validateTrainingOptions(model.modelPlugin, command.optimizer, command.lossFunction)
         validatePluginCombination(command.aggregationAlgorithm, model.modelFormat,
-            command.secureAggregationRequired, command.personalizationMode, model.modelPlugin)
+            command.secureAggregationRequired, command.personalizationMode, model.modelPlugin, paillierEnabled)
+        require(!command.secureAggregationRequired || command.minimumNodesPerRound >= 2) { "Paillier requires at least two participants." }
         return listOf(
             TrainingRunConfigurationUpdatedEvent(
                 trainingRunConfigurationId = command.trainingRunConfigurationId,
@@ -61,6 +67,7 @@ class UpdateTrainingRunConfigurationDecisionComponent(
                 learningRate = command.learningRate,
                 optimizer = command.optimizer,
                 lossFunction = command.lossFunction,
+                modelInputConfig = inputConfigs.validate(command.modelInputConfig, model.modelPlugin, command.featureSchemaId),
                 gradientClippingNorm = command.gradientClippingNorm,
                 secureAggregationRequired = command.secureAggregationRequired,
                 minimumAccuracy = command.minimumAccuracy,

@@ -1,0 +1,896 @@
+{
+  "schemaVersion": 1,
+  "generator": "axon5",
+  "model": {
+    "sha256": "5da4b1b538e92d84af58c8214ba6ca8e419c007559f3907e44230088d4761425"
+  },
+  "application": {
+    "domain": "FederationLearningPlatform",
+    "module": "federation-learning-platform",
+    "deployment": "FederationLearningPlatform"
+  },
+  "coverage": "selected-slices",
+  "operations": [
+    {
+      "elementId": "readmodel-9145e101",
+      "name": "TrainingRunConfigurationCatalog",
+      "context": "TrainingOrchestration",
+      "sliceId": "slice-04d3f902",
+      "kind": "query",
+      "method": "GET",
+      "path": "/trainingrunconfiguration/trainingrunconfigurationcatalog",
+      "request": {
+        "filters": [
+          {
+            "field": "trainingRunConfigurationId",
+            "operator": "equals",
+            "parameter": "trainingRunConfigurationId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "trainingRunConfigurationId",
+            "operator": "specified",
+            "parameter": "trainingRunConfigurationId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "configurationName",
+            "operator": "equals",
+            "parameter": "configurationName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "configurationName",
+            "operator": "specified",
+            "parameter": "configurationName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "federationId",
+            "operator": "equals",
+            "parameter": "federationId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "federationId",
+            "operator": "specified",
+            "parameter": "federationId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "featureSchemaId",
+            "operator": "equals",
+            "parameter": "featureSchemaId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "featureSchemaId",
+            "operator": "specified",
+            "parameter": "featureSchemaId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "initialModelId",
+            "operator": "equals",
+            "parameter": "initialModelId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "initialModelId",
+            "operator": "specified",
+            "parameter": "initialModelId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "initialModelName",
+            "operator": "equals",
+            "parameter": "initialModelName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "initialModelName",
+            "operator": "specified",
+            "parameter": "initialModelName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "initialModelPlugin",
+            "operator": "equals",
+            "parameter": "initialModelPlugin.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "initialModelPlugin",
+            "operator": "specified",
+            "parameter": "initialModelPlugin.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "initialModelVersion",
+            "operator": "equals",
+            "parameter": "initialModelVersion.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "initialModelVersion",
+            "operator": "specified",
+            "parameter": "initialModelVersion.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "federationName",
+            "operator": "equals",
+            "parameter": "federationName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "federationName",
+            "operator": "specified",
+            "parameter": "federationName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "featureDomain",
+            "operator": "equals",
+            "parameter": "featureDomain.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "featureDomain",
+            "operator": "specified",
+            "parameter": "featureDomain.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "featureSchemaVersion",
+            "operator": "equals",
+            "parameter": "featureSchemaVersion.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "featureSchemaVersion",
+            "operator": "specified",
+            "parameter": "featureSchemaVersion.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "initialModelArtifactUri",
+            "operator": "equals",
+            "parameter": "initialModelArtifactUri.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "initialModelArtifactUri",
+            "operator": "specified",
+            "parameter": "initialModelArtifactUri.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "initialModelRegistryRef",
+            "operator": "equals",
+            "parameter": "initialModelRegistryRef.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "initialModelRegistryRef",
+            "operator": "specified",
+            "parameter": "initialModelRegistryRef.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "initialModelFormat",
+            "operator": "equals",
+            "parameter": "initialModelFormat.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "initialModelFormat",
+            "operator": "specified",
+            "parameter": "initialModelFormat.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "initialModelArtifactDigest",
+            "operator": "equals",
+            "parameter": "initialModelArtifactDigest.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "initialModelArtifactDigest",
+            "operator": "specified",
+            "parameter": "initialModelArtifactDigest.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "initialModelSignatureUri",
+            "operator": "equals",
+            "parameter": "initialModelSignatureUri.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "initialModelSignatureUri",
+            "operator": "specified",
+            "parameter": "initialModelSignatureUri.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "runtimeEngineProfileId",
+            "operator": "equals",
+            "parameter": "runtimeEngineProfileId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "runtimeEngineProfileId",
+            "operator": "specified",
+            "parameter": "runtimeEngineProfileId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "runtimeEngineProfileName",
+            "operator": "equals",
+            "parameter": "runtimeEngineProfileName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "runtimeEngineProfileName",
+            "operator": "specified",
+            "parameter": "runtimeEngineProfileName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "runtimeEnginePluginProfile",
+            "operator": "equals",
+            "parameter": "runtimeEnginePluginProfile.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "runtimeEnginePluginProfile",
+            "operator": "specified",
+            "parameter": "runtimeEnginePluginProfile.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "runtimeEngineImage",
+            "operator": "equals",
+            "parameter": "runtimeEngineImage.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "runtimeEngineImage",
+            "operator": "specified",
+            "parameter": "runtimeEngineImage.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "runtimeEngineImageDigest",
+            "operator": "equals",
+            "parameter": "runtimeEngineImageDigest.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "runtimeEngineImageDigest",
+            "operator": "specified",
+            "parameter": "runtimeEngineImageDigest.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "strategyName",
+            "operator": "equals",
+            "parameter": "strategyName.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "strategyName",
+            "operator": "specified",
+            "parameter": "strategyName.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "aggregationAlgorithm",
+            "operator": "equals",
+            "parameter": "aggregationAlgorithm.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "aggregationAlgorithm",
+            "operator": "specified",
+            "parameter": "aggregationAlgorithm.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "personalizationMode",
+            "operator": "equals",
+            "parameter": "personalizationMode.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "personalizationMode",
+            "operator": "specified",
+            "parameter": "personalizationMode.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "personalizationScope",
+            "operator": "equals",
+            "parameter": "personalizationScope.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "personalizationScope",
+            "operator": "specified",
+            "parameter": "personalizationScope.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "personalizedArtifactPolicy",
+            "operator": "equals",
+            "parameter": "personalizedArtifactPolicy.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "personalizedArtifactPolicy",
+            "operator": "specified",
+            "parameter": "personalizedArtifactPolicy.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "personalizationMetric",
+            "operator": "equals",
+            "parameter": "personalizationMetric.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "personalizationMetric",
+            "operator": "specified",
+            "parameter": "personalizationMetric.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "minimumPersonalizationLift",
+            "operator": "equals",
+            "parameter": "minimumPersonalizationLift.equals",
+            "wireType": "BigDecimal"
+          },
+          {
+            "field": "minimumPersonalizationLift",
+            "operator": "specified",
+            "parameter": "minimumPersonalizationLift.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "maxRounds",
+            "operator": "equals",
+            "parameter": "maxRounds.equals",
+            "wireType": "Int"
+          },
+          {
+            "field": "maxRounds",
+            "operator": "specified",
+            "parameter": "maxRounds.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "minimumNodesPerRound",
+            "operator": "equals",
+            "parameter": "minimumNodesPerRound.equals",
+            "wireType": "Int"
+          },
+          {
+            "field": "minimumNodesPerRound",
+            "operator": "specified",
+            "parameter": "minimumNodesPerRound.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "roundTimeoutSeconds",
+            "operator": "equals",
+            "parameter": "roundTimeoutSeconds.equals",
+            "wireType": "Int"
+          },
+          {
+            "field": "roundTimeoutSeconds",
+            "operator": "specified",
+            "parameter": "roundTimeoutSeconds.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "nodeResponseTimeoutSeconds",
+            "operator": "equals",
+            "parameter": "nodeResponseTimeoutSeconds.equals",
+            "wireType": "Int"
+          },
+          {
+            "field": "nodeResponseTimeoutSeconds",
+            "operator": "specified",
+            "parameter": "nodeResponseTimeoutSeconds.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "localEpochs",
+            "operator": "equals",
+            "parameter": "localEpochs.equals",
+            "wireType": "Int"
+          },
+          {
+            "field": "localEpochs",
+            "operator": "specified",
+            "parameter": "localEpochs.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "batchSize",
+            "operator": "equals",
+            "parameter": "batchSize.equals",
+            "wireType": "Int"
+          },
+          {
+            "field": "batchSize",
+            "operator": "specified",
+            "parameter": "batchSize.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "learningRate",
+            "operator": "equals",
+            "parameter": "learningRate.equals",
+            "wireType": "BigDecimal"
+          },
+          {
+            "field": "learningRate",
+            "operator": "specified",
+            "parameter": "learningRate.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "optimizer",
+            "operator": "equals",
+            "parameter": "optimizer.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "optimizer",
+            "operator": "specified",
+            "parameter": "optimizer.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "lossFunction",
+            "operator": "equals",
+            "parameter": "lossFunction.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "lossFunction",
+            "operator": "specified",
+            "parameter": "lossFunction.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "modelInputConfig",
+            "operator": "equals",
+            "parameter": "modelInputConfig.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "modelInputConfig",
+            "operator": "specified",
+            "parameter": "modelInputConfig.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "gradientClippingNorm",
+            "operator": "equals",
+            "parameter": "gradientClippingNorm.equals",
+            "wireType": "BigDecimal"
+          },
+          {
+            "field": "gradientClippingNorm",
+            "operator": "specified",
+            "parameter": "gradientClippingNorm.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "secureAggregationRequired",
+            "operator": "equals",
+            "parameter": "secureAggregationRequired.equals",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "secureAggregationRequired",
+            "operator": "specified",
+            "parameter": "secureAggregationRequired.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "minimumAccuracy",
+            "operator": "equals",
+            "parameter": "minimumAccuracy.equals",
+            "wireType": "BigDecimal"
+          },
+          {
+            "field": "minimumAccuracy",
+            "operator": "specified",
+            "parameter": "minimumAccuracy.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "minimumFairnessScore",
+            "operator": "equals",
+            "parameter": "minimumFairnessScore.equals",
+            "wireType": "BigDecimal"
+          },
+          {
+            "field": "minimumFairnessScore",
+            "operator": "specified",
+            "parameter": "minimumFairnessScore.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "updateReason",
+            "operator": "equals",
+            "parameter": "updateReason.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "updateReason",
+            "operator": "specified",
+            "parameter": "updateReason.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "lockedByTrainingJobId",
+            "operator": "equals",
+            "parameter": "lockedByTrainingJobId.equals",
+            "wireType": "String"
+          },
+          {
+            "field": "lockedByTrainingJobId",
+            "operator": "specified",
+            "parameter": "lockedByTrainingJobId.specified",
+            "wireType": "Boolean"
+          },
+          {
+            "field": "state",
+            "operator": "equals",
+            "parameter": "state.equals",
+            "wireType": "TrainingRunConfigurationStateEnum"
+          },
+          {
+            "field": "state",
+            "operator": "specified",
+            "parameter": "state.specified",
+            "wireType": "Boolean"
+          }
+        ],
+        "page": {
+          "index": "page",
+          "size": "size",
+          "firstIndex": 0
+        }
+      },
+      "response": {
+        "kind": "page",
+        "items": "content",
+        "total": "page.totalElements",
+        "fields": [
+          {
+            "name": "trainingRunConfigurationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "configurationName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "federationId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "featureSchemaId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "initialModelId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "initialModelName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "initialModelPlugin",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "initialModelVersion",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "federationName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "featureDomain",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "featureSchemaVersion",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "initialModelArtifactUri",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "initialModelRegistryRef",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "initialModelFormat",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "initialModelArtifactDigest",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "initialModelSignatureUri",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "runtimeEngineProfileId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "runtimeEngineProfileName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "runtimeEnginePluginProfile",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "runtimeEngineImage",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "runtimeEngineImageDigest",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "strategyName",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "aggregationAlgorithm",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "personalizationMode",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "personalizationScope",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "personalizedArtifactPolicy",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "personalizationMetric",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "minimumPersonalizationLift",
+            "type": "Decimal",
+            "wireType": "BigDecimal",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "maxRounds",
+            "type": "Int",
+            "wireType": "Int",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "minimumNodesPerRound",
+            "type": "Int",
+            "wireType": "Int",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "roundTimeoutSeconds",
+            "type": "Int",
+            "wireType": "Int",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "nodeResponseTimeoutSeconds",
+            "type": "Int",
+            "wireType": "Int",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "localEpochs",
+            "type": "Int",
+            "wireType": "Int",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "batchSize",
+            "type": "Int",
+            "wireType": "Int",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "learningRate",
+            "type": "Decimal",
+            "wireType": "BigDecimal",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "optimizer",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "lossFunction",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "modelInputConfig",
+            "type": "Text",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "gradientClippingNorm",
+            "type": "Decimal",
+            "wireType": "BigDecimal",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "secureAggregationRequired",
+            "type": "Boolean",
+            "wireType": "Boolean",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "minimumAccuracy",
+            "type": "Decimal",
+            "wireType": "BigDecimal",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "minimumFairnessScore",
+            "type": "Decimal",
+            "wireType": "BigDecimal",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "updateReason",
+            "type": "String",
+            "wireType": "String",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "lockedByTrainingJobId",
+            "type": "UUID",
+            "wireType": "UUID",
+            "cardinality": "Single",
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "TrainingRunConfiguration.State",
+            "wireType": "TrainingRunConfigurationStateEnum",
+            "cardinality": "Single",
+            "nullable": true
+          }
+        ]
+      }
+    }
+  ],
+  "fingerprint": "6198391450bfcc11c3423b1e4245fdcdf9577811c7717fce7697349bbf149ac9"
+}

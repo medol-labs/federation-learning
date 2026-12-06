@@ -1,6 +1,7 @@
 package tech.medo.domain.trainingorchestration.definetrainingrunconfiguration
 
 import tech.medo.domain.trainingorchestration.validatePluginCombination
+import tech.medo.domain.trainingorchestration.validateTrainingOptions
 import org.springframework.stereotype.Component
 import tech.medo.modelrepository.modelartifactcatalog.ModelArtifactCatalogReadModelRepository
 import tech.medo.trainingorchestration.definetrainingrunconfiguration.DefineTrainingRunConfigurationDecision
@@ -10,13 +11,18 @@ import tech.medo.trainingorchestration.events.TrainingRunConfigurationDefinedEve
 @Component
 class DefineTrainingRunConfigurationDecisionComponent(
     private val modelArtifactCatalog: ModelArtifactCatalogReadModelRepository,
+    private val inputConfigs: tech.medo.domain.trainingorchestration.ModelInputConfigs,
+    @org.springframework.beans.factory.annotation.Value("\${secure-aggregation.paillier-enabled:false}")
+    private val paillierEnabled: Boolean = false,
 ) : DefineTrainingRunConfigurationDecision {
     override fun decide(command: DefineTrainingRunConfigurationCommand): List<Any> {
         val model = modelArtifactCatalog.findProjectionById(command.initialModelId)
             ?: error("Initial model ${command.initialModelId} is required to define a training run configuration.")
 
+        validateTrainingOptions(model.modelPlugin, command.optimizer, command.lossFunction)
         validatePluginCombination(command.aggregationAlgorithm, model.modelFormat,
-            command.secureAggregationRequired, command.personalizationMode, model.modelPlugin)
+            command.secureAggregationRequired, command.personalizationMode, model.modelPlugin, paillierEnabled)
+        require(!command.secureAggregationRequired || command.minimumNodesPerRound >= 2) { "Paillier requires at least two participants." }
         return listOf(
             TrainingRunConfigurationDefinedEvent(
                 trainingRunConfigurationId = command.trainingRunConfigurationId,
@@ -56,6 +62,7 @@ class DefineTrainingRunConfigurationDecisionComponent(
                 learningRate = command.learningRate,
                 optimizer = command.optimizer,
                 lossFunction = command.lossFunction,
+                modelInputConfig = inputConfigs.validate(command.modelInputConfig, model.modelPlugin, command.featureSchemaId),
                 gradientClippingNorm = command.gradientClippingNorm,
                 secureAggregationRequired = command.secureAggregationRequired,
                 minimumAccuracy = command.minimumAccuracy,

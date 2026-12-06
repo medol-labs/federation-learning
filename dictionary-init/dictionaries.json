@@ -850,13 +850,13 @@
           "displayOrder": 46, "active": true
         },
         {
-          "valueCode": "PYTORCH_AKI_LSTM",
-          "displayName": "AKI Sequence and Tabular LSTM",
+          "valueCode": "PYTORCH_LSTM_CLASSIFIER",
+          "displayName": "LSTM Sequence Classifier",
           "displayOrder": 47, "active": true
         },
         {
-          "valueCode": "PYTORCH_AKI_GRU",
-          "displayName": "AKI Sequence and Tabular GRU",
+          "valueCode": "PYTORCH_GRU_CLASSIFIER",
+          "displayName": "GRU Sequence Classifier",
           "displayOrder": 48, "active": true
         },
         {

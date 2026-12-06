@@ -18,7 +18,9 @@ class KubernetesRuntimeEngineManager(
     private val properties: LocalRuntimeEngineProperties,
     private val client: KubernetesClient,
     @Value("\${medol.security.internal-token:}")
-    private val internalToken: String = ""
+    private val internalToken: String = "",
+    @Value("\${secure-aggregation.runtime-credential-secret:}")
+    private val runtimeCredentialSecret: String = ""
 ) : RuntimeEngineResourceManager {
     internal fun engineContainer(image: String) = ContainerBuilder()
             .withName("runtime-engine")
@@ -27,6 +29,11 @@ class KubernetesRuntimeEngineManager(
             .addNewPort().withName("http").withContainerPort(properties.kubernetesContainerPort).endPort()
             .addNewEnv().withName("RUNTIME_ENGINE_ROOT").withValue(properties.runtimeRoot).endEnv()
             .addNewEnv().withName("MEDOL_SECURITY_INTERNAL_TOKEN").withValue(internalToken).endEnv()
+            .apply {
+                if (runtimeCredentialSecret.isNotBlank()) addToVolumeMounts(
+                    VolumeMountBuilder().withName("custody-enrollment").withMountPath("/run/secrets/custody-runtime").withReadOnly(true).build()
+                )
+            }
             .addToVolumeMounts(
                 VolumeMountBuilder().withName("datasets").withMountPath(properties.datasetContainerRoot).withReadOnly(true).build(),
                 VolumeMountBuilder().withName("runtime-work").withMountPath(properties.runtimeRoot).build()
@@ -72,6 +79,11 @@ class KubernetesRuntimeEngineManager(
                     .endHostPath()
                     .build()
             )
+            .apply {
+                if (runtimeCredentialSecret.isNotBlank()) addToVolumes(
+                    VolumeBuilder().withName("custody-enrollment").withNewSecret().withSecretName(runtimeCredentialSecret).endSecret().build()
+                )
+            }
             .endSpec()
             .endTemplate()
             .endSpec()

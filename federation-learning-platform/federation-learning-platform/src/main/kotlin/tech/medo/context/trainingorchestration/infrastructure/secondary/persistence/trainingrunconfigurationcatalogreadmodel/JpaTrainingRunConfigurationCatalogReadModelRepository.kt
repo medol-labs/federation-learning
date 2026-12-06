@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import tech.medo.trainingorchestration.domain.states.TrainingRunConfigurationStateEnum;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModel
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelCriteria
@@ -51,10 +52,7 @@ class JpaTrainingRunConfigurationCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "TrainingOrchestration",
             readModelName = "TrainingRunConfigurationCatalog",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun TrainingRunConfigurationCatalogReadModelEntity.toProjection(): TrainingRunConfigurationCatalogReadModelProjection =
@@ -96,6 +94,7 @@ class JpaTrainingRunConfigurationCatalogReadModelRepository(
             it.learningRate = this@toProjection.learningRate
             it.optimizer = this@toProjection.optimizer
             it.lossFunction = this@toProjection.lossFunction
+            it.modelInputConfig = this@toProjection.modelInputConfig
             it.gradientClippingNorm = this@toProjection.gradientClippingNorm
             it.secureAggregationRequired = this@toProjection.secureAggregationRequired
             it.minimumAccuracy = this@toProjection.minimumAccuracy
@@ -151,6 +150,7 @@ class JpaTrainingRunConfigurationCatalogReadModelRepository(
             it.learningRate = this@toEntity.learningRate
             it.optimizer = this@toEntity.optimizer
             it.lossFunction = this@toEntity.lossFunction
+            it.modelInputConfig = this@toEntity.modelInputConfig
             it.gradientClippingNorm = this@toEntity.gradientClippingNorm
             it.secureAggregationRequired = this@toEntity.secureAggregationRequired
             it.minimumAccuracy = this@toEntity.minimumAccuracy

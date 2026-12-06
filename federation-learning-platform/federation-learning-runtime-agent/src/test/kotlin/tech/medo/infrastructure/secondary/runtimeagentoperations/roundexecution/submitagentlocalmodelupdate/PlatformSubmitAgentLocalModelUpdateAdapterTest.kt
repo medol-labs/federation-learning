@@ -59,7 +59,8 @@ class PlatformSubmitAgentLocalModelUpdateAdapterTest {
         val result = adapter.execute(
             input(
                 artifactRef = "/workspace/tmp/runtime-engine/job-1/local-runtime/local_update.json",
-                artifactDigest = ""
+                artifactDigest = "sha256:" + "a".repeat(64),
+                secureAggregationRequired = true, updateProtectionType = "HOMOMORPHIC_ENCRYPTED"
             )
         )
 
@@ -70,11 +71,11 @@ class PlatformSubmitAgentLocalModelUpdateAdapterTest {
         assertEquals(UUID.fromString("cccccccc-cccc-4ccc-8ccc-cccccccccccc"), request.secureAggregationSessionId)
         assertEquals("PAILLIER", request.encryptionScheme)
         assertEquals("local-dev-v1", request.publicKeyVersion)
-        assertEquals("http://support/api/files/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb/content", request.artifactRef)
-        assertEquals("sha256:stored", request.artifactDigest)
+        assertEquals("custody://sessions/${request.secureAggregationSessionId}/updates/${request.runtimeId}", request.artifactRef)
+        assertEquals("sha256:" + "a".repeat(64), request.artifactDigest)
         assertEquals("HOMOMORPHIC_ENCRYPTED", request.updateProtectionType)
         assertEquals(BigDecimal("0.125"), request.trainingLoss)
-        assertEquals(artifactPath, fileUploadClient.paths.single())
+        assertTrue(fileUploadClient.paths.isEmpty())
     }
 
     @Test
@@ -144,11 +145,11 @@ class PlatformSubmitAgentLocalModelUpdateAdapterTest {
     private fun input(
         artifactRef: String = "/tmp/local_update.json",
         artifactDigest: String = "",
-        secureAggregationRequired: Boolean = true,
+        secureAggregationRequired: Boolean = false,
         secureAggregationSessionId: UUID? = UUID.fromString("cccccccc-cccc-4ccc-8ccc-cccccccccccc"),
         encryptionScheme: String? = "PAILLIER",
         publicKeyVersion: String? = "local-dev-v1",
-        updateProtectionType: String = "HOMOMORPHIC_ENCRYPTED"
+        updateProtectionType: String = "PLAIN"
     ): SubmitAgentLocalModelUpdateInput =
         SubmitAgentLocalModelUpdateInput(
             modelUpdateSubmissionId = UUID.fromString("11111111-1111-4111-8111-111111111111"),

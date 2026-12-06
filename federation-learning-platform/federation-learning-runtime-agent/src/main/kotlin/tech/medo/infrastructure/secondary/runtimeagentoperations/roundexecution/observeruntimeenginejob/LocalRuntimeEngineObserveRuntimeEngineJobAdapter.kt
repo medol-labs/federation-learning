@@ -92,10 +92,21 @@ class LocalRuntimeEngineObserveRuntimeEngineJobAdapter(
     ): ObserveRuntimeEngineJobResult.Succeeded =
         when (normalizedStatus) {
             STATUS_COMPLETED -> {
-                val localUpdateArtifactRef = stringOutput(response, "localUpdate")
-                val encryptedUpdateArtifactRef = encryptedUpdateArtifactRef(input, response, localUpdateArtifactRef)
-                val encryptedUpdateDigest = encryptedUpdateDigest(input, response, encryptedUpdateArtifactRef)
-                val modelUpdate = modelUpdate(input, response, localUpdateArtifactRef, encryptedUpdateArtifactRef, encryptedUpdateDigest)
+                val localUpdateArtifactRef = stringOutput(response, "localUpdate").takeUnless { input.secureAggregationRequired }
+                val encryptedUpdateArtifactRef = encryptedUpdateArtifactRef(response)
+                val modelUpdate = if (input.secureAggregationRequired) {
+                    val ref = requireNotNull(encryptedUpdateArtifactRef) { "Missing encrypted update" }
+                    val raw = java.nio.file.Files.readAllBytes(toReadablePath(ref))
+                    val envelope = objectMapper.readTree(raw)
+                    require(envelope.path("sessionId").asText() == input.secureAggregationSessionId?.toString() &&
+                        envelope.path("roundId").asText() == input.roundId.toString() &&
+                        envelope.path("runtimeId").asText() == input.runtimeId.toString() &&
+                        envelope.path("keyFingerprint").asText() == input.publicKeyVersion &&
+                        envelope.path("tensors").isObject) { "Invalid encrypted update binding" }
+                    val hash = java.security.MessageDigest.getInstance("SHA-256").digest(raw).joinToString("") { "%02x".format(it) }
+                    ModelUpdateArtifact(ref, "sha256:$hash", PROTECTION_HOMOMORPHIC_ENCRYPTED)
+                } else plainModelUpdate(input, response, localUpdateArtifactRef)
+                val encryptedUpdateDigest = modelUpdate.artifactDigest.takeIf { input.secureAggregationRequired }
                 val metricsArtifactRef = stringOutput(response, "metrics")
                 val personalized = personalizedResult(input, response)
                 ObserveRuntimeEngineJobResult.Succeeded(
@@ -120,8 +131,8 @@ class LocalRuntimeEngineObserveRuntimeEngineJobAdapter(
             }
             STATUS_FAILED -> {
                 val localUpdateArtifactRef = stringOutput(response, "localUpdate")
-                val encryptedUpdateArtifactRef = encryptedUpdateArtifactRef(input, response, localUpdateArtifactRef)
-                val encryptedUpdateDigest = encryptedUpdateDigest(input, response, encryptedUpdateArtifactRef)
+                val encryptedUpdateArtifactRef = encryptedUpdateArtifactRef(response)
+                val encryptedUpdateDigest = stringOutput(response, "encryptedUpdateDigest")
                 ObserveRuntimeEngineJobResult.Succeeded(
                     observedStatus = STATUS_FAILED,
                     failureReason = buildFailureReason(input, response),
@@ -147,8 +158,8 @@ class LocalRuntimeEngineObserveRuntimeEngineJobAdapter(
 
     private fun toRunningResult(input: ObserveRuntimeEngineJobInput, response: RuntimeEngineJobResponse): ObserveRuntimeEngineJobResult.Succeeded {
         val localUpdateArtifactRef = stringOutput(response, "localUpdate")
-        val encryptedUpdateArtifactRef = encryptedUpdateArtifactRef(input, response, localUpdateArtifactRef)
-        val encryptedUpdateDigest = encryptedUpdateDigest(input, response, encryptedUpdateArtifactRef)
+        val encryptedUpdateArtifactRef = encryptedUpdateArtifactRef(response)
+        val encryptedUpdateDigest = stringOutput(response, "encryptedUpdateDigest")
         return ObserveRuntimeEngineJobResult.Succeeded(
             observedStatus = STATUS_RUNNING,
             failureReason = null,
@@ -233,48 +244,17 @@ class LocalRuntimeEngineObserveRuntimeEngineJobAdapter(
         val lift: BigDecimal
     )
 
-    private fun encryptedUpdateArtifactRef(
-        input: ObserveRuntimeEngineJobInput,
-        response: RuntimeEngineJobResponse,
-        localUpdateArtifactRef: String?
-    ): String? =
-        stringOutput(response, "encryptedUpdate")
-            ?: stringOutput(response, "encryptedUpdateArtifactRef")
-            ?: localUpdateArtifactRef
+    private fun encryptedUpdateArtifactRef(response: RuntimeEngineJobResponse): String? =
+        stringOutput(response, "encryptedUpdate") ?: stringOutput(response, "encryptedUpdateArtifactRef")
 
-    private fun encryptedUpdateDigest(
+    private fun plainModelUpdate(
         input: ObserveRuntimeEngineJobInput,
         response: RuntimeEngineJobResponse,
-        encryptedUpdateArtifactRef: String?
-    ): String? =
-        stringOutput(response, "encryptedUpdateDigest")
-            ?: stringOutput(response, "localUpdateDigest")
-            ?: encryptedUpdateArtifactRef?.let { "sha256:local-dev-${"$input.runtimeEngineJobId:$it".sha256Like()}" }
-
-    private fun modelUpdate(
-        input: ObserveRuntimeEngineJobInput,
-        response: RuntimeEngineJobResponse,
-        localUpdateArtifactRef: String?,
-        encryptedUpdateArtifactRef: String?,
-        encryptedUpdateDigest: String?
+        artifactRef: String?
     ): ModelUpdateArtifact {
-        val artifactRef = if (input.secureAggregationRequired) {
-            encryptedUpdateArtifactRef
-        } else {
-            localUpdateArtifactRef ?: encryptedUpdateArtifactRef
-        }
-        val artifactDigest = if (input.secureAggregationRequired) {
-            encryptedUpdateDigest
-        } else {
-            stringOutput(response, "localUpdateDigest")
-                ?: artifactRef?.let { "sha256:local-dev-${"$input.runtimeEngineJobId:$it".sha256Like()}" }
-        }
-        val protectionType = if (input.secureAggregationRequired) {
-            PROTECTION_HOMOMORPHIC_ENCRYPTED
-        } else {
-            PROTECTION_PLAIN
-        }
-        return ModelUpdateArtifact(artifactRef, artifactDigest, protectionType)
+        val digest = stringOutput(response, "localUpdateDigest")
+            ?: artifactRef?.let { "sha256:local-dev-${"$input.runtimeEngineJobId:$it".sha256Like()}" }
+        return ModelUpdateArtifact(artifactRef, digest, PROTECTION_PLAIN)
     }
 
     private fun String.sha256Like(): String =

@@ -23,6 +23,7 @@ import java.math.BigDecimal
 class ReceiveParticipantExecutionPlanIntegrationTest(
     @Autowired private val commandGateway: CommandGateway
 ) {
+
     @Test
     fun ReceiveParticipantExecutionPlanintegration() {
         val command = ReceiveParticipantExecutionPlanCommand(
@@ -49,6 +50,7 @@ class ReceiveParticipantExecutionPlanIntegrationTest(
             baseModelId = java.util.UUID.randomUUID(),
             baseModelArtifactUri = "",
             baseModelRegistryRef = "",
+            modelInputConfig = null,
             baseModelPlugin = "",
             baseModelFormat = "",
             baseModelArtifactDigest = "",

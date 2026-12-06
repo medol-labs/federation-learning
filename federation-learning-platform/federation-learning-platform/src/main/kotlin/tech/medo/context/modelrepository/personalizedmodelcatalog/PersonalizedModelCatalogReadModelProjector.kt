@@ -1,4 +1,4 @@
-package tech.medo.trainingorchestration.personalizedmodelcatalog
+package tech.medo.modelrepository.personalizedmodelcatalog
 
 import org.axonframework.messaging.eventhandling.annotation.EventHandler
 import org.axonframework.messaging.eventhandling.EventMessage
@@ -12,7 +12,7 @@ import tech.medo.shared.application.metadata.ProjectionMetadata
 
 
 import tech.medo.trainingorchestration.events.PersonalizedModelResultRecordedEvent
-import tech.medo.trainingorchestration.domain.states.PersonalizedModelResultStateEnum
+
 
 
 interface PersonalizedModelCatalogReadModelProjectionUpdater {
@@ -58,7 +58,6 @@ open class DefaultPersonalizedModelCatalogReadModelProjectionUpdater(
             entity.personalizedMetricsArtifactRef = event.personalizedMetricsArtifactRef
             entity.personalizedAccuracy = event.personalizedAccuracy
             entity.personalizationLift = event.personalizationLift
-            entity.state = PersonalizedModelResultStateEnum.PersonalizedResultRecorded
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

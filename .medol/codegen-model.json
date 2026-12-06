@@ -344,6 +344,9 @@
       ]
     }
   ],
+  "dataAccess": {
+    "enabled": true
+  },
   "accessPolicies": [
     {
       "id": "access-policy-f9679289",
@@ -881,6 +884,11 @@
           "id": "slice-51eda624",
           "name": "RegisterPersonalizedModelArtifact",
           "title": "Register Personalized Model Artifact"
+        },
+        {
+          "id": "slice-71ddc63c",
+          "name": "PersonalizedModelCatalog",
+          "title": "Personalized Model Catalog"
         }
       ]
     },
@@ -1102,11 +1110,6 @@
           "id": "slice-7c327b31",
           "name": "RecordPersonalizedModelResult",
           "title": "Record Personalized Model Result"
-        },
-        {
-          "id": "slice-4e0f015a",
-          "name": "PersonalizedModelCatalog",
-          "title": "Personalized Model Catalog"
         },
         {
           "id": "slice-1a9b72f8",
@@ -1363,7 +1366,7 @@
       "title": "Secure Aggregation",
       "domain": "FederationLearningPlatform",
       "notes": [
-        "Secure aggregation owns homomorphic-encryption-based aggregation sessions. The platform owns the private key and publishes only encryption context metadata to runtime agents; raw key material, public key documents, and storage locations stay in SecureAggregationService or KMS adapter configuration."
+        "The custodian holds one Paillier key pair per trainingJobId until job completion or cancellation. Each round binds its own secure aggregation session and participant policy; only public encryption context metadata is distributed."
       ],
       "risks": [
         "Homomorphic encrypted updates protect individual parameters only when aggregation completes with enough participants; single-participant or very small cohorts can still expose local updates after decryption.",
@@ -3610,6 +3613,11 @@
           "id": "slice-e846ef48",
           "name": "ModelArtifactCatalog",
           "title": "Model Artifact Catalog"
+        },
+        {
+          "id": "slice-71ddc63c",
+          "name": "PersonalizedModelCatalog",
+          "title": "Personalized Model Catalog"
         }
       ]
     },
@@ -3822,11 +3830,6 @@
           "id": "slice-7c327b31",
           "name": "RecordPersonalizedModelResult",
           "title": "Record Personalized Model Result"
-        },
-        {
-          "id": "slice-4e0f015a",
-          "name": "PersonalizedModelCatalog",
-          "title": "Personalized Model Catalog"
         }
       ]
     },
@@ -4842,6 +4845,9 @@
     }
   ],
   "capabilityImports": [
+    {
+      "name": "DataAccess"
+    },
     {
       "name": "IdentityAccessManagement",
       "alias": "PlatformIam"
@@ -31220,7 +31226,7 @@
           "sliceName": "Register Personalized Model Artifact",
           "title": "Register Personalized Model Artifact",
           "specification": "Personalized Model Artifact Keeps Target Lineage",
-          "rule": "A personalized model artifact is registered only after an accepted local update records a personalized result. It shares the common ModelArtifact catalog but carries model scope, storage location, optional platform-managed artifact reference, and personalization target lineage so later execution plans can select the correct personalized base without confusing it with the global aggregated model. Runtime-local personalized artifacts remain owned by the producing runtime; the platform catalog stores a verifiable reference and digest rather than implying that the file bytes were copied into platform storage.",
+          "rule": "ModelRepository catalogs each personalized model result, whether produced by local training or by a participant-specific aggregation. It preserves target lineage, storage ownership, artifact reference and digest. TrainingOrchestration reports results and consumes the catalog for later rounds; it does not own the catalog or require runtime-local bytes to be uploaded.",
           "expressions": [],
           "validates": [],
           "given": [],
@@ -31393,8 +31399,390 @@
       }
     },
     {
-      "id": "slice-6c9882da",
+      "id": "slice-71ddc63c",
       "index": 50,
+      "name": "PersonalizedModelCatalog",
+      "title": "Personalized Model Catalog",
+      "chapter": "ModelRepository",
+      "context": "ModelRepository",
+      "tags": [],
+      "concepts": [
+        "ModelArtifact"
+      ],
+      "commands": [],
+      "events": [],
+      "readmodels": [
+        {
+          "id": "readmodel-141c72b1",
+          "name": "PersonalizedModelCatalog",
+          "title": "Personalized Model Catalog",
+          "type": "READMODEL",
+          "modelContext": "ModelRepository",
+          "slice": "Personalized Model Catalog",
+          "fields": [
+            {
+              "name": "personalizedModelId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "modelUpdateSubmissionId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingJobId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingRunConfigurationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundNumber",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "runtimeId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "featureSchemaId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizationMode",
+              "type": "String",
+              "dictionary": "PERSONALIZATION_MODE",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizationScope",
+              "type": "String",
+              "dictionary": "PERSONALIZATION_SCOPE",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizedArtifactPolicy",
+              "type": "String",
+              "dictionary": "PERSONALIZED_ARTIFACT_POLICY",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizationMetric",
+              "type": "String",
+              "dictionary": "MODEL_EVALUATION_METRIC",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "minimumPersonalizationLift",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizationTargetType",
+              "type": "String",
+              "dictionary": "PERSONALIZATION_TARGET_TYPE",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizationTargetId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizationCohortId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizationProfileId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizedModelArtifactRef",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizedModelArtifactDigest",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizedModelStorageLocation",
+              "type": "String",
+              "dictionary": "PERSONALIZED_MODEL_STORAGE_LOCATION",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "platformManagedArtifactRef",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizedMetricsArtifactRef",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizedAccuracy",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "personalizationLift",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "event-f724e553",
+              "direction": "INBOUND",
+              "title": "Personalized Model Result Recorded",
+              "elementType": "EVENT"
+            }
+          ],
+          "listElement": true
+        }
+      ],
+      "screens": [],
+      "processors": [],
+      "specifications": [],
+      "actors": [],
+      "hotspots": []
+    },
+    {
+      "id": "slice-6c9882da",
+      "index": 51,
       "name": "RegisterRuntimeEngineProfile",
       "title": "Register Runtime Engine Profile",
       "chapter": "TrainingOrchestration",
@@ -31812,7 +32200,7 @@
     },
     {
       "id": "slice-9dc78266",
-      "index": 51,
+      "index": 52,
       "name": "RuntimeEngineProfileCatalog",
       "title": "Runtime Engine Profile Catalog",
       "chapter": "TrainingOrchestration",
@@ -32033,7 +32421,7 @@
     },
     {
       "id": "slice-83322758",
-      "index": 52,
+      "index": 53,
       "name": "DefineTrainingRunConfiguration",
       "title": "Define Training Run Configuration",
       "chapter": "TrainingOrchestration",
@@ -32652,6 +33040,20 @@
               "dictionary": "TRAINING_LOSS_FUNCTION",
               "cardinality": "Single",
               "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -33347,6 +33749,20 @@
               "portOutput": false
             },
             {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "gradientClippingNorm",
               "type": "Decimal",
               "cardinality": "Single",
@@ -33586,6 +34002,9 @@
                   "example": "CROSS_ENTROPY"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "gradientClippingNorm"
                 },
                 {
@@ -33740,6 +34159,9 @@
                   "example": "CROSS_ENTROPY"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "gradientClippingNorm"
                 },
                 {
@@ -33890,6 +34312,9 @@
                   "example": "CROSS_ENTROPY"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "gradientClippingNorm"
                 },
                 {
@@ -33930,7 +34355,7 @@
     },
     {
       "id": "slice-017ad176",
-      "index": 53,
+      "index": 54,
       "name": "UpdateTrainingRunConfiguration",
       "title": "Update Training Run Configuration",
       "chapter": "TrainingOrchestration",
@@ -34543,6 +34968,20 @@
               "dictionary": "TRAINING_LOSS_FUNCTION",
               "cardinality": "Single",
               "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -35251,6 +35690,20 @@
               "portOutput": false
             },
             {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "gradientClippingNorm",
               "type": "Decimal",
               "cardinality": "Single",
@@ -35487,6 +35940,9 @@
                   "name": "lossFunction"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "gradientClippingNorm"
                 },
                 {
@@ -35621,6 +36077,9 @@
                 {
                   "name": "lossFunction",
                   "example": "CROSS_ENTROPY"
+                },
+                {
+                  "name": "modelInputConfig"
                 },
                 {
                   "name": "gradientClippingNorm"
@@ -35778,6 +36237,9 @@
                 {
                   "name": "lossFunction",
                   "example": "CROSS_ENTROPY"
+                },
+                {
+                  "name": "modelInputConfig"
                 },
                 {
                   "name": "gradientClippingNorm"
@@ -35948,6 +36410,9 @@
                   "example": "CROSS_ENTROPY"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "gradientClippingNorm"
                 },
                 {
@@ -35992,7 +36457,7 @@
     },
     {
       "id": "slice-e7dd4f24",
-      "index": 54,
+      "index": 55,
       "name": "LockTrainingRunConfiguration",
       "title": "Lock Training Run Configuration",
       "chapter": "TrainingOrchestration",
@@ -36165,7 +36630,7 @@
     },
     {
       "id": "slice-04d3f902",
-      "index": 55,
+      "index": 56,
       "name": "TrainingRunConfigurationCatalog",
       "title": "Training Run Configuration Catalog",
       "chapter": "TrainingOrchestration",
@@ -36714,6 +37179,20 @@
               "portOutput": false
             },
             {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "gradientClippingNorm",
               "type": "Decimal",
               "cardinality": "Single",
@@ -36871,7 +37350,7 @@
     },
     {
       "id": "slice-6537d1cd",
-      "index": 56,
+      "index": 57,
       "name": "CreateTrainingJob",
       "title": "Create Training Job",
       "chapter": "TrainingOrchestration",
@@ -37457,6 +37936,9 @@
                   "name": "lossFunction"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "gradientClippingNorm"
                 },
                 {
@@ -37620,7 +38102,7 @@
     },
     {
       "id": "slice-201ffbf1",
-      "index": 57,
+      "index": 58,
       "name": "SubmitTrainingJob",
       "title": "Submit Training Job",
       "chapter": "TrainingOrchestration",
@@ -38158,7 +38640,7 @@
     },
     {
       "id": "slice-b90f5d7f",
-      "index": 58,
+      "index": 59,
       "name": "TrainingJobDashboard",
       "title": "Training Job Dashboard",
       "chapter": "TrainingOrchestration",
@@ -38789,7 +39271,7 @@
     },
     {
       "id": "slice-ba4b3f70",
-      "index": 59,
+      "index": 60,
       "name": "TrainingParticipantEligibility",
       "title": "Training Participant Eligibility",
       "chapter": "TrainingOrchestration",
@@ -39447,7 +39929,7 @@
     },
     {
       "id": "slice-dde5a363",
-      "index": 60,
+      "index": 61,
       "name": "PauseTrainingJob",
       "title": "Pause Training Job",
       "chapter": "TrainingOrchestration",
@@ -39614,7 +40096,7 @@
     },
     {
       "id": "slice-c1c60d34",
-      "index": 61,
+      "index": 62,
       "name": "ResumeTrainingJob",
       "title": "Resume Training Job",
       "chapter": "TrainingOrchestration",
@@ -39775,7 +40257,7 @@
     },
     {
       "id": "slice-3af09f8b",
-      "index": 62,
+      "index": 63,
       "name": "CancelTrainingJob",
       "title": "Cancel Training Job",
       "chapter": "TrainingOrchestration",
@@ -39936,7 +40418,7 @@
     },
     {
       "id": "slice-6ad9864e",
-      "index": 63,
+      "index": 64,
       "name": "ScheduleNextTrainingRound",
       "title": "Schedule Next Training Round",
       "chapter": "TrainingOrchestration",
@@ -39986,7 +40468,7 @@
     },
     {
       "id": "slice-44fd29f8",
-      "index": 64,
+      "index": 65,
       "name": "CompleteTrainingJob",
       "title": "Complete Training Job",
       "chapter": "TrainingOrchestration",
@@ -40351,7 +40833,7 @@
     },
     {
       "id": "slice-093e2668",
-      "index": 65,
+      "index": 66,
       "name": "SelectTrainingRoundParticipants",
       "title": "Select Training Round Participants",
       "chapter": "TrainingOrchestration",
@@ -42446,7 +42928,7 @@
     },
     {
       "id": "slice-3afb3435",
-      "index": 66,
+      "index": 67,
       "name": "RetryTrainingRoundParticipantSelection",
       "title": "Retry Training Round Participant Selection",
       "chapter": "TrainingOrchestration",
@@ -42797,7 +43279,7 @@
     },
     {
       "id": "slice-6a16fc72",
-      "index": 67,
+      "index": 68,
       "name": "StartTrainingRound",
       "title": "Start Training Round",
       "chapter": "TrainingOrchestration",
@@ -44976,7 +45458,7 @@
     },
     {
       "id": "slice-fabbea45",
-      "index": 68,
+      "index": 69,
       "name": "GenerateParticipantExecutionPlan",
       "title": "Generate Participant Execution Plan",
       "chapter": "TrainingOrchestration",
@@ -45507,6 +45989,20 @@
                 ],
                 "rule": "Snapshot the model registry reference that owns the base model artifact."
               }
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
             },
             {
               "name": "baseModelPlugin",
@@ -46276,6 +46772,20 @@
               "portOutput": false
             },
             {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "baseModelPlugin",
               "type": "String",
               "dictionary": "MODEL_PLUGIN",
@@ -46791,6 +47301,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -46933,6 +47446,9 @@
                 },
                 {
                   "name": "baseModelRegistryRef"
+                },
+                {
+                  "name": "modelInputConfig"
                 },
                 {
                   "name": "baseModelPlugin"
@@ -47158,6 +47674,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -47302,6 +47821,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -47370,7 +47892,7 @@
     },
     {
       "id": "slice-04a9daf0",
-      "index": 69,
+      "index": 70,
       "name": "DispatchParticipantExecutionPlan",
       "title": "Dispatch Participant Execution Plan",
       "chapter": "TrainingOrchestration",
@@ -47826,6 +48348,26 @@
                 "kind": "direct",
                 "from": [
                   "ParticipantExecutionPlanGenerated.baseModelRegistryRef"
+                ]
+              }
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ParticipantExecutionPlanGenerated.modelInputConfig"
                 ]
               }
             },
@@ -48530,6 +49072,20 @@
               "portOutput": false
             },
             {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "baseModelPlugin",
               "type": "String",
               "dictionary": "MODEL_PLUGIN",
@@ -48856,7 +49412,7 @@
     },
     {
       "id": "slice-ff26cad0",
-      "index": 70,
+      "index": 71,
       "name": "SubmitModelUpdateSubmission",
       "title": "Submit Model Update Submission",
       "chapter": "TrainingOrchestration",
@@ -50100,7 +50656,7 @@
     },
     {
       "id": "slice-fc1ff76d",
-      "index": 71,
+      "index": 72,
       "name": "EvaluateModelUpdateSubmission",
       "title": "Evaluate Model Update Submission",
       "chapter": "TrainingOrchestration",
@@ -52602,7 +53158,7 @@
     },
     {
       "id": "slice-7c327b31",
-      "index": 72,
+      "index": 73,
       "name": "RecordPersonalizedModelResult",
       "title": "Record Personalized Model Result",
       "chapter": "TrainingOrchestration",
@@ -53149,7 +53705,7 @@
               "name": "modelUpdateSubmissionId",
               "type": "UUID",
               "cardinality": "Single",
-              "optional": false,
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -53482,16 +54038,16 @@
               "elementType": "PROCESSOR"
             },
             {
+              "id": "readmodel-141c72b1",
+              "direction": "OUTBOUND",
+              "title": "Personalized Model Catalog",
+              "elementType": "READMODEL"
+            },
+            {
               "id": "command-b43c560d",
               "direction": "INBOUND",
               "title": "Record Personalized Model Result",
               "elementType": "COMMAND"
-            },
-            {
-              "id": "readmodel-8d5ec497",
-              "direction": "OUTBOUND",
-              "title": "Personalized Model Catalog",
-              "elementType": "READMODEL"
             }
           ]
         }
@@ -53860,417 +54416,6 @@
         "eventId": "event-f724e553",
         "to": "PersonalizedResultRecorded"
       }
-    },
-    {
-      "id": "slice-4e0f015a",
-      "index": 73,
-      "name": "PersonalizedModelCatalog",
-      "title": "Personalized Model Catalog",
-      "chapter": "TrainingOrchestration",
-      "context": "TrainingOrchestration",
-      "tags": [],
-      "concepts": [
-        "PersonalizedModelResult"
-      ],
-      "commands": [],
-      "events": [],
-      "readmodels": [
-        {
-          "id": "readmodel-8d5ec497",
-          "name": "PersonalizedModelCatalog",
-          "title": "Personalized Model Catalog",
-          "type": "READMODEL",
-          "modelContext": "TrainingOrchestration",
-          "slice": "Personalized Model Catalog",
-          "fields": [
-            {
-              "name": "personalizedModelId",
-              "type": "UUID",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": true,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "modelUpdateSubmissionId",
-              "type": "UUID",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "trainingJobId",
-              "type": "UUID",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "trainingRunConfigurationId",
-              "type": "UUID",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "roundId",
-              "type": "UUID",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "roundNumber",
-              "type": "Int",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "runtimeId",
-              "type": "UUID",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "featureSchemaId",
-              "type": "UUID",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizationMode",
-              "type": "String",
-              "dictionary": "PERSONALIZATION_MODE",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizationScope",
-              "type": "String",
-              "dictionary": "PERSONALIZATION_SCOPE",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizedArtifactPolicy",
-              "type": "String",
-              "dictionary": "PERSONALIZED_ARTIFACT_POLICY",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizationMetric",
-              "type": "String",
-              "dictionary": "MODEL_EVALUATION_METRIC",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "minimumPersonalizationLift",
-              "type": "Decimal",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizationTargetType",
-              "type": "String",
-              "dictionary": "PERSONALIZATION_TARGET_TYPE",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizationTargetId",
-              "type": "UUID",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizationCohortId",
-              "type": "UUID",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizationProfileId",
-              "type": "UUID",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizedModelArtifactRef",
-              "type": "String",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizedModelArtifactDigest",
-              "type": "String",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizedModelStorageLocation",
-              "type": "String",
-              "dictionary": "PERSONALIZED_MODEL_STORAGE_LOCATION",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "platformManagedArtifactRef",
-              "type": "String",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizedMetricsArtifactRef",
-              "type": "String",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizedAccuracy",
-              "type": "Decimal",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "personalizationLift",
-              "type": "Decimal",
-              "cardinality": "Single",
-              "optional": true,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
-              "name": "state",
-              "type": "PersonalizedModelResult.State",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            }
-          ],
-          "dependencies": [
-            {
-              "id": "event-f724e553",
-              "direction": "INBOUND",
-              "title": "Personalized Model Result Recorded",
-              "elementType": "EVENT"
-            }
-          ],
-          "listElement": true,
-          "eligibility": [
-            {
-              "operator": "AND",
-              "conditions": [
-                {
-                  "left": "PersonalizedModelResult.state",
-                  "operator": "==",
-                  "right": "PersonalizedResultRecorded"
-                }
-              ]
-            }
-          ],
-          "metadata": {
-            "eligibleWhen": "PersonalizedModelResult.state == PersonalizedResultRecorded"
-          }
-        }
-      ],
-      "screens": [],
-      "processors": [],
-      "specifications": [],
-      "actors": [],
-      "hotspots": []
     },
     {
       "id": "slice-1a9b72f8",
@@ -72097,6 +72242,12 @@
               "direction": "OUTBOUND",
               "title": "Secure Aggregation Completed",
               "elementType": "EVENT"
+            },
+            {
+              "id": "event-42257de9",
+              "direction": "OUTBOUND",
+              "title": "Secure Aggregation Failed",
+              "elementType": "EVENT"
             }
           ],
           "port": true
@@ -72462,7 +72613,343 @@
           }
         }
       ],
-      "specifications": [],
+      "specifications": [
+        {
+          "id": "gwt-35f0413e",
+          "chapter": "SecureAggregation",
+          "sliceName": "Complete Homomorphic Aggregation Session",
+          "title": "Publish sealed model",
+          "specification": "Finalize authenticated updates or record unrecoverable legacy session",
+          "rule": "Finalize verified custody contributions. A specifically operator-confirmed legacy session without recoverable key material must record failure without publishing a model. Transport failures remain retryable.",
+          "expressions": [],
+          "validates": [],
+          "given": [
+            {
+              "title": "Encrypted Model Update Received",
+              "id": "event-5c9a697a",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "secureAggregationSessionId"
+                },
+                {
+                  "name": "submissionId"
+                },
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "trainingJobObjective"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "maxRounds"
+                },
+                {
+                  "name": "minimumAccuracy"
+                },
+                {
+                  "name": "runtimeId"
+                },
+                {
+                  "name": "updateArtifactId"
+                },
+                {
+                  "name": "encryptedUpdateArtifactRef"
+                },
+                {
+                  "name": "encryptedUpdateDigest"
+                },
+                {
+                  "name": "encryptionScheme"
+                },
+                {
+                  "name": "publicKeyVersion"
+                },
+                {
+                  "name": "receivedEncryptedUpdateCount"
+                },
+                {
+                  "name": "receivedRuntimeIds"
+                },
+                {
+                  "name": "receivedEncryptedUpdateArtifactRefs"
+                },
+                {
+                  "name": "selectedParticipantCount"
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "title": "Complete Homomorphic Aggregation Session",
+              "id": "command-e4e6232b",
+              "type": "COMMAND",
+              "fields": [
+                {
+                  "name": "secureAggregationSessionId"
+                },
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "trainingJobObjective"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "maxRounds"
+                },
+                {
+                  "name": "minimumAccuracy"
+                },
+                {
+                  "name": "modelPlugin"
+                },
+                {
+                  "name": "aggregatedModelId"
+                },
+                {
+                  "name": "encryptedUpdateArtifactRefs"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "title": "Secure Aggregation Completed",
+              "id": "event-986540d6",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "secureAggregationSessionId"
+                },
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "trainingJobObjective"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "maxRounds"
+                },
+                {
+                  "name": "minimumAccuracy"
+                },
+                {
+                  "name": "modelPlugin"
+                },
+                {
+                  "name": "aggregatedModelId"
+                },
+                {
+                  "name": "aggregatedModelName"
+                },
+                {
+                  "name": "aggregatedModelVersion"
+                },
+                {
+                  "name": "aggregatedModelDescription"
+                },
+                {
+                  "name": "modelSourceType"
+                },
+                {
+                  "name": "aggregatedModelArtifactUri"
+                },
+                {
+                  "name": "aggregatedModelRegistryRef"
+                },
+                {
+                  "name": "modelFormat"
+                },
+                {
+                  "name": "modelArtifactDigest"
+                },
+                {
+                  "name": "aggregatedModelSignatureUri"
+                },
+                {
+                  "name": "aggregatedModelSizeBytes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gwt-e6cb450f",
+          "chapter": "SecureAggregation",
+          "sliceName": "Complete Homomorphic Aggregation Session",
+          "title": "Retire unrecoverable legacy session",
+          "specification": "Finalize authenticated updates or record unrecoverable legacy session",
+          "rule": "Finalize verified custody contributions. A specifically operator-confirmed legacy session without recoverable key material must record failure without publishing a model. Transport failures remain retryable.",
+          "expressions": [],
+          "validates": [],
+          "given": [
+            {
+              "title": "Encrypted Model Update Received",
+              "id": "event-5c9a697a",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "secureAggregationSessionId"
+                },
+                {
+                  "name": "submissionId"
+                },
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "trainingJobObjective"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "maxRounds"
+                },
+                {
+                  "name": "minimumAccuracy"
+                },
+                {
+                  "name": "runtimeId"
+                },
+                {
+                  "name": "updateArtifactId"
+                },
+                {
+                  "name": "encryptedUpdateArtifactRef"
+                },
+                {
+                  "name": "encryptedUpdateDigest"
+                },
+                {
+                  "name": "encryptionScheme"
+                },
+                {
+                  "name": "publicKeyVersion"
+                },
+                {
+                  "name": "receivedEncryptedUpdateCount"
+                },
+                {
+                  "name": "receivedRuntimeIds"
+                },
+                {
+                  "name": "receivedEncryptedUpdateArtifactRefs"
+                },
+                {
+                  "name": "selectedParticipantCount"
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "title": "Complete Homomorphic Aggregation Session",
+              "id": "command-e4e6232b",
+              "type": "COMMAND",
+              "fields": [
+                {
+                  "name": "secureAggregationSessionId"
+                },
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "trainingJobObjective"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "maxRounds"
+                },
+                {
+                  "name": "minimumAccuracy"
+                },
+                {
+                  "name": "modelPlugin"
+                },
+                {
+                  "name": "aggregatedModelId"
+                },
+                {
+                  "name": "encryptedUpdateArtifactRefs"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "title": "Secure Aggregation Failed",
+              "id": "event-42257de9",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "secureAggregationSessionId"
+                },
+                {
+                  "name": "failureReason"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "actors": [
         {
           "id": "actor-ec0669c9",
@@ -72577,7 +73064,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": true
             }
           ],
           "dependencies": [
@@ -72592,6 +73079,12 @@
               "direction": "OUTBOUND",
               "title": "Secure Aggregation Session Catalog",
               "elementType": "READMODEL"
+            },
+            {
+              "id": "command-e4e6232b",
+              "direction": "INBOUND",
+              "title": "Complete Homomorphic Aggregation Session",
+              "elementType": "COMMAND"
             }
           ]
         }
@@ -83547,6 +84040,26 @@
               }
             },
             {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ParticipantExecutionPlanDispatched.modelInputConfig"
+                ]
+              }
+            },
+            {
               "name": "baseModelPlugin",
               "type": "String",
               "cardinality": "Single",
@@ -84251,6 +84764,20 @@
               "type": "String",
               "cardinality": "Single",
               "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -85061,6 +85588,26 @@
               }
             },
             {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanReceived.modelInputConfig"
+                ]
+              }
+            },
+            {
               "name": "baseModelPlugin",
               "type": "String",
               "cardinality": "Single",
@@ -85771,6 +86318,20 @@
               "type": "String",
               "cardinality": "Single",
               "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -86505,6 +87066,20 @@
               "portOutput": false
             },
             {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "baseModelPlugin",
               "type": "String",
               "dictionary": "MODEL_PLUGIN",
@@ -87021,6 +87596,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -87154,6 +87732,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -87285,6 +87866,9 @@
                 },
                 {
                   "name": "baseModelRegistryRef"
+                },
+                {
+                  "name": "modelInputConfig"
                 },
                 {
                   "name": "baseModelPlugin"
@@ -87454,6 +88038,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -87587,6 +88174,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -87718,6 +88308,9 @@
                 },
                 {
                   "name": "baseModelRegistryRef"
+                },
+                {
+                  "name": "modelInputConfig"
                 },
                 {
                   "name": "baseModelPlugin"
@@ -88291,6 +88884,26 @@
                 "kind": "direct",
                 "from": [
                   "ExecutionPlanAccepted.baseModelRegistryRef"
+                ]
+              }
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.modelInputConfig"
                 ]
               }
             },
@@ -89015,6 +89628,20 @@
               "portOutput": false
             },
             {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "baseModelPlugin",
               "type": "String",
               "dictionary": "MODEL_PLUGIN",
@@ -89431,6 +90058,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -89588,6 +90218,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -89719,6 +90352,9 @@
                 },
                 {
                   "name": "baseModelRegistryRef"
+                },
+                {
+                  "name": "modelInputConfig"
                 },
                 {
                   "name": "baseModelPlugin"
@@ -89867,6 +90503,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -90024,6 +90663,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -90155,6 +90797,9 @@
                 },
                 {
                   "name": "baseModelRegistryRef"
+                },
+                {
+                  "name": "modelInputConfig"
                 },
                 {
                   "name": "baseModelPlugin"
@@ -90568,6 +91213,20 @@
               "type": "String",
               "cardinality": "Single",
               "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -92170,6 +92829,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -92531,6 +93193,9 @@
                   "name": "baseModelRegistryRef"
                 },
                 {
+                  "name": "modelInputConfig"
+                },
+                {
                   "name": "baseModelPlugin"
                 },
                 {
@@ -92890,6 +93555,9 @@
                 },
                 {
                   "name": "baseModelRegistryRef"
+                },
+                {
+                  "name": "modelInputConfig"
                 },
                 {
                   "name": "baseModelPlugin"
@@ -95804,6 +96472,9 @@
                 },
                 {
                   "name": "baseModelRegistryRef"
+                },
+                {
+                  "name": "modelInputConfig"
                 },
                 {
                   "name": "baseModelPlugin"
@@ -117795,7 +118466,7 @@
     "schemaVersion": 1,
     "medolVersion": "0.1.0",
     "source": {
-      "sha256": "db7beeea73ca787a5c98690f41cc515e6922118ee2fa522659e7054ea69391ea"
+      "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad"
     }
   }
 }

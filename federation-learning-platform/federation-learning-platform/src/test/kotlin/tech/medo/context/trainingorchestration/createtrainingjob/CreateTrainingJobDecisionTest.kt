@@ -53,6 +53,7 @@ class CreateTrainingJobDecisionTest {
             learningRate = java.math.BigDecimal.ZERO,
             optimizer = "",
             lossFunction = "",
+            modelInputConfig = null,
             gradientClippingNorm = null,
             secureAggregationRequired = false,
             minimumAccuracy = java.math.BigDecimal.ZERO,

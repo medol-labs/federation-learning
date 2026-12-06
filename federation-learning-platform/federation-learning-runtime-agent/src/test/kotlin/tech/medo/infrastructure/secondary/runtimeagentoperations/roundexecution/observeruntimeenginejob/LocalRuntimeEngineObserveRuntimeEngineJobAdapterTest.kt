@@ -85,7 +85,11 @@ class LocalRuntimeEngineObserveRuntimeEngineJobAdapterTest {
             )
         )
 
-        val result = adapter.execute(input(runtimeEngineJobId = "job-1")) as ObserveRuntimeEngineJobResult.Succeeded
+        val secure = adapter.execute(input(runtimeEngineJobId = "job-1")) as ObserveRuntimeEngineJobResult.Succeeded
+        assertEquals("FAILED", secure.observedStatus)
+        assertNull(secure.encryptedUpdateArtifactRef)
+        assertNull(secure.updateProtectionType)
+        val result = adapter.execute(input("job-1").copy(secureAggregationRequired = false)) as ObserveRuntimeEngineJobResult.Succeeded
 
         assertEquals("COMPLETED", result.observedStatus)
         assertNull(result.failureReason)

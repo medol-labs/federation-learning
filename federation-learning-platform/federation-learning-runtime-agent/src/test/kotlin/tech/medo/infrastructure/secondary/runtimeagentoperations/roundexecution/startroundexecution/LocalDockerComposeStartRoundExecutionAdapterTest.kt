@@ -109,8 +109,11 @@ class LocalDockerComposeStartRoundExecutionAdapterTest {
         assertEquals("readmission_risk", (request.input["dataset"] as Map<*, *>)["labelColumn"])
         assertEquals("/workspace/tmp/runtime-engine/round-1-55555555-5555-4555-8555-555555555555/local-runtime/local_update.json", request.output["localUpdate"])
         assertEquals("SKLEARN_LOGISTIC_REGRESSION", request.modelParameter["modelPlugin"])
-        assertEquals(0.1, request.modelParameter["learningRate"])
-        assertEquals("plain", request.jobParameter["encryptMethod"])
+        assertEquals(.001, request.modelParameter["learningRate"])
+        assertEquals(32, request.modelParameter["batchSize"])
+        assertEquals("paillier", request.jobParameter["encryptMethod"])
+        assertEquals(input().secureAggregationSessionId, request.jobParameter["sessionId"])
+        assertTrue(request.output.containsKey("encryptedUpdate"))
     }
 
     @Test
@@ -214,6 +217,7 @@ class LocalDockerComposeStartRoundExecutionAdapterTest {
             baseModelId = UUID.fromString("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
             baseModelArtifactUri = "file:///workspace/inputs/global_model.json",
             baseModelRegistryRef = "local",
+            modelInputConfig = null,
             baseModelPlugin = "SKLEARN_LOGISTIC_REGRESSION",
             baseModelFormat = "json",
             baseModelArtifactDigest = "sha256:abc",

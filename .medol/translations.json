@@ -3,6 +3,8 @@
   "translations": {
     "zh-CN": {
       "app.brand.title": "联邦学习平台",
+      "frontendApplications.FederationLearningConsole.title": "联邦学习平台端",
+      "frontendApplications.FederationLearningParticipantConsole.title": "联邦学习运行时代理",
       "backendModules.federation-learning-platform.label": "联邦学习平台",
       "backendModules.federation-learning-support.label": "联邦学习支撑服务",
       "backendModules.federation-learning-runtime-agent.label": "联邦学习运行代理",
@@ -12,6 +14,8 @@
       "extensions.runtimeAgent.endpointScope.CLUSTER": "集群"
     },
     "en": {
+      "frontendApplications.FederationLearningConsole.title": "Federation Learning Platform Console",
+      "frontendApplications.FederationLearningParticipantConsole.title": "Federation Learning Participant Console",
       "extensions.runtimeAgent.selectAgent": "Select local Runtime Agent",
       "extensions.runtimeAgent.selectRuntime": "Select Runtime",
       "extensions.runtimeAgent.endpointScope.LOCAL": "Local",

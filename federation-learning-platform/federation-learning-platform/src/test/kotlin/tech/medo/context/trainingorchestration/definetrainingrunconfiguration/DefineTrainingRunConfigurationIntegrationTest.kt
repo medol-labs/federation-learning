@@ -59,6 +59,7 @@ class DefineTrainingRunConfigurationIntegrationTest(
             learningRate = java.math.BigDecimal("0.01"),
             optimizer = "SGD",
             lossFunction = "CROSS_ENTROPY",
+            modelInputConfig = null,
             gradientClippingNorm = null,
             secureAggregationRequired = true,
             minimumAccuracy = java.math.BigDecimal("0.9"),

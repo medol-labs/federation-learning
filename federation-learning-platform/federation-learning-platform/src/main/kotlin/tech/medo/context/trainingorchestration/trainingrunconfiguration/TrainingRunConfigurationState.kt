@@ -56,6 +56,7 @@ class TrainingRunConfigurationState @EntityCreator constructor() {
     var learningRate: BigDecimal? = null
     var optimizer: String? = null
     var lossFunction: String? = null
+    var modelInputConfig: String? = null
     var gradientClippingNorm: BigDecimal? = null
     var secureAggregationRequired: Boolean? = null
     var minimumAccuracy: BigDecimal? = null
@@ -103,6 +104,7 @@ class TrainingRunConfigurationState @EntityCreator constructor() {
         learningRate = event.learningRate
         optimizer = event.optimizer
         lossFunction = event.lossFunction
+        modelInputConfig = event.modelInputConfig
         gradientClippingNorm = event.gradientClippingNorm
         secureAggregationRequired = event.secureAggregationRequired
         minimumAccuracy = event.minimumAccuracy
@@ -148,6 +150,7 @@ class TrainingRunConfigurationState @EntityCreator constructor() {
         learningRate = event.learningRate
         optimizer = event.optimizer
         lossFunction = event.lossFunction
+        modelInputConfig = event.modelInputConfig
         gradientClippingNorm = event.gradientClippingNorm
         secureAggregationRequired = event.secureAggregationRequired
         minimumAccuracy = event.minimumAccuracy

@@ -6,12 +6,12 @@ import {approveCases} from '../../src/cases.mjs';
 import {executeCases} from '../../src/execute-cases.mjs';
 import {createHttpExecutor} from '../../src/http-case-executor.mjs';
 
-async function run(count, rounds, brokenLink = false, name = count === 20 ? 'twenty-participant-training' : 'training', extraConfiguration = {}) {
+async function run(count, rounds, brokenLink = false, name = count === 20 ? 'twenty-participant-training' : 'training', extraConfiguration = {}, executor = 'http-executor') {
   const plan = approveCases(JSON.parse(readFileSync(new URL(`./${name}.json`, import.meta.url))), 'unit-test-only');
   const participants = Array.from({length: count}, (_, i) => ({slot: i + 1, runtimeId: `runtime-${i}`, runtimeAgentId: `agent-${i}`, datasetId: `dataset-${i}`, federationId: 'federation', trainingRunConfigurationId: 'config'}));
-  const environment = {status: 'ready', environment: 'test', deploymentId: 'test', endpoints: {platform: 'http://platform.test', support: 'http://support.test'}, participantDeployments: participants.map(p => ({slot: p.slot, consoleUrl: `http://participant-${p.slot}.test`}))};
+  const environment = {status: 'ready', environment: 'test', deploymentId: 'test', endpoints: {platform: 'http://platform.test', support: 'http://support.test'}, participantDeployments: participants.map(p => ({slot: p.slot, ...(executor === 'compose-http-executor' ? {endpoint: `http://agent-${p.slot}.test`} : {consoleUrl: `http://participant-${p.slot}.test`})}))};
   const data = {schemaVersion: 1, status: 'ready', environment: 'test', deploymentId: 'test', records: [{participants}]};
-  const config = JSON.parse(readFileSync(new URL('../../pipelines/http-executor.json', import.meta.url)));
+  const config = JSON.parse(readFileSync(new URL(`../../pipelines/${executor}.json`, import.meta.url)));
   delete config.envFile;
   let jobId;
   const calls = [];
@@ -56,13 +56,20 @@ test('a later round using the wrong base model fails', async () => {
   assert.equal(report.status, 'failed');
   assert.match(report.cases[0].error, /previous-model/);
 });
-test('AKI requires the clinical runtime before submitting and verifies four executions', async () => {
-  const configuration = {initialModelPlugin:'PYTORCH_AKI_LSTM', aggregationAlgorithm:'FED_AVG_PYTORCH_STATE_DICT',
-    secureAggregationRequired:false, runtimeEngineImage:'192.168.50.2:5000/fl/federation-learning-runtime-engine:pytorch-tabular-aki-sim-20261202'};
-  const ok = await run(2, 2, false, 'aki-training', configuration);
-  assert.equal(ok.report.status, 'passed', JSON.stringify(ok.report));
-  assert.equal(ok.calls.filter(([path]) => path.endsWith('/roundexecutioncatalog')).length, 4);
-  const wrong = await run(2, 2, false, 'aki-training', {...configuration, initialModelPlugin:'SKLEARN_LOGISTIC_REGRESSION'});
-  assert.equal(wrong.report.status, 'failed');
-  assert.equal(wrong.calls.some(([, method]) => method === 'POST'), false);
+test('the same AKI case verifies four executions with Compose and gateway endpoints', async () => {
+  const channels = ['scr','scr_to_index_h','scr_interval_h','scr_delta_from_latest'].map(key => Array.from({length:6}, (_,i) => key+'_'+i));
+  const mapping = {label:'y', staticFields:['synthetic_baseline'], channels};
+  const configuration = {initialModelPlugin:'PYTORCH_LSTM_CLASSIFIER', aggregationAlgorithm:'FED_AVG_PYTORCH_STATE_DICT',
+    modelInputConfig:JSON.stringify(mapping,null,2), secureAggregationRequired:false, runtimeEngineImage:'registry.test/engine:tabular'};
+  for (const executor of ['http-executor','compose-http-executor']) {
+    const ok = await run(2, 2, false, 'aki-training', {...configuration, runtimeEngineImage:executor === 'compose-http-executor' ? 'local/engine:cpu' : configuration.runtimeEngineImage}, executor);
+    assert.equal(ok.report.status, 'passed', JSON.stringify(ok.report));
+    assert.equal(ok.calls.filter(([path]) => path.endsWith('/roundexecutioncatalog')).length, 4);
+  }
+  for (const invalid of [{initialModelPlugin:'PYTORCH_AKI_LSTM'}, {modelInputConfig:'{}'}, {modelInputConfig:'not JSON'},
+    {modelInputConfig:JSON.stringify({...mapping,channels:channels.map(c => [...c].reverse())})}]) {
+    const wrong = await run(2, 2, false, 'aki-training', {...configuration, ...invalid});
+    assert.equal(wrong.report.status, 'failed');
+    assert.equal(wrong.calls.some(([, method]) => method === 'POST'), false);
+  }
 });

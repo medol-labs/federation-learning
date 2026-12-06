@@ -2,7 +2,9 @@
   "schemaVersion": 1,
   "scenarioFiles": [
     "training-workflow-v2.json",
-    "aki-training-v1.json",
+    "aki-training-v2.json",
+    "aki-secure-v2.json",
+    "aki-fedamp-v2.json",
     "twenty-participant-training-workflow-v2.json",
     "system-notification.json",
     "support-builtins.json"

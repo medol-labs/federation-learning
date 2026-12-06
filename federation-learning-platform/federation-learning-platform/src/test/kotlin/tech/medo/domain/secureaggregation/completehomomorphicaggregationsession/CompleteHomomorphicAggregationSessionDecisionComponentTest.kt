@@ -15,6 +15,7 @@ import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingR
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelRepository
 
 class CompleteHomomorphicAggregationSessionDecisionComponentTest {
+    private val now = java.time.LocalDateTime.of(2026, 1, 1, 0, 0)
     private val repository = mock(TrainingRunConfigurationCatalogReadModelRepository::class.java)
     private val decision = CompleteHomomorphicAggregationSessionDecisionComponent(repository)
     private val command = CompleteHomomorphicAggregationSessionCommand(
@@ -32,7 +33,7 @@ class CompleteHomomorphicAggregationSessionDecisionComponentTest {
     @Test
     fun `secure aggregation retains configured model plugin for next round`() {
         configuration("SKLEARN_LOGISTIC_REGRESSION")
-        val event = decision.decide(command, SecureAggregationSessionState(), result).single()
+        val event = decision.decide(command, SecureAggregationSessionState(), result, now).single()
             as SecureAggregationCompletedEvent
         assertEquals("SKLEARN_LOGISTIC_REGRESSION", event.modelPlugin)
         assertEquals(command.aggregatedModelId, event.aggregatedModelId)
@@ -41,15 +42,27 @@ class CompleteHomomorphicAggregationSessionDecisionComponentTest {
     @Test
     fun `missing blank or conflicting plugin fails before emitting model event`() {
         assertThrows(IllegalArgumentException::class.java) {
-            decision.decide(command, SecureAggregationSessionState(), result)
+            decision.decide(command, SecureAggregationSessionState(), result, now)
         }
         configuration("")
         assertThrows(IllegalArgumentException::class.java) {
-            decision.decide(command, SecureAggregationSessionState(), result)
+            decision.decide(command, SecureAggregationSessionState(), result, now)
         }
         configuration("SKLEARN_LOGISTIC_REGRESSION")
         assertThrows(IllegalArgumentException::class.java) {
-            decision.decide(command.copy(modelPlugin = "OTHER"), SecureAggregationSessionState(), result)
+            decision.decide(command.copy(modelPlugin = "OTHER"), SecureAggregationSessionState(), result, now)
+        }
+    }
+
+    @Test
+    fun `only permanent rejection fails the session and replay is idempotent`() {
+        val state = SecureAggregationSessionState()
+        val rejected = CompleteHomomorphicAggregationSessionResult.Rejected("confirmed lost")
+        val event = decision.decide(command, state, rejected, now).single() as tech.medo.secureaggregation.events.SecureAggregationFailedEvent
+        state.evolve(event)
+        assertEquals(emptyList<Any>(), decision.decide(command, state, rejected, now))
+        assertThrows(IllegalStateException::class.java) {
+            decision.decide(command, state, CompleteHomomorphicAggregationSessionResult.Unavailable("network"), now)
         }
     }
 

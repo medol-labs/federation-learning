@@ -11,10 +11,10 @@ import tech.medo.modelrepository.modelartifactcatalog.ModelArtifactCatalogReadMo
 import tech.medo.modelrepository.modelartifactcatalog.ModelArtifactCatalogReadModelRepository
 import tech.medo.trainingorchestration.events.ParticipantExecutionPlanGeneratedEvent
 import tech.medo.trainingorchestration.generateparticipantexecutionplan.GenerateParticipantExecutionPlanCommand
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModel
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelCriteria
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelProjection
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelRepository
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModel
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModelCriteria
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModelProjection
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModelRepository
 import tech.medo.trainingorchestration.trainingroundprogress.toReadModel
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModel
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModelCriteria
@@ -202,6 +202,7 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
             baseModelId = uuid("99999999-9999-4999-8999-999999999999"),
             baseModelArtifactUri = "",
             baseModelRegistryRef = "",
+            modelInputConfig = null,
             baseModelPlugin = "SKLEARN_LOGISTIC_REGRESSION",
             baseModelFormat = "",
             baseModelArtifactDigest = "",
@@ -402,7 +403,6 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
             personalizedMetricsArtifactRef = personalizedMetricsArtifactRef,
             personalizedAccuracy = personalizedAccuracy,
             personalizationLift = personalizationLift,
-            state = state,
             projectionUpdatedAt = projectionUpdatedAt,
             userId = userId,
             sessionId = sessionId,

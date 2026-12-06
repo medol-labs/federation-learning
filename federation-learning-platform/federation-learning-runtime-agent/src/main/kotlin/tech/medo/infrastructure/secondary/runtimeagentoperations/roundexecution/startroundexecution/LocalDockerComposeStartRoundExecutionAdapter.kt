@@ -78,8 +78,7 @@ class LocalDockerComposeStartRoundExecutionAdapter(
         }
 
         val response = try {
-            val parameters = if (modelPlugin == "HARMOFGL_MLP") trainingParameters.get(input.trainingRunConfigurationId)
-                else ExecutionTrainingParameters(properties.epoch, properties.learningRate)
+            val parameters = trainingParameters.get(input.trainingRunConfigurationId)
             val request = buildJobRequest(input, runtimeEngineJobId, modelPlugin, datasetPath, parameters)
             log.info("Submitting runtime engine job. endpoint={}, request={}", endpoint, request)
             runtimeEngineClient.startJob(endpoint, request)
@@ -165,7 +164,7 @@ class LocalDockerComposeStartRoundExecutionAdapter(
                 "metrics" to metricsPath,
                 "weightArtifact" to weightArtifactPath,
                 "modelArtifact" to modelArtifactPath,
-            ) + personalizedOutputs("${properties.runtimeRoot}/$runtimeEngineJobId/${properties.nodeName}"),
+            ) + personalizedOutputs("${properties.runtimeRoot}/$runtimeEngineJobId/${properties.nodeName}") + input.ciphertextOutput(localUpdatePath.substringBeforeLast('/')),
             modelParameter = mapOf(
                 "modelPlugin" to modelPlugin,
                 "engine" to "python",
@@ -174,11 +173,10 @@ class LocalDockerComposeStartRoundExecutionAdapter(
                 "epoch" to parameters.localEpochs,
                 "batchSize" to parameters.batchSize,
                 "learningRate" to parameters.learningRate,
-            ) + input.personalizationParameters(),
-            jobParameter = mapOf(
-                "encryptMethod" to "plain",
-                "loggerLevel" to "INFO"
-            ),
+            ) + input.personalizationParameters() + input.modelInputConfig?.let {
+                mapOf("modelInputConfig" to com.fasterxml.jackson.databind.ObjectMapper().readTree(it))
+            }.orEmpty(),
+            jobParameter = input.protectionParameters(),
             runtimeRoot = properties.runtimeRoot
         )
     }

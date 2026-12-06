@@ -1,14 +1,12 @@
-package tech.medo.trainingorchestration.personalizedmodelcatalog
+package tech.medo.modelrepository.personalizedmodelcatalog
 
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import tech.medo.shared.application.metadata.MetadataProjection
 import java.util.UUID
 import java.math.BigDecimal
-import tech.medo.trainingorchestration.domain.states.PersonalizedModelResultStateEnum
 import java.time.LocalDateTime
 import tech.jhipster.service.filter.BigDecimalFilter
-import tech.jhipster.service.filter.Filter
 import tech.jhipster.service.filter.IntegerFilter
 import tech.jhipster.service.filter.RangeFilter
 import tech.jhipster.service.filter.StringFilter
@@ -41,7 +39,6 @@ class PersonalizedModelCatalogReadModelCriteria {
     var personalizedMetricsArtifactRef: StringFilter? = null
     var personalizedAccuracy: BigDecimalFilter? = null
     var personalizationLift: BigDecimalFilter? = null
-    var state: Filter<PersonalizedModelResultStateEnum>? = null
     var projectionUpdatedAt: RangeFilter<LocalDateTime>? = null
 }
 
@@ -71,7 +68,6 @@ class PersonalizedModelCatalogReadModelProjection : MetadataProjection {
     var personalizedMetricsArtifactRef: String? = null
     var personalizedAccuracy: BigDecimal? = null
     var personalizationLift: BigDecimal? = null
-    var state: PersonalizedModelResultStateEnum? = null
     var projectionUpdatedAt: LocalDateTime? = null
     var userId: String? = null
     var sessionId: String? = null
@@ -117,7 +113,6 @@ fun PersonalizedModelCatalogReadModelProjection.toReadModel(): PersonalizedModel
     personalizedMetricsArtifactRef = personalizedMetricsArtifactRef,
     personalizedAccuracy = personalizedAccuracy,
     personalizationLift = personalizationLift,
-    state = state,
     projectionUpdatedAt = projectionUpdatedAt,
     userId = userId,
     sessionId = sessionId,
@@ -161,7 +156,6 @@ data class PersonalizedModelCatalogReadModel(
     val personalizedMetricsArtifactRef: String?,
     val personalizedAccuracy: BigDecimal?,
     val personalizationLift: BigDecimal?,
-    val state: PersonalizedModelResultStateEnum?,
     val projectionUpdatedAt: LocalDateTime? = null,
     val userId: String? = null,
     val sessionId: String? = null,

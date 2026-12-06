@@ -1959,7 +1959,7 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       kind: "page",
       resource: "personalized-model-catalog",
       view: "list",
-      fallback: "src/contexts/trainingorchestration/slices/personalized-model-catalog/list.tsx",
+      fallback: "src/contexts/modelrepository/slices/personalized-model-catalog/list.tsx",
       slots: ["header.before", "header.after", "content.before", "content.after", "footer"],
     },
     {
@@ -1967,7 +1967,7 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       kind: "page",
       resource: "personalized-model-catalog",
       view: "show",
-      fallback: "src/contexts/trainingorchestration/slices/personalized-model-catalog/show.tsx",
+      fallback: "src/contexts/modelrepository/slices/personalized-model-catalog/show.tsx",
       slots: ["header.before", "header.after", "content.before", "content.after", "footer"],
     },
     {
@@ -2150,13 +2150,6 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       kind: "field",
       resource: "personalized-model-catalog",
       field: "personalizationLift",
-      slots: ["field.before", "field.after", "field.renderer"],
-    },
-    {
-      id: "field:personalized-model-catalog:display:state",
-      kind: "field",
-      resource: "personalized-model-catalog",
-      field: "state",
       slots: ["field.before", "field.after", "field.renderer"],
     },
     {
@@ -6785,6 +6778,13 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       kind: "field",
       resource: "training-run-configuration-catalog",
       field: "lossFunction",
+      slots: ["field.before", "field.after", "field.renderer"],
+    },
+    {
+      id: "field:training-run-configuration-catalog:display:modelInputConfig",
+      kind: "field",
+      resource: "training-run-configuration-catalog",
+      field: "modelInputConfig",
       slots: ["field.before", "field.after", "field.renderer"],
     },
     {

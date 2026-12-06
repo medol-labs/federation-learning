@@ -4,46 +4,28 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import org.mockito.Mockito.*
-import java.util.Optional
-import tech.medo.trainingorchestration.infrastructure.secondary.persistence.trainingrunconfigurationcatalogreadmodel.SpringDataTrainingRunConfigurationCatalogReadModelRepository
-import tech.medo.trainingorchestration.infrastructure.secondary.persistence.trainingrunconfigurationcatalogreadmodel.TrainingRunConfigurationCatalogReadModelEntity
 import tech.medo.secureaggregation.completehomomorphicaggregationsession.CompleteHomomorphicAggregationSessionInput
 import tech.medo.secureaggregation.completehomomorphicaggregationsession.CompleteHomomorphicAggregationSessionResult
 import java.math.BigDecimal
-import java.time.Duration
 import java.util.UUID
 
 class RuntimeEngineCompleteHomomorphicAggregationSessionAdapterTest {
     @Test
-    fun aggregatesUpdatesAndStoresGlobalModelInSupport() {
-        val runtimeClient = FakeAggregationRuntimeEngineClient()
+    fun uploadsOnlyTheFinalizedModel(@org.junit.jupiter.api.io.TempDir directory: java.nio.file.Path) {
         val fileUploadClient = FakeAggregatedModelFileUploadClient()
-        val configurations = mock(SpringDataTrainingRunConfigurationCatalogReadModelRepository::class.java)
-        `when`(configurations.findById(UUID.fromString("33333333-3333-4333-8333-333333333333")))
-            .thenReturn(Optional.of(TrainingRunConfigurationCatalogReadModelEntity().apply {
-                aggregationAlgorithm = "FED_AVG_JSON"
-            }))
+        val custody = org.mockito.Mockito.mock(tech.medo.infrastructure.secondary.secureaggregation.secureaggregationsession.preparehomomorphicencryptioncontext.SessionCustodyClient::class.java)
         val adapter = RuntimeEngineCompleteHomomorphicAggregationSessionAdapter(
-            runtimeEngineClient = runtimeClient,
-            fileUploadClient = fileUploadClient,
-            embeddedAggregationService = EmbeddedAggregationService(
-                artifactClient = FakeAggregatedModelUpdateArtifactClient(),
-                fileUploadClient = fileUploadClient,
-                objectMapper = ObjectMapper(),
-                properties = AggregationRuntimeProperties(supportEndpoint = "http://support")
-            ),
-            configurations = configurations,
-            properties = AggregationRuntimeProperties(
-                mode = "runtime-engine",
-                runtimeEngineEndpoint = "http://runtime-engine",
-                supportEndpoint = "http://support",
-                pollInterval = Duration.ZERO
-            )
+            fileUploadClient, AggregationRuntimeProperties(supportEndpoint = "http://support"), directory.toString(), ObjectMapper(), custody
         )
+        val bytes = byteArrayOf(80, 75, 3, 4)
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        val session = directory.resolve("11111111-1111-4111-8111-111111111111")
+        java.nio.file.Files.createDirectory(session)
+        java.nio.file.Files.write(session.resolve("model.pt"), bytes)
+        java.nio.file.Files.writeString(session.resolve("receipt.json"),
+            """{"roundId":"55555555-5555-4555-8555-555555555555","sessionId":"11111111-1111-4111-8111-111111111111","format":"PYTORCH_STATE_DICT","artifactType":"DECRYPTED_GLOBAL_MODEL","sha256":"$digest"}""")
         val aggregatedModelId = UUID.fromString("66666666-6666-4666-8666-666666666666")
-        val result = adapter.execute(
-            CompleteHomomorphicAggregationSessionInput(
+        val input = CompleteHomomorphicAggregationSessionInput(
                 secureAggregationSessionId = UUID.fromString("11111111-1111-4111-8111-111111111111"),
                 trainingJobId = UUID.fromString("22222222-2222-4222-8222-222222222222"),
                 trainingRunConfigurationId = UUID.fromString("33333333-3333-4333-8333-333333333333"),
@@ -60,38 +42,37 @@ class RuntimeEngineCompleteHomomorphicAggregationSessionAdapterTest {
                     "http://support/api/files/update-b/content"
                 )
             )
-        )
+        org.mockito.Mockito.`when`(custody.complete(input.secureAggregationSessionId)).thenReturn(digest)
+        val result = adapter.execute(input)
 
         assertTrue(result is CompleteHomomorphicAggregationSessionResult.Succeeded)
         result as CompleteHomomorphicAggregationSessionResult.Succeeded
-        assertEquals("FED_AVG_JSON", runtimeClient.submittedRequest?.modelParameter?.get("aggregationPlugin"))
-        assertEquals(2, (runtimeClient.submittedRequest?.input?.get("updates") as List<*>).size)
-        assertEquals(runtimeClient.artifactBytes.toList(), fileUploadClient.uploadedContent?.toList())
+        assertEquals(bytes.toList(), fileUploadClient.uploadedContent?.toList())
         assertEquals(aggregatedModelId, fileUploadClient.uploadedFileId)
         assertEquals("http://support/api/files/$aggregatedModelId/content", result.aggregatedModelArtifactUri)
         assertEquals("FEDERATED_TRAINING", result.modelSourceType)
         assertEquals("round-1", result.aggregatedModelVersion)
+        fileUploadClient.uploadedContent = null
+        java.nio.file.Files.write(session.resolve("model.pt"), byteArrayOf(0))
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException::class.java) { adapter.execute(input) }
+        org.junit.jupiter.api.Assertions.assertNull(fileUploadClient.uploadedContent)
+
+        val missing = org.springframework.web.client.HttpClientErrorException.create(
+            org.springframework.http.HttpStatus.NOT_FOUND, "Not Found", null, null, null
+        )
+        org.mockito.Mockito.`when`(custody.complete(input.secureAggregationSessionId)).thenThrow(missing)
+        val legacy = input.copy(encryptedUpdateArtifactRefs = listOf("http://support/api/files/${UUID.randomUUID()}/content"))
+        org.junit.jupiter.api.Assertions.assertThrows(missing.javaClass) { adapter.execute(legacy) }
+        val recovery = RuntimeEngineCompleteHomomorphicAggregationSessionAdapter(
+            fileUploadClient, AggregationRuntimeProperties(), directory.toString(), ObjectMapper(), custody,
+            input.secureAggregationSessionId.toString()
+        )
+        assertTrue(recovery.execute(legacy) is CompleteHomomorphicAggregationSessionResult.Rejected)
+        org.junit.jupiter.api.Assertions.assertThrows(missing.javaClass) {
+            recovery.execute(input.copy(encryptedUpdateArtifactRefs = listOf("custody://sessions/${input.secureAggregationSessionId}/updates/${UUID.randomUUID()}")))
+        }
+        org.junit.jupiter.api.Assertions.assertNull(fileUploadClient.uploadedContent)
     }
-}
-
-private class FakeAggregatedModelUpdateArtifactClient : AggregatedModelUpdateArtifactClient {
-    override fun download(supportEndpoint: String, artifactRef: String): ByteArray =
-        "{\"update\":\"$artifactRef\"}".toByteArray()
-}
-
-private class FakeAggregationRuntimeEngineClient : AggregationRuntimeEngineClient {
-    var submittedRequest: AggregationRuntimeJobRequest? = null
-    val artifactBytes = "{\"weights\":[0.2],\"bias\":0.1}".toByteArray()
-
-    override fun submit(endpoint: String, request: AggregationRuntimeJobRequest): AggregationRuntimeJobResponse {
-        submittedRequest = request
-        return AggregationRuntimeJobResponse(request.jobId, request.nodeName, "running")
-    }
-
-    override fun getJob(endpoint: String, jobId: String): AggregationRuntimeJobResponse =
-        AggregationRuntimeJobResponse(jobId, "platform-aggregator", "completed", exitCode = 0)
-
-    override fun downloadArtifact(endpoint: String, jobId: String, artifactName: String): ByteArray = artifactBytes
 }
 
 private class FakeAggregatedModelFileUploadClient : AggregatedModelFileUploadClient {
@@ -114,7 +95,7 @@ private class FakeAggregatedModelFileUploadClient : AggregatedModelFileUploadCli
             originalFileName = fileName,
             contentType = contentType,
             sizeBytes = content.size.toLong(),
-            checksum = "sha256:test"
+            checksum = java.security.MessageDigest.getInstance("SHA-256").digest(content).joinToString("") { "%02x".format(it) }
         )
     }
 }

@@ -15,7 +15,18 @@ class CompleteHomomorphicAggregationSessionDecisionComponent(
         command: CompleteHomomorphicAggregationSessionCommand,
         state: SecureAggregationSessionState,
         portResult: CompleteHomomorphicAggregationSessionResult,
+        now: java.time.LocalDateTime,
     ): List<Any> {
+        when (portResult) {
+            is CompleteHomomorphicAggregationSessionResult.Unavailable -> throw IllegalStateException(portResult.failureReason)
+            is CompleteHomomorphicAggregationSessionResult.Rejected -> {
+                if (state.currentState == tech.medo.secureaggregation.domain.states.SecureAggregationSessionStateEnum.Failed &&
+                    state.failureReason == portResult.failureReason) return emptyList()
+                check(state.currentState != tech.medo.secureaggregation.domain.states.SecureAggregationSessionStateEnum.Completed)
+                return super.decide(command, state, portResult, now)
+            }
+            is CompleteHomomorphicAggregationSessionResult.Succeeded -> Unit
+        }
         val configuration = requireNotNull(configurations.findProjectionById(command.trainingRunConfigurationId)) {
             "Training configuration is required to identify the aggregated model plugin."
         }
@@ -25,6 +36,6 @@ class CompleteHomomorphicAggregationSessionDecisionComponent(
         require(command.modelPlugin.isBlank() || command.modelPlugin == plugin) {
             "Aggregated model plugin must match the training configuration."
         }
-        return super.decide(command.copy(modelPlugin = plugin), state, portResult)
+        return super.decide(command.copy(modelPlugin = plugin), state, portResult, now)
     }
 }

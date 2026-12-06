@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "generator": "axon5",
+  "model": {
+    "sha256": "5da4b1b538e92d84af58c8214ba6ca8e419c007559f3907e44230088d4761425"
+  },
+  "application": {
+    "domain": "FederationLearningSupport",
+    "module": "federation-learning-support",
+    "deployment": "FederationLearningSupport"
+  },
+  "coverage": "selected-slices",
+  "operations": [],
+  "fingerprint": "cae4cde8e6f17cac5ee28de1bcb87b52038d10de2f1d79174febc82a3efec65f"
+}

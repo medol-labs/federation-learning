@@ -684,13 +684,11 @@ export const TrainingRoundProgressSubmitModelUpdateSubmission = () => {
                     field.onChange(value);
                   }}
                   placeholder={t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedModelId.placeholder", t("form.placeholder.select", "Select"))}
-                  filters={[{"field":"state","operator":"eq","value":"PersonalizedResultRecorded"}]}
                   meta={{
                     idField: "personalizedModelId",
                     label: t("resources.training_round_progress.commands.submitModelUpdateSubmission.fields.personalizedModelId.label", "Personalized Model Catalog"),
-                    aggregateRoute: "personalizedmodelresult",
+                    aggregateRoute: "modelartifact",
                     queryRoute: "personalizedmodelcatalog",
-                    queryFields: ["state"],
                   }}
                 />
                 <FormMessage />

@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 data class PersonalizedModelResultRecordedEvent(
     @EventTag(key = "personalizedModelId")
     val personalizedModelId: UUID,
-    val modelUpdateSubmissionId: UUID,
+    val modelUpdateSubmissionId: UUID?,
     val trainingJobId: UUID,
     val trainingRunConfigurationId: UUID,
     val roundId: UUID,

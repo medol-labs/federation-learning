@@ -10,7 +10,9 @@ import tech.medo.trainingorchestration.events.ModelUpdateSubmissionReceivedEvent
 import java.math.BigDecimal
 
 @Component
-class SubmitModelUpdateSubmissionDecisionComponent : SubmitModelUpdateSubmissionDecision {
+class SubmitModelUpdateSubmissionDecisionComponent(
+    private val custody: tech.medo.infrastructure.secondary.secureaggregation.secureaggregationsession.preparehomomorphicencryptioncontext.SessionCustodyClient? = null
+) : SubmitModelUpdateSubmissionDecision {
     override fun decide(command: SubmitModelUpdateSubmissionCommand, state: TrainingRoundState): List<Any> {
         val expectedMode = state.personalizationMode ?: command.personalizationMode ?: "GLOBAL_ONLY"
         if (expectedMode != "GLOBAL_ONLY") {
@@ -43,6 +45,20 @@ class SubmitModelUpdateSubmissionDecisionComponent : SubmitModelUpdateSubmission
             }
             return emptyList()
         }
+        require(command.secureAggregationRequired == (state.secureAggregationRequired == true)) { "Protection policy mismatch" }
+        if (command.secureAggregationRequired) {
+            require(command.updateProtectionType == "HOMOMORPHIC_ENCRYPTED")
+            val session = requireNotNull(state.secureAggregationSessionId)
+            require(command.secureAggregationSessionId == session)
+            require(command.encryptionScheme == "PAILLIER" && command.encryptionScheme == state.encryptionScheme &&
+                command.publicKeyVersion == state.publicKeyVersion && command.runtimeId in state.selectedRuntimeIds) {
+                "Ciphertext submission does not match the selected participant and round key"
+            }
+            require(command.artifactRef == "custody://sessions/$session/updates/${command.runtimeId}") {
+                "Expected this participant's immutable custody reference"
+            }
+            requireNotNull(custody).verify(session, command.roundId, command.runtimeId, command.artifactDigest)
+        } else require(command.updateProtectionType == "PLAIN")
         val received = super.decide(command, state).single() as ModelUpdateSubmissionReceivedEvent
         return listOf(received.copy(submissionLedger = RoundSubmissionLedger(receipts + receipt)))
     }

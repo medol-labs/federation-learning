@@ -1173,7 +1173,7 @@
       "lifecycle": "按模式和保存策略决定记录；历史应能关联目标参与方、本轮和本地适配评估。",
       "access": "引擎生成本地模型及评估，更新提交校验后进入相应的业务记录与目录。",
       "projections": [
-        "TrainingOrchestration.PersonalizedModelCatalog",
+        "ModelRepository.PersonalizedModelCatalog",
         "ModelRepository.ModelArtifactCatalog"
       ],
       "integrity": [

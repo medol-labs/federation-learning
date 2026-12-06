@@ -47,6 +47,7 @@ data class TrainingRunConfigurationDefinedEvent(
     val learningRate: BigDecimal,
     val optimizer: String,
     val lossFunction: String,
+    val modelInputConfig: String?,
     val gradientClippingNorm: BigDecimal?,
     val secureAggregationRequired: Boolean,
     val minimumAccuracy: BigDecimal,

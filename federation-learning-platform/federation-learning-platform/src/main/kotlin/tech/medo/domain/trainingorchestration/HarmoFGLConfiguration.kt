@@ -11,10 +11,24 @@ private val contracts by lazy {
 private fun contract(section: String, code: String?): JsonNode? =
     contracts.path(section).firstOrNull { p -> p.path("code").asText() == code || p.path("aliases").any { it.asText() == code } }
 
+internal fun validateTrainingOptions(modelPlugin: String?, optimizer: String?, lossFunction: String?) {
+    val model = contract("models", modelPlugin) ?: return
+    for ((field, selected) in listOf("optimizer" to optimizer, "lossFunction" to lossFunction)) {
+        val required = model.get(field)?.asText() ?: continue
+        require(selected == required) { "$modelPlugin requires $field=$required; received $selected." }
+    }
+}
+
+internal fun inputLayout(plugin: String?) = contract("models", plugin)?.get("inputLayout")?.asText()
+
 internal fun hasParticipantAggregates(algorithm: String?) =
     contract("algorithms", algorithm)?.path("participantCheckpoints")?.asBoolean() == true
 
-internal fun validatePluginCombination(algorithm: String?, format: String?, secure: Boolean?, mode: String?, modelPlugin: String?) {
+internal fun validatePluginCombination(algorithm: String?, format: String?, secure: Boolean?, mode: String?, modelPlugin: String?, paillierEnabled: Boolean = false) {
+    require(secure != true || (paillierEnabled && algorithm == "FED_AVG_PYTORCH_STATE_DICT" &&
+        format == "PYTORCH_STATE_DICT" && (mode == null || mode == "GLOBAL_ONLY"))) {
+        "Secure training requires enabled Paillier custody and floating-point PyTorch FedAvg without personalization."
+    }
     val aggregation = contract("algorithms", algorithm) ?: return // Other platform-side aggregation implementations
     val model = requireNotNull(contract("models", modelPlugin)) { "Unknown runtime model plugin: $modelPlugin" }
     require(aggregation.path("formats").any { it.asText() == format } && model.path("formats").any { it.asText() == format }) {

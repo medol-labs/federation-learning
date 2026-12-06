@@ -36,6 +36,7 @@ class ReceiveParticipantExecutionPlanDecisionTest {
             baseModelId = java.util.UUID.randomUUID(),
             baseModelArtifactUri = "",
             baseModelRegistryRef = "",
+            modelInputConfig = null,
             baseModelPlugin = "",
             baseModelFormat = "",
             baseModelArtifactDigest = "",

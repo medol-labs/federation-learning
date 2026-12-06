@@ -31,6 +31,7 @@ data class DispatchParticipantExecutionPlanInput(
     val baseModelId: UUID,
     val baseModelArtifactUri: String,
     val baseModelRegistryRef: String,
+    val modelInputConfig: String?,
     val baseModelPlugin: String,
     val baseModelFormat: String,
     val baseModelArtifactDigest: String,
@@ -53,6 +54,7 @@ data class DispatchParticipantExecutionPlanInput(
 
 sealed interface DispatchParticipantExecutionPlanResult {
     class Succeeded : DispatchParticipantExecutionPlanResult
+
 
 
 }

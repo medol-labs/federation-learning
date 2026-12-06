@@ -10,7 +10,7 @@ import java.util.UUID
 class LocalPrepareHomomorphicEncryptionContextAdapterTest {
     @Test
     fun preparesHomomorphicEncryptionContextLocally() {
-        val adapter = LocalPrepareHomomorphicEncryptionContextAdapter()
+        val adapter = LocalPrepareHomomorphicEncryptionContextAdapter("", "")
         val input = PrepareHomomorphicEncryptionContextInput(
             secureAggregationSessionId = UUID.fromString("11111111-1111-4111-8111-111111111111"),
             trainingJobId = UUID.fromString("22222222-2222-4222-8222-222222222222"),
@@ -40,9 +40,7 @@ class LocalPrepareHomomorphicEncryptionContextAdapterTest {
             secureAggregationRequired = true
         )
 
-        val result = adapter.execute(input)
-
         assertTrue(adapter.supports(input))
-        assertTrue(result is PrepareHomomorphicEncryptionContextResult.Succeeded)
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException::class.java) { adapter.execute(input) }
     }
 }

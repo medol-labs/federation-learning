@@ -25,7 +25,14 @@ class PlatformSubmitAgentLocalModelUpdateAdapter(
     override fun supports(input: SubmitAgentLocalModelUpdateInput): Boolean = properties.enabled
 
     override fun execute(input: SubmitAgentLocalModelUpdateInput): SubmitAgentLocalModelUpdateResult {
-        val uploadedFile = uploadUpdate(input)
+        val (artifactRef, digest) = if (input.secureAggregationRequired) {
+            require(input.updateProtectionType == "HOMOMORPHIC_ENCRYPTED" &&
+                input.artifactDigest.matches(Regex("sha256:[0-9a-f]{64}"))) { "Missing ciphertext receipt digest" }
+            "custody://sessions/${requireNotNull(input.secureAggregationSessionId)}/updates/${input.runtimeId}" to input.artifactDigest
+        } else {
+            require(input.updateProtectionType == "PLAIN")
+            uploadUpdate(input).let { it.artifactUri to it.digest }
+        }
         val request = SubmitModelUpdateSubmissionRequest(
             modelUpdateSubmissionId = input.modelUpdateSubmissionId,
             executionSessionId = input.executionSessionId,
@@ -42,8 +49,8 @@ class PlatformSubmitAgentLocalModelUpdateAdapter(
             publicKeyVersion = input.publicKeyVersion,
             localModelId = input.localModelId,
             updateArtifactId = input.updateArtifactId,
-            artifactRef = uploadedFile.artifactUri,
-            artifactDigest = uploadedFile.digest,
+            artifactRef = artifactRef,
+            artifactDigest = digest,
             updateProtectionType = input.updateProtectionType,
             trainingLoss = input.trainingLoss,
             personalizationMode = input.personalizationMode,
@@ -100,8 +107,7 @@ class PlatformSubmitAgentLocalModelUpdateAdapter(
     private fun uploadUpdate(input: SubmitAgentLocalModelUpdateInput): UploadedFile {
         val path = toReadablePath(input.artifactRef)
         require(Files.isRegularFile(path)) { "Local update is not readable: $path" }
-        if (input.secureAggregationRequired || !input.updateProtectionType.equals("PLAIN", true) ||
-            !path.fileName.toString().endsWith(".json", true)) {
+        if (!path.fileName.toString().endsWith(".json", true)) {
             return fileUploadClient.upload(input.updateArtifactId, path)
         }
         val descriptor = objectMapper.readTree(path.toFile())

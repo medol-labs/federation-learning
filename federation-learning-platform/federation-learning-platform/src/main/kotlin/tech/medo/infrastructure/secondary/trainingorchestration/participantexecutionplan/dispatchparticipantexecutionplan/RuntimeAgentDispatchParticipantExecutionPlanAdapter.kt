@@ -34,6 +34,7 @@ class RuntimeAgentDispatchParticipantExecutionPlanAdapter(
             baseModelArtifactUri = input.baseModelArtifactUri,
             baseModelRegistryRef = input.baseModelRegistryRef,
             baseModelPlugin = input.baseModelPlugin,
+            modelInputConfig = input.modelInputConfig,
             baseModelFormat = input.baseModelFormat,
             baseModelArtifactDigest = input.baseModelArtifactDigest,
             baseModelSignatureUri = input.baseModelSignatureUri,

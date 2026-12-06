@@ -13,9 +13,9 @@ import tech.medo.modelrepository.modelartifactcatalog.ModelArtifactCatalogReadMo
 import tech.medo.trainingorchestration.events.ParticipantExecutionPlanGeneratedEvent
 import tech.medo.trainingorchestration.generateparticipantexecutionplan.GenerateParticipantExecutionPlanCommand
 import tech.medo.trainingorchestration.generateparticipantexecutionplan.GenerateParticipantExecutionPlanDecision
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelCriteria
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModel
-import tech.medo.trainingorchestration.personalizedmodelcatalog.PersonalizedModelCatalogReadModelRepository
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModelCriteria
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModel
+import tech.medo.modelrepository.personalizedmodelcatalog.PersonalizedModelCatalogReadModelRepository
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModel
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModelCriteria
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModelRepository
@@ -86,6 +86,7 @@ class GenerateParticipantExecutionPlanDecisionComponent(
                 baseModelArtifactUri = baseModel.baseModelArtifactUri,
                 baseModelRegistryRef = baseModel.baseModelRegistryRef,
                 baseModelPlugin = baseModel.baseModelPlugin,
+                modelInputConfig = configuration.modelInputConfig,
                 baseModelFormat = baseModel.baseModelFormat,
                 baseModelArtifactDigest = baseModel.baseModelArtifactDigest,
                 baseModelSignatureUri = baseModel.baseModelSignatureUri,

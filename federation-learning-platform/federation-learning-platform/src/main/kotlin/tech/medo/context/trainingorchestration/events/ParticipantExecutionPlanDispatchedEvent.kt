@@ -32,6 +32,7 @@ data class ParticipantExecutionPlanDispatchedEvent(
     val baseModelId: UUID,
     val baseModelArtifactUri: String,
     val baseModelRegistryRef: String,
+    val modelInputConfig: String?,
     val baseModelPlugin: String,
     val baseModelFormat: String,
     val baseModelArtifactDigest: String,

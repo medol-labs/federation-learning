@@ -23,6 +23,7 @@ import java.math.BigDecimal
 class GenerateParticipantExecutionPlanIntegrationTest(
     @Autowired private val commandGateway: CommandGateway
 ) {
+
     @Test
     fun GenerateInitialRoundPlanWithInitialModelSnapshot() {
         val command = GenerateParticipantExecutionPlanCommand(
@@ -52,6 +53,7 @@ class GenerateParticipantExecutionPlanIntegrationTest(
             baseModelId = java.util.UUID.randomUUID(),
             baseModelArtifactUri = "",
             baseModelRegistryRef = "",
+            modelInputConfig = null,
             baseModelPlugin = "",
             baseModelFormat = "",
             baseModelArtifactDigest = "",
@@ -104,6 +106,7 @@ class GenerateParticipantExecutionPlanIntegrationTest(
             baseModelId = java.util.UUID.randomUUID(),
             baseModelArtifactUri = "",
             baseModelRegistryRef = "",
+            modelInputConfig = null,
             baseModelPlugin = "",
             baseModelFormat = "",
             baseModelArtifactDigest = "",

@@ -109,6 +109,7 @@ open class DefaultTrainingRunConfigurationCatalogReadModelProjectionUpdater(
             entity.learningRate = event.learningRate
             entity.optimizer = event.optimizer
             entity.lossFunction = event.lossFunction
+            entity.modelInputConfig = event.modelInputConfig
             entity.gradientClippingNorm = event.gradientClippingNorm
             entity.secureAggregationRequired = event.secureAggregationRequired
             entity.minimumAccuracy = event.minimumAccuracy
@@ -165,6 +166,7 @@ open class DefaultTrainingRunConfigurationCatalogReadModelProjectionUpdater(
             entity.learningRate = event.learningRate
             entity.optimizer = event.optimizer
             entity.lossFunction = event.lossFunction
+            entity.modelInputConfig = event.modelInputConfig
             entity.gradientClippingNorm = event.gradientClippingNorm
             entity.secureAggregationRequired = event.secureAggregationRequired
             entity.minimumAccuracy = event.minimumAccuracy

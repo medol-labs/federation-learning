@@ -27,9 +27,13 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCommandForm } from "@/hooks/command/useCommandForm";
+import { createElement, type ComponentType } from "react";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { DefineTrainingRunConfigurationCommandSchema, type DefineTrainingRunConfigurationCommandInput } from "@/contexts/domain/schemas";
+const modelInputConfigEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/defineTrainingRunConfiguration/modelInputConfig.tsx"]?.default;
 import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () => {
@@ -59,6 +63,7 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
     learningRate: (() => { const value = searchParams.get("learningRate"); return value === null ? undefined : Number(value); })(),
     optimizer: searchParams.get("optimizer") ?? undefined,
     lossFunction: searchParams.get("lossFunction") ?? undefined,
+    modelInputConfig: searchParams.get("modelInputConfig") ?? undefined,
     gradientClippingNorm: (() => { const value = searchParams.get("gradientClippingNorm"); return value === null ? undefined : Number(value); })(),
     secureAggregationRequired: (() => { const value = searchParams.get("secureAggregationRequired"); return value === null ? undefined : value === "true"; })(),
     minimumAccuracy: (() => { const value = searchParams.get("minimumAccuracy"); return value === null ? undefined : Number(value); })(),
@@ -767,6 +772,26 @@ export const TrainingRunConfigurationCatalogDefineTrainingRunConfiguration = () 
               </FormItem>
             )}
           />
+          {modelInputConfigEditor ? createElement(modelInputConfigEditor) : (
+          <FormField
+            control={form.control}
+            name="modelInputConfig"
+            rules={{}}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.modelInputConfig.label", "Model Input Config")}</FormLabel>
+                <FormControl>
+                  <Input
+                    {...field}
+                    value={field.value || ""}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.defineTrainingRunConfiguration.fields.modelInputConfig.placeholder", "")}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          )}
           <FormField
             control={form.control}
             name="gradientClippingNorm"

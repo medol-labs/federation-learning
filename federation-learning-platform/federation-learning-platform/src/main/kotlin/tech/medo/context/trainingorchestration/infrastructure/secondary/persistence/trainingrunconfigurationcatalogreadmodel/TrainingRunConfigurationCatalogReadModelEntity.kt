@@ -45,6 +45,7 @@ class TrainingRunConfigurationCatalogReadModelEntity : MetadataProjection {
     var personalizationScope: String? = null
     var personalizedArtifactPolicy: String? = null
     var personalizationMetric: String? = null
+    @Column(columnDefinition = "numeric")
     var minimumPersonalizationLift: BigDecimal? = null
     var maxRounds: Int? = null
     var minimumNodesPerRound: Int? = null
@@ -52,12 +53,18 @@ class TrainingRunConfigurationCatalogReadModelEntity : MetadataProjection {
     var nodeResponseTimeoutSeconds: Int? = null
     var localEpochs: Int? = null
     var batchSize: Int? = null
+    @Column(columnDefinition = "numeric")
     var learningRate: BigDecimal? = null
     var optimizer: String? = null
     var lossFunction: String? = null
+    @Column(columnDefinition = "text")
+    var modelInputConfig: String? = null
+    @Column(columnDefinition = "numeric")
     var gradientClippingNorm: BigDecimal? = null
     var secureAggregationRequired: Boolean? = null
+    @Column(columnDefinition = "numeric")
     var minimumAccuracy: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var minimumFairnessScore: BigDecimal? = null
     @Column(columnDefinition = "text")
     var updateReason: String? = null

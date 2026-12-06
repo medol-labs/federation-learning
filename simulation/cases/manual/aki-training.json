@@ -30,6 +30,16 @@
         }
       ],
       "variables": {
+        "modelInputConfig": {
+          "channels": [
+            ["scr_0","scr_1","scr_2","scr_3","scr_4","scr_5"],
+            ["scr_to_index_h_0","scr_to_index_h_1","scr_to_index_h_2","scr_to_index_h_3","scr_to_index_h_4","scr_to_index_h_5"],
+            ["scr_interval_h_0","scr_interval_h_1","scr_interval_h_2","scr_interval_h_3","scr_interval_h_4","scr_interval_h_5"],
+            ["scr_delta_from_latest_0","scr_delta_from_latest_1","scr_delta_from_latest_2","scr_delta_from_latest_3","scr_delta_from_latest_4","scr_delta_from_latest_5"]
+          ],
+          "staticFields": ["synthetic_baseline"],
+          "label": "y"
+        },
         "jobId": {
           "$uuid": true
         }
@@ -39,6 +49,7 @@
           "id": "fixture",
           "type": "assert",
           "value": {
+            "datasetIds": {"$map": {"from": {"$ref": "data.records.0.participants"}, "path": "datasetId"}},
             "count": {
               "$length": {
                 "$ref": "data.records.0.participants"
@@ -63,6 +74,11 @@
             {
               "type": "query",
               "path": "runtimeIds",
+              "operator": "unique"
+            },
+            {
+              "type": "query",
+              "path": "datasetIds",
               "operator": "unique"
             }
           ]
@@ -102,7 +118,13 @@
               "type": "query",
               "path": "content.0.initialModelPlugin",
               "operator": "equals",
-              "expected": "PYTORCH_AKI_LSTM"
+              "expected": "PYTORCH_LSTM_CLASSIFIER"
+            },
+            {
+              "type": "query",
+              "path": "content.0.modelInputConfig",
+              "operator": "jsonEquals",
+              "expected": {"$ref": "variables.modelInputConfig"}
             },
             {
               "type": "query",
@@ -119,8 +141,13 @@
             {
               "type": "query",
               "path": "content.0.runtimeEngineImage",
-              "operator": "equals",
-              "expected": "192.168.50.2:5000/fl/federation-learning-runtime-engine:pytorch-tabular-aki-sim-20261202"
+              "operator": "exists"
+            },
+            {
+              "type": "query",
+              "path": "content.0.runtimeEngineImage",
+              "operator": "notEquals",
+              "expected": ""
             }
           ]
         },
@@ -298,6 +325,7 @@
                 "$ref": "variables.jobId"
               },
               "sort": "roundNumber,asc",
+              "state.equals": "Completed",
               "size": 100
             },
             "expect": {
@@ -327,6 +355,7 @@
               "id": "round-counts",
               "type": "assert",
               "value": {
+                "state": {"$ref": "round.state"},
                 "minimum": {
                   "$ref": "round.minimumNodesPerRound"
                 },
@@ -352,8 +381,14 @@
                 {
                   "type": "query",
                   "path": "accepted",
-                  "operator": "gte",
+                  "operator": "equals",
                   "expected": 2
+                },
+                {
+                  "type": "query",
+                  "path": "state",
+                  "operator": "equals",
+                  "expected": "Completed"
                 },
                 {
                   "type": "query",

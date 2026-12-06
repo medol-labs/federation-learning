@@ -97,6 +97,7 @@ class LocalAcceptExecutionPlanAdapterTest {
             baseModelId = UUID.fromString("99999999-9999-4999-8999-999999999999"),
             baseModelArtifactUri = "oci://registry.example.com/fl/model@sha256:abc",
             baseModelRegistryRef = "oci://registry.example.com/fl",
+            modelInputConfig = null,
             baseModelPlugin = "PYTORCH_RESNET_CLASSIFIER",
             baseModelFormat = "ONNX",
             baseModelArtifactDigest = "sha256:abc",

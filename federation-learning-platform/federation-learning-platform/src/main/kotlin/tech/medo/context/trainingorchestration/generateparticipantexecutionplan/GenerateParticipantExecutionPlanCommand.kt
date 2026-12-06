@@ -35,6 +35,7 @@ data class GenerateParticipantExecutionPlanCommand(
     val baseModelId: UUID,
     val baseModelArtifactUri: String,
     val baseModelRegistryRef: String,
+    val modelInputConfig: String?,
     val baseModelPlugin: String,
     val baseModelFormat: String,
     val baseModelArtifactDigest: String,
@@ -54,8 +55,10 @@ data class GenerateParticipantExecutionPlanCommand(
     val publicKeyRef: String?,
     val encryptedParameterScale: Int?
 ) {
+
     @TargetEntityId
     val selection: ParticipantExecutionPlanSelection = ParticipantExecutionPlanSelection(executionPlanId = executionPlanId)
+
 
 
 }

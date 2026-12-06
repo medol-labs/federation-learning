@@ -3,6 +3,7 @@ import { useShow, useTranslate } from "@refinedev/core";
 
 import { frontendComposition } from "@/app/composition/composition.resolved";
 import { ShowView, ShowViewHeader } from "@/components/refine-ui/views/show-view";
+import { CopyableText } from "@/components/refine-ui/fields/copyable-text";
 import {
   Card,
   CardContent,
@@ -238,6 +239,11 @@ export const TrainingRunConfigurationCatalogShow = () => {
             <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.training_run_configuration_catalog.fields.lossFunction.label", "Loss Function")}</h4>
               {renderFieldOverride(frontendComposition, "field:training-run-configuration-catalog:display:lossFunction", { value: record?.lossFunction, record, resource: "training-run-configuration-catalog", field: "lossFunction", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.lossFunction, t, dictionaryLabel, undefined, "TRAINING_LOSS_FUNCTION")}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_run_configuration_catalog.fields.modelInputConfig.label", "Model Input Config")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-run-configuration-catalog:display:modelInputConfig", { value: record?.modelInputConfig, record, resource: "training-run-configuration-catalog", field: "modelInputConfig", view: "display" }) ?? <CopyableText value={record?.modelInputConfig} />}
             </div>
             <Separator />
             <div>

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "generator": "axon5",
+  "model": {
+    "sha256": "5da4b1b538e92d84af58c8214ba6ca8e419c007559f3907e44230088d4761425"
+  },
+  "application": {
+    "domain": "FederationLearningRuntimeAgent",
+    "module": "federation-learning-runtime-agent",
+    "deployment": "FederationLearningRuntimeAgent"
+  },
+  "coverage": "selected-slices",
+  "operations": [],
+  "fingerprint": "8ff6d9e08d46c88e87ae88c0df770b2db8e3fc37a40ac86771aab74b2dd349a6"
+}
