@@ -29,10 +29,10 @@ class MedicalLSTM(nn.Module):
         return self.fc((output * valid).sum(1) / valid.sum(1).clamp_min(1))
 
 
-class AkiSequence(nn.Module):
-    def __init__(self, kind, static_count):
+class SequenceClassifier(nn.Module):
+    def __init__(self, kind, static_count, channel_count):
         super().__init__()
-        self.encoder = (nn.LSTM if kind == "LSTM" else nn.GRU)(8, 32, batch_first=True)
+        self.encoder = (nn.LSTM if kind == "LSTM" else nn.GRU)(2 * channel_count, 32, batch_first=True)
         self.head = nn.Sequential(nn.Linear(32 + 2 * static_count, 32), nn.ReLU(),
                                   nn.Dropout(0.12), nn.Linear(32, 1))
 
@@ -61,10 +61,32 @@ class ClinicalPlugin:
         source = config["input"]["dataset"]
         path = Path(source["path"])
         contract = read_json(str(path) + ".schema.json")
-        if contract.get("modelPlugin") != self.code:
+        contract.pop("mappedChannels", None)  # Only the dispatched plan may override the column mapping.
+        legacy = self.kind and contract.get("modelPlugin") == f"PYTORCH_AKI_{self.kind}"
+        if not legacy and contract.get("modelPlugin") != self.code:
             raise ValueError("Dataset contract does not match modelPlugin")
         frame = pd.read_csv(path)
-        label = source.get("labelColumn") or "y"
+        mapping = config.get("modelParameter", {}).get("modelInputConfig")
+        if mapping is not None:
+            if not self.kind or not isinstance(mapping, dict) or set(mapping) != {"channels", "staticFields", "label"}:
+                raise ValueError("Unsupported modelInputConfig")
+            channels, static, label = mapping["channels"], mapping["staticFields"], mapping["label"]
+            if (not isinstance(channels, list) or not channels
+                    or any(not isinstance(c, list) or not c for c in channels)
+                    or len({len(c) for c in channels}) != 1 or not isinstance(static, list)):
+                raise ValueError("Expected nonempty ordered channels of equal length and a static field list")
+            if legacy and (len(channels) != 4 or len(channels[0]) != 6):
+                raise ValueError("Legacy AKI datasets require four channels of six steps")
+            fields = [f for channel in channels for f in channel] + static + [label]
+            if not all(isinstance(f, str) and f.strip() for f in fields) or len(set(fields)) != len(fields):
+                raise ValueError("Mapped columns must be distinct nonempty names")
+            if static != contract["staticFeatures"]:
+                raise ValueError("Static field order differs from the dataset normalization contract")
+            contract = {**contract, "mappedChannels": channels}
+        else:
+            if self.kind and not legacy:
+                raise ValueError("Sequence classifiers require modelInputConfig")
+            label = source.get("labelColumn") or "y"
         if label in contract.get("staticFeatures", ()):
             raise ValueError("Label column cannot be a static feature")
         y = columns(frame, [label]).flatten()
@@ -89,6 +111,9 @@ class ClinicalPlugin:
         if checkpoint is not None:
             if self.kind and self.kind in checkpoint:
                 entry = checkpoint[self.kind]
+                layout = contract.get("mappedChannels")
+                if layout is not None and (len(layout) != 4 or len(layout[0]) != 6):
+                    raise ValueError("The AKI study checkpoint requires four channels of six steps")
                 if entry["stats"] != contract["stats"]:
                     raise ValueError("AKI preprocessing statistics differ from the initial model")
                 checkpoint = entry["weights"]
@@ -142,20 +167,24 @@ class ElectrolytePlugin(ClinicalPlugin):
         return MedicalLSTM(), (x.nan_to_num(), mask), nn.CrossEntropyLoss(weight=torch.tensor(weights))
 
 
-class AkiLstmPlugin(ClinicalPlugin):
-    code = "PYTORCH_AKI_LSTM"
+class LstmClassifierPlugin(ClinicalPlugin):
+    code = "PYTORCH_LSTM_CLASSIFIER"
     kind = "LSTM"
 
     def prepare(self, frame, contract):
         names = contract["staticFeatures"]
-        if not isinstance(names, list) or not names or len(set(names)) != len(names):
+        if not isinstance(names, list) or len(set(names)) != len(names):
             raise ValueError("Expected ordered distinct staticFeatures")
-        seq = columns(frame, [f"{f}_{t}" for t in range(6) for f in TRAJECTORY]).reshape(-1, 6, 4)
+        channels = contract.get("mappedChannels")
+        if channels is None:  # Historical AKI sidecars only.
+            channels = [[f"{f}_{t}" for t in range(6)] for f in TRAJECTORY]
+        steps = len(channels[0])
+        seq = columns(frame, [name for step in zip(*channels) for name in step]).reshape(len(frame), steps, len(channels))
         static = columns(frame, names)
         valid = torch.isfinite(seq[:, :, 0])
         lengths = valid.sum(1)
         if (lengths == 0).any() or (valid[:, :-1] & ~valid[:, 1:]).any():
-            raise ValueError("Expected nonempty, left-padded AKI trajectories")
+            raise ValueError("Expected nonempty, left-padded sequences")
         sm, sd, tm, td = contract["stats"]
 
         def encode(x, mean, std):
@@ -167,11 +196,11 @@ class AkiLstmPlugin(ClinicalPlugin):
 
         seq = encode(seq, sm, sd)
         # pack_padded_sequence expects valid observations first, in chronological order.
-        indices = (torch.arange(6)[None, :] + 6 - lengths[:, None]).clamp_max(5)
+        indices = (torch.arange(steps)[None, :] + steps - lengths[:, None]).clamp_max(steps - 1)
         seq = seq.gather(1, indices.unsqueeze(-1).expand_as(seq))
-        return AkiSequence(self.kind, len(names)), (seq, encode(static, tm, td), lengths), nn.BCEWithLogitsLoss()
+        return SequenceClassifier(self.kind, len(names), len(channels)), (seq, encode(static, tm, td), lengths), nn.BCEWithLogitsLoss()
 
 
-class AkiGruPlugin(AkiLstmPlugin):
-    code = "PYTORCH_AKI_GRU"
+class GruClassifierPlugin(LstmClassifierPlugin):
+    code = "PYTORCH_GRU_CLASSIFIER"
     kind = "GRU"

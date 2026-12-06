@@ -11,7 +11,9 @@ from pathlib import Path
 
 
 def evaluate(request):
-    if request["modelPlugin"] not in ("linear.LogisticRegression", "SKLEARN_LOGISTIC_REGRESSION", "HARMOFGL_MLP"):
+    plugin = request["modelPlugin"]
+    sequence = plugin in ("PYTORCH_LSTM_CLASSIFIER", "PYTORCH_GRU_CLASSIFIER")
+    if not sequence and plugin not in ("linear.LogisticRegression", "SKLEARN_LOGISTIC_REGRESSION", "HARMOFGL_MLP"):
         raise ValueError("Unsupported model plugin for binary holdout evaluation")
     raw = base64.b64decode(request["modelContent"], validate=True)
     digest = hashlib.sha256(raw).hexdigest()
@@ -33,7 +35,25 @@ def evaluate(request):
     rows = csv.DictReader(io.StringIO(data.decode("utf-8-sig")))
     if len(set(features + [label])) != len(features) + 1 or not set(features + [label]).issubset(rows.fieldnames or []):
         raise ValueError("Validation schema does not match model")
-    if request["modelPlugin"] == "HARMOFGL_MLP":
+    if sequence:
+        import pandas as pd
+        import torch
+        from .plugins.clinical_sequence import GruClassifierPlugin, LstmClassifierPlugin
+        contract = config["sequenceContract"]
+        ordered = [column for step in zip(*contract["mappedChannels"], strict=True) for column in step]
+        if contract["modelPlugin"] != plugin or ordered + contract["staticFeatures"] != features:
+            raise ValueError("Sequence holdout must match model plugin and ordered columns")
+        frame = pd.read_csv(io.BytesIO(data))
+        if frame.empty:
+            raise ValueError("Empty validation dataset")
+        implementation = LstmClassifierPlugin() if plugin == "PYTORCH_LSTM_CLASSIFIER" else GruClassifierPlugin()
+        network, tensors, _ = implementation.prepare(frame, contract)
+        checkpoint = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
+        network.load_state_dict(checkpoint.get("state_dict", checkpoint))
+        network.eval()
+        with torch.inference_mode():
+            scores = iter(network(*tensors).tolist())
+    elif request["modelPlugin"] == "HARMOFGL_MLP":
         import torch
         from .plugins.harmofgl.runtime import build_model
         checkpoint = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
@@ -56,7 +76,7 @@ def evaluate(request):
             return bias + sum(w * v for w, v in zip(weights, values))
     counts = [[0, 0], [0, 0]]
     for row in rows:
-        score = predict([float(row[f]) for f in features])
+        score = next(scores) if sequence else predict([float(row[f]) for f in features])
         if row[label] not in ("0", "1") or not math.isfinite(score):
             raise ValueError("Invalid validation row")
         counts[int(row[label])][int(score >= 0)] += 1

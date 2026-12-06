@@ -1,0 +1,6 @@
+gunicorn
+cryptography>=42
+psycopg[binary]>=3.1,<4
+phe
+requests
+torch

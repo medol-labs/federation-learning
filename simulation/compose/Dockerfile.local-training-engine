@@ -1,0 +1,7 @@
+FROM fl-local/federation-learning-runtime-engine:aki-lstm-local
+RUN pip install --no-cache-dir gmpy2
+COPY python/gemifl /workspace/app/python/gemifl
+# Only the aggregation image serves the key API and decrypts final models.
+RUN cd /workspace/app/python/gemifl && rm -f runtime/secure_aggregator.py \
+    phe_utils/key_service.py phe_utils/final_model.py phe_utils/custody_maintenance.py \
+    && python -c "import torch, phe, gmpy2"

@@ -48,7 +48,6 @@ ENV RUNTIME_ENGINE_NODE_NAME=runtime-node
 ENV RUNTIME_ENGINE_HOST=0.0.0.0
 ENV RUNTIME_ENGINE_PORT=8080
 ENV RUNTIME_ENGINE_ROOT=/workspace/tmp/runtime-engine
-ENV RUNTIME_ENGINE_PAILLIER_KEY_DIR=/workspace/secrets/paillier
 
 ADD ./docker/pytorch/start_services.sh /workspace/start_services.sh
 RUN chmod +x /workspace/start_services.sh

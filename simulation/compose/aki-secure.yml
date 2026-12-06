@@ -1,0 +1,51 @@
+# Apply after aki-two-centers.yml. All private paths are simulation-instance data.
+services:
+  database:
+    environment:
+      SIM_CUSTODY_DB_PASSWORD: ${SIM_CUSTODY_DB_PASSWORD:?}
+    volumes:
+      - ../../../simulation/compose/init-custody.sh:/docker-entrypoint-initdb.d/02-custody.sh:ro
+      - ../../../federation-learning-runtime-engine/docker/custody/schema.sql:/opt/custody-schema.sql:ro
+  aggregation-engine:
+    image: ${SIM_AGGREGATION_ENGINE_IMAGE:-fl-local/aki-aggregation:task-key}
+    user: "0:0"
+    entrypoint: ["python","-m","gemifl.runtime.secure_aggregator"]
+    environment:
+      PYTHONPATH: /workspace/app/python
+      PAILLIER_DATABASE_URL: postgresql://fl_custody:${SIM_CUSTODY_DB_PASSWORD:?}@database/fl_custody
+      PAILLIER_WRAPPING_KEY_FILE: /custody/wrapping-key
+      PAILLIER_IDENTITIES_FILE: /custody/identities.json
+      PAILLIER_FINALIZED_DIR: /finalized
+    volumes:
+      - ${SIM_CUSTODY_DIR:?}/custody:/custody:ro
+      - finalized:/finalized
+  platform:
+    image: fl-local/aki-secure-platform:task-key
+    environment:
+      SECURE_AGGREGATION_PAILLIER_ENABLED: "true"
+      SECURE_AGGREGATION_CONFIRMED_LOST_LEGACY_SESSIONS: ${SIM_CONFIRMED_LOST_LEGACY_SESSIONS:-}
+      SECURE_AGGREGATION_KEY_SERVICE_URL: https://aggregation-engine:18110
+      SECURE_AGGREGATION_KEY_SERVICE_TOKEN: ${SIM_CUSTODY_PLATFORM_TOKEN:?}
+      SECURE_AGGREGATION_FINALIZED_MODEL_DIRECTORY: /finalized
+      JAVA_TOOL_OPTIONS: -Xms128m -Xmx640m -XX:ActiveProcessorCount=2 -Djavax.net.ssl.trustStore=/custody/trust.p12 -Djavax.net.ssl.trustStorePassword=changeit
+    volumes:
+      - ${SIM_CUSTODY_DIR:?}/trust.p12:/custody/trust.p12:ro
+      - finalized:/finalized:ro
+  agent1:
+    image: fl-local/aki-secure-agent:task-key
+    environment:
+      RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_JOB_OBSERVATION_TIMEOUT: PT30M
+  agent2:
+    image: fl-local/aki-secure-agent:task-key
+    environment:
+      RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_JOB_OBSERVATION_TIMEOUT: PT30M
+  engine1:
+    image: ${SIM_TRAINING_ENGINE_IMAGE:-fl-local/aki-training:task-key}
+    volumes:
+      - ${SIM_CUSTODY_DIR:?}/participant1:/run/secrets/custody-runtime:ro
+  engine2:
+    image: ${SIM_TRAINING_ENGINE_IMAGE:-fl-local/aki-training:task-key}
+    volumes:
+      - ${SIM_CUSTODY_DIR:?}/participant2:/run/secrets/custody-runtime:ro
+volumes:
+  finalized:

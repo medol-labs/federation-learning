@@ -70,7 +70,9 @@ class RuntimeState:
             "process": process,
             "nodeName": payload["nodeName"],
             "configPath": str(config_path),
-            "output": payload.get("output", {}),
+            "output": ({k:v for k,v in payload.get("output", {}).items() if k in ("encryptedUpdate","metrics")}
+                       if payload.get("jobParameter", {}).get("encryptMethod") == "paillier"
+                       else payload.get("output", {})),
             "startedAt": time.time(),
         }
         return self.describe_job(job_id)

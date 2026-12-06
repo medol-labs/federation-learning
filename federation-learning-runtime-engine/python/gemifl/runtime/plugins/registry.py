@@ -18,6 +18,9 @@ class PluginRegistration:
     provides: tuple[str, ...] = ()
     requires: tuple[str, ...] = ()
     participant_checkpoints: bool = False
+    optimizer: str | None = None
+    loss_function: str | None = None
+    input_layout: str | None = None
 
 
 PROFILE_ALIASES = {
@@ -33,12 +36,15 @@ PROFILE_ALIASES = {
 
 
 MODEL_PLUGIN_REGISTRY = (
-    *(PluginRegistration(code=code, aliases=(), module="gemifl.runtime.plugins.clinical_sequence",
+    *(PluginRegistration(code=code, aliases=aliases,
+                         module="gemifl.runtime.plugins.clinical_sequence",
                          class_name=cls, supported_formats=("PYTORCH_STATE_DICT",), supported_tasks=(task,),
-                         profiles=("pytorch-tabular", "full")) for code, cls, task in (
-        ("PYTORCH_ELECTROLYTE_BILSTM", "ElectrolytePlugin", "MULTICLASS_CLASSIFICATION"),
-        ("PYTORCH_AKI_LSTM", "AkiLstmPlugin", "BINARY_CLASSIFICATION"),
-        ("PYTORCH_AKI_GRU", "AkiGruPlugin", "BINARY_CLASSIFICATION"),
+                         optimizer=optimizer, loss_function=loss,
+                         input_layout="sequence-classifier-v1" if task == "BINARY_CLASSIFICATION" else None,
+                         profiles=("pytorch-tabular", "full")) for code, cls, task, optimizer, loss, aliases in (
+        ("PYTORCH_ELECTROLYTE_BILSTM", "ElectrolytePlugin", "MULTICLASS_CLASSIFICATION", "ADAM", "CROSS_ENTROPY", ()),
+        ("PYTORCH_LSTM_CLASSIFIER", "LstmClassifierPlugin", "BINARY_CLASSIFICATION", "ADAMW", "BINARY_CROSS_ENTROPY", ("PYTORCH_AKI_LSTM",)),
+        ("PYTORCH_GRU_CLASSIFIER", "GruClassifierPlugin", "BINARY_CLASSIFICATION", "ADAMW", "BINARY_CROSS_ENTROPY", ("PYTORCH_AKI_GRU",)),
     )),
     PluginRegistration(code="HARMOFGL_MLP", aliases=(), module="gemifl.runtime.plugins.harmofgl.runtime",
                        provides=("probeRepresentation",),
@@ -174,6 +180,11 @@ AGGREGATION_PLUGIN_REGISTRY = (
         profiles=("pytorch-vision", "pytorch-tabular", "pytorch-nlp", "pytorch-graph", "full"),
     ),
 )
+
+
+def supports_input_config(code: str) -> bool:
+    registration = _find_registration(code, MODEL_PLUGIN_REGISTRY)
+    return bool(registration and registration.input_layout)
 
 
 def get_model_plugin(code: str | None):

@@ -1,7 +1,7 @@
 import logging
 
 from gemifl.runtime.plugins import get_aggregation_plugin, get_model_plugin
-from gemifl.runtime.plugins.registry import compatible_pair
+from gemifl.runtime.plugins.registry import compatible_pair, supports_input_config
 
 
 log = logging.getLogger("gemifl.runtime.steps")
@@ -31,11 +31,16 @@ def run_platform_step(config: dict) -> None:
 
 def train(config: dict) -> None:
     plugin = get_model_plugin(_model_plugin_code(config))
+    if config.get("modelParameter", {}).get("modelInputConfig") is not None and not supports_input_config(plugin.code):
+        raise ValueError(f"Model plugin {plugin.code} does not support modelInputConfig")
     mode = config.get("modelParameter", {}).get("personalizationMode") or "GLOBAL_ONLY"
     if mode != "GLOBAL_ONLY" and mode not in getattr(plugin, "personalization_modes", ()):
         raise ValueError(f"Model plugin {plugin.code} does not support personalization mode {mode}")
     log.info("Resolved model plugin jobId=%s plugin=%s", config.get("jobId"), plugin.code)
     plugin.train(config)
+    if config.get("jobParameter", {}).get("encryptMethod") == "paillier":
+        from gemifl.phe_utils.training_update import protect
+        protect(config)
 
 
 def aggregate(config: dict) -> None:

@@ -34,9 +34,22 @@ This also writes `/local/train.csv.schema.json`:
 {"modelPlugin":"PYTORCH_ELECTROLYTE_BILSTM","target":"Na","windowHours":12}
 ```
 
-## AKI binary classification
+## Recurrent binary classification
 
-Select `PYTORCH_AKI_LSTM` or `PYTORCH_AKI_GRU`. Use a single architecture's
+New models use `PYTORCH_LSTM_CLASSIFIER` or `PYTORCH_GRU_CLASSIFIER`. In the
+run configuration, supply ordered numeric channels (one or more equally long
+lists of columns), an ordered list of static columns (possibly empty), and
+a binary label. The encoder input width is twice the channel count (values
+and masks); the window length comes from the mapping. The first channel marks
+valid observations. The adjacent schema file must give the selected plugin,
+static column order and matching normalization statistics for all centers.
+For example, a one-channel, three-step classifier with no static features can
+use `{"channels":[["v0","v1","v2"]],"staticFields":[],"label":"target"}` and
+sidecar stats `[[0],[1],[],[]]` for already standardized data.
+
+### Reusing the AKI study weights
+
+Select `PYTORCH_LSTM_CLASSIFIER` or `PYTORCH_GRU_CLASSIFIER`. Use a single architecture's
 state dictionary, or the study's `sequence_models.pt` bundle containing
 `LSTM` and `GRU` entries with `weights` and `stats`. Bootstrapping without
 a file uses a common deterministic initialization. Evaluation cohorts are
@@ -48,7 +61,8 @@ steps (indices 0..5, left padded with blanks). At each step supply
 (value minus latest). The plugin standardizes, clips to [-8,8] and appends
 observed-value masks. The sidecar contains:
 
-- `modelPlugin`: the chosen AKI plugin code.
+- `modelPlugin`: the chosen classifier code; historical `PYTORCH_AKI_LSTM`
+  and `PYTORCH_AKI_GRU` sidecars and model codes remain supported.
 - `staticFeatures`: ordered list of static column names; for study weights
   use the exact `FULL` order from the study's cohort feature contract.
 - `stats`: four numeric arrays: sequence means, sequence standard deviations
@@ -57,6 +71,28 @@ observed-value masks. The sidecar contains:
   fixed across sites for a fresh model. Do not fit on held-out cases.
 
 ## Verification
+
+### Platform field mapping
+
+For new classifier codes, Define/Update Training Run Configuration requires
+Model Input Config JSON. Use the example in the console, then replace its column
+names with numeric features and a binary label from the selected schema.
+For the AKI study weights only, the four `channels` arrays are in TRAJECTORY order; each contains six column
+names, oldest first. Missing first-channel observations mark left padding.
+`staticFields` must match the ordered static names for the participant's
+normalization statistics. `label` names the binary target. Mapping changes
+column names, not units, normalization, clinical meaning or model architecture.
+For historical AKI configurations without a mapping the original CSV contract is unchanged.
+
+The platform snapshots the JSON into participant execution plans. Both local
+Compose and Kubernetes forward it as an object in `modelParameter.modelInputConfig`.
+To refresh the platform contracts and console examples together, from the engine:
+
+```sh
+python scripts/export-plugin-contracts.py ../federation-learning-platform/federation-learning-platform/src/main/resources/runtime-plugin-contracts.json --input-examples ../federation-learning-console/src/domain/model-input-examples.json
+```
+
+### Engine tests
 
 ```sh
 PYTHONPATH=python:python/tests python -m unittest test_clinical_sequence

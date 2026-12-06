@@ -1,0 +1,48 @@
+# Simulation-only overlay. Relative mounts resolve against the first Compose file.
+x-engine: &engine
+  image: fl-local/federation-learning-runtime-engine:aki-lstm-local
+  environment:
+    RUNTIME_ENGINE_PLUGIN_PROFILE: pytorch-tabular
+x-agent: &agent
+  image: fl-local/federation-learning-runtime-agent:dev-aki-v2-local
+  environment:
+    RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_PRESTARTED_IMAGE: fl-local/federation-learning-runtime-engine:aki-lstm-local
+    RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_LABEL_COLUMN: y
+    RUNTIME_AGENT_CSV_DATASET_LABEL_COLUMNS: y
+x-participant-console: &participant-console
+  volumes:
+    - ../../../federation-learning-participant-console/dist/assets:/usr/share/nginx/html/assets:ro
+    - ../../../federation-learning-participant-console/dist/index.html:/usr/share/nginx/html/index.html:ro
+services:
+  platform:
+    image: fl-local/federation-learning-platform:dev-aki-v2-local
+  support:
+    image: fl-local/federation-learning-support:dev-aki-v2-local
+  platform-console:
+    volumes:
+      - ../../../federation-learning-console/dist/assets:/usr/share/nginx/html/assets:ro
+      - ../../../federation-learning-console/dist/index.html:/usr/share/nginx/html/index.html:ro
+  participant-console1: *participant-console
+  participant-console2: *participant-console
+  engine1:
+    <<: *engine
+    volumes: &site1
+      - ../../../simulation/reports/aki-local-fixtures/center-1:/workspace/datasets:ro
+  engine2:
+    <<: *engine
+    volumes: &site2
+      - ../../../simulation/reports/aki-local-fixtures/center-2:/workspace/datasets:ro
+  aggregation-engine:
+    <<: *engine
+    image: fl-local/federation-learning-runtime-engine:aki-lstm-eval-local
+    environment:
+      RUNTIME_ENGINE_PLUGIN_PROFILE: pytorch-tabular
+      RUNTIME_ENGINE_EVALUATION_CONFIG: /workspace/validation/manifest.json
+    volumes:
+      - ../../../simulation/reports/aki-local-fixtures/holdout:/workspace/validation:ro
+  agent1:
+    <<: *agent
+    volumes: *site1
+  agent2:
+    <<: *agent
+    volumes: *site2

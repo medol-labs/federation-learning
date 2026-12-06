@@ -1,0 +1,9 @@
+services:
+  federation-learning-runtime-engine:
+    volumes:
+      - type: bind
+        source: ${PAILLIER_RUNTIME_ENROLLMENT_DIR:?set the participant enrollment directory}
+        target: /run/secrets/custody-runtime
+        read_only: true
+        bind:
+          create_host_path: false

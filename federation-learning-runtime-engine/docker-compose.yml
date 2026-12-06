@@ -10,7 +10,6 @@ services:
       RUNTIME_ENGINE_PLUGIN_PROFILE: ${RUNTIME_ENGINE_PLUGIN_PROFILE:-full}
       RUNTIME_ENGINE_DEVICE: ${RUNTIME_ENGINE_DEVICE:-cpu}
       RUNTIME_ENGINE_ENABLED_MODEL_PLUGINS: ${RUNTIME_ENGINE_ENABLED_MODEL_PLUGINS:-}
-      RUNTIME_ENGINE_PAILLIER_KEY_DIR: /workspace/secrets/paillier
       RUNTIME_ENGINE_FILE_ACCESS_BASE_URL: ${RUNTIME_ENGINE_FILE_ACCESS_BASE_URL:-http://host.docker.internal:8080}
       MEDOL_SECURITY_INTERNAL_TOKEN: ${MEDOL_SECURITY_INTERNAL_TOKEN:-local-dev-internal-token}
     extra_hosts:
@@ -31,4 +30,3 @@ services:
       - ${RUNTIME_ENGINE_DATASETS_DIR:-../volumes/datasets}:/workspace/datasets
       - ${RUNTIME_ENGINE_TMP_DIR:-../volumes/tmp}:/workspace/tmp
       - ${RUNTIME_ENGINE_MODELS_DIR:-../volumes/models}/runtime-engine:/workspace/models
-      - ${RUNTIME_ENGINE_PAILLIER_KEY_DIR:-../volumes/secrets/paillier}:/workspace/secrets/paillier:ro
