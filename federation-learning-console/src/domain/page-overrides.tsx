@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { trainingOverview } from "./training-overviews";
 
 import { frontendComposition } from "@/app/composition/composition.resolved";
 
@@ -20,6 +21,6 @@ export function resolvePageOverride(
   return (
     (typedOverride?.implementation as ReactElement | undefined) ??
     pageOverrides[`${resourceRoute}:${view}`] ??
-    fallback
+    (view === "list" ? trainingOverview(resourceRoute, fallback) : fallback)
   );
 }
