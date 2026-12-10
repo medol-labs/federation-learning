@@ -11,6 +11,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.runtimeagentoperations.runtimeagentlifecyclecatalog.RuntimeAgentLifecycleCatalogReadModel
 import tech.medo.runtimeagentoperations.runtimeagentlifecyclecatalog.RuntimeAgentLifecycleCatalogReadModelCriteria
@@ -52,10 +53,7 @@ class JpaRuntimeAgentLifecycleCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "RuntimeAgentOperations",
             readModelName = "RuntimeAgentLifecycleCatalog",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun RuntimeAgentLifecycleCatalogReadModelEntity.toProjection(): RuntimeAgentLifecycleCatalogReadModelProjection =

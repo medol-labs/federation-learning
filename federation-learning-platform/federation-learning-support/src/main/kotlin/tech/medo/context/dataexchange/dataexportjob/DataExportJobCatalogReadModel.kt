@@ -7,6 +7,8 @@ import java.util.UUID
 import java.time.LocalDateTime
 import org.springframework.format.annotation.DateTimeFormat
 import com.fasterxml.jackson.annotation.JsonFormat
+import tech.medo.dataexchange.domain.states.DataExportJobStateEnum
+import tech.jhipster.service.filter.Filter
 import tech.jhipster.service.filter.LongFilter
 import tech.jhipster.service.filter.RangeFilter
 import tech.jhipster.service.filter.StringFilter
@@ -25,6 +27,7 @@ class DataExportJobCatalogReadModelCriteria {
     var snapshotUpperBound: RangeFilter<LocalDateTime>? = null
     var requestHash: StringFilter? = null
     var status: StringFilter? = null
+    var state: Filter<DataExportJobStateEnum>? = null
     var fileName: StringFilter? = null
     var filePath: StringFilter? = null
     var downloadUri: StringFilter? = null
@@ -45,6 +48,7 @@ class DataExportJobCatalogReadModelProjection : MetadataProjection {
     var snapshotUpperBound: LocalDateTime? = null
     var requestHash: String? = null
     var status: String? = null
+    var state: DataExportJobStateEnum? = null
     var fileName: String? = null
     var filePath: String? = null
     var downloadUri: String? = null
@@ -81,6 +85,7 @@ fun DataExportJobCatalogReadModelProjection.toReadModel(): DataExportJobCatalogR
     snapshotUpperBound = snapshotUpperBound,
     requestHash = requestHash,
     status = status,
+    state = state,
     fileName = fileName,
     filePath = filePath,
     downloadUri = downloadUri,
@@ -96,7 +101,7 @@ fun DataExportJobCatalogReadModelProjection.toReadModel(): DataExportJobCatalogR
     )
 
 interface DataExportJobCatalogReadModelRepository {
-    fun findAllByFilter(status: String?, pageable: Pageable): Page<DataExportJobCatalogReadModel>
+    fun findAllByFilter(status: String?, state: DataExportJobStateEnum?, pageable: Pageable): Page<DataExportJobCatalogReadModel>
     fun findAllByCriteria(criteria: DataExportJobCatalogReadModelCriteria?, pageable: Pageable): Page<DataExportJobCatalogReadModel>
     fun findById(id: UUID): DataExportJobCatalogReadModel?
     fun findByIdWithAccessPolicy(id: UUID): DataExportJobCatalogReadModel?
@@ -115,6 +120,7 @@ data class DataExportJobCatalogReadModel(
     val snapshotUpperBound: LocalDateTime?,
     val requestHash: String?,
     val status: String?,
+    val state: DataExportJobStateEnum?,
     val fileName: String?,
     val filePath: String?,
     val downloadUri: String?,

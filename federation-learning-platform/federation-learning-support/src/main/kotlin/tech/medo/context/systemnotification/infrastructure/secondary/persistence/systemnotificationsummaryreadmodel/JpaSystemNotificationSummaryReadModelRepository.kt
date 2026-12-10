@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import tech.medo.systemnotification.domain.types.NotificationToastPolicy;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.systemnotification.systemnotificationcatalog.SystemNotificationSummaryReadModel
 import tech.medo.systemnotification.systemnotificationcatalog.SystemNotificationSummaryReadModelCriteria
@@ -54,10 +55,7 @@ class JpaSystemNotificationSummaryReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "SystemNotification",
             readModelName = "SystemNotificationSummary",
-            policy = ReadModelAccessPolicy(
-            name = "SystemNotificationPublicAccess",
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = "SystemNotificationPublicAccess", fields = emptyList(), rules = listOf())
         )
 
     private fun SystemNotificationSummaryReadModelEntity.toProjection(): SystemNotificationSummaryReadModelProjection =

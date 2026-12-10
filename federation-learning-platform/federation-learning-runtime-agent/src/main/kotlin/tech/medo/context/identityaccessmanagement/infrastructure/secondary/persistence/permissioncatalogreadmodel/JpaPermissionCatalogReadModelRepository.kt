@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository
 import java.util.UUID;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.identityaccessmanagement.permissioncatalogs.PermissionCatalogReadModel
 import tech.medo.identityaccessmanagement.permissioncatalogs.PermissionCatalogReadModelCriteria
@@ -49,10 +50,7 @@ class JpaPermissionCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "IdentityAccessManagement",
             readModelName = "PermissionCatalog",
-            policy = ReadModelAccessPolicy(
-            name = "IdentityAccessManagementPublicAccess",
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = "IdentityAccessManagementPublicAccess", fields = emptyList(), rules = listOf())
         )
 
     private fun PermissionCatalogReadModelEntity.toProjection(): PermissionCatalogReadModelProjection =

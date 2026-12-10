@@ -12,8 +12,10 @@ data class RecoverHistoricalTrainingRoundCommand(
     val trainingJobId: UUID,
     val recoveryDigest: String
 ) {
+
     @TargetEntityId
     val selection: TrainingRoundSelection = TrainingRoundSelection(roundId = roundId)
+
 
 
 }

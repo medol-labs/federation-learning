@@ -37,8 +37,11 @@ class UserAccountCatalogReadModelResource(
     private val exportColumns = listOf(
         DataExportColumn("userAccountId", "userAccountId"),
         DataExportColumn("username", "username"),
+        DataExportColumn("displayName", "displayName"),
+        DataExportColumn("contactEmail", "contactEmail"),
         DataExportColumn("providerSubject", "providerSubject"),
-        DataExportColumn("active", "active")
+        DataExportColumn("active", "active"),
+        DataExportColumn("state", "state")
     )
 
     @PreAuthorize("hasAuthority('*:*') or hasAuthority('user_account_catalog:list') or hasAuthority('user_account_catalog:read')")
@@ -63,7 +66,7 @@ class UserAccountCatalogReadModelResource(
         val firstPage = findPage(snapshotCriteria, exportPageable)
         return dataExportService.export("useraccountcatalog", columns, snapshotCriteria, pageable.sort, firstPage, fetchPage = { nextPage ->
             findPage(snapshotCriteria, nextPage)
-        }, requestedLocale = request?.requestedLocale, snapshotUpperBound = snapshotUpperBound.toInstant(ZoneOffset.UTC))
+        }, requestedLocale = request?.requestedLocale, snapshotUpperBound = snapshotUpperBound.toInstant(ZoneOffset.UTC), protectedAccess = false)
     }
 
 
@@ -100,8 +103,11 @@ class UserAccountCatalogReadModelDataExportExecutor(
     private val exportColumns = listOf(
         DataExportColumn("userAccountId", "userAccountId"),
         DataExportColumn("username", "username"),
+        DataExportColumn("displayName", "displayName"),
+        DataExportColumn("contactEmail", "contactEmail"),
         DataExportColumn("providerSubject", "providerSubject"),
-        DataExportColumn("active", "active")
+        DataExportColumn("active", "active"),
+        DataExportColumn("state", "state")
     )
 
     override fun execute(task: DataExportExecutionTask): DataExportExecutionResult {
@@ -111,7 +117,7 @@ class UserAccountCatalogReadModelDataExportExecutor(
         val columns = dataExportService.columnsFromJson(task.columnsJson, exportColumns)
         val sort = dataExportService.sortFromJson(task.sortJson)
         val firstPage = repository.findAllByCriteria(criteria, PageRequest.of(0, dataExportService.pageSize(), sort))
-        return dataExportService.writeCsvFile(task.fileName, columns, firstPage, requestedLocale = task.requestedLocale) { nextPage ->
+        return dataExportService.writeCsvFile(task.fileName, columns, firstPage, requestedLocale = task.requestedLocale, requestedBy = requireNotNull(task.requestedBy) { "Export owner is required." }) { nextPage ->
             repository.findAllByCriteria(criteria, nextPage)
         }
     }

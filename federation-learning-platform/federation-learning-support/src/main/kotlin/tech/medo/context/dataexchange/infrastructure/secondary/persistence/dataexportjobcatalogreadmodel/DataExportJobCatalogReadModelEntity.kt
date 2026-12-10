@@ -13,6 +13,7 @@ import java.util.UUID
 import java.time.LocalDateTime
 import org.springframework.format.annotation.DateTimeFormat
 import com.fasterxml.jackson.annotation.JsonFormat
+import tech.medo.dataexchange.domain.states.DataExportJobStateEnum
 
 @Entity
 @Table(name = "data_export_job_catalog")
@@ -31,6 +32,8 @@ class DataExportJobCatalogReadModelEntity : MetadataProjection {
     var snapshotUpperBound: LocalDateTime? = null
     var requestHash: String? = null
     var status: String? = null
+    @Enumerated(EnumType.STRING)
+    var state: DataExportJobStateEnum? = null
     var fileName: String? = null
     var filePath: String? = null
     var downloadUri: String? = null

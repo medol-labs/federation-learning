@@ -8,6 +8,9 @@ import org.springframework.stereotype.Repository
 import java.util.UUID;
 import tech.medo.identityaccessmanagement.domain.states.UserAccountStateEnum;
 
+import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
+import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.identityaccessmanagement.useraccountcatalogs.UserAccountCatalogReadModel
 import tech.medo.identityaccessmanagement.useraccountcatalogs.UserAccountCatalogReadModelCriteria
 import tech.medo.identityaccessmanagement.useraccountcatalogs.UserAccountCatalogReadModelProjection
@@ -17,6 +20,7 @@ import tech.medo.identityaccessmanagement.useraccountcatalogs.toReadModel
 @Repository
 class JpaUserAccountCatalogReadModelRepository(
     private val jpaRepository: SpringDataUserAccountCatalogReadModelRepository,
+    private val accessPolicyFilter: ReadModelAccessPolicyFilter,
     private val queryService: UserAccountCatalogReadModelQueryService
 ) : UserAccountCatalogReadModelRepository {
     override fun findAll(pageable: Pageable): Page<UserAccountCatalogReadModel> =
@@ -44,7 +48,11 @@ class JpaUserAccountCatalogReadModelRepository(
         }
 
     private fun accessSpecification(): Specification<UserAccountCatalogReadModelEntity> =
-        Specification.where(null)
+        accessPolicyFilter.specification(
+            contextName = "IdentityAccessManagement",
+            readModelName = "UserAccountCatalog",
+            policy = ReadModelAccessPolicy(name = "IdentityAccessManagementPublicAccess", fields = emptyList(), rules = listOf())
+        )
 
     private fun UserAccountCatalogReadModelEntity.toProjection(): UserAccountCatalogReadModelProjection =
         UserAccountCatalogReadModelProjection().also {

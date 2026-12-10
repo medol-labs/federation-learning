@@ -73,6 +73,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -115,7 +116,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.fileId.label", "File Id"),
-          placeholder: "Enter File Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -141,7 +141,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.originalFileName.label", "Original File Name"),
-          placeholder: "Enter Original File Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -167,7 +166,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.contentType.label", "Content Type"),
-          placeholder: "Enter Content Type",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -193,7 +191,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.sizeBytes.label", "Size Bytes"),
-          placeholder: "Enter Size Bytes",
           variant: "number",
           filterOperator: "eq",
         },
@@ -220,7 +217,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.purpose.label", "Purpose"),
-          placeholder: "Enter Purpose",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -246,7 +242,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.fileLocation.label", "File Location"),
-          placeholder: "Enter File Location",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -272,7 +267,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.checksum.label", "Checksum"),
-          placeholder: "Enter Checksum",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -298,7 +292,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -336,7 +329,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.uploadedAt.label", "Uploaded At"),
-          placeholder: "Enter Uploaded At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -363,7 +355,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.referencedAt.label", "Referenced At"),
-          placeholder: "Enter Referenced At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -390,7 +381,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.referencedByContext.label", "Referenced By Context"),
-          placeholder: "Enter Referenced By Context",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -416,7 +406,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.referencedByCommand.label", "Referenced By Command"),
-          placeholder: "Enter Referenced By Command",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -442,7 +431,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.referencedByCommandId.label", "Referenced By Command Id"),
-          placeholder: "Enter Referenced By Command Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -468,7 +456,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.discardedAt.label", "Discarded At"),
-          placeholder: "Enter Discarded At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -495,7 +482,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.discardReason.label", "Discard Reason"),
-          placeholder: "Enter Discard Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -521,7 +507,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.expiresAt.label", "Expires At"),
-          placeholder: "Enter Expires At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -548,7 +533,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.expiredAt.label", "Expired At"),
-          placeholder: "Enter Expired At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -575,7 +559,6 @@ export const UploadedFileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.uploaded_file_catalog.fields.expirationReason.label", "Expiration Reason"),
-          placeholder: "Enter Expiration Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -628,7 +611,7 @@ export const UploadedFileCatalogList = () => {
                     }}
                   />
                 )}
-                {isCommandVisible(row.original, "", "", []) && (
+                {isCommandVisible(row.original, "", "state", ["Available","Referenced"]) && (
                   <CommandButton
                     variant="ghost"
                     command="downloadFile"

@@ -62,6 +62,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -102,7 +103,6 @@ export const RuntimeAgentEndpointCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_endpoint_catalog.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -128,7 +128,6 @@ export const RuntimeAgentEndpointCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_endpoint_catalog.fields.runtimeId.label", "Runtime Id"),
-          placeholder: "Enter Runtime Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -154,7 +153,6 @@ export const RuntimeAgentEndpointCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_endpoint_catalog.fields.runtimeInfrastructureId.label", "Runtime Infrastructure Id"),
-          placeholder: "Enter Runtime Infrastructure Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -180,7 +178,6 @@ export const RuntimeAgentEndpointCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_endpoint_catalog.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -206,7 +203,6 @@ export const RuntimeAgentEndpointCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_endpoint_catalog.fields.runtimeName.label", "Runtime Name"),
-          placeholder: "Enter Runtime Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -232,7 +228,6 @@ export const RuntimeAgentEndpointCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_endpoint_catalog.fields.runtimeAgentEndpoint.label", "Runtime Agent Endpoint"),
-          placeholder: "Enter Runtime Agent Endpoint",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -259,7 +254,6 @@ export const RuntimeAgentEndpointCatalogList = () => {
         meta: {
           label: t("resources.runtime_agent_endpoint_catalog.fields.endpointScope.label", "Endpoint Scope"),
           dictionaryCode: "RUNTIME_AGENT_ENDPOINT_SCOPE",
-          placeholder: "Enter Endpoint Scope",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -285,7 +279,6 @@ export const RuntimeAgentEndpointCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_endpoint_catalog.fields.connectionStatus.label", "Connection Status"),
-          placeholder: "Enter Connection Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -311,7 +304,6 @@ export const RuntimeAgentEndpointCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_endpoint_catalog.fields.connectedAt.label", "Connected At"),
-          placeholder: "Enter Connected At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -338,7 +330,6 @@ export const RuntimeAgentEndpointCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_endpoint_catalog.fields.activatedAt.label", "Activated At"),
-          placeholder: "Enter Activated At",
           variant: "date",
           filterOperator: "eq",
         },

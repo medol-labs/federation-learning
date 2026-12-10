@@ -66,6 +66,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -108,7 +109,6 @@ export const DictionaryCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_catalog.fields.dictionaryId.label", "Dictionary Id"),
-          placeholder: "Enter Dictionary Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -134,7 +134,6 @@ export const DictionaryCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_catalog.fields.dictionaryCode.label", "Dictionary Code"),
-          placeholder: "Enter Dictionary Code",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -160,7 +159,6 @@ export const DictionaryCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_catalog.fields.dictionaryName.label", "Dictionary Name"),
-          placeholder: "Enter Dictionary Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -186,7 +184,6 @@ export const DictionaryCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_catalog.fields.description.label", "Description"),
-          placeholder: "Enter Description",
           variant: "text",
           filterOperator: "eq",
         },
@@ -213,7 +210,6 @@ export const DictionaryCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -247,7 +243,6 @@ export const DictionaryCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_catalog.fields.registeredAt.label", "Registered At"),
-          placeholder: "Enter Registered At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -274,7 +269,6 @@ export const DictionaryCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_catalog.fields.updatedAt.label", "Updated At"),
-          placeholder: "Enter Updated At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -301,7 +295,6 @@ export const DictionaryCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_catalog.fields.archivedAt.label", "Archived At"),
-          placeholder: "Enter Archived At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -328,7 +321,6 @@ export const DictionaryCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_catalog.fields.archiveReason.label", "Archive Reason"),
-          placeholder: "Enter Archive Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -369,7 +361,7 @@ export const DictionaryCatalogList = () => {
                 "rowActions.before",
                 { resource: "dictionary-catalog", record: row.original },
               )}
-                {isCommandVisible(row.original, "", "", []) && (
+                {isCommandVisible(row.original, "", "state", ["Registered"]) && (
                   <CommandButton
                     variant="ghost"
                     command="updateDictionary"

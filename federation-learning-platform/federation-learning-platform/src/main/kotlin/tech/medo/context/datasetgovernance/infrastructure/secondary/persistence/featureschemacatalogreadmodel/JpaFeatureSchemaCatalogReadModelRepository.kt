@@ -12,6 +12,7 @@ import tech.medo.datasetgovernance.domain.types.FeatureDefinition;
 import tech.medo.datasetgovernance.domain.types.LabelDefinition;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.datasetgovernance.featureschemacatalog.FeatureSchemaCatalogReadModel
 import tech.medo.datasetgovernance.featureschemacatalog.FeatureSchemaCatalogReadModelCriteria
@@ -54,10 +55,7 @@ class JpaFeatureSchemaCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "DatasetGovernance",
             readModelName = "FeatureSchemaCatalog",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun FeatureSchemaCatalogReadModelEntity.toProjection(): FeatureSchemaCatalogReadModelProjection =

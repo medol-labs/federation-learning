@@ -73,6 +73,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -115,7 +116,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.nodeId.label", "Node Id"),
-          placeholder: "Enter Node Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -141,7 +141,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.runtimeNodeInventoryReportId.label", "Runtime Node Inventory Report Id"),
-          placeholder: "Enter Runtime Node Inventory Report Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -167,7 +166,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -193,7 +191,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.runtimeInfrastructureId.label", "Runtime Infrastructure Id"),
-          placeholder: "Enter Runtime Infrastructure Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -219,7 +216,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -245,7 +241,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -271,7 +266,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.runtimeName.label", "Runtime Name"),
-          placeholder: "Enter Runtime Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -297,7 +291,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.runtimeNodeName.label", "Runtime Node Name"),
-          placeholder: "Enter Runtime Node Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -323,7 +316,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.infrastructureNodeId.label", "Infrastructure Node Id"),
-          placeholder: "Enter Infrastructure Node Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -349,7 +341,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.runtimeNodeRole.label", "Runtime Node Role"),
-          placeholder: "Enter Runtime Node Role",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -375,7 +366,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.nodeReady.label", "Node Ready"),
-          placeholder: "Enter Node Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -402,7 +392,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.runtimeEngineVersion.label", "Runtime Engine Version"),
-          placeholder: "Enter Runtime Engine Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -428,7 +417,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.containerEngineVersion.label", "Container Engine Version"),
-          placeholder: "Enter Container Engine Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -454,7 +442,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.operatingSystem.label", "Operating System"),
-          placeholder: "Enter Operating System",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -480,7 +467,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.architecture.label", "Architecture"),
-          placeholder: "Enter Architecture",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -506,7 +492,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.inventoryHash.label", "Inventory Hash"),
-          placeholder: "Enter Inventory Hash",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -532,7 +517,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.discoveredAt.label", "Discovered At"),
-          placeholder: "Enter Discovered At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -559,7 +543,6 @@ export const RuntimeNodeInventoryViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_inventory_view.fields.recordedAt.label", "Recorded At"),
-          placeholder: "Enter Recorded At",
           variant: "date",
           filterOperator: "eq",
         },

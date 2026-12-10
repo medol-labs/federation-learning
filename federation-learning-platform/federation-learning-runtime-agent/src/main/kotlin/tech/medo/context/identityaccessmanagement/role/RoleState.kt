@@ -33,7 +33,6 @@ class RoleState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: PermissionGrantedToRoleEvent): RoleState = apply {
-        currentState = RoleStateEnum.Registered
         roleId = event.roleId
         roleCode = event.roleCode
         permissionCode = event.permissionCode

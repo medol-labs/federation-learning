@@ -51,7 +51,7 @@ export const SystemNotificationSummaryMarkAllSystemNotificationsRead = () => {
       tableName: "system_notification_summary_read_model_entity",
       idField: "recipientUserId",
       label: t("resources.system_notification_summary.label", "System Notification Summary"),
-      aggregateRoute: "systemnotification",
+      aggregateRoute: "recipientnotificationacknowledgement",
       queryRoute: "systemnotificationsummary",
       dataProviderName: "federation-learning-support",
     },

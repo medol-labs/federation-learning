@@ -13,6 +13,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.dictionarymaintenance.dictionarycatalog.DictionaryCatalogReadModel
 import tech.medo.dictionarymaintenance.dictionarycatalog.DictionaryCatalogReadModelCriteria
@@ -62,10 +63,7 @@ class JpaDictionaryCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "DictionaryMaintenance",
             readModelName = "DictionaryCatalog",
-            policy = ReadModelAccessPolicy(
-            name = "DictionaryMaintenancePublicAccess",
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = "DictionaryMaintenancePublicAccess", fields = emptyList(), rules = listOf())
         )
 
     private fun DictionaryCatalogReadModelEntity.toProjection(): DictionaryCatalogReadModelProjection =

@@ -27,6 +27,7 @@ data class RetryRoundExecutionAfterStartFailureInput(
 sealed interface RetryRoundExecutionAfterStartFailureResult {
     class Succeeded : RetryRoundExecutionAfterStartFailureResult
 
+
     data class Rejected(
         val failureReason: String
     ) : RetryRoundExecutionAfterStartFailureResult

@@ -22,6 +22,8 @@ class CompleteTrainingRoundCommandHandler(
         @InjectEntity(idProperty = "roundId") state: TrainingRoundState,
         eventAppender: EventAppender
     ) {
+
         eventAppender.append(decision.decide(command, state))
+
     }
 }

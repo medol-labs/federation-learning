@@ -11,6 +11,7 @@ import java.util.UUID;
 import java.math.BigDecimal;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.trainingorchestration.trainingparticipanteligibility.TrainingParticipantEligibilityReadModel
 import tech.medo.trainingorchestration.trainingparticipanteligibility.TrainingParticipantEligibilityReadModelCriteria
@@ -53,10 +54,7 @@ class JpaTrainingParticipantEligibilityReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "TrainingOrchestration",
             readModelName = "TrainingParticipantEligibility",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun TrainingParticipantEligibilityReadModelEntity.toProjection(): TrainingParticipantEligibilityReadModelProjection =

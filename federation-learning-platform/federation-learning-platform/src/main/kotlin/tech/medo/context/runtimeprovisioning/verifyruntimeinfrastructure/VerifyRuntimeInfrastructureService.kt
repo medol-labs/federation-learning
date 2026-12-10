@@ -27,6 +27,7 @@ sealed interface RuntimeInfrastructureVerification {
         val observedNodeCount: Int
     ) : RuntimeInfrastructureVerification
 
+
     data class Rejected(
         val agentInstallMode: String,
         val observedNodeCount: Int?,

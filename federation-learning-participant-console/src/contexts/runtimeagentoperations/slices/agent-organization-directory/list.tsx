@@ -57,6 +57,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -97,7 +98,6 @@ export const AgentOrganizationDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_organization_directory.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -123,7 +123,6 @@ export const AgentOrganizationDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_organization_directory.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -149,7 +148,6 @@ export const AgentOrganizationDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_organization_directory.fields.organizationType.label", "Organization Type"),
-          placeholder: "Enter Organization Type",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -175,7 +173,6 @@ export const AgentOrganizationDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_organization_directory.fields.state.label", "State"),
-          placeholder: "Enter State",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -201,7 +198,6 @@ export const AgentOrganizationDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_organization_directory.fields.syncedAt.label", "Synced At"),
-          placeholder: "Enter Synced At",
           variant: "date",
           filterOperator: "eq",
         },

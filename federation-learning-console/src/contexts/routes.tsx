@@ -14,6 +14,7 @@ import {
 import {
   DataImportJobCatalogList,
   DataImportJobCatalogShow,
+  DataImportJobCatalogRequestDataImport,
 } from "./dataexchange/read-models/data-import-job-catalog";
 import {
   DictionaryCatalogList,
@@ -191,8 +192,8 @@ import {
 import {
   SystemNotificationSummaryList,
   SystemNotificationSummaryShow,
-  SystemNotificationSummaryMarkSystemNotificationRead,
   SystemNotificationSummaryMarkAllSystemNotificationsRead,
+  SystemNotificationSummaryMarkSystemNotificationRead,
 } from "./systemnotification/read-models/system-notification-summary";
 import {
   TrainingAlertCatalogList,
@@ -217,6 +218,7 @@ import {
   TrainingRoundProgressShow,
   TrainingRoundProgressCancelTrainingJob,
   TrainingRoundProgressSubmitModelUpdateSubmission,
+  TrainingRoundProgressRecoverHistoricalTrainingRound,
   TrainingRoundProgressPauseTrainingJob,
 } from "./trainingorchestration/read-models/training-round-progress";
 import {
@@ -238,6 +240,7 @@ import {
   UserAccountCatalogShow,
   UserAccountCatalogRegisterUserAccount,
   UserAccountCatalogGenerateUserAccountLoginPassword,
+  UserAccountCatalogReactivateUserAccount,
   UserAccountCatalogDeactivateUserAccount,
   UserAccountCatalogAssignRoleToUser,
 } from "./identityaccessmanagement/read-models/user-account-catalog";
@@ -264,6 +267,7 @@ export const contextRoutes = (
     </Route>
     <Route path="/data-import-job-catalog">
       <Route index element={resolvePageOverride("data-import-job-catalog", "list", <DataImportJobCatalogList />)} />
+      <Route path="command/request-data-import" element={resolvePageOverride("data-import-job-catalog", "requestDataImport", <DataImportJobCatalogRequestDataImport />)} />
       <Route path="show/:id" element={resolvePageOverride("data-import-job-catalog", "show", <DataImportJobCatalogShow />)} />
     </Route>
     <Route path="/dictionary-catalog">
@@ -442,8 +446,8 @@ export const contextRoutes = (
     <Route path="/system-notification-summary">
       <Route index element={resolvePageOverride("system-notification-summary", "list", <SystemNotificationSummaryList />)} />
       <Route path="show/:id" element={resolvePageOverride("system-notification-summary", "show", <SystemNotificationSummaryShow />)} />
-      <Route path=":id/command/mark-system-notification-read" element={resolvePageOverride("system-notification-summary", "markSystemNotificationRead", <SystemNotificationSummaryMarkSystemNotificationRead />)} />
       <Route path=":id/command/mark-all-system-notifications-read" element={resolvePageOverride("system-notification-summary", "markAllSystemNotificationsRead", <SystemNotificationSummaryMarkAllSystemNotificationsRead />)} />
+      <Route path=":id/command/mark-system-notification-read" element={resolvePageOverride("system-notification-summary", "markSystemNotificationRead", <SystemNotificationSummaryMarkSystemNotificationRead />)} />
     </Route>
     <Route path="/training-alert-catalog">
       <Route index element={resolvePageOverride("training-alert-catalog", "list", <TrainingAlertCatalogList />)} />
@@ -468,6 +472,7 @@ export const contextRoutes = (
       <Route path="show/:id" element={resolvePageOverride("training-round-progress", "show", <TrainingRoundProgressShow />)} />
       <Route path=":id/command/cancel-training-job" element={resolvePageOverride("training-round-progress", "cancelTrainingJob", <TrainingRoundProgressCancelTrainingJob />)} />
       <Route path=":id/command/submit-model-update-submission" element={resolvePageOverride("training-round-progress", "submitModelUpdateSubmission", <TrainingRoundProgressSubmitModelUpdateSubmission />)} />
+      <Route path=":id/command/recover-historical-training-round" element={resolvePageOverride("training-round-progress", "recoverHistoricalTrainingRound", <TrainingRoundProgressRecoverHistoricalTrainingRound />)} />
       <Route path=":id/command/pause-training-job" element={resolvePageOverride("training-round-progress", "pauseTrainingJob", <TrainingRoundProgressPauseTrainingJob />)} />
     </Route>
     <Route path="/training-run-configuration-catalog">
@@ -489,6 +494,7 @@ export const contextRoutes = (
       <Route path="command/register-user-account" element={resolvePageOverride("user-account-catalog", "registerUserAccount", <UserAccountCatalogRegisterUserAccount />)} />
       <Route path="show/:id" element={resolvePageOverride("user-account-catalog", "show", <UserAccountCatalogShow />)} />
       <Route path=":id/command/generate-user-account-login-password" element={resolvePageOverride("user-account-catalog", "generateUserAccountLoginPassword", <UserAccountCatalogGenerateUserAccountLoginPassword />)} />
+      <Route path=":id/command/reactivate-user-account" element={resolvePageOverride("user-account-catalog", "reactivateUserAccount", <UserAccountCatalogReactivateUserAccount />)} />
       <Route path=":id/command/deactivate-user-account" element={resolvePageOverride("user-account-catalog", "deactivateUserAccount", <UserAccountCatalogDeactivateUserAccount />)} />
       <Route path=":id/command/assign-role-to-user" element={resolvePageOverride("user-account-catalog", "assignRoleToUser", <UserAccountCatalogAssignRoleToUser />)} />
     </Route>

@@ -15,6 +15,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import java.math.BigDecimal;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.runtimeagentoperations.roundexecutioncatalog.RoundExecutionCatalogReadModel
 import tech.medo.runtimeagentoperations.roundexecutioncatalog.RoundExecutionCatalogReadModelCriteria
@@ -57,10 +58,7 @@ class JpaRoundExecutionCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "RuntimeAgentOperations",
             readModelName = "RoundExecutionCatalog",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun RoundExecutionCatalogReadModelEntity.toProjection(): RoundExecutionCatalogReadModelProjection =

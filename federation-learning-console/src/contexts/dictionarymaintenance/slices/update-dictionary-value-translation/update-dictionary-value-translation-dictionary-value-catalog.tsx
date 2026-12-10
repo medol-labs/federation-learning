@@ -27,9 +27,13 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCommandForm } from "@/hooks/command/useCommandForm";
+import { createElement, type ComponentType } from "react";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UpdateDictionaryValueTranslationCommandSchema, type UpdateDictionaryValueTranslationCommandInput } from "@/contexts/domain/schemas";
+const descriptionEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/updateDictionaryValueTranslation/description.tsx"]?.default;
 import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const DictionaryValueCatalogUpdateDictionaryValueTranslation = () => {
@@ -116,12 +120,13 @@ export const DictionaryValueCatalogUpdateDictionaryValueTranslation = () => {
                     field.onChange(value);
                   }}
                   placeholder={t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryValueId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "dictionaryValueId",
                     label: t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryValueId.label", "Dictionary Value Catalog"),
                     aggregateRoute: "dictionaryvalue",
                     queryRoute: "dictionaryvaluecatalog",
-                    queryFields: ["dictionaryCode","active"],
+                    queryFields: ["dictionaryCode","active","state"],
                   }}
                 />
                 <FormMessage />
@@ -200,6 +205,7 @@ export const DictionaryValueCatalogUpdateDictionaryValueTranslation = () => {
               </FormItem>
             )}
           />
+          {descriptionEditor ? createElement(descriptionEditor) : (
           <FormField
             control={form.control}
             name="description"
@@ -219,6 +225,7 @@ export const DictionaryValueCatalogUpdateDictionaryValueTranslation = () => {
               </FormItem>
             )}
           />
+          )}
           <div className="flex gap-2">
             <Button
               type="submit"

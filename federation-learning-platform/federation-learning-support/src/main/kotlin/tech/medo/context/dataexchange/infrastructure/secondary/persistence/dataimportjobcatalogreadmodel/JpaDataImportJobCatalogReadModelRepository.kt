@@ -7,11 +7,13 @@ import org.springframework.data.domain.Pageable
 import org.springframework.stereotype.Repository
 
 import java.util.UUID;
+import tech.medo.dataexchange.domain.states.DataImportJobStateEnum;
 import java.time.LocalDateTime;
 import org.springframework.format.annotation.DateTimeFormat;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.dataexchange.dataimportjob.DataImportJobCatalogReadModel
 import tech.medo.dataexchange.dataimportjob.DataImportJobCatalogReadModelCriteria
@@ -25,8 +27,8 @@ class JpaDataImportJobCatalogReadModelRepository(
     private val accessPolicyFilter: ReadModelAccessPolicyFilter,
     private val queryService: DataImportJobCatalogReadModelQueryService
 ) : DataImportJobCatalogReadModelRepository {
-    override fun findAllByFilter(commandName: String?, resourceName: String?, status: String?, pageable: Pageable): Page<DataImportJobCatalogReadModel> =
-        jpaRepository.findAll(filters(commandName, resourceName, status).and(accessSpecification()), pageable).map { it.toProjection().toReadModel() }
+    override fun findAllByFilter(commandName: String?, resourceName: String?, status: String?, state: DataImportJobStateEnum?, pageable: Pageable): Page<DataImportJobCatalogReadModel> =
+        jpaRepository.findAll(filters(commandName, resourceName, status, state).and(accessSpecification()), pageable).map { it.toProjection().toReadModel() }
 
     override fun findAllByCriteria(criteria: DataImportJobCatalogReadModelCriteria?, pageable: Pageable): Page<DataImportJobCatalogReadModel> =
         jpaRepository.findAll(queryService.createSpecification(criteria).and(accessSpecification()), pageable).map { it.toProjection().toReadModel() }
@@ -44,12 +46,13 @@ class JpaDataImportJobCatalogReadModelRepository(
         jpaRepository.save(projection.toEntity())
     }
 
-    private fun filters(commandName: String?, resourceName: String?, status: String?): Specification<DataImportJobCatalogReadModelEntity> =
+    private fun filters(commandName: String?, resourceName: String?, status: String?, state: DataImportJobStateEnum?): Specification<DataImportJobCatalogReadModelEntity> =
         Specification { root, _, criteriaBuilder ->
             val predicates = mutableListOf<Predicate>()
             commandName?.let { predicates.add(criteriaBuilder.equal(root.get<String>("commandName"), it)) }
             resourceName?.let { predicates.add(criteriaBuilder.equal(root.get<String>("resourceName"), it)) }
             status?.let { predicates.add(criteriaBuilder.equal(root.get<String>("status"), it)) }
+            state?.let { predicates.add(criteriaBuilder.equal(root.get<DataImportJobStateEnum>("state"), it)) }
             criteriaBuilder.and(*predicates.toTypedArray())
         }
 
@@ -63,10 +66,7 @@ class JpaDataImportJobCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "DataExchange",
             readModelName = "DataImportJobCatalog",
-            policy = ReadModelAccessPolicy(
-            name = "DataExchangePublicAccess",
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = "DataExchangePublicAccess", fields = emptyList(), rules = listOf())
         )
 
     private fun DataImportJobCatalogReadModelEntity.toProjection(): DataImportJobCatalogReadModelProjection =
@@ -80,6 +80,7 @@ class JpaDataImportJobCatalogReadModelRepository(
             it.requestedAt = this@toProjection.requestedAt
             it.requestHash = this@toProjection.requestHash
             it.status = this@toProjection.status
+            it.state = this@toProjection.state
             it.totalRows = this@toProjection.totalRows
             it.successRows = this@toProjection.successRows
             it.failedRows = this@toProjection.failedRows
@@ -105,6 +106,7 @@ class JpaDataImportJobCatalogReadModelRepository(
             it.requestedAt = this@toEntity.requestedAt
             it.requestHash = this@toEntity.requestHash
             it.status = this@toEntity.status
+            it.state = this@toEntity.state
             it.totalRows = this@toEntity.totalRows
             it.successRows = this@toEntity.successRows
             it.failedRows = this@toEntity.failedRows

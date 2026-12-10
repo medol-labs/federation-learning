@@ -14,6 +14,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.runtimeagentoperations.datasetreadiness.DatasetReadinessReadModel
 import tech.medo.runtimeagentoperations.datasetreadiness.DatasetReadinessReadModelCriteria
@@ -56,10 +57,7 @@ class JpaDatasetReadinessReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "RuntimeAgentOperations",
             readModelName = "DatasetReadiness",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun DatasetReadinessReadModelEntity.toProjection(): DatasetReadinessReadModelProjection =

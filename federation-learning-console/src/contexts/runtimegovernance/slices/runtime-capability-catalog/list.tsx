@@ -56,6 +56,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -96,7 +97,6 @@ export const RuntimeCapabilityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_capability_catalog.fields.runtimeId.label", "Runtime Id"),
-          placeholder: "Enter Runtime Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -123,7 +123,6 @@ export const RuntimeCapabilityCatalogList = () => {
         meta: {
           label: t("resources.runtime_capability_catalog.fields.capabilityTypes.label", "Capability Types"),
           dictionaryCode: "RUNTIME_CAPABILITY_TYPE",
-          placeholder: "Enter Capability Types",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -149,7 +148,6 @@ export const RuntimeCapabilityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_capability_catalog.fields.capabilityStatus.label", "Capability Status"),
-          placeholder: "Enter Capability Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -175,7 +173,6 @@ export const RuntimeCapabilityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_capability_catalog.fields.detectedAt.label", "Detected At"),
-          placeholder: "Enter Detected At",
           variant: "date",
           filterOperator: "eq",
         },

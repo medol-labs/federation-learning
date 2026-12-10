@@ -13,6 +13,7 @@ import java.util.UUID
 import java.time.LocalDateTime
 import org.springframework.format.annotation.DateTimeFormat
 import com.fasterxml.jackson.annotation.JsonFormat
+import tech.medo.dataexchange.domain.states.DataImportJobStateEnum
 
 @Entity
 @Table(name = "data_import_job_catalog")
@@ -27,6 +28,8 @@ class DataImportJobCatalogReadModelEntity : MetadataProjection {
     var requestedAt: LocalDateTime? = null
     var requestHash: String? = null
     var status: String? = null
+    @Enumerated(EnumType.STRING)
+    var state: DataImportJobStateEnum? = null
     var totalRows: Long? = null
     var successRows: Long? = null
     var failedRows: Long? = null

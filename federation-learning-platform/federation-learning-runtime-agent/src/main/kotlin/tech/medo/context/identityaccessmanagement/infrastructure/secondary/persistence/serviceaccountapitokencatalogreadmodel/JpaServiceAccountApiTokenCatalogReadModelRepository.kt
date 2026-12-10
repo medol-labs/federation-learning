@@ -10,6 +10,7 @@ import com.fasterxml.jackson.module.kotlin.readValue
 import java.util.UUID;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.identityaccessmanagement.serviceaccountapitokencatalogs.ServiceAccountApiTokenCatalogReadModel
 import tech.medo.identityaccessmanagement.serviceaccountapitokencatalogs.ServiceAccountApiTokenCatalogReadModelCriteria
@@ -52,10 +53,7 @@ class JpaServiceAccountApiTokenCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "IdentityAccessManagement",
             readModelName = "ServiceAccountApiTokenCatalog",
-            policy = ReadModelAccessPolicy(
-            name = "IdentityAccessManagementPublicAccess",
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = "IdentityAccessManagementPublicAccess", fields = emptyList(), rules = listOf())
         )
 
     private fun ServiceAccountApiTokenCatalogReadModelEntity.toProjection(): ServiceAccountApiTokenCatalogReadModelProjection =

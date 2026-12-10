@@ -55,6 +55,7 @@ class RoundExecutionCatalogReadModelEntity : MetadataProjection {
     var updateArtifactId: UUID? = null
     var artifactRef: String? = null
     var artifactDigest: String? = null
+    @Column(columnDefinition = "numeric")
     var trainingLoss: BigDecimal? = null
     var receivedAt: LocalDateTime? = null
     var acceptedAt: LocalDateTime? = null

@@ -71,6 +71,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -111,7 +112,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.nodeId.label", "Node Id"),
-          placeholder: "Enter Node Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -137,7 +137,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -163,7 +162,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.runtimeInfrastructureId.label", "Runtime Infrastructure Id"),
-          placeholder: "Enter Runtime Infrastructure Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -189,7 +187,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.runtimeNodeName.label", "Runtime Node Name"),
-          placeholder: "Enter Runtime Node Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -215,7 +212,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.nodeReady.label", "Node Ready"),
-          placeholder: "Enter Node Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -242,7 +238,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.allocatableCpuCores.label", "Allocatable Cpu Cores"),
-          placeholder: "Enter Allocatable Cpu Cores",
           variant: "number",
           filterOperator: "eq",
         },
@@ -269,7 +264,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.allocatableMemoryGb.label", "Allocatable Memory Gb"),
-          placeholder: "Enter Allocatable Memory Gb",
           variant: "number",
           filterOperator: "eq",
         },
@@ -296,7 +290,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.allocatableGpuCount.label", "Allocatable Gpu Count"),
-          placeholder: "Enter Allocatable Gpu Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -323,7 +316,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.allocatedCpuCores.label", "Allocated Cpu Cores"),
-          placeholder: "Enter Allocated Cpu Cores",
           variant: "number",
           filterOperator: "eq",
         },
@@ -350,7 +342,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.allocatedMemoryGb.label", "Allocated Memory Gb"),
-          placeholder: "Enter Allocated Memory Gb",
           variant: "number",
           filterOperator: "eq",
         },
@@ -377,7 +368,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.allocatedGpuCount.label", "Allocated Gpu Count"),
-          placeholder: "Enter Allocated Gpu Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -404,7 +394,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.availableCpuCores.label", "Available Cpu Cores"),
-          placeholder: "Enter Available Cpu Cores",
           variant: "number",
           filterOperator: "eq",
         },
@@ -431,7 +420,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.availableMemoryGb.label", "Available Memory Gb"),
-          placeholder: "Enter Available Memory Gb",
           variant: "number",
           filterOperator: "eq",
         },
@@ -458,7 +446,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.availableGpuCount.label", "Available Gpu Count"),
-          placeholder: "Enter Available Gpu Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -485,7 +472,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.runningWorkloadCount.label", "Running Workload Count"),
-          placeholder: "Enter Running Workload Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -512,7 +498,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.workloadCapacity.label", "Workload Capacity"),
-          placeholder: "Enter Workload Capacity",
           variant: "number",
           filterOperator: "eq",
         },
@@ -539,7 +524,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.observedAt.label", "Observed At"),
-          placeholder: "Enter Observed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -566,7 +550,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.lastResourceSnapshotAt.label", "Last Resource Snapshot At"),
-          placeholder: "Enter Last Resource Snapshot At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -593,7 +576,6 @@ export const RuntimeNodeResourceLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_node_resource_latest.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy"),
-          placeholder: "Enter Telemetry Retention Policy",
           variant: "text",
         },
         cell: ({ getValue, row }) =>

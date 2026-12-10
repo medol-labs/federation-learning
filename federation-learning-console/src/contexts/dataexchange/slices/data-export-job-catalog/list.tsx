@@ -31,6 +31,7 @@ type DataExportJobCatalogRecord = {
   snapshotUpperBound: string;
   requestHash: string;
   status: string;
+  state: "Requested" | "Processing" | "Completed" | "Failed";
   fileName?: string;
   filePath?: string;
   downloadUri?: string;
@@ -68,6 +69,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -108,7 +110,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.dataExportJobId.label", "Data Export Job Id"),
-          placeholder: "Enter Data Export Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -134,7 +135,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.resourceName.label", "Resource Name"),
-          placeholder: "Enter Resource Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -160,7 +160,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.criteriaJson.label", "Criteria Json"),
-          placeholder: "Enter Criteria Json",
           variant: "text",
           filterOperator: "eq",
         },
@@ -187,7 +186,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.sortJson.label", "Sort Json"),
-          placeholder: "Enter Sort Json",
           variant: "text",
           filterOperator: "eq",
         },
@@ -214,7 +212,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.columnsJson.label", "Columns Json"),
-          placeholder: "Enter Columns Json",
           variant: "text",
           filterOperator: "eq",
         },
@@ -241,7 +238,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.requestedLocale.label", "Requested Locale"),
-          placeholder: "Enter Requested Locale",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -267,7 +263,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.requestedAt.label", "Requested At"),
-          placeholder: "Enter Requested At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -294,7 +289,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.snapshotUpperBound.label", "Snapshot Upper Bound"),
-          placeholder: "Enter Snapshot Upper Bound",
           variant: "date",
           filterOperator: "eq",
         },
@@ -321,7 +315,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.requestHash.label", "Request Hash"),
-          placeholder: "Enter Request Hash",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -347,7 +340,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.status.label", "Status"),
-          placeholder: "Enter Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -364,6 +356,43 @@ export const DataExportJobCatalogList = () => {
             },
           ) ?? String(getValue() ?? "-"),
       }),
+      columnHelper.accessor("state", {
+        id: "state",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.data_export_job_catalog.fields.state.label", "State")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.data_export_job_catalog.fields.state.label", "State"),
+          variant: "multiSelect",
+          filterOperator: "inArray",
+          options: [
+            { label: t("resources.data_export_job_catalog.fields.state.options.Requested", "Requested"), value: "Requested" },
+            { label: t("resources.data_export_job_catalog.fields.state.options.Processing", "Processing"), value: "Processing" },
+            { label: t("resources.data_export_job_catalog.fields.state.options.Completed", "Completed"), value: "Completed" },
+            { label: t("resources.data_export_job_catalog.fields.state.options.Failed", "Failed"), value: "Failed" },
+          ],
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<DataExportJobCatalogRecord>(
+            frontendComposition,
+            "field:data-export-job-catalog:display:state",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "data-export-job-catalog",
+              field: "state",
+              view: "display",
+              compact: true,
+            },
+          ) ?? formatValue(getValue(), t, dictionaryLabel, [
+            { label: t("resources.data_export_job_catalog.fields.state.options.Requested", "Requested"), value: "Requested" },
+            { label: t("resources.data_export_job_catalog.fields.state.options.Processing", "Processing"), value: "Processing" },
+            { label: t("resources.data_export_job_catalog.fields.state.options.Completed", "Completed"), value: "Completed" },
+            { label: t("resources.data_export_job_catalog.fields.state.options.Failed", "Failed"), value: "Failed" },
+          ]),
+      }),
       columnHelper.accessor("fileName", {
         id: "fileName",
         header: ({ column }) => (
@@ -373,7 +402,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.fileName.label", "File Name"),
-          placeholder: "Enter File Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -399,7 +427,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.filePath.label", "File Path"),
-          placeholder: "Enter File Path",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -425,7 +452,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.downloadUri.label", "Download Uri"),
-          placeholder: "Enter Download Uri",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -451,7 +477,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.rowCount.label", "Row Count"),
-          placeholder: "Enter Row Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -478,7 +503,6 @@ export const DataExportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_export_job_catalog.fields.errorMessage.label", "Error Message"),
-          placeholder: "Enter Error Message",
           variant: "text",
           filterOperator: "eq",
         },
@@ -508,7 +532,7 @@ export const DataExportJobCatalogList = () => {
                 "rowActions.before",
                 { resource: "data-export-job-catalog", record: row.original },
               )}
-                {isCommandVisible(row.original, "", "status", ["COMPLETED"]) && (
+                {isCommandVisible(row.original, "", "state", ["Completed"]) && (
                   <CommandButton
                     variant="ghost"
                     command="downloadDataExportFile"
@@ -552,7 +576,7 @@ export const DataExportJobCatalogList = () => {
         tableName: "data_export_job_catalog_read_model_entity",
         idField: "dataExportJobId",
         idFields: ["dataExportJobId"],
-        queryFields: ["dataExportJobId","resourceName","criteriaJson","sortJson","columnsJson","requestedLocale","requestedAt","snapshotUpperBound","requestHash","status","fileName","filePath","downloadUri","rowCount","errorMessage"],
+        queryFields: ["dataExportJobId","resourceName","criteriaJson","sortJson","columnsJson","requestedLocale","requestedAt","snapshotUpperBound","requestHash","status","state","fileName","filePath","downloadUri","rowCount","errorMessage"],
         label: t("resources.data_export_job_catalog.label", "Data Export Job Catalog"),
         aggregateRoute: "dataexportjob",
         queryRoute: "dataexportjobcatalog",

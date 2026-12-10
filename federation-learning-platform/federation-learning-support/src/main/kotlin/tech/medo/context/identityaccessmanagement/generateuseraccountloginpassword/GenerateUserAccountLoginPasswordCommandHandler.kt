@@ -10,7 +10,7 @@ import tech.medo.identityaccessmanagement.generateuseraccountloginpassword.Gener
 
 
 import tech.medo.identityaccessmanagement.useraccount.UserAccountState
-
+import tech.medo.identityaccessmanagement.domain.states.UserAccountStateEnum
 
 
 @Component
@@ -25,6 +25,19 @@ class GenerateUserAccountLoginPasswordCommandHandler(
         eventAppender: EventAppender
     ): GenerateUserAccountLoginPasswordResult {
 
+        if (state.currentState != UserAccountStateEnum.Active) {
+            throw tech.medo.shared.domain.CommandRejectedException(
+                code = "COMMAND_REQUIRES_STATE",
+                i18nKey = "errors.identityaccessmanagement.generateUserAccountLoginPassword.requiresState",
+                args = mapOf(
+                    "command" to "GenerateUserAccountLoginPassword",
+                    "aggregate" to "UserAccount",
+                    "expectedState" to "Active",
+                    "actualState" to state.currentState.toString()
+                ),
+                message = "GenerateUserAccountLoginPassword requires UserAccount to be Active."
+            )
+        }
         val input = GenerateUserAccountLoginPasswordInput(userAccountId = command.userAccountId, passwordResetRequired = command.passwordResetRequired)
         val portResult = generateUserAccountLoginPasswordService.execute(input)
 

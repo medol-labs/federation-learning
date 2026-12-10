@@ -74,6 +74,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -116,7 +117,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.nodeId.label", "Node Id"),
-          placeholder: "Enter Node Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -142,7 +142,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -168,7 +167,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.federationId.label", "Federation Id"),
-          placeholder: "Enter Federation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -194,7 +192,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -220,7 +217,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.roundExecutionId.label", "Round Execution Id"),
-          placeholder: "Enter Round Execution Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -246,7 +242,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.federationName.label", "Federation Name"),
-          placeholder: "Enter Federation Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -272,7 +267,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.trainingJobObjective.label", "Training Job Objective"),
-          placeholder: "Enter Training Job Objective",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -298,7 +292,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.cpuLoad.label", "Cpu Load"),
-          placeholder: "Enter Cpu Load",
           variant: "number",
           filterOperator: "eq",
         },
@@ -325,7 +318,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.gpuLoad.label", "Gpu Load"),
-          placeholder: "Enter Gpu Load",
           variant: "number",
           filterOperator: "eq",
         },
@@ -352,7 +344,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.memoryLoad.label", "Memory Load"),
-          placeholder: "Enter Memory Load",
           variant: "number",
           filterOperator: "eq",
         },
@@ -379,7 +370,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.nodeReady.label", "Node Ready"),
-          placeholder: "Enter Node Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -406,7 +396,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.availableCpuCores.label", "Available Cpu Cores"),
-          placeholder: "Enter Available Cpu Cores",
           variant: "number",
           filterOperator: "eq",
         },
@@ -433,7 +422,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.availableMemoryGb.label", "Available Memory Gb"),
-          placeholder: "Enter Available Memory Gb",
           variant: "number",
           filterOperator: "eq",
         },
@@ -460,7 +448,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.availableGpuCount.label", "Available Gpu Count"),
-          placeholder: "Enter Available Gpu Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -487,7 +474,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.runningWorkloadCount.label", "Running Workload Count"),
-          placeholder: "Enter Running Workload Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -514,7 +500,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.workloadCapacity.label", "Workload Capacity"),
-          placeholder: "Enter Workload Capacity",
           variant: "number",
           filterOperator: "eq",
         },
@@ -541,7 +526,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.healthStatus.label", "Health Status"),
-          placeholder: "Enter Health Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -567,7 +551,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.lastHeartbeatAt.label", "Last Heartbeat At"),
-          placeholder: "Enter Last Heartbeat At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -594,7 +577,6 @@ export const RuntimeHealthDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_health_dashboard.fields.lastResourceSnapshotAt.label", "Last Resource Snapshot At"),
-          placeholder: "Enter Last Resource Snapshot At",
           variant: "date",
           filterOperator: "eq",
         },

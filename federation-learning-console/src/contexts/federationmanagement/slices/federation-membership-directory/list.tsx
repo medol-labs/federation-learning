@@ -59,6 +59,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -99,7 +100,6 @@ export const FederationMembershipDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_membership_directory.fields.federationId.label", "Federation Id"),
-          placeholder: "Enter Federation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -125,7 +125,6 @@ export const FederationMembershipDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_membership_directory.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -151,7 +150,6 @@ export const FederationMembershipDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_membership_directory.fields.federationName.label", "Federation Name"),
-          placeholder: "Enter Federation Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -177,7 +175,6 @@ export const FederationMembershipDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_membership_directory.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -203,7 +200,6 @@ export const FederationMembershipDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_membership_directory.fields.membershipStatus.label", "Membership Status"),
-          placeholder: "Enter Membership Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -229,7 +225,6 @@ export const FederationMembershipDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_membership_directory.fields.invitationNote.label", "Invitation Note"),
-          placeholder: "Enter Invitation Note",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -255,7 +250,6 @@ export const FederationMembershipDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_membership_directory.fields.approvalNote.label", "Approval Note"),
-          placeholder: "Enter Approval Note",
           variant: "text",
         },
         cell: ({ getValue, row }) =>

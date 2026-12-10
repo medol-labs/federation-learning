@@ -21,8 +21,10 @@ data class SelectTrainingRoundParticipantsCommand(
     val featureSchemaVersion: String?,
     val trainingJobObjective: String
 ) {
+
     @TargetEntityId
     val selection: TrainingRoundSelection = TrainingRoundSelection(roundId = roundId)
+
 
 
     val trainingRoundTrainingJobIdPreviousRoundNumberSelection: TrainingRoundTrainingJobIdPreviousRoundNumberSelection = TrainingRoundTrainingJobIdPreviousRoundNumberSelection(normalizedTrainingJobId = trainingJobId.toString().trim().lowercase(), normalizedPreviousRoundNumber = previousRoundNumber.toString().trim().lowercase())

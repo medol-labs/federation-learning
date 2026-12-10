@@ -88,6 +88,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -128,7 +129,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -154,7 +154,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.federationId.label", "Federation Id"),
-          placeholder: "Enter Federation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -180,7 +179,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -206,7 +204,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.runtimeId.label", "Runtime Id"),
-          placeholder: "Enter Runtime Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -232,7 +229,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -258,7 +254,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.federationName.label", "Federation Name"),
-          placeholder: "Enter Federation Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -284,7 +279,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -310,7 +304,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -336,7 +329,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.featureSchemaVersion.label", "Feature Schema Version"),
-          placeholder: "Enter Feature Schema Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -362,7 +354,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.participantStatus.label", "Participant Status"),
-          placeholder: "Enter Participant Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -388,7 +379,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.readinessStatus.label", "Readiness Status"),
-          placeholder: "Enter Readiness Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -414,7 +404,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.readinessStage.label", "Readiness Stage"),
-          placeholder: "Enter Readiness Stage",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -440,7 +429,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.eligibilityScore.label", "Eligibility Score"),
-          placeholder: "Enter Eligibility Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -467,7 +455,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.runtimeIdentityActive.label", "Runtime Identity Active"),
-          placeholder: "Enter Runtime Identity Active",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -494,7 +481,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.runtimeCapabilitySatisfied.label", "Runtime Capability Satisfied"),
-          placeholder: "Enter Runtime Capability Satisfied",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -521,7 +507,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.runtimeConnectionEstablished.label", "Runtime Connection Established"),
-          placeholder: "Enter Runtime Connection Established",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -548,7 +533,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.runtimeHealthy.label", "Runtime Healthy"),
-          placeholder: "Enter Runtime Healthy",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -575,7 +559,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.datasetId.label", "Dataset Id"),
-          placeholder: "Enter Dataset Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -601,7 +584,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.datasetName.label", "Dataset Name"),
-          placeholder: "Enter Dataset Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -627,7 +609,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.datasetReady.label", "Dataset Ready"),
-          placeholder: "Enter Dataset Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -654,7 +635,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.datasetReadinessStatus.label", "Dataset Readiness Status"),
-          placeholder: "Enter Dataset Readiness Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -680,7 +660,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.matchedDatasetMetadataReady.label", "Matched Dataset Metadata Ready"),
-          placeholder: "Enter Matched Dataset Metadata Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -707,7 +686,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.datasetAccessValidated.label", "Dataset Access Validated"),
-          placeholder: "Enter Dataset Access Validated",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -734,7 +712,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.datasetApprovedForTraining.label", "Dataset Approved For Training"),
-          placeholder: "Enter Dataset Approved For Training",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -761,7 +738,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.schemaCompatible.label", "Schema Compatible"),
-          placeholder: "Enter Schema Compatible",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -788,7 +764,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.labelCompatible.label", "Label Compatible"),
-          placeholder: "Enter Label Compatible",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -815,7 +790,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.qualityScore.label", "Quality Score"),
-          placeholder: "Enter Quality Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -842,7 +816,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.securityReady.label", "Security Ready"),
-          placeholder: "Enter Security Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -869,7 +842,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.eligible.label", "Eligible"),
-          placeholder: "Enter Eligible",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -896,7 +868,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.eligibleRuntimeCount.label", "Eligible Runtime Count"),
-          placeholder: "Enter Eligible Runtime Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -923,7 +894,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.minimumNodesPerRound.label", "Minimum Nodes Per Round"),
-          placeholder: "Enter Minimum Nodes Per Round",
           variant: "number",
           filterOperator: "eq",
         },
@@ -950,7 +920,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.selectionReady.label", "Selection Ready"),
-          placeholder: "Enter Selection Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -977,7 +946,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.eligibilityReason.label", "Eligibility Reason"),
-          placeholder: "Enter Eligibility Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1003,7 +971,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.training_participant_eligibility.fields.ineligibleReasons.label", "Ineligible Reasons"),
-          placeholder: "Enter Ineligible Reasons",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1018,7 +985,7 @@ export const TrainingParticipantEligibilityList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("warningReasons", {
         id: "warningReasons",
@@ -1029,7 +996,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.training_participant_eligibility.fields.warningReasons.label", "Warning Reasons"),
-          placeholder: "Enter Warning Reasons",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1044,7 +1010,7 @@ export const TrainingParticipantEligibilityList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("nextRequiredAction", {
         id: "nextRequiredAction",
@@ -1055,7 +1021,6 @@ export const TrainingParticipantEligibilityList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_participant_eligibility.fields.nextRequiredAction.label", "Next Required Action"),
-          placeholder: "Enter Next Required Action",
           variant: "text",
         },
         cell: ({ getValue, row }) =>

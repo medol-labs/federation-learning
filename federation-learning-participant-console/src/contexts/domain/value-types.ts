@@ -32,7 +32,16 @@ export type TrainingRoundParticipant = {
   personalizationCohortId?: string;
   personalizationProfileId?: string;
 };
-export type NotificationCategory = "SYSTEM" | "DATA_EXCHANGE" | "TRAINING" | "RUNTIME" | "SECURITY";
+export type ModelUpdateReceipt = {
+  roundExecutionId: string;
+  runtimeId: string;
+  updateArtifactId: string;
+  artifactDigest: string;
+};
+export type RoundSubmissionLedger = {
+  receipts: ModelUpdateReceipt[];
+};
+export type NotificationCategory = "SYSTEM" | "DATA_EXCHANGE" | "SECURITY";
 export type NotificationSeverity = "INFO" | "SUCCESS" | "WARNING" | "ERROR";
 export type NotificationToastPolicy = "NONE" | "DEFAULT" | "IMPORTANT";
 export type DictionaryCode = string;

@@ -27,6 +27,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -76,8 +77,6 @@ export const SystemNotificationCatalogShow = () => {
               {renderFieldOverride(frontendComposition, "field:system-notification-catalog:display:category", { value: record?.category, record, resource: "system-notification-catalog", field: "category", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.category, t, dictionaryLabel, [
                 { label: t("resources.system_notification_catalog.fields.category.options.SYSTEM", "System"), value: "SYSTEM" },
                 { label: t("resources.system_notification_catalog.fields.category.options.DATA_EXCHANGE", "Data Exchange"), value: "DATA_EXCHANGE" },
-                { label: t("resources.system_notification_catalog.fields.category.options.TRAINING", "Training"), value: "TRAINING" },
-                { label: t("resources.system_notification_catalog.fields.category.options.RUNTIME", "Runtime"), value: "RUNTIME" },
                 { label: t("resources.system_notification_catalog.fields.category.options.SECURITY", "Security"), value: "SECURITY" },
               ])}</p>}
             </div>

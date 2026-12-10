@@ -163,6 +163,8 @@ Default routes:
 - `/api/federation-learning-platform/*` -> `federation-learning-platform`
 - `/api/federation-learning-runtime-agent/*` -> `federation-learning-runtime-agent`
 - `/api/federation-learning-support/*` -> `federation-learning-support`
+- `/api/federation-learning-support/api/auth/setup-admin` -> `federation-learning-support`
+- `/api/federation-learning-support/api/auth/setup-supabase-admin` -> `federation-learning-support`
 
 ## Validation
 

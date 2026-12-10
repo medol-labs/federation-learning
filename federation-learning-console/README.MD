@@ -1,8 +1,13 @@
-# FLP
+# 联邦学习平台端
 
-Federation Learning Platform
+Federation Learning Console
 
-The application title and green letter icon are derived from the domain name.
+The green icon uses the domain initials. The sidebar and browser tab use the full
+project title. To localize it, define `app.brand.title` in the project's model
+translation bundle for each locale. The HTML title uses the default locale and
+the application updates it when the active locale changes. In a multi-frontend
+model the title defaults to the selected frontend title instead; localize each
+application with `frontendApplications.<frontendName>.title`.
 
 This [Refine](https://github.com/refinedev/refine) project was generated with [create refine-app](https://github.com/refinedev/refine/tree/master/packages/create-refine-app).
 

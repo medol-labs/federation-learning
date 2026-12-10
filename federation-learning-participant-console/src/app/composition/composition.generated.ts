@@ -2166,6 +2166,13 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       slots: ["field.before", "field.after", "field.renderer"],
     },
     {
+      id: "field:round-execution-catalog:display:datasetId",
+      kind: "field",
+      resource: "round-execution-catalog",
+      field: "datasetId",
+      slots: ["field.before", "field.after", "field.renderer"],
+    },
+    {
       id: "field:round-execution-catalog:display:state",
       kind: "field",
       resource: "round-execution-catalog",
@@ -2910,6 +2917,14 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       slots: ["header.before", "header.after", "content.before", "content.after", "footer"],
     },
     {
+      id: "page:user-account-catalog:reactivateUserAccount",
+      kind: "page",
+      resource: "user-account-catalog",
+      view: "reactivateUserAccount",
+      fallback: "src/contexts/identityaccessmanagement/slices/reactivate-user-account/reactivate-user-account.tsx",
+      slots: ["header.before", "header.after", "content.before", "content.after", "footer"],
+    },
+    {
       id: "page:user-account-catalog:deactivateUserAccount",
       kind: "page",
       resource: "user-account-catalog",
@@ -2954,6 +2969,20 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       slots: ["field.before", "field.after", "field.renderer"],
     },
     {
+      id: "field:user-account-catalog:display:displayName",
+      kind: "field",
+      resource: "user-account-catalog",
+      field: "displayName",
+      slots: ["field.before", "field.after", "field.renderer"],
+    },
+    {
+      id: "field:user-account-catalog:display:contactEmail",
+      kind: "field",
+      resource: "user-account-catalog",
+      field: "contactEmail",
+      slots: ["field.before", "field.after", "field.renderer"],
+    },
+    {
       id: "field:user-account-catalog:display:providerSubject",
       kind: "field",
       resource: "user-account-catalog",
@@ -2982,6 +3011,13 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       slots: ["field.before", "field.after", "field.renderer"],
     },
     {
+      id: "field:user-account-catalog:display:state",
+      kind: "field",
+      resource: "user-account-catalog",
+      field: "state",
+      slots: ["field.before", "field.after", "field.renderer"],
+    },
+    {
       id: "behavior:user-account-catalog:registerUserAccount",
       kind: "behavior",
       resource: "user-account-catalog",
@@ -2993,6 +3029,13 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       kind: "behavior",
       resource: "user-account-catalog",
       view: "generateUserAccountLoginPassword",
+      slots: ["form.beforeSubmit", "form.afterSubmit", "form.validate", "form.mapCommandPayload"],
+    },
+    {
+      id: "behavior:user-account-catalog:reactivateUserAccount",
+      kind: "behavior",
+      resource: "user-account-catalog",
+      view: "reactivateUserAccount",
       slots: ["form.beforeSubmit", "form.afterSubmit", "form.validate", "form.mapCommandPayload"],
     },
     {

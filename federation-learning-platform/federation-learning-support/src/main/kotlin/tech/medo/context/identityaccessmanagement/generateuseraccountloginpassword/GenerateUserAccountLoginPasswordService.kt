@@ -19,4 +19,5 @@ sealed interface GenerateUserAccountLoginPasswordResult {
     ) : GenerateUserAccountLoginPasswordResult
 
 
+
 }

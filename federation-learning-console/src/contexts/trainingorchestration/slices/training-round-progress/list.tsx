@@ -70,6 +70,13 @@ type TrainingRoundProgressRecord = {
   aggregatedModelId?: string;
   globalAccuracy?: string;
   globalFairnessScore?: string;
+  validationDatasetVersion?: string;
+  validationDatasetDigest?: string;
+  evaluatedSampleCount?: number;
+  truePositiveCount?: number;
+  trueNegativeCount?: number;
+  falsePositiveCount?: number;
+  falseNegativeCount?: number;
   failureReason?: string;
 };
 
@@ -103,6 +110,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -143,7 +151,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -169,7 +176,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.trainingRunConfigurationId.label", "Training Run Configuration Id"),
-          placeholder: "Enter Training Run Configuration Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -195,7 +201,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -221,7 +226,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.roundId.label", "Round Id"),
-          placeholder: "Enter Round Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -247,7 +251,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.trainingJobObjective.label", "Training Job Objective"),
-          placeholder: "Enter Training Job Objective",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -273,7 +276,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -299,7 +301,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.featureSchemaVersion.label", "Feature Schema Version"),
-          placeholder: "Enter Feature Schema Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -325,7 +326,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.roundNumber.label", "Round Number"),
-          placeholder: "Enter Round Number",
           variant: "number",
           filterOperator: "eq",
         },
@@ -352,7 +352,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -396,7 +395,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.training_round_progress.fields.selectedOrganizationIds.label", "Selected Organization Ids"),
-          placeholder: "Enter Selected Organization Ids",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -411,7 +409,7 @@ export const TrainingRoundProgressList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("selectedParticipants", {
         id: "selectedParticipants",
@@ -422,7 +420,7 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.training_round_progress.fields.selectedParticipants.label", "Selected Participants"),
-          placeholder: "[\n  {\n    \"organizationId\": \"\",\n    \"runtimeId\": \"\",\n    \"datasetId\": \"\",\n    \"personalizationTargetType\": \"\",\n    \"personalizationTargetId\": \"\",\n    \"personalizationCohortId\": \"\",\n    \"personalizationProfileId\": \"\"\n  }\n]",
+          placeholder: t("resources.training_round_progress.fields.selectedParticipants.placeholder", "[\n  {\n    \"organizationId\": \"\",\n    \"runtimeId\": \"\",\n    \"datasetId\": \"\",\n    \"personalizationTargetType\": \"\",\n    \"personalizationTargetId\": \"\",\n    \"personalizationCohortId\": \"\",\n    \"personalizationProfileId\": \"\"\n  }\n]"),
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -437,7 +435,7 @@ export const TrainingRoundProgressList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("selectedOrganizationCount", {
         id: "selectedOrganizationCount",
@@ -448,7 +446,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.selectedOrganizationCount.label", "Selected Organization Count"),
-          placeholder: "Enter Selected Organization Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -475,7 +472,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.selectedRuntimeCount.label", "Selected Runtime Count"),
-          placeholder: "Enter Selected Runtime Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -502,7 +498,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.targetRuntimeCount.label", "Target Runtime Count"),
-          placeholder: "Enter Target Runtime Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -529,7 +524,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.executionPlanDispatchedCount.label", "Execution Plan Dispatched Count"),
-          placeholder: "Enter Execution Plan Dispatched Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -556,7 +550,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.roundExecutionStartedCount.label", "Round Execution Started Count"),
-          placeholder: "Enter Round Execution Started Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -583,7 +576,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.submittedModelUpdateCount.label", "Submitted Model Update Count"),
-          placeholder: "Enter Submitted Model Update Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -610,7 +602,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.rejectedUpdateCount.label", "Rejected Update Count"),
-          placeholder: "Enter Rejected Update Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -637,7 +628,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.acceptedModelUpdateCount.label", "Accepted Model Update Count"),
-          placeholder: "Enter Accepted Model Update Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -664,7 +654,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.acceptedUpdateCount.label", "Accepted Update Count"),
-          placeholder: "Enter Accepted Update Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -691,7 +680,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.pendingUpdateCount.label", "Pending Update Count"),
-          placeholder: "Enter Pending Update Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -718,7 +706,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.failedRoundExecutionCount.label", "Failed Round Execution Count"),
-          placeholder: "Enter Failed Round Execution Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -745,7 +732,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.completedRoundExecutionCount.label", "Completed Round Execution Count"),
-          placeholder: "Enter Completed Round Execution Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -772,7 +758,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.retriedRoundExecutionCount.label", "Retried Round Execution Count"),
-          placeholder: "Enter Retried Round Execution Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -799,7 +784,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.failedRoundExecutionRetryCount.label", "Failed Round Execution Retry Count"),
-          placeholder: "Enter Failed Round Execution Retry Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -826,7 +810,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.quorumMet.label", "Quorum Met"),
-          placeholder: "Enter Quorum Met",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -853,7 +836,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.quorumStatus.label", "Quorum Status"),
-          placeholder: "Enter Quorum Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -879,7 +861,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.minimumNodesPerRound.label", "Minimum Nodes Per Round"),
-          placeholder: "Enter Minimum Nodes Per Round",
           variant: "number",
           filterOperator: "eq",
         },
@@ -906,7 +887,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.aggregationReady.label", "Aggregation Ready"),
-          placeholder: "Enter Aggregation Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -933,7 +913,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.secureAggregationRequired.label", "Secure Aggregation Required"),
-          placeholder: "Enter Secure Aggregation Required",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -960,7 +939,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.secureAggregationStatus.label", "Secure Aggregation Status"),
-          placeholder: "Enter Secure Aggregation Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -986,7 +964,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.evaluationComplete.label", "Evaluation Complete"),
-          placeholder: "Enter Evaluation Complete",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -1013,7 +990,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.progressPercent.label", "Progress Percent"),
-          placeholder: "Enter Progress Percent",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1040,7 +1016,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.currentPhase.label", "Current Phase"),
-          placeholder: "Enter Current Phase",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1066,7 +1041,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.nextAction.label", "Next Action"),
-          placeholder: "Enter Next Action",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1092,7 +1066,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.blockedReason.label", "Blocked Reason"),
-          placeholder: "Enter Blocked Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1118,7 +1091,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.delayedReason.label", "Delayed Reason"),
-          placeholder: "Enter Delayed Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1144,7 +1116,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.roundStartedAt.label", "Round Started At"),
-          placeholder: "Enter Round Started At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1171,7 +1142,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.contributionDeadlineAt.label", "Contribution Deadline At"),
-          placeholder: "Enter Contribution Deadline At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1198,7 +1168,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.aggregationStartedAt.label", "Aggregation Started At"),
-          placeholder: "Enter Aggregation Started At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1225,7 +1194,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.evaluationSubmittedAt.label", "Evaluation Submitted At"),
-          placeholder: "Enter Evaluation Submitted At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1252,7 +1220,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.completedAt.label", "Completed At"),
-          placeholder: "Enter Completed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1279,7 +1246,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.failedAt.label", "Failed At"),
-          placeholder: "Enter Failed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1306,7 +1272,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.baseModelId.label", "Base Model Id"),
-          placeholder: "Enter Base Model Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1332,7 +1297,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.training_round_progress.fields.artifactRefs.label", "Artifact Refs"),
-          placeholder: "Enter Artifact Refs",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1347,7 +1311,7 @@ export const TrainingRoundProgressList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("rejectedUpdateReasons", {
         id: "rejectedUpdateReasons",
@@ -1358,7 +1322,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.training_round_progress.fields.rejectedUpdateReasons.label", "Rejected Update Reasons"),
-          placeholder: "Enter Rejected Update Reasons",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1373,7 +1336,7 @@ export const TrainingRoundProgressList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("aggregatedModelId", {
         id: "aggregatedModelId",
@@ -1384,7 +1347,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.aggregatedModelId.label", "Aggregated Model Id"),
-          placeholder: "Enter Aggregated Model Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1410,7 +1372,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.globalAccuracy.label", "Global Accuracy"),
-          placeholder: "Enter Global Accuracy",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1437,7 +1398,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.globalFairnessScore.label", "Global Fairness Score"),
-          placeholder: "Enter Global Fairness Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1455,6 +1415,186 @@ export const TrainingRoundProgressList = () => {
             },
           ) ?? String(getValue() ?? "-"),
       }),
+      columnHelper.accessor("validationDatasetVersion", {
+        id: "validationDatasetVersion",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.validationDatasetVersion.label", "Validation Dataset Version")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.validationDatasetVersion.label", "Validation Dataset Version"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:validationDatasetVersion",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "validationDatasetVersion",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("validationDatasetDigest", {
+        id: "validationDatasetDigest",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.validationDatasetDigest.label", "Validation Dataset Digest")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.validationDatasetDigest.label", "Validation Dataset Digest"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:validationDatasetDigest",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "validationDatasetDigest",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("evaluatedSampleCount", {
+        id: "evaluatedSampleCount",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.evaluatedSampleCount.label", "Evaluated Sample Count")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.evaluatedSampleCount.label", "Evaluated Sample Count"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:evaluatedSampleCount",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "evaluatedSampleCount",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("truePositiveCount", {
+        id: "truePositiveCount",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.truePositiveCount.label", "True Positive Count")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.truePositiveCount.label", "True Positive Count"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:truePositiveCount",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "truePositiveCount",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("trueNegativeCount", {
+        id: "trueNegativeCount",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.trueNegativeCount.label", "True Negative Count")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.trueNegativeCount.label", "True Negative Count"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:trueNegativeCount",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "trueNegativeCount",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("falsePositiveCount", {
+        id: "falsePositiveCount",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.falsePositiveCount.label", "False Positive Count")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.falsePositiveCount.label", "False Positive Count"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:falsePositiveCount",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "falsePositiveCount",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("falseNegativeCount", {
+        id: "falseNegativeCount",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.falseNegativeCount.label", "False Negative Count")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.falseNegativeCount.label", "False Negative Count"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:falseNegativeCount",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "falseNegativeCount",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
       columnHelper.accessor("failureReason", {
         id: "failureReason",
         header: ({ column }) => (
@@ -1464,7 +1604,6 @@ export const TrainingRoundProgressList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_round_progress.fields.failureReason.label", "Failure Reason"),
-          placeholder: "Enter Failure Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1516,10 +1655,10 @@ export const TrainingRoundProgressList = () => {
                     }}
                   />
                 )}
-                {isCommandVisible(row.original, "", "state", ["Draft"]) && (
+                {isCommandVisible(row.original, "", "", []) && (
                   <CommandButton
                     variant="ghost"
-                    command="submitTrainingJob"
+                    command="retryTrainingRoundParticipantSelection"
                     recordItemId={row.original.trainingJobId}
                     size="sm"
                   />
@@ -1527,7 +1666,18 @@ export const TrainingRoundProgressList = () => {
                 {isCommandVisible(row.original, "", "", []) && (
                   <CommandButton
                     variant="ghost"
-                    command="retryTrainingRoundParticipantSelection"
+                    command="recoverHistoricalTrainingRound"
+                    recordItemId={row.original.trainingJobId}
+                    size="sm"
+                    query={{
+                      trainingJobId: row.original.trainingJobId,
+                    }}
+                  />
+                )}
+                {isCommandVisible(row.original, "", "state", ["Draft"]) && (
+                  <CommandButton
+                    variant="ghost"
+                    command="submitTrainingJob"
                     recordItemId={row.original.trainingJobId}
                     size="sm"
                   />
@@ -1569,7 +1719,7 @@ export const TrainingRoundProgressList = () => {
         tableName: "training_round_progress_read_model_entity",
         idField: "trainingJobId",
         idFields: ["trainingJobId","roundId"],
-        queryFields: ["trainingJobId","trainingRunConfigurationId","featureSchemaId","roundId","trainingJobObjective","featureDomain","featureSchemaVersion","roundNumber","state","selectedOrganizationCount","selectedRuntimeCount","targetRuntimeCount","executionPlanDispatchedCount","roundExecutionStartedCount","submittedModelUpdateCount","rejectedUpdateCount","acceptedModelUpdateCount","acceptedUpdateCount","pendingUpdateCount","failedRoundExecutionCount","completedRoundExecutionCount","retriedRoundExecutionCount","failedRoundExecutionRetryCount","quorumMet","quorumStatus","minimumNodesPerRound","aggregationReady","secureAggregationRequired","secureAggregationStatus","evaluationComplete","progressPercent","currentPhase","nextAction","blockedReason","delayedReason","roundStartedAt","contributionDeadlineAt","aggregationStartedAt","evaluationSubmittedAt","completedAt","failedAt","baseModelId","aggregatedModelId","globalAccuracy","globalFairnessScore","failureReason"],
+        queryFields: ["trainingJobId","trainingRunConfigurationId","featureSchemaId","roundId","trainingJobObjective","featureDomain","featureSchemaVersion","roundNumber","state","selectedOrganizationCount","selectedRuntimeCount","targetRuntimeCount","executionPlanDispatchedCount","roundExecutionStartedCount","submittedModelUpdateCount","rejectedUpdateCount","acceptedModelUpdateCount","acceptedUpdateCount","pendingUpdateCount","failedRoundExecutionCount","completedRoundExecutionCount","retriedRoundExecutionCount","failedRoundExecutionRetryCount","quorumMet","quorumStatus","minimumNodesPerRound","aggregationReady","secureAggregationRequired","secureAggregationStatus","evaluationComplete","progressPercent","currentPhase","nextAction","blockedReason","delayedReason","roundStartedAt","contributionDeadlineAt","aggregationStartedAt","evaluationSubmittedAt","completedAt","failedAt","baseModelId","aggregatedModelId","globalAccuracy","globalFairnessScore","validationDatasetVersion","validationDatasetDigest","evaluatedSampleCount","truePositiveCount","trueNegativeCount","falsePositiveCount","falseNegativeCount","failureReason"],
         label: t("resources.training_round_progress.label", "Training Round Progress"),
         aggregateRoute: "traininground",
         queryRoute: "trainingroundprogress",

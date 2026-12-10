@@ -251,11 +251,13 @@ export const UserAccountCatalogAssignRoleToUser = () => {
                     field.onChange(value);
                   }}
                   placeholder={t("resources.user_account_catalog.commands.assignRoleToUser.fields.userAccountId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "userAccountId",
                     label: t("resources.user_account_catalog.commands.assignRoleToUser.fields.userAccountId.label", "User Account Catalog"),
                     aggregateRoute: "useraccount",
                     queryRoute: "useraccountcatalog",
+                    queryFields: ["state"],
                   }}
                 />
                 <FormMessage />

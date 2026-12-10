@@ -65,6 +65,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -105,7 +106,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.runtimeDatasetBindingId.label", "Runtime Dataset Binding Id"),
-          placeholder: "Enter Runtime Dataset Binding Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -131,7 +131,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.datasetId.label", "Dataset Id"),
-          placeholder: "Enter Dataset Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -157,7 +156,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -183,7 +181,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.runtimeId.label", "Runtime Id"),
-          placeholder: "Enter Runtime Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -209,7 +206,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -235,7 +231,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -261,7 +256,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -287,7 +281,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.featureSchemaVersion.label", "Feature Schema Version"),
-          placeholder: "Enter Feature Schema Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -313,7 +306,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.datasetName.label", "Dataset Name"),
-          placeholder: "Enter Dataset Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -339,7 +331,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.runtimeName.label", "Runtime Name"),
-          placeholder: "Enter Runtime Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -365,7 +356,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.filePath.label", "File Path"),
-          placeholder: "Enter File Path",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -392,7 +382,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.dataFormat.label", "Data Format"),
           dictionaryCode: "DATA_FORMAT",
-          placeholder: "Enter Data Format",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -418,7 +407,6 @@ export const RuntimeDatasetBindingCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_binding_catalog.fields.configuredAt.label", "Configured At"),
-          placeholder: "Enter Configured At",
           variant: "date",
           filterOperator: "eq",
         },

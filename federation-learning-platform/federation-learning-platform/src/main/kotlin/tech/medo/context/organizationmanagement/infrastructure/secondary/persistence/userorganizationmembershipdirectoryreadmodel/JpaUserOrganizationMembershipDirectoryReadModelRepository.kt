@@ -9,6 +9,7 @@ import java.util.UUID;
 import tech.medo.organizationmanagement.domain.states.UserOrganizationMembershipStateEnum;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.organizationmanagement.userorganizationmembershipdirectory.UserOrganizationMembershipDirectoryReadModel
 import tech.medo.organizationmanagement.userorganizationmembershipdirectory.UserOrganizationMembershipDirectoryReadModelCriteria
@@ -50,10 +51,7 @@ class JpaUserOrganizationMembershipDirectoryReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "OrganizationManagement",
             readModelName = "UserOrganizationMembershipDirectory",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun UserOrganizationMembershipDirectoryReadModelEntity.toProjection(): UserOrganizationMembershipDirectoryReadModelProjection =

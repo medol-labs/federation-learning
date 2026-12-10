@@ -60,6 +60,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -100,7 +101,6 @@ export const FederationOverviewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_overview.fields.federationId.label", "Federation Id"),
-          placeholder: "Enter Federation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -126,7 +126,6 @@ export const FederationOverviewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_overview.fields.federationName.label", "Federation Name"),
-          placeholder: "Enter Federation Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -152,7 +151,6 @@ export const FederationOverviewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_overview.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -188,7 +186,6 @@ export const FederationOverviewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_overview.fields.minimumParticipantCount.label", "Minimum Participant Count"),
-          placeholder: "Enter Minimum Participant Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -215,7 +212,6 @@ export const FederationOverviewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_overview.fields.activeMemberCount.label", "Active Member Count"),
-          placeholder: "Enter Active Member Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -242,7 +238,6 @@ export const FederationOverviewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_overview.fields.pendingInvitationCount.label", "Pending Invitation Count"),
-          placeholder: "Enter Pending Invitation Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -269,7 +264,6 @@ export const FederationOverviewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_overview.fields.activeRuntimeCount.label", "Active Runtime Count"),
-          placeholder: "Enter Active Runtime Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -296,7 +290,6 @@ export const FederationOverviewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.federation_overview.fields.activeTrainingJobCount.label", "Active Training Job Count"),
-          placeholder: "Enter Active Training Job Count",
           variant: "number",
           filterOperator: "eq",
         },

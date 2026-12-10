@@ -13,6 +13,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.fileupload.uploadedfilecatalog.UploadedFileCatalogReadModel
 import tech.medo.fileupload.uploadedfilecatalog.UploadedFileCatalogReadModelCriteria
@@ -62,10 +63,7 @@ class JpaUploadedFileCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "FileUpload",
             readModelName = "UploadedFileCatalog",
-            policy = ReadModelAccessPolicy(
-            name = "FileUploadPublicAccess",
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = "FileUploadPublicAccess", fields = emptyList(), rules = listOf())
         )
 
     private fun UploadedFileCatalogReadModelEntity.toProjection(): UploadedFileCatalogReadModelProjection =

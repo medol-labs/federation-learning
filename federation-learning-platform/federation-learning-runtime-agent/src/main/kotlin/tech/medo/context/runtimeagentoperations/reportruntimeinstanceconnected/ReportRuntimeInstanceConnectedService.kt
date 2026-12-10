@@ -22,6 +22,7 @@ data class ReportRuntimeInstanceConnectedInput(
 sealed interface ReportRuntimeInstanceConnectedResult {
     class Succeeded : ReportRuntimeInstanceConnectedResult
 
+
     data class Rejected(
         val failureReason: String,
         val retryable: Boolean?

@@ -27,6 +27,7 @@ sealed interface DeployRuntimeAgentResult {
         val agentVersion: String
     ) : DeployRuntimeAgentResult
 
+
     data class Rejected(
         val failureReason: String
     ) : DeployRuntimeAgentResult

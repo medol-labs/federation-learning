@@ -2,7 +2,11 @@
   "schemaVersion": 1,
   "generator": "axon5",
   "model": {
-    "sha256": "7d8caed13498000ca73ccb0a49b07194ed1557cd66a11f3f3f01ee8713782c93"
+    "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad",
+    "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc",
+    "versionId": "ac8756a6-f4b9-41c1-a760-54015387a02b",
+    "versionNo": 1,
+    "modelHash": "fnv1a-e059d1b8"
   },
   "application": {
     "domain": "FederationLearningSupport",
@@ -5693,5 +5697,5 @@
       }
     }
   ],
-  "fingerprint": "41c7659b8c84582a350867caa3b8f9ce440c942f98ca8abf24a1e6796cf76dc6"
+  "fingerprint": "ebf18fd9ce3b7e3aea1ad4ca76c58525b506e615c0cce21bcaed91becbcf63e1"
 }

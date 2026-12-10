@@ -63,6 +63,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -105,7 +106,6 @@ export const ServiceAccountApiTokenCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.service_account_api_token_catalog.fields.apiTokenId.label", "Api Token Id"),
-          placeholder: "Enter Api Token Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -131,7 +131,6 @@ export const ServiceAccountApiTokenCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.service_account_api_token_catalog.fields.userAccountId.label", "User Account Id"),
-          placeholder: "Enter User Account Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -157,7 +156,6 @@ export const ServiceAccountApiTokenCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.service_account_api_token_catalog.fields.username.label", "Username"),
-          placeholder: "Enter Username",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -183,7 +181,6 @@ export const ServiceAccountApiTokenCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.service_account_api_token_catalog.fields.tokenName.label", "Token Name"),
-          placeholder: "Enter Token Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -209,7 +206,6 @@ export const ServiceAccountApiTokenCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.service_account_api_token_catalog.fields.tokenPrefix.label", "Token Prefix"),
-          placeholder: "Enter Token Prefix",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -235,7 +231,6 @@ export const ServiceAccountApiTokenCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.service_account_api_token_catalog.fields.issuedAt.label", "Issued At"),
-          placeholder: "Enter Issued At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -262,7 +257,6 @@ export const ServiceAccountApiTokenCatalogList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.service_account_api_token_catalog.fields.roles.label", "Roles"),
-          placeholder: "Enter Roles",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -277,7 +271,7 @@ export const ServiceAccountApiTokenCatalogList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("permissions", {
         id: "permissions",
@@ -288,7 +282,6 @@ export const ServiceAccountApiTokenCatalogList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.service_account_api_token_catalog.fields.permissions.label", "Permissions"),
-          placeholder: "Enter Permissions",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -303,7 +296,7 @@ export const ServiceAccountApiTokenCatalogList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.display({
         id: "actions",

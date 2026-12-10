@@ -26,6 +26,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -66,6 +67,16 @@ export const UserAccountCatalogShow = () => {
             </div>
             <Separator />
             <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.user_account_catalog.fields.displayName.label", "Display Name")}</h4>
+              {renderFieldOverride(frontendComposition, "field:user-account-catalog:display:displayName", { value: record?.displayName, record, resource: "user-account-catalog", field: "displayName", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.displayName, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.user_account_catalog.fields.contactEmail.label", "Contact Email")}</h4>
+              {renderFieldOverride(frontendComposition, "field:user-account-catalog:display:contactEmail", { value: record?.contactEmail, record, resource: "user-account-catalog", field: "contactEmail", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.contactEmail, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.user_account_catalog.fields.providerSubject.label", "Provider Subject")}</h4>
               {renderFieldOverride(frontendComposition, "field:user-account-catalog:display:providerSubject", { value: record?.providerSubject, record, resource: "user-account-catalog", field: "providerSubject", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.providerSubject, t, dictionaryLabel, undefined)}</p>}
             </div>
@@ -83,6 +94,14 @@ export const UserAccountCatalogShow = () => {
             <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.user_account_catalog.fields.active.label", "Active")}</h4>
               {renderFieldOverride(frontendComposition, "field:user-account-catalog:display:active", { value: record?.active, record, resource: "user-account-catalog", field: "active", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.active, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.user_account_catalog.fields.state.label", "State")}</h4>
+              {renderFieldOverride(frontendComposition, "field:user-account-catalog:display:state", { value: record?.state, record, resource: "user-account-catalog", field: "state", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.state, t, dictionaryLabel, [
+                { label: t("resources.user_account_catalog.fields.state.options.Active", "Active"), value: "Active" },
+                { label: t("resources.user_account_catalog.fields.state.options.Deactivated", "Deactivated"), value: "Deactivated" },
+              ])}</p>}
             </div>
             <Separator />
           </CardContent>

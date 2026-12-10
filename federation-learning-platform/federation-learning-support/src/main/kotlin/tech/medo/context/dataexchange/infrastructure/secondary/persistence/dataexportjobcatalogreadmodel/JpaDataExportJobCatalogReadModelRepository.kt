@@ -7,11 +7,13 @@ import org.springframework.data.domain.Pageable
 import org.springframework.stereotype.Repository
 
 import java.util.UUID;
+import tech.medo.dataexchange.domain.states.DataExportJobStateEnum;
 import java.time.LocalDateTime;
 import org.springframework.format.annotation.DateTimeFormat;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.dataexchange.dataexportjob.DataExportJobCatalogReadModel
 import tech.medo.dataexchange.dataexportjob.DataExportJobCatalogReadModelCriteria
@@ -25,8 +27,8 @@ class JpaDataExportJobCatalogReadModelRepository(
     private val accessPolicyFilter: ReadModelAccessPolicyFilter,
     private val queryService: DataExportJobCatalogReadModelQueryService
 ) : DataExportJobCatalogReadModelRepository {
-    override fun findAllByFilter(status: String?, pageable: Pageable): Page<DataExportJobCatalogReadModel> =
-        jpaRepository.findAll(filters(status).and(accessSpecification()), pageable).map { it.toProjection().toReadModel() }
+    override fun findAllByFilter(status: String?, state: DataExportJobStateEnum?, pageable: Pageable): Page<DataExportJobCatalogReadModel> =
+        jpaRepository.findAll(filters(status, state).and(accessSpecification()), pageable).map { it.toProjection().toReadModel() }
 
     override fun findAllByCriteria(criteria: DataExportJobCatalogReadModelCriteria?, pageable: Pageable): Page<DataExportJobCatalogReadModel> =
         jpaRepository.findAll(queryService.createSpecification(criteria).and(accessSpecification()), pageable).map { it.toProjection().toReadModel() }
@@ -44,10 +46,11 @@ class JpaDataExportJobCatalogReadModelRepository(
         jpaRepository.save(projection.toEntity())
     }
 
-    private fun filters(status: String?): Specification<DataExportJobCatalogReadModelEntity> =
+    private fun filters(status: String?, state: DataExportJobStateEnum?): Specification<DataExportJobCatalogReadModelEntity> =
         Specification { root, _, criteriaBuilder ->
             val predicates = mutableListOf<Predicate>()
             status?.let { predicates.add(criteriaBuilder.equal(root.get<String>("status"), it)) }
+            state?.let { predicates.add(criteriaBuilder.equal(root.get<DataExportJobStateEnum>("state"), it)) }
             criteriaBuilder.and(*predicates.toTypedArray())
         }
 
@@ -61,10 +64,7 @@ class JpaDataExportJobCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "DataExchange",
             readModelName = "DataExportJobCatalog",
-            policy = ReadModelAccessPolicy(
-            name = "DataExchangePublicAccess",
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = "DataExchangePublicAccess", fields = emptyList(), rules = listOf())
         )
 
     private fun DataExportJobCatalogReadModelEntity.toProjection(): DataExportJobCatalogReadModelProjection =
@@ -79,6 +79,7 @@ class JpaDataExportJobCatalogReadModelRepository(
             it.snapshotUpperBound = this@toProjection.snapshotUpperBound
             it.requestHash = this@toProjection.requestHash
             it.status = this@toProjection.status
+            it.state = this@toProjection.state
             it.fileName = this@toProjection.fileName
             it.filePath = this@toProjection.filePath
             it.downloadUri = this@toProjection.downloadUri
@@ -105,6 +106,7 @@ class JpaDataExportJobCatalogReadModelRepository(
             it.snapshotUpperBound = this@toEntity.snapshotUpperBound
             it.requestHash = this@toEntity.requestHash
             it.status = this@toEntity.status
+            it.state = this@toEntity.state
             it.fileName = this@toEntity.fileName
             it.filePath = this@toEntity.filePath
             it.downloadUri = this@toEntity.downloadUri

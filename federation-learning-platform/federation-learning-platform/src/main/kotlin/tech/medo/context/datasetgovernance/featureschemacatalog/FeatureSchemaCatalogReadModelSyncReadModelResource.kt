@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.RestController
 import com.fasterxml.jackson.core.type.TypeReference
 import com.fasterxml.jackson.databind.ObjectMapper
 import tech.medo.shared.application.outbox.MedolOutboxRepository
+import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
+import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 
 @CrossOrigin
 @RestController
@@ -17,7 +20,8 @@ import tech.medo.shared.application.outbox.MedolOutboxRepository
 class FeatureSchemaCatalogReadModelSyncReadModelResource(
     private val repository: FeatureSchemaCatalogReadModelRepository,
     private val outboxRepository: MedolOutboxRepository,
-    private val objectMapper: ObjectMapper
+    private val objectMapper: ObjectMapper,
+    private val accessPolicyFilter: ReadModelAccessPolicyFilter
 ) {
     private val mapType = object : TypeReference<Map<String, Any?>>() {}
 
@@ -59,6 +63,8 @@ class FeatureSchemaCatalogReadModelSyncReadModelResource(
     ): Map<String, Any?> {
         val reserved = setOf("afterSequence", "size", "cursor")
         val filters = parameters.filterKeys { it !in reserved }
+        accessPolicyFilter.requireUnrestricted("DatasetGovernance", "FeatureSchemaCatalog", ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf()))
+
         val rows = outboxRepository
             .findBySourceContextAndSourceNameAndSequenceGreaterThanOrderBySequenceAsc(
                 "DatasetGovernance",

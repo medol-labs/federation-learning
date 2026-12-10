@@ -58,6 +58,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -98,7 +99,6 @@ export const OrganizationDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.organization_directory.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -124,7 +124,6 @@ export const OrganizationDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.organization_directory.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -150,7 +149,6 @@ export const OrganizationDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.organization_directory.fields.organizationType.label", "Organization Type"),
-          placeholder: "Select Organization Type",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -190,7 +188,6 @@ export const OrganizationDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.organization_directory.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -226,7 +223,6 @@ export const OrganizationDirectoryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.organization_directory.fields.approvedDatasetCount.label", "Approved Dataset Count"),
-          placeholder: "Enter Approved Dataset Count",
           variant: "number",
           filterOperator: "eq",
         },

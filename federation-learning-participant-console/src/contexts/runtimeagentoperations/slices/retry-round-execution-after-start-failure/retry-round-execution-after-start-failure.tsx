@@ -45,6 +45,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
     roundId: searchParams.get("roundId") ?? undefined,
     roundNumber: (() => { const value = searchParams.get("roundNumber"); return value === null ? undefined : Number(value); })(),
     runtimeId: searchParams.get("runtimeId") ?? undefined,
+    datasetId: searchParams.get("datasetId") ?? undefined,
     organizationId: searchParams.get("organizationId") ?? undefined,
     featureSchemaId: searchParams.get("featureSchemaId") ?? undefined,
     baseModelId: searchParams.get("baseModelId") ?? undefined,
@@ -236,6 +237,35 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterStartFailure = () => {
                     label: t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.runtimeId.label", "Agent Runtime Identity Catalog"),
                     aggregateRoute: "agentruntimeidentitycatalog",
                     queryRoute: "agentruntimeidentitycatalog",
+                  }}
+                />
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="datasetId"
+            rules={{}}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.datasetId.label", "Dataset Id")}</FormLabel>
+                <ResourceSelect
+                  withFormControl
+                  resource="dataset_capability"
+                  dataProviderName="federation-learning-runtime-agent"
+                  optionLabel="datasetName"
+                  optionValue="datasetId"
+                  value={field.value || ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                  }}
+                  placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.datasetId.placeholder", t("form.placeholder.select", "Select"))}
+                  meta={{
+                    idField: "datasetId",
+                    label: t("resources.round_execution_catalog.commands.retryRoundExecutionAfterStartFailure.fields.datasetId.label", "Dataset Capability"),
+                    aggregateRoute: "dataset",
+                    queryRoute: "datasetcapability",
                   }}
                 />
                 <FormMessage />

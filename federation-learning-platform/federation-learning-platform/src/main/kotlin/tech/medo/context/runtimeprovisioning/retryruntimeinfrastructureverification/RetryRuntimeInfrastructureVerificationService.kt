@@ -30,6 +30,7 @@ sealed interface RetryRuntimeInfrastructureVerificationResult {
         val observedNodeCount: Int
     ) : RetryRuntimeInfrastructureVerificationResult
 
+
     data class Rejected(
         val observedNodeCount: Int?,
         val failureReason: String

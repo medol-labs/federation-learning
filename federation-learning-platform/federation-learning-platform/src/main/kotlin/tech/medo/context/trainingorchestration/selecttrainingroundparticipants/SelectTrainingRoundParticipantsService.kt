@@ -43,6 +43,7 @@ sealed interface SelectTrainingRoundParticipantsResult {
         val selectedRuntimeCount: Int
     ) : SelectTrainingRoundParticipantsResult
 
+
     data class Rejected(
         val roundNumber: Int,
         val maxRounds: Int,

@@ -1,0 +1,7 @@
+package tech.medo.domain.identityaccessmanagement.reactivateuseraccount
+
+import org.springframework.stereotype.Component
+import tech.medo.identityaccessmanagement.reactivateuseraccount.ReactivateUserAccountDecision
+
+@Component
+class ReactivateUserAccountDecisionComponent : ReactivateUserAccountDecision

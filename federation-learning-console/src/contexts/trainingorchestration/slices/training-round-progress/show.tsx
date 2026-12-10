@@ -26,6 +26,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -306,6 +307,41 @@ export const TrainingRoundProgressShow = () => {
             <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.globalFairnessScore.label", "Global Fairness Score")}</h4>
               {renderFieldOverride(frontendComposition, "field:training-round-progress:display:globalFairnessScore", { value: record?.globalFairnessScore, record, resource: "training-round-progress", field: "globalFairnessScore", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.globalFairnessScore, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.validationDatasetVersion.label", "Validation Dataset Version")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:validationDatasetVersion", { value: record?.validationDatasetVersion, record, resource: "training-round-progress", field: "validationDatasetVersion", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.validationDatasetVersion, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.validationDatasetDigest.label", "Validation Dataset Digest")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:validationDatasetDigest", { value: record?.validationDatasetDigest, record, resource: "training-round-progress", field: "validationDatasetDigest", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.validationDatasetDigest, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.evaluatedSampleCount.label", "Evaluated Sample Count")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:evaluatedSampleCount", { value: record?.evaluatedSampleCount, record, resource: "training-round-progress", field: "evaluatedSampleCount", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.evaluatedSampleCount, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.truePositiveCount.label", "True Positive Count")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:truePositiveCount", { value: record?.truePositiveCount, record, resource: "training-round-progress", field: "truePositiveCount", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.truePositiveCount, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.trueNegativeCount.label", "True Negative Count")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:trueNegativeCount", { value: record?.trueNegativeCount, record, resource: "training-round-progress", field: "trueNegativeCount", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.trueNegativeCount, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.falsePositiveCount.label", "False Positive Count")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:falsePositiveCount", { value: record?.falsePositiveCount, record, resource: "training-round-progress", field: "falsePositiveCount", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.falsePositiveCount, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.falseNegativeCount.label", "False Negative Count")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:falseNegativeCount", { value: record?.falseNegativeCount, record, resource: "training-round-progress", field: "falseNegativeCount", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.falseNegativeCount, t, dictionaryLabel, undefined)}</p>}
             </div>
             <Separator />
             <div>

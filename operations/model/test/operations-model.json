@@ -4,7 +4,11 @@
     "schemaVersion": 1,
     "medolVersion": "0.1.0",
     "source": {
-      "sha256": "45ce3c39729de070fe75656ab6a59dfdcd2fa8394e212463dce0be4bc9e8d191"
+      "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad",
+      "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc",
+      "versionId": "ac8756a6-f4b9-41c1-a760-54015387a02b",
+      "versionNo": 1,
+      "modelHash": "fnv1a-e059d1b8"
     }
   },
   "name": "federation-learning-platform",
@@ -235,6 +239,7 @@
     },
     {
       "kind": "backend",
+      "iam": true,
       "name": "federation-learning-runtime-agent",
       "title": "Federation Learning Runtime Agent",
       "artifactName": "federation-learning-runtime-agent",
@@ -354,6 +359,7 @@
     },
     {
       "kind": "backend",
+      "iam": true,
       "name": "federation-learning-support",
       "title": "Federation Learning Support",
       "artifactName": "federation-learning-support",

@@ -16,6 +16,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.systemnotification.systemnotificationcatalog.SystemNotificationCatalogReadModel
 import tech.medo.systemnotification.systemnotificationcatalog.SystemNotificationCatalogReadModelCriteria
@@ -72,10 +73,7 @@ class JpaSystemNotificationCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "SystemNotification",
             readModelName = "SystemNotificationCatalog",
-            policy = ReadModelAccessPolicy(
-            name = "SystemNotificationPublicAccess",
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = "SystemNotificationPublicAccess", fields = emptyList(), rules = listOf())
         )
 
     private fun SystemNotificationCatalogReadModelEntity.toProjection(): SystemNotificationCatalogReadModelProjection =

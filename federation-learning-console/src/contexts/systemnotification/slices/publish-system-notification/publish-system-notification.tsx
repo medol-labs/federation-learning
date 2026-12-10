@@ -27,9 +27,16 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCommandForm } from "@/hooks/command/useCommandForm";
+import { createElement, type ComponentType } from "react";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PublishSystemNotificationCommandSchema, type PublishSystemNotificationCommandInput } from "@/contexts/domain/schemas";
+const messageArgsJsonEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/publishSystemNotification/messageArgsJson.tsx"]?.default;
+const fallbackBodyEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/publishSystemNotification/fallbackBody.tsx"]?.default;
 import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const SystemNotificationCatalogPublishSystemNotification = () => {
@@ -167,8 +174,6 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
                   <SelectContent>
                     <SelectItem value="SYSTEM">{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.category.options.SYSTEM", "System")}</SelectItem>
                     <SelectItem value="DATA_EXCHANGE">{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.category.options.DATA_EXCHANGE", "Data Exchange")}</SelectItem>
-                    <SelectItem value="TRAINING">{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.category.options.TRAINING", "Training")}</SelectItem>
-                    <SelectItem value="RUNTIME">{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.category.options.RUNTIME", "Runtime")}</SelectItem>
                     <SelectItem value="SECURITY">{t("resources.system_notification_catalog.commands.publishSystemNotification.fields.category.options.SECURITY", "Security")}</SelectItem>
                   </SelectContent>
                 </Select>
@@ -221,6 +226,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
               </FormItem>
             )}
           />
+          {messageArgsJsonEditor ? createElement(messageArgsJsonEditor) : (
           <FormField
             control={form.control}
             name="messageArgsJson"
@@ -239,6 +245,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
               </FormItem>
             )}
           />
+          )}
           <FormField
             control={form.control}
             name="fallbackTitle"
@@ -257,6 +264,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
               </FormItem>
             )}
           />
+          {fallbackBodyEditor ? createElement(fallbackBodyEditor) : (
           <FormField
             control={form.control}
             name="fallbackBody"
@@ -275,6 +283,7 @@ export const SystemNotificationCatalogPublishSystemNotification = () => {
               </FormItem>
             )}
           />
+          )}
           <FormField
             control={form.control}
             name="targetType"

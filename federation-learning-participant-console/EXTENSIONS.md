@@ -43,6 +43,7 @@ overwritten by regeneration. Business customizations should live under
 | --- | --- | --- |
 | App extensions | `src/domain/app-extensions.tsx` | Provider, route guard, backend/module/resource filtering, header actions, access decisions |
 | Page overrides | `src/domain/page-overrides.tsx` | Replace generated list/show/command pages by override key |
+| Standalone pages | `src/domain/custom-pages.tsx` | Register a path, label, permission resource and element. Pages are route-only unless `menuParent` names a menu group. Use `activeMenuKey` to highlight an existing entry on a detail page or tab. This file is created only once. |
 | Resource metadata overrides | `src/domain/resource-overrides.tsx` | Refine resource metadata overrides |
 | Menu icons | `src/domain/menu-icons.tsx` | Dashboard/chapter/resource icon resolver |
 | Custom composition | `src/app/composition/composition.custom.ts` | Typed extension, override, and blueprint registrations |
@@ -953,7 +954,7 @@ export const pageOverrides = {
 
 | Command | Override key | Generated fallback | Fields |
 | --- | --- | --- | --- |
-| `retryRoundExecutionAfterStartFailure` | `round-execution-catalog:retryRoundExecutionAfterStartFailure` | `src/contexts/runtimeagentoperations/slices/retry-round-execution-after-start-failure/retry-round-execution-after-start-failure.tsx` | `executionSessionId`, `executionPlanId`, `trainingJobId`, `trainingRunConfigurationId`, `roundId`, `roundNumber`, `runtimeId`, `organizationId`, `featureSchemaId`, `baseModelId`, `runtimeEngineJobId`, `retryReason` |
+| `retryRoundExecutionAfterStartFailure` | `round-execution-catalog:retryRoundExecutionAfterStartFailure` | `src/contexts/runtimeagentoperations/slices/retry-round-execution-after-start-failure/retry-round-execution-after-start-failure.tsx` | `executionSessionId`, `executionPlanId`, `trainingJobId`, `trainingRunConfigurationId`, `roundId`, `roundNumber`, `runtimeId`, `datasetId`, `organizationId`, `featureSchemaId`, `baseModelId`, `runtimeEngineJobId`, `retryReason` |
 | `retryRoundExecutionAfterRuntimeFailure` | `round-execution-catalog:retryRoundExecutionAfterRuntimeFailure` | `src/contexts/runtimeagentoperations/slices/retry-round-execution-after-runtime-failure/retry-round-execution-after-runtime-failure.tsx` | `executionSessionId`, `executionPlanId`, `trainingJobId`, `trainingRunConfigurationId`, `roundId`, `runtimeId`, `runtimeEngineJobId`, `retryReason` |
 
 #### Field Renderers
@@ -969,6 +970,7 @@ export const pageOverrides = {
 | `roundNumber` | `number` | `round-execution-catalog:field:roundNumber` | `formatValue/display text` |
 | `organizationId` | `string` | `round-execution-catalog:field:organizationId` | `formatValue/display text` |
 | `runtimeId` | `string` | `round-execution-catalog:field:runtimeId` | `formatValue/display text` |
+| `datasetId` | `string` | `round-execution-catalog:field:datasetId` | `formatValue/display text` |
 | `state` | `&#34;PlanReceived&#34; | &#34;PlanAccepted&#34; | &#34;PlanRejected&#34; | &#34;Running&#34; | &#34;StartFailed&#34; | &#34;Retried&#34; | &#34;Completed&#34; | &#34;Failed&#34; | &#34;UpdateSubmitted&#34; | &#34;RuntimeEngineReleased&#34; | &#34;RuntimeEngineReleaseHandled&#34;` | `round-execution-catalog:field:state` | `Select/display text` |
 | `featureSchemaId` | `string` | `round-execution-catalog:field:featureSchemaId` | `formatValue/display text` |
 | `baseModelId` | `string` | `round-execution-catalog:field:baseModelId` | `formatValue/display text` |
@@ -1197,6 +1199,7 @@ export const pageOverrides = {
 | `show` | `user-account-catalog:show` | `src/contexts/identityaccessmanagement/slices/user-account-catalog/show.tsx` |
 | `registerUserAccount` | `user-account-catalog:registerUserAccount` | `src/contexts/identityaccessmanagement/slices/register-user-account/register-user-account.tsx` |
 | `generateUserAccountLoginPassword` | `user-account-catalog:generateUserAccountLoginPassword` | `src/contexts/identityaccessmanagement/slices/generate-user-account-login-password/generate-user-account-login-password.tsx` |
+| `reactivateUserAccount` | `user-account-catalog:reactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/reactivate-user-account/reactivate-user-account.tsx` |
 | `deactivateUserAccount` | `user-account-catalog:deactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/deactivate-user-account/deactivate-user-account.tsx` |
 | `assignRoleToUser` | `user-account-catalog:assignRoleToUser` | `src/contexts/identityaccessmanagement/slices/assign-role-to-user/assign-role-to-user.tsx` |
 
@@ -1217,6 +1220,7 @@ export const pageOverrides = {
 | --- | --- | --- | --- |
 | `registerUserAccount` | `user-account-catalog:registerUserAccount` | `src/contexts/identityaccessmanagement/slices/register-user-account/register-user-account.tsx` | `username` |
 | `generateUserAccountLoginPassword` | `user-account-catalog:generateUserAccountLoginPassword` | `src/contexts/identityaccessmanagement/slices/generate-user-account-login-password/generate-user-account-login-password.tsx` | `passwordResetRequired` |
+| `reactivateUserAccount` | `user-account-catalog:reactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/reactivate-user-account/reactivate-user-account.tsx` | `reason` |
 | `deactivateUserAccount` | `user-account-catalog:deactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/deactivate-user-account/deactivate-user-account.tsx` | `reason` |
 | `assignRoleToUser` | `user-account-catalog:assignRoleToUser` | `src/contexts/identityaccessmanagement/slices/assign-role-to-user/assign-role-to-user.tsx` | `userAccountId`, `roleCodes` |
 
@@ -1226,10 +1230,13 @@ export const pageOverrides = {
 | --- | --- | --- | --- |
 | `userAccountId` | `string` | `user-account-catalog:field:userAccountId` | `formatValue/display text` |
 | `username` | `string` | `user-account-catalog:field:username` | `formatValue/display text` |
+| `displayName` | `string` | `user-account-catalog:field:displayName` | `formatValue/display text` |
+| `contactEmail` | `string` | `user-account-catalog:field:contactEmail` | `formatValue/display text` |
 | `providerSubject` | `string` | `user-account-catalog:field:providerSubject` | `formatValue/display text` |
 | `userSource` | `string` | `user-account-catalog:field:userSource` | `formatValue/display text` |
 | `passwordHash` | `string` | `user-account-catalog:field:passwordHash` | `formatValue/display text` |
 | `active` | `boolean` | `user-account-catalog:field:active` | `formatValue/display text` |
+| `state` | `&#34;Active&#34; | &#34;Deactivated&#34;` | `user-account-catalog:field:state` | `Select/display text` |
 
 ### User Role Assignment Catalog
 

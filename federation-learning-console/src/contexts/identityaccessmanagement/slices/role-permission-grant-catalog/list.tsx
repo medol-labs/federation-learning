@@ -60,6 +60,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -102,7 +103,6 @@ export const RolePermissionGrantCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.role_permission_grant_catalog.fields.roleId.label", "Role Id"),
-          placeholder: "Enter Role Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -128,7 +128,6 @@ export const RolePermissionGrantCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.role_permission_grant_catalog.fields.roleCode.label", "Role Code"),
-          placeholder: "Enter Role Code",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -154,7 +153,6 @@ export const RolePermissionGrantCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.role_permission_grant_catalog.fields.roleName.label", "Role Name"),
-          placeholder: "Enter Role Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -180,7 +178,6 @@ export const RolePermissionGrantCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.role_permission_grant_catalog.fields.permissionCode.label", "Permission Code"),
-          placeholder: "Enter Permission Code",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -206,7 +203,6 @@ export const RolePermissionGrantCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.role_permission_grant_catalog.fields.permissionName.label", "Permission Name"),
-          placeholder: "Enter Permission Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>

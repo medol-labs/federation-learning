@@ -64,6 +64,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -104,7 +105,6 @@ export const SystemNotificationSummaryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_summary.fields.recipientUserId.label", "Recipient User Id"),
-          placeholder: "Enter Recipient User Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -130,7 +130,6 @@ export const SystemNotificationSummaryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_summary.fields.unreadCount.label", "Unread Count"),
-          placeholder: "Enter Unread Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -157,7 +156,6 @@ export const SystemNotificationSummaryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_summary.fields.latestNotificationId.label", "Latest Notification Id"),
-          placeholder: "Enter Latest Notification Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -183,7 +181,6 @@ export const SystemNotificationSummaryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_summary.fields.latestSeverity.label", "Latest Severity"),
-          placeholder: "Select Latest Severity",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -221,7 +218,6 @@ export const SystemNotificationSummaryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_summary.fields.latestPublishedAt.label", "Latest Published At"),
-          placeholder: "Enter Latest Published At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -248,7 +244,6 @@ export const SystemNotificationSummaryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_summary.fields.messageKey.label", "Message Key"),
-          placeholder: "Enter Message Key",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -274,7 +269,6 @@ export const SystemNotificationSummaryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_summary.fields.fallbackTitle.label", "Fallback Title"),
-          placeholder: "Enter Fallback Title",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -300,7 +294,6 @@ export const SystemNotificationSummaryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_summary.fields.fallbackBody.label", "Fallback Body"),
-          placeholder: "Enter Fallback Body",
           variant: "text",
           filterOperator: "eq",
         },
@@ -327,7 +320,6 @@ export const SystemNotificationSummaryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_summary.fields.toastPolicy.label", "Toast Policy"),
-          placeholder: "Select Toast Policy",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -363,7 +355,6 @@ export const SystemNotificationSummaryList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_summary.fields.hasUnreadError.label", "Has Unread Error"),
-          placeholder: "Enter Has Unread Error",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -393,6 +384,14 @@ export const SystemNotificationSummaryList = () => {
                 "rowActions.before",
                 { resource: "system-notification-summary", record: row.original },
               )}
+                {isCommandVisible(row.original, "", "", []) && (
+                  <CommandButton
+                    variant="ghost"
+                    command="markAllSystemNotificationsRead"
+                    recordItemId={row.original.recipientUserId}
+                    size="sm"
+                  />
+                )}
                 {isCommandVisible(row.original, "", "", ["Unread"]) && (
                   <CommandButton
                     variant="ghost"
@@ -402,14 +401,6 @@ export const SystemNotificationSummaryList = () => {
                     query={{
                       recipientUserId: row.original.recipientUserId,
                     }}
-                  />
-                )}
-                {isCommandVisible(row.original, "", "", []) && (
-                  <CommandButton
-                    variant="ghost"
-                    command="markAllSystemNotificationsRead"
-                    recordItemId={row.original.recipientUserId}
-                    size="sm"
                   />
                 )}
               <ShowButton variant="ghost" recordItemId={row.original.recipientUserId} size="sm" />

@@ -20,4 +20,5 @@ sealed interface DownloadFileResult {
     ) : DownloadFileResult
 
 
+
 }

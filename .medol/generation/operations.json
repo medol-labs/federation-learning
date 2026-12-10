@@ -1,46 +1,57 @@
 {
   "schemaVersion": 1,
   "target": "operations",
-  "scope": "application",
+  "scope": "partial",
   "selection": {
-    "generatorType": "all",
-    "environment": "local"
+    "environment": "test"
   },
-  "generatedAt": "2026-11-16T07:13:24.236Z",
+  "generatedAt": "2026-12-10T14:43:44.612Z",
   "generator": {
     "name": "medol-codegen",
     "version": "1.0.0",
-    "sha256": "5cb3ab71d7484d37b7142c089d77dd59de6335cfb3ff02b8b2a7639fcd9acef9"
+    "sha256": "9e86305298a90ffda2690f33cec8bbf0170db8ee951ece70a030986e7fd00773"
   },
   "model": {
-    "sha256": "62beacce90781b992d80f21331913daf0f323f157b18d248c3b9c5fc9c4aa038",
+    "sha256": "704bf8578de821c3ec8d7802fee9635037a0701b833a2812afdec9720d657557",
     "metadata": {
       "schemaVersion": 1,
       "medolVersion": "0.1.0",
       "source": {
-        "sha256": "1ae1a6e903a6676221858415e7a470e3e52d249b9127ad08214fc8a04d96b3df"
+        "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad",
+        "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc",
+        "versionId": "ac8756a6-f4b9-41c1-a760-54015387a02b",
+        "versionNo": 1,
+        "modelHash": "fnv1a-e059d1b8"
       }
     }
   },
   "config": {
-    "sha256": "8c69a10f1b327556a31096d5f19c3ab0e6fd799faa5d5eaa054a2ac59e36f211"
+    "sha256": "51ed7ca24893eb01425c8f256eb765cfa6d84e04252b426e4f1dbada82a23d80"
   },
   "inputs": [
     {
       "path": ".medol/codegen-model.json",
-      "sha256": "62beacce90781b992d80f21331913daf0f323f157b18d248c3b9c5fc9c4aa038"
+      "sha256": "704bf8578de821c3ec8d7802fee9635037a0701b833a2812afdec9720d657557"
     },
     {
       "path": ".medol/medol.yml",
-      "sha256": "f3f72759925093d87a4a6841a1a58fbd9d91a6d07660e72443e3bff369aa864e"
+      "sha256": "2ab1ffb9a57de6621cfc83c7f44698bb199af06df7ba6b54238ec588033e739f"
     },
     {
       "path": ".medol/source.medol",
-      "sha256": "1ae1a6e903a6676221858415e7a470e3e52d249b9127ad08214fc8a04d96b3df"
+      "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad"
+    },
+    {
+      "path": ".medol/model-translations.json",
+      "sha256": "05df4e574288bbca1b3b168dad59229cb35c600d2bcbdfffca50a15fb62202d9"
+    },
+    {
+      "path": ".medol/translations.json",
+      "sha256": "13bf3657227c1d57925628014edfdf17ae3adbcae8898d9d08416e0b6830f1c3"
     },
     {
       "path": "dictionary-init/dictionaries.json",
-      "sha256": "efb7481cb7be3b7145a33032af8647729c3400e92725a6add352b30aee4428bc"
+      "sha256": "65a6b8ff38c6a54fbf11908b82faf86cfdaa9c91ee4a5ee1f508648baacf1ce6"
     }
   ]
 }

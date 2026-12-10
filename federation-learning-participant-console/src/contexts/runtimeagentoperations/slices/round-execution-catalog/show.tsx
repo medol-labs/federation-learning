@@ -26,6 +26,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -98,6 +99,11 @@ export const RoundExecutionCatalogShow = () => {
             <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.round_execution_catalog.fields.runtimeId.label", "Runtime Id")}</h4>
               {renderFieldOverride(frontendComposition, "field:round-execution-catalog:display:runtimeId", { value: record?.runtimeId, record, resource: "round-execution-catalog", field: "runtimeId", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.runtimeId, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.round_execution_catalog.fields.datasetId.label", "Dataset Id")}</h4>
+              {renderFieldOverride(frontendComposition, "field:round-execution-catalog:display:datasetId", { value: record?.datasetId, record, resource: "round-execution-catalog", field: "datasetId", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.datasetId, t, dictionaryLabel, undefined)}</p>}
             </div>
             <Separator />
             <div>

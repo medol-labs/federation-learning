@@ -27,6 +27,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -99,6 +100,16 @@ export const DataImportJobCatalogShow = () => {
             <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.data_import_job_catalog.fields.status.label", "Status")}</h4>
               {renderFieldOverride(frontendComposition, "field:data-import-job-catalog:display:status", { value: record?.status, record, resource: "data-import-job-catalog", field: "status", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.status, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.data_import_job_catalog.fields.state.label", "State")}</h4>
+              {renderFieldOverride(frontendComposition, "field:data-import-job-catalog:display:state", { value: record?.state, record, resource: "data-import-job-catalog", field: "state", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.state, t, dictionaryLabel, [
+                { label: t("resources.data_import_job_catalog.fields.state.options.Requested", "Requested"), value: "Requested" },
+                { label: t("resources.data_import_job_catalog.fields.state.options.Processing", "Processing"), value: "Processing" },
+                { label: t("resources.data_import_job_catalog.fields.state.options.Completed", "Completed"), value: "Completed" },
+                { label: t("resources.data_import_job_catalog.fields.state.options.Failed", "Failed"), value: "Failed" },
+              ])}</p>}
             </div>
             <Separator />
             <div>

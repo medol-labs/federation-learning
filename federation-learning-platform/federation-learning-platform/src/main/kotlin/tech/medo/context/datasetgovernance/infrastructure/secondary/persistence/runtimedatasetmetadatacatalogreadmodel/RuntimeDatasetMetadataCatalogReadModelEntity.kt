@@ -34,10 +34,15 @@ class RuntimeDatasetMetadataCatalogReadModelEntity : MetadataProjection {
     var featureCount: Int? = null
     var schemaCompatible: Boolean? = null
     var labelCompatible: Boolean? = null
+    @Column(columnDefinition = "numeric")
     var missingValueRate: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var duplicateRate: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var qualityScore: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var nonIidScore: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var classBalanceScore: BigDecimal? = null
     var profilingStatus: String? = null
     @Column(columnDefinition = "text")

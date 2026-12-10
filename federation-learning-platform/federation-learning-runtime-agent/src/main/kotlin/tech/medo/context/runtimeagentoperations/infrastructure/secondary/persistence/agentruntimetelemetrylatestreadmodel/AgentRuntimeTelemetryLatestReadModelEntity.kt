@@ -24,8 +24,11 @@ class AgentRuntimeTelemetryLatestReadModelEntity : MetadataProjection {
     var federationId: UUID? = null
     var trainingJobId: UUID? = null
     var roundExecutionId: UUID? = null
+    @Column(columnDefinition = "numeric")
     var cpuLoad: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var gpuLoad: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var memoryLoad: BigDecimal? = null
     var lastHeartbeatAt: LocalDateTime? = null
     var telemetryRetentionPolicy: String? = null

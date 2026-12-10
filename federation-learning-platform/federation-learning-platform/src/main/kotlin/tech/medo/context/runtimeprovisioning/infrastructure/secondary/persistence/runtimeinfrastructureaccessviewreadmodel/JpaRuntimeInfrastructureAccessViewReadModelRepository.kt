@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import tech.medo.runtimeprovisioning.domain.states.RuntimeInfrastructureStateEnum;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.runtimeprovisioning.runtimeinfrastructureaccessview.RuntimeInfrastructureAccessViewReadModel
 import tech.medo.runtimeprovisioning.runtimeinfrastructureaccessview.RuntimeInfrastructureAccessViewReadModelCriteria
@@ -53,10 +54,7 @@ class JpaRuntimeInfrastructureAccessViewReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "RuntimeProvisioning",
             readModelName = "RuntimeInfrastructureAccessView",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun RuntimeInfrastructureAccessViewReadModelEntity.toProjection(): RuntimeInfrastructureAccessViewReadModelProjection =

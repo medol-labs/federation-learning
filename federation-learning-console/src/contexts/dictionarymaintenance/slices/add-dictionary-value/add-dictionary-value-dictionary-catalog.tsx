@@ -27,9 +27,13 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCommandForm } from "@/hooks/command/useCommandForm";
+import { createElement, type ComponentType } from "react";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AddDictionaryValueCommandSchema, type AddDictionaryValueCommandInput } from "@/contexts/domain/schemas";
+const descriptionEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/addDictionaryValue/description.tsx"]?.default;
 import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const DictionaryCatalogAddDictionaryValue = () => {
@@ -109,12 +113,13 @@ export const DictionaryCatalogAddDictionaryValue = () => {
                     field.onChange(value);
                   }}
                   placeholder={t("resources.dictionary_catalog.commands.addDictionaryValue.fields.dictionaryId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Registered"}]}
                   meta={{
                     idField: "dictionaryId",
                     label: t("resources.dictionary_catalog.commands.addDictionaryValue.fields.dictionaryId.label", "Dictionary Catalog"),
                     aggregateRoute: "dictionary",
                     queryRoute: "dictionarycatalog",
-                    queryFields: ["dictionaryCode"],
+                    queryFields: ["dictionaryCode","state"],
                   }}
                 />
                 <FormMessage />
@@ -128,13 +133,26 @@ export const DictionaryCatalogAddDictionaryValue = () => {
             render={({ field }) => (
               <FormItem>
                 <FormLabel required>{t("resources.dictionary_catalog.commands.addDictionaryValue.fields.dictionaryCode.label", "Dictionary Code")}</FormLabel>
-                <FormControl>
-                  <Input
-                    {...field}
-                    value={field.value || ""}
-                    placeholder={t("resources.dictionary_catalog.commands.addDictionaryValue.fields.dictionaryCode.placeholder", "")}
-                  />
-                </FormControl>
+                <ResourceSelect
+                  withFormControl
+                  resource="dictionary_catalog"
+                  dataProviderName="federation-learning-support"
+                  optionLabel="dictionaryName"
+                  optionValue="dictionaryCode"
+                  value={field.value || ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                  }}
+                  placeholder={t("resources.dictionary_catalog.commands.addDictionaryValue.fields.dictionaryCode.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Registered"}]}
+                  meta={{
+                    idField: "dictionaryId",
+                    label: t("resources.dictionary_catalog.commands.addDictionaryValue.fields.dictionaryCode.label", "Dictionary Catalog"),
+                    aggregateRoute: "dictionary",
+                    queryRoute: "dictionarycatalog",
+                    queryFields: ["dictionaryCode","state"],
+                  }}
+                />
                 <FormMessage />
               </FormItem>
             )}
@@ -194,6 +212,7 @@ export const DictionaryCatalogAddDictionaryValue = () => {
               </FormItem>
             )}
           />
+          {descriptionEditor ? createElement(descriptionEditor) : (
           <FormField
             control={form.control}
             name="description"
@@ -213,6 +232,7 @@ export const DictionaryCatalogAddDictionaryValue = () => {
               </FormItem>
             )}
           />
+          )}
           <FormField
             control={form.control}
             name="active"

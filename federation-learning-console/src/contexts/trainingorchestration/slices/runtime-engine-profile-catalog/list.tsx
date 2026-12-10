@@ -63,6 +63,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -103,7 +104,6 @@ export const RuntimeEngineProfileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_engine_profile_catalog.fields.runtimeEngineProfileId.label", "Runtime Engine Profile Id"),
-          placeholder: "Enter Runtime Engine Profile Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -129,7 +129,6 @@ export const RuntimeEngineProfileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_engine_profile_catalog.fields.profileName.label", "Profile Name"),
-          placeholder: "Enter Profile Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -156,7 +155,6 @@ export const RuntimeEngineProfileCatalogList = () => {
         meta: {
           label: t("resources.runtime_engine_profile_catalog.fields.pluginProfile.label", "Plugin Profile"),
           dictionaryCode: "RUNTIME_ENGINE_PLUGIN_PROFILE",
-          placeholder: "Enter Plugin Profile",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -182,7 +180,6 @@ export const RuntimeEngineProfileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_engine_profile_catalog.fields.runtimeEngineImage.label", "Runtime Engine Image"),
-          placeholder: "Enter Runtime Engine Image",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -208,7 +205,6 @@ export const RuntimeEngineProfileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_engine_profile_catalog.fields.imageDigest.label", "Image Digest"),
-          placeholder: "Enter Image Digest",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -234,7 +230,6 @@ export const RuntimeEngineProfileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_engine_profile_catalog.fields.supportedModelPluginsDescription.label", "Supported Model Plugins Description"),
-          placeholder: "Enter Supported Model Plugins Description",
           variant: "text",
           filterOperator: "eq",
         },
@@ -261,7 +256,6 @@ export const RuntimeEngineProfileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_engine_profile_catalog.fields.supportedAggregationAlgorithmsDescription.label", "Supported Aggregation Algorithms Description"),
-          placeholder: "Enter Supported Aggregation Algorithms Description",
           variant: "text",
           filterOperator: "eq",
         },
@@ -288,7 +282,6 @@ export const RuntimeEngineProfileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_engine_profile_catalog.fields.active.label", "Active"),
-          placeholder: "Enter Active",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -315,7 +308,6 @@ export const RuntimeEngineProfileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_engine_profile_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -347,7 +339,6 @@ export const RuntimeEngineProfileCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_engine_profile_catalog.fields.registeredAt.label", "Registered At"),
-          placeholder: "Enter Registered At",
           variant: "date",
           filterOperator: "eq",
         },

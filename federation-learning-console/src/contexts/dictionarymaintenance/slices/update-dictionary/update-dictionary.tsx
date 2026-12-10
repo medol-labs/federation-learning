@@ -27,9 +27,13 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCommandForm } from "@/hooks/command/useCommandForm";
+import { createElement, type ComponentType } from "react";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UpdateDictionaryCommandSchema, type UpdateDictionaryCommandInput } from "@/contexts/domain/schemas";
+const descriptionEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/updateDictionary/description.tsx"]?.default;
 
 export const DictionaryCatalogUpdateDictionary = () => {
   const t = useTranslate();
@@ -115,6 +119,7 @@ export const DictionaryCatalogUpdateDictionary = () => {
               </FormItem>
             )}
           />
+          {descriptionEditor ? createElement(descriptionEditor) : (
           <FormField
             control={form.control}
             name="description"
@@ -134,6 +139,7 @@ export const DictionaryCatalogUpdateDictionary = () => {
               </FormItem>
             )}
           />
+          )}
           <div className="flex gap-2">
             <Button
               type="submit"

@@ -89,6 +89,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -129,7 +130,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.datasetId.label", "Dataset Id"),
-          placeholder: "Enter Dataset Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -155,7 +155,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -181,7 +180,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.runtimeId.label", "Runtime Id"),
-          placeholder: "Enter Runtime Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -207,7 +205,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -233,7 +230,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.datasetName.label", "Dataset Name"),
-          placeholder: "Enter Dataset Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -259,7 +255,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -285,7 +280,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -311,7 +305,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.featureSchemaVersion.label", "Feature Schema Version"),
-          placeholder: "Enter Feature Schema Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -337,7 +330,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.datasetUsage.label", "Dataset Usage"),
-          placeholder: "Enter Dataset Usage",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -363,7 +355,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.metadataStatus.label", "Metadata Status"),
-          placeholder: "Enter Metadata Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -389,7 +380,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.contractStatus.label", "Contract Status"),
-          placeholder: "Enter Contract Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -415,7 +405,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.approvalStatus.label", "Approval Status"),
-          placeholder: "Enter Approval Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -441,7 +430,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.accessStatus.label", "Access Status"),
-          placeholder: "Enter Access Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -467,7 +455,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.runtimeStatus.label", "Runtime Status"),
-          placeholder: "Enter Runtime Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -493,7 +480,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.overallReadiness.label", "Overall Readiness"),
-          placeholder: "Enter Overall Readiness",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -519,7 +505,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.readyForTraining.label", "Ready For Training"),
-          placeholder: "Enter Ready For Training",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -546,7 +531,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.canBeSelectedForTraining.label", "Can Be Selected For Training"),
-          placeholder: "Enter Can Be Selected For Training",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -573,7 +557,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.readinessScore.label", "Readiness Score"),
-          placeholder: "Enter Readiness Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -600,7 +583,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.dataset_readiness.fields.missingRequirements.label", "Missing Requirements"),
-          placeholder: "Enter Missing Requirements",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -615,7 +597,7 @@ export const DatasetReadinessList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("blockingReasons", {
         id: "blockingReasons",
@@ -626,7 +608,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.dataset_readiness.fields.blockingReasons.label", "Blocking Reasons"),
-          placeholder: "Enter Blocking Reasons",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -641,7 +622,7 @@ export const DatasetReadinessList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("warnings", {
         id: "warnings",
@@ -652,7 +633,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.dataset_readiness.fields.warnings.label", "Warnings"),
-          placeholder: "Enter Warnings",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -667,7 +647,7 @@ export const DatasetReadinessList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("sampleCount", {
         id: "sampleCount",
@@ -678,7 +658,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.sampleCount.label", "Sample Count"),
-          placeholder: "Enter Sample Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -705,7 +684,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.featureCount.label", "Feature Count"),
-          placeholder: "Enter Feature Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -732,7 +710,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.schemaCompatible.label", "Schema Compatible"),
-          placeholder: "Enter Schema Compatible",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -759,7 +736,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.labelCompatible.label", "Label Compatible"),
-          placeholder: "Enter Label Compatible",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -786,7 +762,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.qualityScore.label", "Quality Score"),
-          placeholder: "Enter Quality Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -813,7 +788,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.nonIidScore.label", "Non Iid Score"),
-          placeholder: "Enter Non Iid Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -840,7 +814,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.classBalanceScore.label", "Class Balance Score"),
-          placeholder: "Enter Class Balance Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -867,7 +840,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.metadataReportId.label", "Metadata Report Id"),
-          placeholder: "Enter Metadata Report Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -893,7 +865,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.datasetAccessValidationId.label", "Dataset Access Validation Id"),
-          placeholder: "Enter Dataset Access Validation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -919,7 +890,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.readable.label", "Readable"),
-          placeholder: "Enter Readable",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -946,7 +916,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.schemaReadable.label", "Schema Readable"),
-          placeholder: "Enter Schema Readable",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -973,7 +942,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.sampleBatchReadable.label", "Sample Batch Readable"),
-          placeholder: "Enter Sample Batch Readable",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -1000,7 +968,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.lastProfiledAt.label", "Last Profiled At"),
-          placeholder: "Enter Last Profiled At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1027,7 +994,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.lastAccessValidatedAt.label", "Last Access Validated At"),
-          placeholder: "Enter Last Access Validated At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1054,7 +1020,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.lastRuntimeHeartbeatAt.label", "Last Runtime Heartbeat At"),
-          placeholder: "Enter Last Runtime Heartbeat At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1081,7 +1046,6 @@ export const DatasetReadinessList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dataset_readiness.fields.lastUpdatedAt.label", "Last Updated At"),
-          placeholder: "Enter Last Updated At",
           variant: "date",
           filterOperator: "eq",
         },

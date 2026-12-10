@@ -3,7 +3,7 @@ package tech.medo.identityaccessmanagement.domain
 object Concepts {
     data object UserAccount {
         const val NAME = "UserAccount"
-        val slices = listOf("RegisterUserAccount", "GenerateUserAccountLoginPassword", "DeactivateUserAccount", "AssignRoleToUser", "UserAccountCatalogs")
+        val slices = listOf("RegisterUserAccount", "GenerateUserAccountLoginPassword", "MaintainOwnAccount", "ReactivateUserAccount", "DeactivateUserAccount", "AssignRoleToUser", "UserAccountCatalogs")
         val states = listOf("Active", "Deactivated")
     }
 

@@ -77,6 +77,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -117,7 +118,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelId.label", "Model Id"),
-          placeholder: "Enter Model Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -143,7 +143,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelName.label", "Model Name"),
-          placeholder: "Enter Model Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -170,7 +169,6 @@ export const ModelArtifactCatalogList = () => {
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelPlugin.label", "Model Plugin"),
           dictionaryCode: "MODEL_PLUGIN",
-          placeholder: "Enter Model Plugin",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -196,7 +194,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelVersion.label", "Model Version"),
-          placeholder: "Enter Model Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -222,7 +219,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelDescription.label", "Model Description"),
-          placeholder: "Enter Model Description",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -249,7 +245,6 @@ export const ModelArtifactCatalogList = () => {
         meta: {
           label: t("resources.model_artifact_catalog.fields.sourceType.label", "Source Type"),
           dictionaryCode: "MODEL_ARTIFACT_SOURCE_TYPE",
-          placeholder: "Enter Source Type",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -276,7 +271,6 @@ export const ModelArtifactCatalogList = () => {
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelScope.label", "Model Scope"),
           dictionaryCode: "MODEL_SCOPE",
-          placeholder: "Enter Model Scope",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -302,7 +296,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelArtifactUri.label", "Model Artifact Uri"),
-          placeholder: "Enter Model Artifact Uri",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -328,7 +321,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelRegistryRef.label", "Model Registry Ref"),
-          placeholder: "Enter Model Registry Ref",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -355,7 +347,6 @@ export const ModelArtifactCatalogList = () => {
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelFormat.label", "Model Format"),
           dictionaryCode: "MODEL_FORMAT",
-          placeholder: "Enter Model Format",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -381,7 +372,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelArtifactDigest.label", "Model Artifact Digest"),
-          placeholder: "Enter Model Artifact Digest",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -407,7 +397,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelSignatureUri.label", "Model Signature Uri"),
-          placeholder: "Enter Model Signature Uri",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -433,7 +422,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.modelSizeBytes.label", "Model Size Bytes"),
-          placeholder: "Enter Model Size Bytes",
           variant: "number",
           filterOperator: "eq",
         },
@@ -461,7 +449,6 @@ export const ModelArtifactCatalogList = () => {
         meta: {
           label: t("resources.model_artifact_catalog.fields.personalizedModelStorageLocation.label", "Personalized Model Storage Location"),
           dictionaryCode: "PERSONALIZED_MODEL_STORAGE_LOCATION",
-          placeholder: "Enter Personalized Model Storage Location",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -487,7 +474,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.platformManagedArtifactRef.label", "Platform Managed Artifact Ref"),
-          placeholder: "Enter Platform Managed Artifact Ref",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -513,7 +499,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -539,7 +524,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.roundId.label", "Round Id"),
-          placeholder: "Enter Round Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -565,7 +549,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.trainingJobObjective.label", "Training Job Objective"),
-          placeholder: "Enter Training Job Objective",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -592,7 +575,6 @@ export const ModelArtifactCatalogList = () => {
         meta: {
           label: t("resources.model_artifact_catalog.fields.personalizationMode.label", "Personalization Mode"),
           dictionaryCode: "PERSONALIZATION_MODE",
-          placeholder: "Enter Personalization Mode",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -619,7 +601,6 @@ export const ModelArtifactCatalogList = () => {
         meta: {
           label: t("resources.model_artifact_catalog.fields.personalizationTargetType.label", "Personalization Target Type"),
           dictionaryCode: "PERSONALIZATION_TARGET_TYPE",
-          placeholder: "Enter Personalization Target Type",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -645,7 +626,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.personalizationTargetId.label", "Personalization Target Id"),
-          placeholder: "Enter Personalization Target Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -671,7 +651,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.personalizationCohortId.label", "Personalization Cohort Id"),
-          placeholder: "Enter Personalization Cohort Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -697,7 +676,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.baseGlobalModelId.label", "Base Global Model Id"),
-          placeholder: "Enter Base Global Model Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -723,7 +701,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -755,7 +732,6 @@ export const ModelArtifactCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.model_artifact_catalog.fields.registeredAt.label", "Registered At"),
-          placeholder: "Enter Registered At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -785,7 +761,7 @@ export const ModelArtifactCatalogList = () => {
                 "rowActions.before",
                 { resource: "model-artifact-catalog", record: row.original },
               )}
-                {isCommandVisible(row.original, "", "", []) && (
+                {isCommandVisible(row.original, "", "state", ["Registered"]) && (
                   <CommandButton
                     variant="ghost"
                     command="downloadModelArtifact"

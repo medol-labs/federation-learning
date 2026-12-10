@@ -7,6 +7,8 @@ import java.util.UUID
 import java.time.LocalDateTime
 import org.springframework.format.annotation.DateTimeFormat
 import com.fasterxml.jackson.annotation.JsonFormat
+import tech.medo.dataexchange.domain.states.DataImportJobStateEnum
+import tech.jhipster.service.filter.Filter
 import tech.jhipster.service.filter.LongFilter
 import tech.jhipster.service.filter.RangeFilter
 import tech.jhipster.service.filter.StringFilter
@@ -24,6 +26,7 @@ class DataImportJobCatalogReadModelCriteria {
     var requestedAt: RangeFilter<LocalDateTime>? = null
     var requestHash: StringFilter? = null
     var status: StringFilter? = null
+    var state: Filter<DataImportJobStateEnum>? = null
     var totalRows: LongFilter? = null
     var successRows: LongFilter? = null
     var failedRows: LongFilter? = null
@@ -43,6 +46,7 @@ class DataImportJobCatalogReadModelProjection : MetadataProjection {
     var requestedAt: LocalDateTime? = null
     var requestHash: String? = null
     var status: String? = null
+    var state: DataImportJobStateEnum? = null
     var totalRows: Long? = null
     var successRows: Long? = null
     var failedRows: Long? = null
@@ -78,6 +82,7 @@ fun DataImportJobCatalogReadModelProjection.toReadModel(): DataImportJobCatalogR
     requestedAt = requestedAt,
     requestHash = requestHash,
     status = status,
+    state = state,
     totalRows = totalRows,
     successRows = successRows,
     failedRows = failedRows,
@@ -93,7 +98,7 @@ fun DataImportJobCatalogReadModelProjection.toReadModel(): DataImportJobCatalogR
     )
 
 interface DataImportJobCatalogReadModelRepository {
-    fun findAllByFilter(commandName: String?, resourceName: String?, status: String?, pageable: Pageable): Page<DataImportJobCatalogReadModel>
+    fun findAllByFilter(commandName: String?, resourceName: String?, status: String?, state: DataImportJobStateEnum?, pageable: Pageable): Page<DataImportJobCatalogReadModel>
     fun findAllByCriteria(criteria: DataImportJobCatalogReadModelCriteria?, pageable: Pageable): Page<DataImportJobCatalogReadModel>
     fun findById(id: UUID): DataImportJobCatalogReadModel?
     fun findByIdWithAccessPolicy(id: UUID): DataImportJobCatalogReadModel?
@@ -111,6 +116,7 @@ data class DataImportJobCatalogReadModel(
     val requestedAt: LocalDateTime?,
     val requestHash: String?,
     val status: String?,
+    val state: DataImportJobStateEnum?,
     val totalRows: Long?,
     val successRows: Long?,
     val failedRows: Long?,

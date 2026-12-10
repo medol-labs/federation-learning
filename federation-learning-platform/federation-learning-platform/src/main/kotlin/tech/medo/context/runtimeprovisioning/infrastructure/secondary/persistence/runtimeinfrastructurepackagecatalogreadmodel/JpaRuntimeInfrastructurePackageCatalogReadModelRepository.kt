@@ -9,6 +9,7 @@ import java.util.UUID;
 import tech.medo.runtimeprovisioning.domain.states.RuntimeInfrastructurePackageStateEnum;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.runtimeprovisioning.runtimeinfrastructurepackagecatalog.RuntimeInfrastructurePackageCatalogReadModel
 import tech.medo.runtimeprovisioning.runtimeinfrastructurepackagecatalog.RuntimeInfrastructurePackageCatalogReadModelCriteria
@@ -50,10 +51,7 @@ class JpaRuntimeInfrastructurePackageCatalogReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "RuntimeProvisioning",
             readModelName = "RuntimeInfrastructurePackageCatalog",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun RuntimeInfrastructurePackageCatalogReadModelEntity.toProjection(): RuntimeInfrastructurePackageCatalogReadModelProjection =

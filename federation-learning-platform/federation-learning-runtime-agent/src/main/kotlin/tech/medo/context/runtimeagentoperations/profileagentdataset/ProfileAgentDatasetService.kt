@@ -35,6 +35,7 @@ sealed interface ProfileAgentDatasetResult {
         val classBalanceScore: BigDecimal?
     ) : ProfileAgentDatasetResult
 
+
     data class Rejected(
         val failureReason: String
     ) : ProfileAgentDatasetResult

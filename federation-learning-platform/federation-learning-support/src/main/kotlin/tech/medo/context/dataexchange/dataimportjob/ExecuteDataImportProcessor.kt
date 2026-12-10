@@ -1,7 +1,7 @@
 package tech.medo.dataexchange.dataimportjob
 
 import tech.medo.dataexchange.events.DataImportRequestedEvent
-import tech.medo.dataexchange.dataimportjob.MarkDataImportProcessingCommand
+import tech.medo.dataexchange.markdataimportprocessing.MarkDataImportProcessingCommand
 import java.util.UUID;
 import org.axonframework.messaging.commandhandling.gateway.CommandGateway
 import org.axonframework.messaging.eventhandling.annotation.EventHandler

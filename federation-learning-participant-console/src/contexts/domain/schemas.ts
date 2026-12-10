@@ -39,7 +39,24 @@ export const TrainingRoundParticipantSchema = z.object({
   personalizationCohortId: z.string().uuid().optional().nullable(),
   personalizationProfileId: z.string().uuid().optional().nullable()
 });
-export const NotificationCategorySchema = z.enum(["SYSTEM", "DATA_EXCHANGE", "TRAINING", "RUNTIME", "SECURITY"]);
+export const ModelUpdateReceiptSchema = z.object({
+  roundExecutionId: z.string().uuid(),
+  runtimeId: z.string().uuid(),
+  updateArtifactId: z.string().uuid(),
+  artifactDigest: z.string()
+});
+export const RoundSubmissionLedgerSchema = z.object({
+  receipts: z.preprocess((value) => {
+    if (typeof value !== "string") return value;
+    if (!value.trim()) return [];
+    try {
+      return JSON.parse(value);
+    } catch {
+      return value;
+    }
+  }, z.array(ModelUpdateReceiptSchema))
+});
+export const NotificationCategorySchema = z.enum(["SYSTEM", "DATA_EXCHANGE", "SECURITY"]);
 export const NotificationSeveritySchema = z.enum(["INFO", "SUCCESS", "WARNING", "ERROR"]);
 export const NotificationToastPolicySchema = z.enum(["NONE", "DEFAULT", "IMPORTANT"]);
 export const DictionaryCodeSchema = z.string();
@@ -126,6 +143,7 @@ export const RetryRoundExecutionAfterStartFailureCommandSchema = z.object({
   roundId: z.string().uuid(),
   roundNumber: z.coerce.number().int(),
   runtimeId: z.string().uuid(),
+  datasetId: z.string().uuid().optional().nullable(),
   organizationId: z.string().uuid(),
   featureSchemaId: z.string().uuid(),
   baseModelId: z.string().uuid(),
@@ -143,6 +161,7 @@ export const RetryRoundExecutionAfterRuntimeFailureCommandSchema = z.object({
   roundId: z.string().uuid(),
   roundNumber: z.coerce.number().int(),
   runtimeId: z.string().uuid(),
+  datasetId: z.string().uuid().optional().nullable(),
   organizationId: z.string().uuid(),
   featureSchemaId: z.string().uuid(),
   baseModelId: z.string().uuid(),
@@ -204,6 +223,12 @@ export const DeactivateUserAccountCommandSchema = z.object({
   reason: z.string(),
 });
 export type DeactivateUserAccountCommandInput = z.infer<typeof DeactivateUserAccountCommandSchema>;
+
+export const ReactivateUserAccountCommandSchema = z.object({
+  userAccountId: z.string().uuid(),
+  reason: z.string(),
+});
+export type ReactivateUserAccountCommandInput = z.infer<typeof ReactivateUserAccountCommandSchema>;
 
 export const GenerateUserAccountLoginPasswordCommandSchema = z.object({
   userAccountId: z.string().uuid(),

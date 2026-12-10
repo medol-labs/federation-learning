@@ -36,7 +36,8 @@ data class DataExportJobRequestMessage(
     val requestedAt: Instant,
     val snapshotUpperBound: Instant,
     val requestHash: String,
-    val fileName: String
+    val fileName: String,
+    val requestedBy: String? = null
 )
 
 data class DataExportExecutionTask(
@@ -49,7 +50,8 @@ data class DataExportExecutionTask(
     val requestedAt: Instant,
     val snapshotUpperBound: Instant,
     val requestHash: String,
-    val fileName: String
+    val fileName: String,
+    val requestedBy: String? = null
 )
 
 data class DataExportExecutionResult(

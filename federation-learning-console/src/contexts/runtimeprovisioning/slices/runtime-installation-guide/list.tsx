@@ -72,6 +72,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -112,7 +113,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeInstallationPlanId.label", "Runtime Installation Plan Id"),
-          placeholder: "Enter Runtime Installation Plan Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -138,7 +138,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -164,7 +163,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeInfrastructureId.label", "Runtime Infrastructure Id"),
-          placeholder: "Enter Runtime Infrastructure Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -190,7 +188,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -216,7 +213,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeInfrastructureState.label", "Runtime Infrastructure State"),
-          placeholder: "Select Runtime Infrastructure State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -264,7 +260,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeInfrastructurePackageId.label", "Runtime Infrastructure Package Id"),
-          placeholder: "Enter Runtime Infrastructure Package Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -290,7 +285,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeInfrastructurePackageName.label", "Runtime Infrastructure Package Name"),
-          placeholder: "Enter Runtime Infrastructure Package Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -316,7 +310,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeInfrastructurePackageVersion.label", "Runtime Infrastructure Package Version"),
-          placeholder: "Enter Runtime Infrastructure Package Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -342,7 +335,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -368,7 +360,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeName.label", "Runtime Name"),
-          placeholder: "Enter Runtime Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -394,7 +385,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.bootstrapCommand.label", "Bootstrap Command"),
-          placeholder: "Enter Bootstrap Command",
           variant: "text",
           filterOperator: "eq",
         },
@@ -421,7 +411,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.nodeLabelCommand.label", "Node Label Command"),
-          placeholder: "Enter Node Label Command",
           variant: "text",
           filterOperator: "eq",
         },
@@ -448,7 +437,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.nodeTaintCommand.label", "Node Taint Command"),
-          placeholder: "Enter Node Taint Command",
           variant: "text",
           filterOperator: "eq",
         },
@@ -475,7 +463,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeAgentNodeSelectorYaml.label", "Runtime Agent Node Selector Yaml"),
-          placeholder: "Enter Runtime Agent Node Selector Yaml",
           variant: "text",
           filterOperator: "eq",
         },
@@ -502,7 +489,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeAgentTolerationsYaml.label", "Runtime Agent Tolerations Yaml"),
-          placeholder: "Enter Runtime Agent Tolerations Yaml",
           variant: "text",
           filterOperator: "eq",
         },
@@ -529,7 +515,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.bootstrapConfigYaml.label", "Bootstrap Config Yaml"),
-          placeholder: "Enter Bootstrap Config Yaml",
           variant: "text",
           filterOperator: "eq",
         },
@@ -557,7 +542,6 @@ export const RuntimeInstallationGuideList = () => {
         meta: {
           label: t("resources.runtime_installation_guide.fields.runtimeEnvironmentType.label", "Runtime Environment Type"),
           dictionaryCode: "RUNTIME_ENVIRONMENT_TYPE",
-          placeholder: "Enter Runtime Environment Type",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -584,7 +568,6 @@ export const RuntimeInstallationGuideList = () => {
         meta: {
           label: t("resources.runtime_installation_guide.fields.agentInstallMode.label", "Agent Install Mode"),
           dictionaryCode: "RUNTIME_AGENT_INSTALL_MODE",
-          placeholder: "Enter Agent Install Mode",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -610,7 +593,6 @@ export const RuntimeInstallationGuideList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_installation_guide.fields.expectedNodeCount.label", "Expected Node Count"),
-          placeholder: "Enter Expected Node Count",
           variant: "number",
           filterOperator: "eq",
         },

@@ -10,6 +10,7 @@ import tech.jhipster.service.filter.RangeFilter
 import java.util.function.Function
 import java.time.LocalDateTime
 import java.util.UUID
+import tech.medo.dataexchange.domain.states.DataExportJobStateEnum
 import org.springframework.format.annotation.DateTimeFormat
 import com.fasterxml.jackson.annotation.JsonFormat
 import tech.medo.dataexchange.dataexportjob.DataExportJobCatalogReadModelCriteria
@@ -30,6 +31,7 @@ class DataExportJobCatalogReadModelQueryService() : QueryService<DataExportJobCa
             criteria.snapshotUpperBound?.let { specification = specification.and(buildLocalDateTimeRangeSpecification(it, Function<Root<DataExportJobCatalogReadModelEntity>, Expression<LocalDateTime>> { root -> root.get("snapshotUpperBound") })) }
             criteria.requestHash?.let { specification = specification.and(buildSpecification(it, Function<Root<DataExportJobCatalogReadModelEntity>, Expression<String>> { root -> root.get("requestHash") })) }
             criteria.status?.let { specification = specification.and(buildSpecification(it, Function<Root<DataExportJobCatalogReadModelEntity>, Expression<String>> { root -> root.get("status") })) }
+            criteria.state?.let { specification = specification.and(buildSpecification(it, Function<Root<DataExportJobCatalogReadModelEntity>, Expression<DataExportJobStateEnum>> { root -> root.get("state") })) }
             criteria.fileName?.let { specification = specification.and(buildSpecification(it, Function<Root<DataExportJobCatalogReadModelEntity>, Expression<String>> { root -> root.get("fileName") })) }
             criteria.filePath?.let { specification = specification.and(buildSpecification(it, Function<Root<DataExportJobCatalogReadModelEntity>, Expression<String>> { root -> root.get("filePath") })) }
             criteria.downloadUri?.let { specification = specification.and(buildSpecification(it, Function<Root<DataExportJobCatalogReadModelEntity>, Expression<String>> { root -> root.get("downloadUri") })) }
@@ -103,6 +105,7 @@ class DataExportJobCatalogReadModelQueryService() : QueryService<DataExportJobCa
             it.snapshotUpperBound = this@toProjection.snapshotUpperBound
             it.requestHash = this@toProjection.requestHash
             it.status = this@toProjection.status
+            it.state = this@toProjection.state
             it.fileName = this@toProjection.fileName
             it.filePath = this@toProjection.filePath
             it.downloadUri = this@toProjection.downloadUri

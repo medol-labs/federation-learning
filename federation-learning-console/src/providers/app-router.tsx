@@ -22,8 +22,8 @@ import { AuthenticatedRouteExtension } from "@/domain/app-extensions";
 export const AppRouter = () => {
   return (
     <Routes>
-      <Route path="/sso/portal" element={<PortalSso />} />
       <Route path="/setup/admin" element={<AdminSetup />} />
+      <Route path="/sso/portal" element={<PortalSso />} />
       <Route path="/register" element={<Navigate to="/login" replace />} />
       <Route
         element={

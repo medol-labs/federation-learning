@@ -29,6 +29,7 @@ type RoundExecutionCatalogRecord = {
   roundNumber?: number;
   organizationId?: string;
   runtimeId: string;
+  datasetId?: string;
   state: "PlanReceived" | "PlanAccepted" | "PlanRejected" | "Running" | "StartFailed" | "Retried" | "Completed" | "Failed" | "UpdateSubmitted" | "RuntimeEngineReleased" | "RuntimeEngineReleaseHandled";
   featureSchemaId?: string;
   baseModelId?: string;
@@ -98,6 +99,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -138,7 +140,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.roundExecutionId.label", "Round Execution Id"),
-          placeholder: "Enter Round Execution Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -164,7 +165,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.executionSessionId.label", "Execution Session Id"),
-          placeholder: "Enter Execution Session Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -190,7 +190,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.executionPlanId.label", "Execution Plan Id"),
-          placeholder: "Enter Execution Plan Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -216,7 +215,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -242,7 +240,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.trainingRunConfigurationId.label", "Training Run Configuration Id"),
-          placeholder: "Enter Training Run Configuration Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -268,7 +265,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.roundId.label", "Round Id"),
-          placeholder: "Enter Round Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -294,7 +290,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.roundNumber.label", "Round Number"),
-          placeholder: "Enter Round Number",
           variant: "number",
           filterOperator: "eq",
         },
@@ -321,7 +316,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -347,7 +341,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeId.label", "Runtime Id"),
-          placeholder: "Enter Runtime Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -364,6 +357,31 @@ export const RoundExecutionCatalogList = () => {
             },
           ) ?? String(getValue() ?? "-"),
       }),
+      columnHelper.accessor("datasetId", {
+        id: "datasetId",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.round_execution_catalog.fields.datasetId.label", "Dataset Id")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.round_execution_catalog.fields.datasetId.label", "Dataset Id"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<RoundExecutionCatalogRecord>(
+            frontendComposition,
+            "field:round-execution-catalog:display:datasetId",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "round-execution-catalog",
+              field: "datasetId",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
       columnHelper.accessor("state", {
         id: "state",
         header: ({ column }) => (
@@ -373,7 +391,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -425,7 +442,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -451,7 +467,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.baseModelId.label", "Base Model Id"),
-          placeholder: "Enter Base Model Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -477,7 +492,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeEngineProfileId.label", "Runtime Engine Profile Id"),
-          placeholder: "Enter Runtime Engine Profile Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -503,7 +517,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeEngineProfileName.label", "Runtime Engine Profile Name"),
-          placeholder: "Enter Runtime Engine Profile Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -530,7 +543,6 @@ export const RoundExecutionCatalogList = () => {
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeEnginePluginProfile.label", "Runtime Engine Plugin Profile"),
           dictionaryCode: "RUNTIME_ENGINE_PLUGIN_PROFILE",
-          placeholder: "Enter Runtime Engine Plugin Profile",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -556,7 +568,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeEngineImage.label", "Runtime Engine Image"),
-          placeholder: "Enter Runtime Engine Image",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -582,7 +593,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeEngineImageDigest.label", "Runtime Engine Image Digest"),
-          placeholder: "Enter Runtime Engine Image Digest",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -608,7 +618,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeEngineJobId.label", "Runtime Engine Job Id"),
-          placeholder: "Enter Runtime Engine Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -634,7 +643,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeEngineObservedStatus.label", "Runtime Engine Observed Status"),
-          placeholder: "Enter Runtime Engine Observed Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -660,7 +668,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeEngineObservationAt.label", "Runtime Engine Observation At"),
-          placeholder: "Enter Runtime Engine Observation At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -687,7 +694,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.localUpdateArtifactRef.label", "Local Update Artifact Ref"),
-          placeholder: "Enter Local Update Artifact Ref",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -713,7 +719,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.metricsArtifactRef.label", "Metrics Artifact Ref"),
-          placeholder: "Enter Metrics Artifact Ref",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -739,7 +744,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.localExecutionRequirementsSatisfied.label", "Local Execution Requirements Satisfied"),
-          placeholder: "Enter Local Execution Requirements Satisfied",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -766,7 +770,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeIdentityMatched.label", "Runtime Identity Matched"),
-          placeholder: "Enter Runtime Identity Matched",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -793,7 +796,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeDatasetBindingAvailable.label", "Runtime Dataset Binding Available"),
-          placeholder: "Enter Runtime Dataset Binding Available",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -820,7 +822,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.datasetAccessValidated.label", "Dataset Access Validated"),
-          placeholder: "Enter Dataset Access Validated",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -847,7 +848,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.baseModelAvailable.label", "Base Model Available"),
-          placeholder: "Enter Base Model Available",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -874,7 +874,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.trainingConfigurationSupported.label", "Training Configuration Supported"),
-          placeholder: "Enter Training Configuration Supported",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -901,7 +900,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeResourceAvailable.label", "Runtime Resource Available"),
-          placeholder: "Enter Runtime Resource Available",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -928,7 +926,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeAgentIdle.label", "Runtime Agent Idle"),
-          placeholder: "Enter Runtime Agent Idle",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -955,7 +952,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.updateArtifactId.label", "Update Artifact Id"),
-          placeholder: "Enter Update Artifact Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -981,7 +977,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.artifactRef.label", "Artifact Ref"),
-          placeholder: "Enter Artifact Ref",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1007,7 +1002,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.artifactDigest.label", "Artifact Digest"),
-          placeholder: "Enter Artifact Digest",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1033,7 +1027,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.trainingLoss.label", "Training Loss"),
-          placeholder: "Enter Training Loss",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1060,7 +1053,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.receivedAt.label", "Received At"),
-          placeholder: "Enter Received At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1087,7 +1079,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.acceptedAt.label", "Accepted At"),
-          placeholder: "Enter Accepted At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1114,7 +1105,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.rejectedAt.label", "Rejected At"),
-          placeholder: "Enter Rejected At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1141,7 +1131,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.startedAt.label", "Started At"),
-          placeholder: "Enter Started At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1168,7 +1157,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.completedAt.label", "Completed At"),
-          placeholder: "Enter Completed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1195,7 +1183,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.failedAt.label", "Failed At"),
-          placeholder: "Enter Failed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1222,7 +1209,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.submittedAt.label", "Submitted At"),
-          placeholder: "Enter Submitted At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -1249,7 +1235,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.failureReason.label", "Failure Reason"),
-          placeholder: "Enter Failure Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1275,7 +1260,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.retryReason.label", "Retry Reason"),
-          placeholder: "Enter Retry Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1301,7 +1285,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeEngineReleased.label", "Runtime Engine Released"),
-          placeholder: "Enter Runtime Engine Released",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -1328,7 +1311,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.round_execution_catalog.fields.runtimeEngineReleaseFailureReason.label", "Runtime Engine Release Failure Reason"),
-          placeholder: "Enter Runtime Engine Release Failure Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1354,7 +1336,6 @@ export const RoundExecutionCatalogList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.round_execution_catalog.fields.rejectionReasons.label", "Rejection Reasons"),
-          placeholder: "Enter Rejection Reasons",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1369,7 +1350,7 @@ export const RoundExecutionCatalogList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.display({
         id: "actions",
@@ -1397,6 +1378,7 @@ export const RoundExecutionCatalogList = () => {
                       roundId: row.original.roundId,
                       roundNumber: row.original.roundNumber,
                       runtimeId: row.original.runtimeId,
+                      datasetId: row.original.datasetId,
                       organizationId: row.original.organizationId,
                       featureSchemaId: row.original.featureSchemaId,
                       baseModelId: row.original.baseModelId,
@@ -1452,7 +1434,7 @@ export const RoundExecutionCatalogList = () => {
         tableName: "round_execution_catalog_read_model_entity",
         idField: "roundExecutionId",
         idFields: ["roundExecutionId"],
-        queryFields: ["roundExecutionId","executionSessionId","executionPlanId","trainingJobId","trainingRunConfigurationId","roundId","roundNumber","organizationId","runtimeId","state","featureSchemaId","baseModelId","runtimeEngineProfileId","runtimeEngineProfileName","runtimeEnginePluginProfile","runtimeEngineImage","runtimeEngineImageDigest","runtimeEngineJobId","runtimeEngineObservedStatus","runtimeEngineObservationAt","localUpdateArtifactRef","metricsArtifactRef","localExecutionRequirementsSatisfied","runtimeIdentityMatched","runtimeDatasetBindingAvailable","datasetAccessValidated","baseModelAvailable","trainingConfigurationSupported","runtimeResourceAvailable","runtimeAgentIdle","updateArtifactId","artifactRef","artifactDigest","trainingLoss","receivedAt","acceptedAt","rejectedAt","startedAt","completedAt","failedAt","submittedAt","failureReason","retryReason","runtimeEngineReleased","runtimeEngineReleaseFailureReason"],
+        queryFields: ["roundExecutionId","executionSessionId","executionPlanId","trainingJobId","trainingRunConfigurationId","roundId","roundNumber","organizationId","runtimeId","datasetId","state","featureSchemaId","baseModelId","runtimeEngineProfileId","runtimeEngineProfileName","runtimeEnginePluginProfile","runtimeEngineImage","runtimeEngineImageDigest","runtimeEngineJobId","runtimeEngineObservedStatus","runtimeEngineObservationAt","localUpdateArtifactRef","metricsArtifactRef","localExecutionRequirementsSatisfied","runtimeIdentityMatched","runtimeDatasetBindingAvailable","datasetAccessValidated","baseModelAvailable","trainingConfigurationSupported","runtimeResourceAvailable","runtimeAgentIdle","updateArtifactId","artifactRef","artifactDigest","trainingLoss","receivedAt","acceptedAt","rejectedAt","startedAt","completedAt","failedAt","submittedAt","failureReason","retryReason","runtimeEngineReleased","runtimeEngineReleaseFailureReason"],
         label: t("resources.round_execution_catalog.label", "Round Execution Catalog"),
         aggregateRoute: "roundexecution",
         queryRoute: "roundexecutioncatalog",

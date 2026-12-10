@@ -5,43 +5,143 @@
   "selection": {
     "generatorType": "all",
     "frontendApp": "FederationLearningParticipantConsole",
-    "allCommands": true
+    "commands": [
+      "command-bdd9dc49",
+      "command-0e2c68c7",
+      "command-23f9926b",
+      "command-99cc0fef",
+      "command-bcdf1e10",
+      "command-f5e35ce0",
+      "command-90777aaa",
+      "command-229f58df",
+      "command-aa7dfd8d",
+      "command-24c0ae1d",
+      "command-478724df",
+      "command-8352654f",
+      "command-1c4afee6",
+      "command-79318a5e",
+      "command-520c2ebe",
+      "command-f6faba10",
+      "command-964f15aa",
+      "command-482cb0b6",
+      "command-e8b264a6",
+      "command-e1f5dd76",
+      "command-bc91bffa",
+      "command-b6718efc",
+      "command-ee7c4c14",
+      "command-124f6258",
+      "command-6be4ee0a",
+      "command-0fddcb7a",
+      "command-5b794a08",
+      "command-8365e522",
+      "command-a553f89e",
+      "command-8fd72c8e",
+      "command-e26ba12c",
+      "command-2cbd251a",
+      "command-fa945b96",
+      "command-abc68736",
+      "command-3f4cc432",
+      "command-f0348b4a",
+      "command-bbffe073",
+      "command-1dce3ca3",
+      "command-dd7cfdae",
+      "command-e6ef3846",
+      "command-955d5238",
+      "command-65c03858",
+      "command-01fcdf36",
+      "command-09732d38",
+      "command-1ad3eddc",
+      "command-cc9d4dda",
+      "command-ec1dfd06",
+      "command-c3afc769",
+      "command-428dcbcd",
+      "command-545f831f",
+      "command-ac6c6e57",
+      "command-b9f345c7",
+      "command-78d183e2",
+      "command-8568e8b1",
+      "command-8495b9b3",
+      "command-1f153a8b",
+      "command-9affbd63",
+      "command-2c329e29",
+      "command-48a4b749",
+      "command-4abdd87b",
+      "command-c3dfe846",
+      "command-7bfdf5a7",
+      "command-de6c6b0e",
+      "command-c293f32c",
+      "command-ab1f69fc",
+      "command-bd43a736",
+      "command-2864c526",
+      "command-60bb4715",
+      "command-a3478fed",
+      "command-c4a297d1",
+      "command-1ac9bcf9",
+      "command-703c1eed",
+      "command-65f579d7",
+      "command-cd31996d",
+      "command-f8a685e9",
+      "command-11ac738b",
+      "command-1f0b2f8b",
+      "command-33a73df6",
+      "command-e63f60d0",
+      "command-e3603d8c",
+      "command-0118ab42",
+      "command-4f06876a",
+      "command-6d4c655a",
+      "command-0d92bf52",
+      "command-4d97d3c2",
+      "command-c00913ea",
+      "command-54ee0de8"
+    ]
   },
-  "generatedAt": "2026-11-16T06:30:51.128Z",
+  "generatedAt": "2026-12-10T14:01:38.466Z",
   "generator": {
     "name": "medol-codegen",
     "version": "1.0.0",
-    "sha256": "c4a839f6ce41b58b84a089ca7c0c146cbe70ed4228b026b9671a651db937b7fd"
+    "sha256": "9e86305298a90ffda2690f33cec8bbf0170db8ee951ece70a030986e7fd00773"
   },
   "model": {
-    "sha256": "62beacce90781b992d80f21331913daf0f323f157b18d248c3b9c5fc9c4aa038",
+    "sha256": "704bf8578de821c3ec8d7802fee9635037a0701b833a2812afdec9720d657557",
     "metadata": {
       "schemaVersion": 1,
       "medolVersion": "0.1.0",
       "source": {
-        "sha256": "1ae1a6e903a6676221858415e7a470e3e52d249b9127ad08214fc8a04d96b3df"
+        "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad",
+        "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc",
+        "versionId": "ac8756a6-f4b9-41c1-a760-54015387a02b",
+        "versionNo": 1,
+        "modelHash": "fnv1a-e059d1b8"
       }
     }
   },
   "config": {
-    "sha256": "772e88222e67b174435d339731278aa99bf08702c69e86ea41b778ce4e2ba013"
+    "sha256": "522d973fafbac0500cee7f61889103130c7b9f6ef38e0c86b1211fc6e2cfdf93"
   },
   "inputs": [
     {
       "path": "../.medol/codegen-model.json",
-      "sha256": "62beacce90781b992d80f21331913daf0f323f157b18d248c3b9c5fc9c4aa038"
+      "sha256": "704bf8578de821c3ec8d7802fee9635037a0701b833a2812afdec9720d657557"
     },
     {
       "path": "../.medol/medol.yml",
-      "sha256": "f3f72759925093d87a4a6841a1a58fbd9d91a6d07660e72443e3bff369aa864e"
+      "sha256": "2ab1ffb9a57de6621cfc83c7f44698bb199af06df7ba6b54238ec588033e739f"
     },
     {
       "path": "../.medol/source.medol",
-      "sha256": "1ae1a6e903a6676221858415e7a470e3e52d249b9127ad08214fc8a04d96b3df"
+      "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad"
+    },
+    {
+      "path": "../.medol/model-translations.json",
+      "sha256": "05df4e574288bbca1b3b168dad59229cb35c600d2bcbdfffca50a15fb62202d9"
+    },
+    {
+      "path": "../.medol/translations.json",
+      "sha256": "13bf3657227c1d57925628014edfdf17ae3adbcae8898d9d08416e0b6830f1c3"
     },
     {
       "path": "../dictionary-init/dictionaries.json",
-      "sha256": "efb7481cb7be3b7145a33032af8647729c3400e92725a6add352b30aee4428bc"
+      "sha256": "65a6b8ff38c6a54fbf11908b82faf86cfdaa9c91ee4a5ee1f508648baacf1ce6"
     }
   ]
 }

@@ -62,6 +62,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -102,7 +103,6 @@ export const AgentRuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_telemetry_latest.fields.nodeId.label", "Node Id"),
-          placeholder: "Enter Node Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -128,7 +128,6 @@ export const AgentRuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_telemetry_latest.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -154,7 +153,6 @@ export const AgentRuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_telemetry_latest.fields.federationId.label", "Federation Id"),
-          placeholder: "Enter Federation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -180,7 +178,6 @@ export const AgentRuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_telemetry_latest.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -206,7 +203,6 @@ export const AgentRuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_telemetry_latest.fields.roundExecutionId.label", "Round Execution Id"),
-          placeholder: "Enter Round Execution Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -232,7 +228,6 @@ export const AgentRuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_telemetry_latest.fields.cpuLoad.label", "Cpu Load"),
-          placeholder: "Enter Cpu Load",
           variant: "number",
           filterOperator: "eq",
         },
@@ -259,7 +254,6 @@ export const AgentRuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_telemetry_latest.fields.gpuLoad.label", "Gpu Load"),
-          placeholder: "Enter Gpu Load",
           variant: "number",
           filterOperator: "eq",
         },
@@ -286,7 +280,6 @@ export const AgentRuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_telemetry_latest.fields.memoryLoad.label", "Memory Load"),
-          placeholder: "Enter Memory Load",
           variant: "number",
           filterOperator: "eq",
         },
@@ -313,7 +306,6 @@ export const AgentRuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_telemetry_latest.fields.lastHeartbeatAt.label", "Last Heartbeat At"),
-          placeholder: "Enter Last Heartbeat At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -340,7 +332,6 @@ export const AgentRuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_telemetry_latest.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy"),
-          placeholder: "Enter Telemetry Retention Policy",
           variant: "text",
         },
         cell: ({ getValue, row }) =>

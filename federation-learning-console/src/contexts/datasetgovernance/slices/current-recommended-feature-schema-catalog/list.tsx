@@ -57,6 +57,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -97,7 +98,6 @@ export const CurrentRecommendedFeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.current_recommended_feature_schema_catalog.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -123,7 +123,6 @@ export const CurrentRecommendedFeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.current_recommended_feature_schema_catalog.fields.recommendedFeatureSchemaId.label", "Recommended Feature Schema Id"),
-          placeholder: "Enter Recommended Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -149,7 +148,6 @@ export const CurrentRecommendedFeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.current_recommended_feature_schema_catalog.fields.recommendedVersion.label", "Recommended Version"),
-          placeholder: "Enter Recommended Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -175,7 +173,6 @@ export const CurrentRecommendedFeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.current_recommended_feature_schema_catalog.fields.recommendedAt.label", "Recommended At"),
-          placeholder: "Enter Recommended At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -202,7 +199,6 @@ export const CurrentRecommendedFeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.current_recommended_feature_schema_catalog.fields.recommendationNote.label", "Recommendation Note"),
-          placeholder: "Enter Recommendation Note",
           variant: "text",
         },
         cell: ({ getValue, row }) =>

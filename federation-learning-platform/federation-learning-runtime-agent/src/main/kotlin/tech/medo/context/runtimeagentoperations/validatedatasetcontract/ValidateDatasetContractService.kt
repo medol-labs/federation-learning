@@ -22,6 +22,7 @@ sealed interface ValidateDatasetContractResult {
         val nonIidScore: BigDecimal
     ) : ValidateDatasetContractResult
 
+
     data class Rejected(
         val schemaCompatible: Boolean,
         val labelCompatible: Boolean,

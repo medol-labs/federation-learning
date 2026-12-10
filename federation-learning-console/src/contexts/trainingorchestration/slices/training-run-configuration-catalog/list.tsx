@@ -98,6 +98,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -138,7 +139,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.trainingRunConfigurationId.label", "Training Run Configuration Id"),
-          placeholder: "Enter Training Run Configuration Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -164,7 +164,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.configurationName.label", "Configuration Name"),
-          placeholder: "Enter Configuration Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -190,7 +189,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.federationId.label", "Federation Id"),
-          placeholder: "Enter Federation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -216,7 +214,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -242,7 +239,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.initialModelId.label", "Initial Model Id"),
-          placeholder: "Enter Initial Model Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -268,7 +264,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.initialModelName.label", "Initial Model Name"),
-          placeholder: "Enter Initial Model Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -295,7 +290,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.initialModelPlugin.label", "Initial Model Plugin"),
           dictionaryCode: "MODEL_PLUGIN",
-          placeholder: "Enter Initial Model Plugin",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -321,7 +315,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.initialModelVersion.label", "Initial Model Version"),
-          placeholder: "Enter Initial Model Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -347,7 +340,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.federationName.label", "Federation Name"),
-          placeholder: "Enter Federation Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -373,7 +365,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -399,7 +390,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.featureSchemaVersion.label", "Feature Schema Version"),
-          placeholder: "Enter Feature Schema Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -425,7 +415,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.initialModelArtifactUri.label", "Initial Model Artifact Uri"),
-          placeholder: "Enter Initial Model Artifact Uri",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -451,7 +440,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.initialModelRegistryRef.label", "Initial Model Registry Ref"),
-          placeholder: "Enter Initial Model Registry Ref",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -477,7 +465,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.initialModelFormat.label", "Initial Model Format"),
-          placeholder: "Enter Initial Model Format",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -503,7 +490,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.initialModelArtifactDigest.label", "Initial Model Artifact Digest"),
-          placeholder: "Enter Initial Model Artifact Digest",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -529,7 +515,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.initialModelSignatureUri.label", "Initial Model Signature Uri"),
-          placeholder: "Enter Initial Model Signature Uri",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -555,7 +540,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.runtimeEngineProfileId.label", "Runtime Engine Profile Id"),
-          placeholder: "Enter Runtime Engine Profile Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -581,7 +565,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.runtimeEngineProfileName.label", "Runtime Engine Profile Name"),
-          placeholder: "Enter Runtime Engine Profile Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -608,7 +591,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.runtimeEnginePluginProfile.label", "Runtime Engine Plugin Profile"),
           dictionaryCode: "RUNTIME_ENGINE_PLUGIN_PROFILE",
-          placeholder: "Enter Runtime Engine Plugin Profile",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -634,7 +616,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.runtimeEngineImage.label", "Runtime Engine Image"),
-          placeholder: "Enter Runtime Engine Image",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -660,7 +641,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.runtimeEngineImageDigest.label", "Runtime Engine Image Digest"),
-          placeholder: "Enter Runtime Engine Image Digest",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -687,7 +667,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.strategyName.label", "Strategy Name"),
           dictionaryCode: "TRAINING_STRATEGY",
-          placeholder: "Enter Strategy Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -714,7 +693,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.aggregationAlgorithm.label", "Aggregation Algorithm"),
           dictionaryCode: "AGGREGATION_ALGORITHM",
-          placeholder: "Enter Aggregation Algorithm",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -741,7 +719,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.personalizationMode.label", "Personalization Mode"),
           dictionaryCode: "PERSONALIZATION_MODE",
-          placeholder: "Enter Personalization Mode",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -768,7 +745,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.personalizationScope.label", "Personalization Scope"),
           dictionaryCode: "PERSONALIZATION_SCOPE",
-          placeholder: "Enter Personalization Scope",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -795,7 +771,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.personalizedArtifactPolicy.label", "Personalized Artifact Policy"),
           dictionaryCode: "PERSONALIZED_ARTIFACT_POLICY",
-          placeholder: "Enter Personalized Artifact Policy",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -822,7 +797,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.personalizationMetric.label", "Personalization Metric"),
           dictionaryCode: "MODEL_EVALUATION_METRIC",
-          placeholder: "Enter Personalization Metric",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -848,7 +822,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.minimumPersonalizationLift.label", "Minimum Personalization Lift"),
-          placeholder: "Enter Minimum Personalization Lift",
           variant: "number",
           filterOperator: "eq",
         },
@@ -875,7 +848,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.maxRounds.label", "Max Rounds"),
-          placeholder: "Enter Max Rounds",
           variant: "number",
           filterOperator: "eq",
         },
@@ -902,7 +874,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.minimumNodesPerRound.label", "Minimum Nodes Per Round"),
-          placeholder: "Enter Minimum Nodes Per Round",
           variant: "number",
           filterOperator: "eq",
         },
@@ -929,7 +900,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.roundTimeoutSeconds.label", "Round Timeout Seconds"),
-          placeholder: "Enter Round Timeout Seconds",
           variant: "number",
           filterOperator: "eq",
         },
@@ -956,7 +926,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.nodeResponseTimeoutSeconds.label", "Node Response Timeout Seconds"),
-          placeholder: "Enter Node Response Timeout Seconds",
           variant: "number",
           filterOperator: "eq",
         },
@@ -983,7 +952,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.localEpochs.label", "Local Epochs"),
-          placeholder: "Enter Local Epochs",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1010,7 +978,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.batchSize.label", "Batch Size"),
-          placeholder: "Enter Batch Size",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1037,7 +1004,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.learningRate.label", "Learning Rate"),
-          placeholder: "Enter Learning Rate",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1065,7 +1031,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.optimizer.label", "Optimizer"),
           dictionaryCode: "TRAINING_OPTIMIZER",
-          placeholder: "Enter Optimizer",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1092,7 +1057,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.lossFunction.label", "Loss Function"),
           dictionaryCode: "TRAINING_LOSS_FUNCTION",
-          placeholder: "Enter Loss Function",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1144,7 +1108,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.gradientClippingNorm.label", "Gradient Clipping Norm"),
-          placeholder: "Enter Gradient Clipping Norm",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1171,7 +1134,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.secureAggregationRequired.label", "Secure Aggregation Required"),
-          placeholder: "Enter Secure Aggregation Required",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -1198,7 +1160,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.minimumAccuracy.label", "Minimum Accuracy"),
-          placeholder: "Enter Minimum Accuracy",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1225,7 +1186,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.minimumFairnessScore.label", "Minimum Fairness Score"),
-          placeholder: "Enter Minimum Fairness Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1252,7 +1212,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.updateReason.label", "Update Reason"),
-          placeholder: "Enter Update Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1278,7 +1237,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.lockedByTrainingJobId.label", "Locked By Training Job Id"),
-          placeholder: "Enter Locked By Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1304,7 +1262,6 @@ export const TrainingRunConfigurationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_run_configuration_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [

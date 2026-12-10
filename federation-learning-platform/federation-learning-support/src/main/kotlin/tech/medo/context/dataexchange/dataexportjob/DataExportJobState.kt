@@ -11,6 +11,7 @@ import tech.medo.dataexchange.events.DataExportProcessingStartedEvent
 import tech.medo.dataexchange.events.DataExportCompletedEvent
 import tech.medo.dataexchange.events.DataExportFailedEvent
 import tech.medo.dataexchange.events.DataExportFileDownloadAuthorizedEvent
+import tech.medo.dataexchange.domain.states.DataExportJobStateEnum
 
 import java.util.UUID;
 import java.time.LocalDateTime;
@@ -21,6 +22,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 @EventSourced(idType = UUID::class, tagKey = DataExportJobTags.DATA_EXPORT_JOB_ID)
 class DataExportJobState @EntityCreator constructor() {
 
+    var currentState: DataExportJobStateEnum? = null
     var dataExportJobId: UUID? = null
     var resourceName: String? = null
     var criteriaJson: String? = null
@@ -39,6 +41,7 @@ class DataExportJobState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: DataExportRequestedEvent): DataExportJobState = apply {
+        currentState = DataExportJobStateEnum.Requested
         dataExportJobId = event.dataExportJobId
         resourceName = event.resourceName
         criteriaJson = event.criteriaJson
@@ -54,12 +57,14 @@ class DataExportJobState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: DataExportProcessingStartedEvent): DataExportJobState = apply {
+        currentState = DataExportJobStateEnum.Processing
         dataExportJobId = event.dataExportJobId
         status = event.status
     }
 
     @EventSourcingHandler
     fun evolve(event: DataExportCompletedEvent): DataExportJobState = apply {
+        currentState = DataExportJobStateEnum.Completed
         dataExportJobId = event.dataExportJobId
         fileName = event.fileName
         filePath = event.filePath
@@ -70,6 +75,7 @@ class DataExportJobState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: DataExportFailedEvent): DataExportJobState = apply {
+        currentState = DataExportJobStateEnum.Failed
         dataExportJobId = event.dataExportJobId
         errorMessage = event.errorMessage
         status = event.status

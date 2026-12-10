@@ -1,0 +1,7 @@
+package tech.medo.domain.dataexchange.markdataimportprocessing
+
+import org.springframework.stereotype.Component
+import tech.medo.dataexchange.markdataimportprocessing.MarkDataImportProcessingDecision
+
+@Component
+class MarkDataImportProcessingDecisionComponent : MarkDataImportProcessingDecision

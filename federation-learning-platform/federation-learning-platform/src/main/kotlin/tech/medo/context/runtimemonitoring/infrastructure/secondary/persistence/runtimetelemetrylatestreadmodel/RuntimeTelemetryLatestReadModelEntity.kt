@@ -27,8 +27,11 @@ class RuntimeTelemetryLatestReadModelEntity : MetadataProjection {
     var trainingJobObjective: String? = null
     var roundExecutionId: UUID? = null
     var runtimeNodeName: String? = null
+    @Column(columnDefinition = "numeric")
     var cpuLoad: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var gpuLoad: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var memoryLoad: BigDecimal? = null
     var lastHeartbeatAt: LocalDateTime? = null
     var lastRecoveredAt: LocalDateTime? = null
@@ -40,7 +43,9 @@ class RuntimeTelemetryLatestReadModelEntity : MetadataProjection {
     @Column(columnDefinition = "text")
     var recoveryReason: String? = null
     var pressureType: String? = null
+    @Column(columnDefinition = "numeric")
     var observedValue: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var thresholdValue: BigDecimal? = null
     var alertSeverity: String? = null
     @Column(columnDefinition = "text")

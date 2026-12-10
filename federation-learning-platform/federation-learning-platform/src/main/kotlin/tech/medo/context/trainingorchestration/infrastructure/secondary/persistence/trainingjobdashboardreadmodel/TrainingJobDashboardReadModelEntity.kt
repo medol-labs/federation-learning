@@ -52,11 +52,15 @@ class TrainingJobDashboardReadModelEntity : MetadataProjection {
     var minimumNodesPerRound: Int? = null
     var maxRounds: Int? = null
     var roundProgressPercent: Int? = null
+    @Column(columnDefinition = "numeric")
     var globalAccuracy: BigDecimal? = null
     var finalModelId: UUID? = null
     var personalizedModelCount: Int? = null
+    @Column(columnDefinition = "numeric")
     var meanPersonalizedAccuracy: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var worstPersonalizedAccuracy: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var meanPersonalizationLift: BigDecimal? = null
     @Column(columnDefinition = "text")
     var stopReason: String? = null

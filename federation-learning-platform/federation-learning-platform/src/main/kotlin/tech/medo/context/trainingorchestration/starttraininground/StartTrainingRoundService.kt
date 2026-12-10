@@ -44,6 +44,7 @@ data class StartTrainingRoundInput(
 sealed interface StartTrainingRoundResult {
     class Succeeded : StartTrainingRoundResult
 
+
     data class Rejected(
         val failureReason: String
     ) : StartTrainingRoundResult

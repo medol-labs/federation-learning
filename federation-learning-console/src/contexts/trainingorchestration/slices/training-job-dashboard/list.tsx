@@ -90,6 +90,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -130,7 +131,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -156,7 +156,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.federationId.label", "Federation Id"),
-          placeholder: "Enter Federation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -182,7 +181,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.trainingRunConfigurationId.label", "Training Run Configuration Id"),
-          placeholder: "Enter Training Run Configuration Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -208,7 +206,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -234,7 +231,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.federationName.label", "Federation Name"),
-          placeholder: "Enter Federation Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -260,7 +256,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -286,7 +281,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.featureSchemaVersion.label", "Feature Schema Version"),
-          placeholder: "Enter Feature Schema Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -312,7 +306,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.objective.label", "Objective"),
-          placeholder: "Enter Objective",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -339,7 +332,6 @@ export const TrainingJobDashboardList = () => {
         meta: {
           label: t("resources.training_job_dashboard.fields.strategyName.label", "Strategy Name"),
           dictionaryCode: "TRAINING_STRATEGY",
-          placeholder: "Enter Strategy Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -366,7 +358,6 @@ export const TrainingJobDashboardList = () => {
         meta: {
           label: t("resources.training_job_dashboard.fields.aggregationAlgorithm.label", "Aggregation Algorithm"),
           dictionaryCode: "AGGREGATION_ALGORITHM",
-          placeholder: "Enter Aggregation Algorithm",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -393,7 +384,6 @@ export const TrainingJobDashboardList = () => {
         meta: {
           label: t("resources.training_job_dashboard.fields.personalizationMode.label", "Personalization Mode"),
           dictionaryCode: "PERSONALIZATION_MODE",
-          placeholder: "Enter Personalization Mode",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -420,7 +410,6 @@ export const TrainingJobDashboardList = () => {
         meta: {
           label: t("resources.training_job_dashboard.fields.personalizationScope.label", "Personalization Scope"),
           dictionaryCode: "PERSONALIZATION_SCOPE",
-          placeholder: "Enter Personalization Scope",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -447,7 +436,6 @@ export const TrainingJobDashboardList = () => {
         meta: {
           label: t("resources.training_job_dashboard.fields.personalizedArtifactPolicy.label", "Personalized Artifact Policy"),
           dictionaryCode: "PERSONALIZED_ARTIFACT_POLICY",
-          placeholder: "Enter Personalized Artifact Policy",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -473,7 +461,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.secureAggregationRequired.label", "Secure Aggregation Required"),
-          placeholder: "Enter Secure Aggregation Required",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -500,7 +487,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -542,7 +528,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.workflowStage.label", "Workflow Stage"),
-          placeholder: "Enter Workflow Stage",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -568,7 +553,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.workflowStep.label", "Workflow Step"),
-          placeholder: "Enter Workflow Step",
           variant: "number",
           filterOperator: "eq",
         },
@@ -595,7 +579,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.nextAction.label", "Next Action"),
-          placeholder: "Enter Next Action",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -621,7 +604,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.training_job_dashboard.fields.availableActions.label", "Available Actions"),
-          placeholder: "Enter Available Actions",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -636,7 +618,7 @@ export const TrainingJobDashboardList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("blockedReason", {
         id: "blockedReason",
@@ -647,7 +629,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.blockedReason.label", "Blocked Reason"),
-          placeholder: "Enter Blocked Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -673,7 +654,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.canSubmit.label", "Can Submit"),
-          placeholder: "Enter Can Submit",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -700,7 +680,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.canStartRound.label", "Can Start Round"),
-          placeholder: "Enter Can Start Round",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -727,7 +706,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.canPause.label", "Can Pause"),
-          placeholder: "Enter Can Pause",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -754,7 +732,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.canResume.label", "Can Resume"),
-          placeholder: "Enter Can Resume",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -781,7 +758,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.canCancel.label", "Can Cancel"),
-          placeholder: "Enter Can Cancel",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -808,7 +784,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.canComplete.label", "Can Complete"),
-          placeholder: "Enter Can Complete",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -835,7 +810,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.currentRoundNumber.label", "Current Round Number"),
-          placeholder: "Enter Current Round Number",
           variant: "number",
           filterOperator: "eq",
         },
@@ -862,7 +836,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.startedRuntimeCount.label", "Started Runtime Count"),
-          placeholder: "Enter Started Runtime Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -889,7 +862,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.minimumNodesPerRound.label", "Minimum Nodes Per Round"),
-          placeholder: "Enter Minimum Nodes Per Round",
           variant: "number",
           filterOperator: "eq",
         },
@@ -916,7 +888,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.maxRounds.label", "Max Rounds"),
-          placeholder: "Enter Max Rounds",
           variant: "number",
           filterOperator: "eq",
         },
@@ -943,7 +914,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.roundProgressPercent.label", "Round Progress Percent"),
-          placeholder: "Enter Round Progress Percent",
           variant: "number",
           filterOperator: "eq",
         },
@@ -970,7 +940,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.globalAccuracy.label", "Global Accuracy"),
-          placeholder: "Enter Global Accuracy",
           variant: "number",
           filterOperator: "eq",
         },
@@ -997,7 +966,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.finalModelId.label", "Final Model Id"),
-          placeholder: "Enter Final Model Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1023,7 +991,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.personalizedModelCount.label", "Personalized Model Count"),
-          placeholder: "Enter Personalized Model Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1050,7 +1017,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.meanPersonalizedAccuracy.label", "Mean Personalized Accuracy"),
-          placeholder: "Enter Mean Personalized Accuracy",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1077,7 +1043,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.worstPersonalizedAccuracy.label", "Worst Personalized Accuracy"),
-          placeholder: "Enter Worst Personalized Accuracy",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1104,7 +1069,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.meanPersonalizationLift.label", "Mean Personalization Lift"),
-          placeholder: "Enter Mean Personalization Lift",
           variant: "number",
           filterOperator: "eq",
         },
@@ -1131,7 +1095,6 @@ export const TrainingJobDashboardList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_job_dashboard.fields.stopReason.label", "Stop Reason"),
-          placeholder: "Enter Stop Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -1188,14 +1151,6 @@ export const TrainingJobDashboardList = () => {
                   <CommandButton
                     variant="ghost"
                     command="resumeTrainingJob"
-                    recordItemId={row.original.trainingJobId}
-                    size="sm"
-                  />
-                )}
-                {isCommandVisible(row.original, "", "", []) && (
-                  <CommandButton
-                    variant="ghost"
-                    command="retryTrainingRoundParticipantSelection"
                     recordItemId={row.original.trainingJobId}
                     size="sm"
                   />

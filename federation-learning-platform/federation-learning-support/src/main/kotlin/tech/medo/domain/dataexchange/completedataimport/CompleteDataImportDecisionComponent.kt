@@ -1,0 +1,7 @@
+package tech.medo.domain.dataexchange.completedataimport
+
+import org.springframework.stereotype.Component
+import tech.medo.dataexchange.completedataimport.CompleteDataImportDecision
+
+@Component
+class CompleteDataImportDecisionComponent : CompleteDataImportDecision

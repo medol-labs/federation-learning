@@ -77,7 +77,7 @@ class RuntimeNodeInventoryViewReadModelResource(
         val firstPage = findPage(snapshotCriteria, exportPageable)
         return dataExportService.export("runtimenodeinventoryview", columns, snapshotCriteria, pageable.sort, firstPage, fetchPage = { nextPage ->
             findPage(snapshotCriteria, nextPage)
-        }, requestedLocale = request?.requestedLocale, snapshotUpperBound = snapshotUpperBound.toInstant(ZoneOffset.UTC))
+        }, requestedLocale = request?.requestedLocale, snapshotUpperBound = snapshotUpperBound.toInstant(ZoneOffset.UTC), protectedAccess = false)
     }
 
 
@@ -139,7 +139,7 @@ class RuntimeNodeInventoryViewReadModelDataExportExecutor(
         val columns = dataExportService.columnsFromJson(task.columnsJson, exportColumns)
         val sort = dataExportService.sortFromJson(task.sortJson)
         val firstPage = repository.findAllByCriteria(criteria, PageRequest.of(0, dataExportService.pageSize(), sort))
-        return dataExportService.writeCsvFile(task.fileName, columns, firstPage, requestedLocale = task.requestedLocale) { nextPage ->
+        return dataExportService.writeCsvFile(task.fileName, columns, firstPage, requestedLocale = task.requestedLocale, requestedBy = requireNotNull(task.requestedBy) { "Export owner is required." }) { nextPage ->
             repository.findAllByCriteria(criteria, nextPage)
         }
     }

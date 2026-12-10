@@ -360,19 +360,9 @@
           "valueCode": "HARMOFGL_V2",
           "displayName": "HarmoFGL v2 个性化聚合",
           "displayOrder": 30,
-          "description": "Plaintext aggregation using sample counts, a common probe representation and parameter groups.",
+          "description": "Sample-weighted shared parameters and probe-similarity IFC mixing for HarmoFGL MLP.",
           "active": true,
           "displayNameEn": "HarmoFGL v2 Personalized Aggregation"
-        },
-        {
-          "valueCode": "FEDAMP", "displayOrder": 40, "active": true,
-          "displayName": "FedAMP 个性化聚合", "displayNameEn": "FedAMP Personalized Aggregation",
-          "description": "Plaintext attentive mixing of compatible participant PyTorch state dictionaries."
-        },
-        {
-          "valueCode": "FEDPER", "displayOrder": 50, "active": true,
-          "displayName": "FedPer 个性化聚合", "displayNameEn": "FedPer Personalized Aggregation",
-          "description": "Sample-weighted shared backbone with participant-specific classification heads; plaintext checkpoints."
         }
       ]
     },
@@ -822,17 +812,20 @@
         {
           "valueCode": "PYTORCH_ELECTROLYTE_BILSTM",
           "displayName": "Electrolyte Masked BiLSTM",
-          "displayOrder": 46, "active": true
+          "displayOrder": 46,
+          "active": true
         },
         {
           "valueCode": "PYTORCH_LSTM_CLASSIFIER",
           "displayName": "LSTM Sequence Classifier",
-          "displayOrder": 47, "active": true
+          "displayOrder": 47,
+          "active": true
         },
         {
           "valueCode": "PYTORCH_GRU_CLASSIFIER",
           "displayName": "GRU Sequence Classifier",
-          "displayOrder": 48, "active": true
+          "displayOrder": 48,
+          "active": true
         },
         {
           "valueCode": "PYTORCH_TABNET_CLASSIFIER",

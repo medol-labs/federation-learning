@@ -65,6 +65,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -107,7 +108,6 @@ export const DictionaryValueTranslationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_value_translation_catalog.fields.dictionaryValueTranslationId.label", "Dictionary Value Translation Id"),
-          placeholder: "Enter Dictionary Value Translation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -133,7 +133,6 @@ export const DictionaryValueTranslationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_value_translation_catalog.fields.dictionaryValueId.label", "Dictionary Value Id"),
-          placeholder: "Enter Dictionary Value Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -159,7 +158,6 @@ export const DictionaryValueTranslationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_value_translation_catalog.fields.dictionaryCode.label", "Dictionary Code"),
-          placeholder: "Enter Dictionary Code",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -185,7 +183,6 @@ export const DictionaryValueTranslationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_value_translation_catalog.fields.valueCode.label", "Value Code"),
-          placeholder: "Enter Value Code",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -211,7 +208,6 @@ export const DictionaryValueTranslationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_value_translation_catalog.fields.locale.label", "Locale"),
-          placeholder: "Enter Locale",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -237,7 +233,6 @@ export const DictionaryValueTranslationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_value_translation_catalog.fields.displayName.label", "Display Name"),
-          placeholder: "Enter Display Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -263,7 +258,6 @@ export const DictionaryValueTranslationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_value_translation_catalog.fields.description.label", "Description"),
-          placeholder: "Enter Description",
           variant: "text",
           filterOperator: "eq",
         },
@@ -290,7 +284,6 @@ export const DictionaryValueTranslationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.dictionary_value_translation_catalog.fields.updatedAt.label", "Updated At"),
-          placeholder: "Enter Updated At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -320,7 +313,7 @@ export const DictionaryValueTranslationCatalogList = () => {
                 "rowActions.before",
                 { resource: "dictionary-value-translation-catalog", record: row.original },
               )}
-                {isCommandVisible(row.original, "", "", []) && (
+                {isCommandVisible(row.original, "", "", ["Active"]) && (
                   <CommandButton
                     variant="ghost"
                     command="updateDictionaryValueTranslation"

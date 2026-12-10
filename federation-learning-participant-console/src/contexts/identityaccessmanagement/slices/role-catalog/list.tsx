@@ -58,6 +58,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -100,7 +101,6 @@ export const RoleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.role_catalog.fields.roleId.label", "Role Id"),
-          placeholder: "Enter Role Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -126,7 +126,6 @@ export const RoleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.role_catalog.fields.roleCode.label", "Role Code"),
-          placeholder: "Enter Role Code",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -152,7 +151,6 @@ export const RoleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.role_catalog.fields.roleName.label", "Role Name"),
-          placeholder: "Enter Role Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -181,7 +179,7 @@ export const RoleCatalogList = () => {
                 "rowActions.before",
                 { resource: "role-catalog", record: row.original },
               )}
-                {isCommandVisible(row.original, "", "", []) && (
+                {isCommandVisible(row.original, "", "", ["Registered"]) && (
                   <CommandButton
                     variant="ghost"
                     command="grantPermissionToRole"

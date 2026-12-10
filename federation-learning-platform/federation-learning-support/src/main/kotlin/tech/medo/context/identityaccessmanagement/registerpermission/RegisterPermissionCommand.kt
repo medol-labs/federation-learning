@@ -5,6 +5,7 @@ import org.axonframework.modelling.annotation.TargetEntityId
 import tech.medo.identityaccessmanagement.permission.PermissionSelection
 import java.util.UUID;
 
+import tech.medo.identityaccessmanagement.permission.PermissionCodeSelection
 
 @Command
 data class RegisterPermissionCommand(
@@ -20,4 +21,5 @@ data class RegisterPermissionCommand(
 
     val permissionCodeEntityId: String = permissionCode.trim().lowercase()
 
+    val permissionCodeSelection: PermissionCodeSelection = PermissionCodeSelection(normalizedName = permissionCode.trim().lowercase())
 }

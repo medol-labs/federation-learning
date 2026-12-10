@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository
 import java.util.UUID;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.federationmanagement.federationmembershipdirectory.FederationMembershipDirectoryReadModel
 import tech.medo.federationmanagement.federationmembershipdirectory.FederationMembershipDirectoryReadModelCriteria
@@ -59,10 +60,7 @@ class JpaFederationMembershipDirectoryReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "FederationManagement",
             readModelName = "FederationMembershipDirectory",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun FederationMembershipDirectoryReadModelEntity.toProjection(): FederationMembershipDirectoryReadModelProjection =

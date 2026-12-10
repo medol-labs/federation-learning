@@ -30,6 +30,7 @@ type DataImportJobCatalogRecord = {
   requestedAt: string;
   requestHash: string;
   status: string;
+  state: "Requested" | "Processing" | "Completed" | "Failed";
   totalRows?: number;
   successRows?: number;
   failedRows?: number;
@@ -67,6 +68,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -107,7 +109,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.dataImportJobId.label", "Data Import Job Id"),
-          placeholder: "Enter Data Import Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -133,7 +134,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.commandName.label", "Command Name"),
-          placeholder: "Enter Command Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -159,7 +159,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.resourceName.label", "Resource Name"),
-          placeholder: "Enter Resource Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -185,7 +184,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.originalFileName.label", "Original File Name"),
-          placeholder: "Enter Original File Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -211,7 +209,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.filePath.label", "File Path"),
-          placeholder: "Enter File Path",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -237,7 +234,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.requestedLocale.label", "Requested Locale"),
-          placeholder: "Enter Requested Locale",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -263,7 +259,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.requestedAt.label", "Requested At"),
-          placeholder: "Enter Requested At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -290,7 +285,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.requestHash.label", "Request Hash"),
-          placeholder: "Enter Request Hash",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -316,7 +310,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.status.label", "Status"),
-          placeholder: "Enter Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -333,6 +326,43 @@ export const DataImportJobCatalogList = () => {
             },
           ) ?? String(getValue() ?? "-"),
       }),
+      columnHelper.accessor("state", {
+        id: "state",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.data_import_job_catalog.fields.state.label", "State")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.data_import_job_catalog.fields.state.label", "State"),
+          variant: "multiSelect",
+          filterOperator: "inArray",
+          options: [
+            { label: t("resources.data_import_job_catalog.fields.state.options.Requested", "Requested"), value: "Requested" },
+            { label: t("resources.data_import_job_catalog.fields.state.options.Processing", "Processing"), value: "Processing" },
+            { label: t("resources.data_import_job_catalog.fields.state.options.Completed", "Completed"), value: "Completed" },
+            { label: t("resources.data_import_job_catalog.fields.state.options.Failed", "Failed"), value: "Failed" },
+          ],
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<DataImportJobCatalogRecord>(
+            frontendComposition,
+            "field:data-import-job-catalog:display:state",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "data-import-job-catalog",
+              field: "state",
+              view: "display",
+              compact: true,
+            },
+          ) ?? formatValue(getValue(), t, dictionaryLabel, [
+            { label: t("resources.data_import_job_catalog.fields.state.options.Requested", "Requested"), value: "Requested" },
+            { label: t("resources.data_import_job_catalog.fields.state.options.Processing", "Processing"), value: "Processing" },
+            { label: t("resources.data_import_job_catalog.fields.state.options.Completed", "Completed"), value: "Completed" },
+            { label: t("resources.data_import_job_catalog.fields.state.options.Failed", "Failed"), value: "Failed" },
+          ]),
+      }),
       columnHelper.accessor("totalRows", {
         id: "totalRows",
         header: ({ column }) => (
@@ -342,7 +372,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.totalRows.label", "Total Rows"),
-          placeholder: "Enter Total Rows",
           variant: "number",
           filterOperator: "eq",
         },
@@ -369,7 +398,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.successRows.label", "Success Rows"),
-          placeholder: "Enter Success Rows",
           variant: "number",
           filterOperator: "eq",
         },
@@ -396,7 +424,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.failedRows.label", "Failed Rows"),
-          placeholder: "Enter Failed Rows",
           variant: "number",
           filterOperator: "eq",
         },
@@ -423,7 +450,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.failureIndexPath.label", "Failure Index Path"),
-          placeholder: "Enter Failure Index Path",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -449,7 +475,6 @@ export const DataImportJobCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.data_import_job_catalog.fields.errorMessage.label", "Error Message"),
-          placeholder: "Enter Error Message",
           variant: "text",
           filterOperator: "eq",
         },
@@ -508,7 +533,7 @@ export const DataImportJobCatalogList = () => {
         tableName: "data_import_job_catalog_read_model_entity",
         idField: "dataImportJobId",
         idFields: ["dataImportJobId"],
-        queryFields: ["dataImportJobId","commandName","resourceName","originalFileName","filePath","requestedLocale","requestedAt","requestHash","status","totalRows","successRows","failedRows","failureIndexPath","errorMessage"],
+        queryFields: ["dataImportJobId","commandName","resourceName","originalFileName","filePath","requestedLocale","requestedAt","requestHash","status","state","totalRows","successRows","failedRows","failureIndexPath","errorMessage"],
         label: t("resources.data_import_job_catalog.label", "Data Import Job Catalog"),
         aggregateRoute: "dataimportjob",
         queryRoute: "dataimportjobcatalog",
@@ -522,6 +547,7 @@ export const DataImportJobCatalogList = () => {
     <ListView>
       <ListViewHeader canCreate={false}>
         {renderSlotExtensions(frontendComposition, "toolbar:data-import-job-catalog:list", "toolbar.before", { resource: "data-import-job-catalog", table })}
+        <CommandButton variant="default" command="requestDataImport" />
         {renderSlotExtensions(frontendComposition, "toolbar:data-import-job-catalog:list", "toolbar.actions", { resource: "data-import-job-catalog", table })}
       </ListViewHeader>
       <RefineDataTable table={table} actionBar={

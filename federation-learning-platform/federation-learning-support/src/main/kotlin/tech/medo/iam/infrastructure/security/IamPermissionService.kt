@@ -14,7 +14,9 @@ import tech.medo.shared.security.CurrentUserJwtResolver
 @Service
 class IamPermissionService(
     private val authIdentityRepository: AuthIdentityRepository,
-) : CurrentUserJwtResolver {
+) : CurrentUserJwtResolver, tech.medo.shared.application.access.BackgroundAccessActorResolver {
+    override fun resolve(userId: UUID): CurrentUser = loadBySubject(userId.toString())
+
     private val logger = LoggerFactory.getLogger(javaClass)
 
     override fun resolve(jwt: Jwt, fallback: CurrentUser): CurrentUser =

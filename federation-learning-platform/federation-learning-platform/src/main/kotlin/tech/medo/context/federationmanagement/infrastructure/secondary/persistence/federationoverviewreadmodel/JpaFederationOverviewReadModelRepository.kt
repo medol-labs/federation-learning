@@ -9,6 +9,7 @@ import java.util.UUID;
 import tech.medo.federationmanagement.domain.states.FederationStateEnum;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.federationmanagement.federationoverview.FederationOverviewReadModel
 import tech.medo.federationmanagement.federationoverview.FederationOverviewReadModelCriteria
@@ -50,10 +51,7 @@ class JpaFederationOverviewReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "FederationManagement",
             readModelName = "FederationOverview",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun FederationOverviewReadModelEntity.toProjection(): FederationOverviewReadModelProjection =

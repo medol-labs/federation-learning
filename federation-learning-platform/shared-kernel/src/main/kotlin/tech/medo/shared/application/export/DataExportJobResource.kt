@@ -20,7 +20,7 @@ class DataExportJobResource(
         @RequestParam filePath: String,
         @RequestParam fileName: String
     ): ResponseEntity<Any> {
-        val path = Path.of(filePath).normalize()
+        val path = dataExportService.ownedDownload(filePath)
         if (!Files.exists(path)) return ResponseEntity.notFound().build()
         return dataExportService.csvResponse(fileName, Files.readAllBytes(path))
     }

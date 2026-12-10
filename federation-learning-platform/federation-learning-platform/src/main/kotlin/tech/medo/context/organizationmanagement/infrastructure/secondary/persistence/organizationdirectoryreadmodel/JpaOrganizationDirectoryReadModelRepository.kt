@@ -10,6 +10,7 @@ import tech.medo.organizationmanagement.domain.types.OrganizationType;
 import tech.medo.organizationmanagement.domain.states.OrganizationStateEnum;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.organizationmanagement.organizationdirectory.OrganizationDirectoryReadModel
 import tech.medo.organizationmanagement.organizationdirectory.OrganizationDirectoryReadModelCriteria
@@ -51,10 +52,7 @@ class JpaOrganizationDirectoryReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "OrganizationManagement",
             readModelName = "OrganizationDirectory",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun OrganizationDirectoryReadModelEntity.toProjection(): OrganizationDirectoryReadModelProjection =

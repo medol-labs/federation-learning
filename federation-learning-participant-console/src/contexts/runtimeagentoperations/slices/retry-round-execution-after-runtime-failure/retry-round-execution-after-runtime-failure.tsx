@@ -48,6 +48,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
     retryReason: searchParams.get("retryReason") ?? undefined,
     roundExecutionId: searchParams.get("roundExecutionId") ?? undefined,
     roundNumber: (() => { const value = searchParams.get("roundNumber"); return value === null ? undefined : Number(value); })(),
+    datasetId: searchParams.get("datasetId") ?? undefined,
     organizationId: searchParams.get("organizationId") ?? undefined,
     featureSchemaId: searchParams.get("featureSchemaId") ?? undefined,
     baseModelId: searchParams.get("baseModelId") ?? undefined,
@@ -106,6 +107,9 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
           ) : null}
           {defaultValues.roundNumber !== undefined && defaultValues.roundNumber !== null ? (
             <input type="hidden" {...form.register("roundNumber" as never)} />
+          ) : null}
+          {defaultValues.datasetId !== undefined && defaultValues.datasetId !== null ? (
+            <input type="hidden" {...form.register("datasetId" as never)} />
           ) : null}
           {defaultValues.organizationId !== undefined && defaultValues.organizationId !== null ? (
             <input type="hidden" {...form.register("organizationId" as never)} />

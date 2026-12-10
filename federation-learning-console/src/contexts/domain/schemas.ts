@@ -39,7 +39,24 @@ export const TrainingRoundParticipantSchema = z.object({
   personalizationCohortId: z.string().uuid().optional().nullable(),
   personalizationProfileId: z.string().uuid().optional().nullable()
 });
-export const NotificationCategorySchema = z.enum(["SYSTEM", "DATA_EXCHANGE", "TRAINING", "RUNTIME", "SECURITY"]);
+export const ModelUpdateReceiptSchema = z.object({
+  roundExecutionId: z.string().uuid(),
+  runtimeId: z.string().uuid(),
+  updateArtifactId: z.string().uuid(),
+  artifactDigest: z.string()
+});
+export const RoundSubmissionLedgerSchema = z.object({
+  receipts: z.preprocess((value) => {
+    if (typeof value !== "string") return value;
+    if (!value.trim()) return [];
+    try {
+      return JSON.parse(value);
+    } catch {
+      return value;
+    }
+  }, z.array(ModelUpdateReceiptSchema))
+});
+export const NotificationCategorySchema = z.enum(["SYSTEM", "DATA_EXCHANGE", "SECURITY"]);
 export const NotificationSeveritySchema = z.enum(["INFO", "SUCCESS", "WARNING", "ERROR"]);
 export const NotificationToastPolicySchema = z.enum(["NONE", "DEFAULT", "IMPORTANT"]);
 export const DictionaryCodeSchema = z.string();
@@ -479,6 +496,7 @@ export type CancelTrainingJobCommandInput = z.infer<typeof CancelTrainingJobComm
 
 export const RetryTrainingRoundParticipantSelectionCommandSchema = z.object({
   trainingJobId: z.string().uuid(),
+  roundId: z.string().uuid(),
 });
 export type RetryTrainingRoundParticipantSelectionCommandInput = z.infer<typeof RetryTrainingRoundParticipantSelectionCommandSchema>;
 
@@ -519,6 +537,13 @@ export const SubmitModelUpdateSubmissionCommandSchema = z.object({
   personalizationLift: z.coerce.number().optional().nullable(),
 });
 export type SubmitModelUpdateSubmissionCommandInput = z.infer<typeof SubmitModelUpdateSubmissionCommandSchema>;
+
+export const RecoverHistoricalTrainingRoundCommandSchema = z.object({
+  roundId: z.string().uuid(),
+  trainingJobId: z.string().uuid(),
+  recoveryDigest: z.string(),
+});
+export type RecoverHistoricalTrainingRoundCommandInput = z.infer<typeof RecoverHistoricalTrainingRoundCommandSchema>;
 
 export const RecordRuntimeTelemetryCommandSchema = z.object({
   nodeId: z.string().uuid(),
@@ -777,6 +802,12 @@ export const DeactivateUserAccountCommandSchema = z.object({
   reason: z.string(),
 });
 export type DeactivateUserAccountCommandInput = z.infer<typeof DeactivateUserAccountCommandSchema>;
+
+export const ReactivateUserAccountCommandSchema = z.object({
+  userAccountId: z.string().uuid(),
+  reason: z.string(),
+});
+export type ReactivateUserAccountCommandInput = z.infer<typeof ReactivateUserAccountCommandSchema>;
 
 export const GenerateUserAccountLoginPasswordCommandSchema = z.object({
   userAccountId: z.string().uuid(),

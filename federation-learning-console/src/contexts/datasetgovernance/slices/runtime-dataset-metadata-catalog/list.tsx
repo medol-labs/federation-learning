@@ -75,6 +75,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -115,7 +116,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.runtimeDatasetBindingId.label", "Runtime Dataset Binding Id"),
-          placeholder: "Enter Runtime Dataset Binding Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -141,7 +141,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.metadataReportId.label", "Metadata Report Id"),
-          placeholder: "Enter Metadata Report Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -167,7 +166,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.datasetId.label", "Dataset Id"),
-          placeholder: "Enter Dataset Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -193,7 +191,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -219,7 +216,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -245,7 +241,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.runtimeId.label", "Runtime Id"),
-          placeholder: "Enter Runtime Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -271,7 +266,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.runtimeName.label", "Runtime Name"),
-          placeholder: "Enter Runtime Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -297,7 +291,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -323,7 +316,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -349,7 +341,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.featureSchemaVersion.label", "Feature Schema Version"),
-          placeholder: "Enter Feature Schema Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -375,7 +366,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.datasetName.label", "Dataset Name"),
-          placeholder: "Enter Dataset Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -401,7 +391,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.sampleCount.label", "Sample Count"),
-          placeholder: "Enter Sample Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -428,7 +417,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.featureCount.label", "Feature Count"),
-          placeholder: "Enter Feature Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -455,7 +443,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.schemaCompatible.label", "Schema Compatible"),
-          placeholder: "Enter Schema Compatible",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -482,7 +469,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.labelCompatible.label", "Label Compatible"),
-          placeholder: "Enter Label Compatible",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -509,7 +495,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.missingValueRate.label", "Missing Value Rate"),
-          placeholder: "Enter Missing Value Rate",
           variant: "number",
           filterOperator: "eq",
         },
@@ -536,7 +521,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.duplicateRate.label", "Duplicate Rate"),
-          placeholder: "Enter Duplicate Rate",
           variant: "number",
           filterOperator: "eq",
         },
@@ -563,7 +547,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.qualityScore.label", "Quality Score"),
-          placeholder: "Enter Quality Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -590,7 +573,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.nonIidScore.label", "Non Iid Score"),
-          placeholder: "Enter Non Iid Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -617,7 +599,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.classBalanceScore.label", "Class Balance Score"),
-          placeholder: "Enter Class Balance Score",
           variant: "number",
           filterOperator: "eq",
         },
@@ -644,7 +625,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.profilingStatus.label", "Profiling Status"),
-          placeholder: "Enter Profiling Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -670,7 +650,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.failureReason.label", "Failure Reason"),
-          placeholder: "Enter Failure Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -696,7 +675,6 @@ export const RuntimeDatasetMetadataCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_dataset_metadata_catalog.fields.profiledAt.label", "Profiled At"),
-          placeholder: "Enter Profiled At",
           variant: "date",
           filterOperator: "eq",
         },

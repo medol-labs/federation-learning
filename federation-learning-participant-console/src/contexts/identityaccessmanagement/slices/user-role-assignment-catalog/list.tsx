@@ -59,6 +59,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -101,7 +102,6 @@ export const UserRoleAssignmentCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.user_role_assignment_catalog.fields.userAccountId.label", "User Account Id"),
-          placeholder: "Enter User Account Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -127,7 +127,6 @@ export const UserRoleAssignmentCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.user_role_assignment_catalog.fields.username.label", "Username"),
-          placeholder: "Enter Username",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -153,7 +152,6 @@ export const UserRoleAssignmentCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.user_role_assignment_catalog.fields.roleCode.label", "Role Code"),
-          placeholder: "Enter Role Code",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -179,7 +177,6 @@ export const UserRoleAssignmentCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.user_role_assignment_catalog.fields.roleName.label", "Role Name"),
-          placeholder: "Enter Role Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>

@@ -77,7 +77,9 @@ class TrainingRoundProgressReadModelEntity : MetadataProjection {
     @Column(columnDefinition = "text")
     var rejectedUpdateReasons: String? = null
     var aggregatedModelId: UUID? = null
+    @Column(columnDefinition = "numeric")
     var globalAccuracy: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var globalFairnessScore: BigDecimal? = null
     var validationDatasetVersion: String? = null
     var validationDatasetDigest: String? = null

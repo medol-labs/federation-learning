@@ -5,6 +5,7 @@ import org.axonframework.modelling.annotation.TargetEntityId
 import tech.medo.identityaccessmanagement.role.RoleSelection
 import java.util.UUID;
 
+import tech.medo.identityaccessmanagement.role.RoleCodeSelection
 
 @Command
 data class RegisterRoleCommand(
@@ -19,4 +20,5 @@ data class RegisterRoleCommand(
 
     val roleCodeEntityId: String = roleCode.trim().lowercase()
 
+    val roleCodeSelection: RoleCodeSelection = RoleCodeSelection(normalizedName = roleCode.trim().lowercase())
 }

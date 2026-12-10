@@ -81,6 +81,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -121,7 +122,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.secureAggregationSessionId.label", "Secure Aggregation Session Id"),
-          placeholder: "Enter Secure Aggregation Session Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -147,7 +147,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -173,7 +172,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.trainingRunConfigurationId.label", "Training Run Configuration Id"),
-          placeholder: "Enter Training Run Configuration Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -199,7 +197,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -225,7 +222,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.roundId.label", "Round Id"),
-          placeholder: "Enter Round Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -251,7 +247,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.roundNumber.label", "Round Number"),
-          placeholder: "Enter Round Number",
           variant: "number",
           filterOperator: "eq",
         },
@@ -278,7 +273,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.requiredParticipantCount.label", "Required Participant Count"),
-          placeholder: "Enter Required Participant Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -305,7 +299,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.selectedOrganizationIds.label", "Selected Organization Ids"),
-          placeholder: "Enter Selected Organization Ids",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -320,7 +313,7 @@ export const SecureAggregationSessionCatalogList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("selectedRuntimeIds", {
         id: "selectedRuntimeIds",
@@ -331,7 +324,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.selectedRuntimeIds.label", "Selected Runtime Ids"),
-          placeholder: "Enter Selected Runtime Ids",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -346,7 +338,7 @@ export const SecureAggregationSessionCatalogList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("selectedOrganizationCount", {
         id: "selectedOrganizationCount",
@@ -357,7 +349,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.selectedOrganizationCount.label", "Selected Organization Count"),
-          placeholder: "Enter Selected Organization Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -384,7 +375,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.selectedRuntimeCount.label", "Selected Runtime Count"),
-          placeholder: "Enter Selected Runtime Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -411,7 +401,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.selectedParticipantCount.label", "Selected Participant Count"),
-          placeholder: "Enter Selected Participant Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -438,7 +427,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.encryptionContextPrepared.label", "Encryption Context Prepared"),
-          placeholder: "Enter Encryption Context Prepared",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -465,7 +453,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.receivedEncryptedUpdateCount.label", "Received Encrypted Update Count"),
-          placeholder: "Enter Received Encrypted Update Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -493,7 +480,6 @@ export const SecureAggregationSessionCatalogList = () => {
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.encryptionScheme.label", "Encryption Scheme"),
           dictionaryCode: "SECURE_AGGREGATION_ENCRYPTION_SCHEME",
-          placeholder: "Enter Encryption Scheme",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -519,7 +505,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.publicKeyVersion.label", "Public Key Version"),
-          placeholder: "Enter Public Key Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -545,7 +530,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.publicKeyRef.label", "Public Key Ref"),
-          placeholder: "Enter Public Key Ref",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -571,7 +555,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.encryptedParameterScale.label", "Encrypted Parameter Scale"),
-          placeholder: "Enter Encrypted Parameter Scale",
           variant: "number",
           filterOperator: "eq",
         },
@@ -598,7 +581,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.aggregatedModelId.label", "Aggregated Model Id"),
-          placeholder: "Enter Aggregated Model Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -624,7 +606,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.modelFormat.label", "Model Format"),
-          placeholder: "Enter Model Format",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -650,7 +631,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.modelArtifactDigest.label", "Model Artifact Digest"),
-          placeholder: "Enter Model Artifact Digest",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -676,7 +656,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -716,7 +695,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.failureReason.label", "Failure Reason"),
-          placeholder: "Enter Failure Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -742,7 +720,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.createdAt.label", "Created At"),
-          placeholder: "Enter Created At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -769,7 +746,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.selectedAt.label", "Selected At"),
-          placeholder: "Enter Selected At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -796,7 +772,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.encryptionContextPreparedAt.label", "Encryption Context Prepared At"),
-          placeholder: "Enter Encryption Context Prepared At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -823,7 +798,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.decryptedAt.label", "Decrypted At"),
-          placeholder: "Enter Decrypted At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -850,7 +824,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.completedAt.label", "Completed At"),
-          placeholder: "Enter Completed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -877,7 +850,6 @@ export const SecureAggregationSessionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.secure_aggregation_session_catalog.fields.failedAt.label", "Failed At"),
-          placeholder: "Enter Failed At",
           variant: "date",
           filterOperator: "eq",
         },

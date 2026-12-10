@@ -61,6 +61,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -101,7 +102,6 @@ export const AgentDictionaryValueCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dictionary_value_catalog.fields.dictionaryValueId.label", "Dictionary Value Id"),
-          placeholder: "Enter Dictionary Value Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -127,7 +127,6 @@ export const AgentDictionaryValueCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dictionary_value_catalog.fields.dictionaryId.label", "Dictionary Id"),
-          placeholder: "Enter Dictionary Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -153,7 +152,6 @@ export const AgentDictionaryValueCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dictionary_value_catalog.fields.dictionaryCode.label", "Dictionary Code"),
-          placeholder: "Enter Dictionary Code",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -179,7 +177,6 @@ export const AgentDictionaryValueCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dictionary_value_catalog.fields.valueCode.label", "Value Code"),
-          placeholder: "Enter Value Code",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -205,7 +202,6 @@ export const AgentDictionaryValueCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dictionary_value_catalog.fields.defaultDisplayName.label", "Default Display Name"),
-          placeholder: "Enter Default Display Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -231,7 +227,6 @@ export const AgentDictionaryValueCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dictionary_value_catalog.fields.displayOrder.label", "Display Order"),
-          placeholder: "Enter Display Order",
           variant: "number",
           filterOperator: "eq",
         },
@@ -258,7 +253,6 @@ export const AgentDictionaryValueCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dictionary_value_catalog.fields.active.label", "Active"),
-          placeholder: "Enter Active",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -285,7 +279,6 @@ export const AgentDictionaryValueCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dictionary_value_catalog.fields.state.label", "State"),
-          placeholder: "Enter State",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -311,7 +304,6 @@ export const AgentDictionaryValueCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dictionary_value_catalog.fields.syncedAt.label", "Synced At"),
-          placeholder: "Enter Synced At",
           variant: "date",
           filterOperator: "eq",
         },

@@ -43,6 +43,7 @@ overwritten by regeneration. Business customizations should live under
 | --- | --- | --- |
 | App extensions | `src/domain/app-extensions.tsx` | Provider, route guard, backend/module/resource filtering, header actions, access decisions |
 | Page overrides | `src/domain/page-overrides.tsx` | Replace generated list/show/command pages by override key |
+| Standalone pages | `src/domain/custom-pages.tsx` | Register a path, label, permission resource and element. Pages are route-only unless `menuParent` names a menu group. Use `activeMenuKey` to highlight an existing entry on a detail page or tab. This file is created only once. |
 | Resource metadata overrides | `src/domain/resource-overrides.tsx` | Refine resource metadata overrides |
 | Menu icons | `src/domain/menu-icons.tsx` | Dashboard/chapter/resource icon resolver |
 | Custom composition | `src/app/composition/composition.custom.ts` | Typed extension, override, and blueprint registrations |
@@ -180,6 +181,7 @@ export const pageOverrides = {
 | `snapshotUpperBound` | `string` | `data-export-job-catalog:field:snapshotUpperBound` | `formatValue/display text` |
 | `requestHash` | `string` | `data-export-job-catalog:field:requestHash` | `formatValue/display text` |
 | `status` | `string` | `data-export-job-catalog:field:status` | `formatValue/display text` |
+| `state` | `&#34;Requested&#34; | &#34;Processing&#34; | &#34;Completed&#34; | &#34;Failed&#34;` | `data-export-job-catalog:field:state` | `Select/display text` |
 | `fileName` | `string` | `data-export-job-catalog:field:fileName` | `formatValue/display text` |
 | `filePath` | `string` | `data-export-job-catalog:field:filePath` | `formatValue/display text` |
 | `downloadUri` | `string` | `data-export-job-catalog:field:downloadUri` | `formatValue/display text` |
@@ -205,6 +207,7 @@ export const pageOverrides = {
 | --- | --- | --- |
 | `list` | `data-import-job-catalog:list` | `src/contexts/dataexchange/slices/data-import-job-catalog/list.tsx` |
 | `show` | `data-import-job-catalog:show` | `src/contexts/dataexchange/slices/data-import-job-catalog/show.tsx` |
+| `requestDataImport` | `data-import-job-catalog:requestDataImport` | `src/contexts/dataexchange/slices/data-import-job/request-data-import.tsx` |
 
 Example:
 
@@ -221,7 +224,7 @@ export const pageOverrides = {
 
 | Command | Override key | Generated fallback | Fields |
 | --- | --- | --- | --- |
-| _(none)_ | | | |
+| `requestDataImport` | `data-import-job-catalog:requestDataImport` | `src/contexts/dataexchange/slices/data-import-job/request-data-import.tsx` | `dataImportJobId`, `commandName`, `resourceName`, `originalFileName`, `filePath`, `requestedLocale`, `requestedAt`, `requestHash`, `status` |
 
 #### Field Renderers
 
@@ -236,6 +239,7 @@ export const pageOverrides = {
 | `requestedAt` | `string` | `data-import-job-catalog:field:requestedAt` | `formatValue/display text` |
 | `requestHash` | `string` | `data-import-job-catalog:field:requestHash` | `formatValue/display text` |
 | `status` | `string` | `data-import-job-catalog:field:status` | `formatValue/display text` |
+| `state` | `&#34;Requested&#34; | &#34;Processing&#34; | &#34;Completed&#34; | &#34;Failed&#34;` | `data-import-job-catalog:field:state` | `Select/display text` |
 | `totalRows` | `number` | `data-import-job-catalog:field:totalRows` | `formatValue/display text` |
 | `successRows` | `number` | `data-import-job-catalog:field:successRows` | `formatValue/display text` |
 | `failedRows` | `number` | `data-import-job-catalog:field:failedRows` | `formatValue/display text` |
@@ -791,17 +795,17 @@ export const pageOverrides = {
 | Route | `/personalized-model-catalog` |
 | Backend module | `federation-learning-platform` |
 | Data provider | `federation-learning-platform` |
-| Generated list page | `src/contexts/trainingorchestration/slices/personalized-model-catalog/list.tsx` |
-| Generated show page | `src/contexts/trainingorchestration/slices/personalized-model-catalog/show.tsx` |
+| Generated list page | `src/contexts/modelrepository/slices/personalized-model-catalog/list.tsx` |
+| Generated show page | `src/contexts/modelrepository/slices/personalized-model-catalog/show.tsx` |
 | Resource metadata override | `resourceOverrides[{ name: "personalized_model_catalog" }]` |
-| Menu icon request | `resolveMenuIcon({ type: "resource", name: "personalized_model_catalog", parent: "trainingorchestration" })` |
+| Menu icon request | `resolveMenuIcon({ type: "resource", name: "personalized_model_catalog", parent: "modelrepository" })` |
 
 #### Page Overrides
 
 | View | Override key | Generated fallback |
 | --- | --- | --- |
-| `list` | `personalized-model-catalog:list` | `src/contexts/trainingorchestration/slices/personalized-model-catalog/list.tsx` |
-| `show` | `personalized-model-catalog:show` | `src/contexts/trainingorchestration/slices/personalized-model-catalog/show.tsx` |
+| `list` | `personalized-model-catalog:list` | `src/contexts/modelrepository/slices/personalized-model-catalog/list.tsx` |
+| `show` | `personalized-model-catalog:show` | `src/contexts/modelrepository/slices/personalized-model-catalog/show.tsx` |
 
 Example:
 
@@ -848,7 +852,6 @@ export const pageOverrides = {
 | `personalizedMetricsArtifactRef` | `string` | `personalized-model-catalog:field:personalizedMetricsArtifactRef` | `formatValue/display text` |
 | `personalizedAccuracy` | `string` | `personalized-model-catalog:field:personalizedAccuracy` | `formatValue/display text` |
 | `personalizationLift` | `string` | `personalized-model-catalog:field:personalizationLift` | `formatValue/display text` |
-| `state` | `&#34;PersonalizedResultRecorded&#34;` | `personalized-model-catalog:field:state` | `Select/display text` |
 
 ### Role Catalog
 
@@ -1927,8 +1930,8 @@ export const pageOverrides = {
 | --- | --- | --- |
 | `list` | `system-notification-summary:list` | `src/contexts/systemnotification/slices/system-notification-summary/list.tsx` |
 | `show` | `system-notification-summary:show` | `src/contexts/systemnotification/slices/system-notification-summary/show.tsx` |
-| `markSystemNotificationRead` | `system-notification-summary:markSystemNotificationRead` | `src/contexts/systemnotification/slices/mark-system-notification-read/mark-system-notification-read-system-notification-summary.tsx` |
 | `markAllSystemNotificationsRead` | `system-notification-summary:markAllSystemNotificationsRead` | `src/contexts/systemnotification/slices/mark-all-system-notifications-read/mark-all-system-notifications-read.tsx` |
+| `markSystemNotificationRead` | `system-notification-summary:markSystemNotificationRead` | `src/contexts/systemnotification/slices/mark-system-notification-read/mark-system-notification-read-system-notification-summary.tsx` |
 
 Example:
 
@@ -1945,8 +1948,8 @@ export const pageOverrides = {
 
 | Command | Override key | Generated fallback | Fields |
 | --- | --- | --- | --- |
-| `markSystemNotificationRead` | `system-notification-summary:markSystemNotificationRead` | `src/contexts/systemnotification/slices/mark-system-notification-read/mark-system-notification-read-system-notification-summary.tsx` | `recipientUserId`, `readAt` |
 | `markAllSystemNotificationsRead` | `system-notification-summary:markAllSystemNotificationsRead` | `src/contexts/systemnotification/slices/mark-all-system-notifications-read/mark-all-system-notifications-read.tsx` | `readAt` |
+| `markSystemNotificationRead` | `system-notification-summary:markSystemNotificationRead` | `src/contexts/systemnotification/slices/mark-system-notification-read/mark-system-notification-read-system-notification-summary.tsx` | `recipientUserId`, `readAt` |
 
 #### Field Renderers
 
@@ -2043,7 +2046,6 @@ export const pageOverrides = {
 | `submitTrainingJob` | `training-job-dashboard:submitTrainingJob` | `src/contexts/trainingorchestration/slices/submit-training-job/submit-training-job-training-job-dashboard.tsx` |
 | `pauseTrainingJob` | `training-job-dashboard:pauseTrainingJob` | `src/contexts/trainingorchestration/slices/pause-training-job/pause-training-job-training-job-dashboard.tsx` |
 | `resumeTrainingJob` | `training-job-dashboard:resumeTrainingJob` | `src/contexts/trainingorchestration/slices/resume-training-job/resume-training-job.tsx` |
-| `retryTrainingRoundParticipantSelection` | `training-job-dashboard:retryTrainingRoundParticipantSelection` | `src/contexts/trainingorchestration/slices/retry-training-round-participant-selection/retry-training-round-participant-selection-training-job-dashboard.tsx` |
 
 Example:
 
@@ -2065,7 +2067,6 @@ export const pageOverrides = {
 | `submitTrainingJob` | `training-job-dashboard:submitTrainingJob` | `src/contexts/trainingorchestration/slices/submit-training-job/submit-training-job-training-job-dashboard.tsx` | _(none)_ |
 | `pauseTrainingJob` | `training-job-dashboard:pauseTrainingJob` | `src/contexts/trainingorchestration/slices/pause-training-job/pause-training-job-training-job-dashboard.tsx` | `pauseReason` |
 | `resumeTrainingJob` | `training-job-dashboard:resumeTrainingJob` | `src/contexts/trainingorchestration/slices/resume-training-job/resume-training-job.tsx` | `resumeReason` |
-| `retryTrainingRoundParticipantSelection` | `training-job-dashboard:retryTrainingRoundParticipantSelection` | `src/contexts/trainingorchestration/slices/retry-training-round-participant-selection/retry-training-round-participant-selection-training-job-dashboard.tsx` | _(none)_ |
 
 #### Field Renderers
 
@@ -2210,8 +2211,9 @@ export const pageOverrides = {
 | `show` | `training-round-progress:show` | `src/contexts/trainingorchestration/slices/training-round-progress/show.tsx` |
 | `cancelTrainingJob` | `training-round-progress:cancelTrainingJob` | `src/contexts/trainingorchestration/slices/cancel-training-job/cancel-training-job-training-round-progress.tsx` |
 | `submitModelUpdateSubmission` | `training-round-progress:submitModelUpdateSubmission` | `src/contexts/trainingorchestration/slices/submit-model-update-submission/submit-model-update-submission.tsx` |
+| `retryTrainingRoundParticipantSelection` | `training-round-progress:retryTrainingRoundParticipantSelection` | `src/contexts/trainingorchestration/slices/retry-training-round-participant-selection/retry-training-round-participant-selection.tsx` |
+| `recoverHistoricalTrainingRound` | `training-round-progress:recoverHistoricalTrainingRound` | `src/contexts/trainingorchestration/slices/recover-historical-training-round/recover-historical-training-round.tsx` |
 | `submitTrainingJob` | `training-round-progress:submitTrainingJob` | `src/contexts/trainingorchestration/slices/submit-training-job/submit-training-job-training-round-progress.tsx` |
-| `retryTrainingRoundParticipantSelection` | `training-round-progress:retryTrainingRoundParticipantSelection` | `src/contexts/trainingorchestration/slices/retry-training-round-participant-selection/retry-training-round-participant-selection-training-round-progress.tsx` |
 | `pauseTrainingJob` | `training-round-progress:pauseTrainingJob` | `src/contexts/trainingorchestration/slices/pause-training-job/pause-training-job-training-round-progress.tsx` |
 
 Example:
@@ -2231,8 +2233,9 @@ export const pageOverrides = {
 | --- | --- | --- | --- |
 | `cancelTrainingJob` | `training-round-progress:cancelTrainingJob` | `src/contexts/trainingorchestration/slices/cancel-training-job/cancel-training-job-training-round-progress.tsx` | `cancelReason` |
 | `submitModelUpdateSubmission` | `training-round-progress:submitModelUpdateSubmission` | `src/contexts/trainingorchestration/slices/submit-model-update-submission/submit-model-update-submission.tsx` | `executionSessionId`, `executionPlanId`, `trainingJobId`, `trainingRunConfigurationId`, `roundId`, `roundExecutionId`, `runtimeId`, `featureSchemaId`, `personalizationMode`, `personalizationScope`, `personalizedArtifactPolicy`, `personalizationMetric`, `minimumPersonalizationLift`, `personalizationTargetType`, `personalizationTargetId`, `personalizationCohortId`, `personalizationProfileId`, `secureAggregationRequired`, `secureAggregationSessionId`, `encryptionScheme`, `publicKeyVersion`, `localModelId`, `updateArtifactId`, `artifactRef`, `artifactDigest`, `updateProtectionType`, `trainingLoss`, `personalizedArtifactAvailable`, `personalizedModelId`, `personalizedModelArtifactRef`, `personalizedModelArtifactDigest`, `personalizedMetricsArtifactRef`, `personalizedAccuracy`, `personalizationLift` |
+| `retryTrainingRoundParticipantSelection` | `training-round-progress:retryTrainingRoundParticipantSelection` | `src/contexts/trainingorchestration/slices/retry-training-round-participant-selection/retry-training-round-participant-selection.tsx` | _(none)_ |
+| `recoverHistoricalTrainingRound` | `training-round-progress:recoverHistoricalTrainingRound` | `src/contexts/trainingorchestration/slices/recover-historical-training-round/recover-historical-training-round.tsx` | `trainingJobId`, `recoveryDigest` |
 | `submitTrainingJob` | `training-round-progress:submitTrainingJob` | `src/contexts/trainingorchestration/slices/submit-training-job/submit-training-job-training-round-progress.tsx` | _(none)_ |
-| `retryTrainingRoundParticipantSelection` | `training-round-progress:retryTrainingRoundParticipantSelection` | `src/contexts/trainingorchestration/slices/retry-training-round-participant-selection/retry-training-round-participant-selection-training-round-progress.tsx` | _(none)_ |
 | `pauseTrainingJob` | `training-round-progress:pauseTrainingJob` | `src/contexts/trainingorchestration/slices/pause-training-job/pause-training-job-training-round-progress.tsx` | `pauseReason` |
 
 #### Field Renderers
@@ -2288,6 +2291,13 @@ export const pageOverrides = {
 | `aggregatedModelId` | `string` | `training-round-progress:field:aggregatedModelId` | `formatValue/display text` |
 | `globalAccuracy` | `string` | `training-round-progress:field:globalAccuracy` | `formatValue/display text` |
 | `globalFairnessScore` | `string` | `training-round-progress:field:globalFairnessScore` | `formatValue/display text` |
+| `validationDatasetVersion` | `string` | `training-round-progress:field:validationDatasetVersion` | `formatValue/display text` |
+| `validationDatasetDigest` | `string` | `training-round-progress:field:validationDatasetDigest` | `formatValue/display text` |
+| `evaluatedSampleCount` | `number` | `training-round-progress:field:evaluatedSampleCount` | `formatValue/display text` |
+| `truePositiveCount` | `number` | `training-round-progress:field:truePositiveCount` | `formatValue/display text` |
+| `trueNegativeCount` | `number` | `training-round-progress:field:trueNegativeCount` | `formatValue/display text` |
+| `falsePositiveCount` | `number` | `training-round-progress:field:falsePositiveCount` | `formatValue/display text` |
+| `falseNegativeCount` | `number` | `training-round-progress:field:falseNegativeCount` | `formatValue/display text` |
 | `failureReason` | `string` | `training-round-progress:field:failureReason` | `formatValue/display text` |
 
 ### Training Run Configuration Catalog
@@ -2328,8 +2338,8 @@ export const pageOverrides = {
 
 | Command | Override key | Generated fallback | Fields |
 | --- | --- | --- | --- |
-| `defineTrainingRunConfiguration` | `training-run-configuration-catalog:defineTrainingRunConfiguration` | `src/contexts/trainingorchestration/slices/define-training-run-configuration/define-training-run-configuration.tsx` | `configurationName`, `federationId`, `featureSchemaId`, `initialModelId`, `runtimeEngineProfileId`, `strategyName`, `aggregationAlgorithm`, `personalizationMode`, `personalizationScope`, `personalizedArtifactPolicy`, `personalizationMetric`, `minimumPersonalizationLift`, `maxRounds`, `minimumNodesPerRound`, `roundTimeoutSeconds`, `nodeResponseTimeoutSeconds`, `localEpochs`, `batchSize`, `learningRate`, `optimizer`, `lossFunction`, `gradientClippingNorm`, `secureAggregationRequired`, `minimumAccuracy`, `minimumFairnessScore` |
-| `updateTrainingRunConfiguration` | `training-run-configuration-catalog:updateTrainingRunConfiguration` | `src/contexts/trainingorchestration/slices/update-training-run-configuration/update-training-run-configuration.tsx` | `configurationName`, `federationId`, `featureSchemaId`, `initialModelId`, `runtimeEngineProfileId`, `strategyName`, `aggregationAlgorithm`, `personalizationMode`, `personalizationScope`, `personalizedArtifactPolicy`, `personalizationMetric`, `minimumPersonalizationLift`, `maxRounds`, `minimumNodesPerRound`, `roundTimeoutSeconds`, `nodeResponseTimeoutSeconds`, `localEpochs`, `batchSize`, `learningRate`, `optimizer`, `lossFunction`, `gradientClippingNorm`, `secureAggregationRequired`, `minimumAccuracy`, `minimumFairnessScore`, `updateReason` |
+| `defineTrainingRunConfiguration` | `training-run-configuration-catalog:defineTrainingRunConfiguration` | `src/contexts/trainingorchestration/slices/define-training-run-configuration/define-training-run-configuration.tsx` | `configurationName`, `federationId`, `featureSchemaId`, `initialModelId`, `runtimeEngineProfileId`, `strategyName`, `aggregationAlgorithm`, `personalizationMode`, `personalizationScope`, `personalizedArtifactPolicy`, `personalizationMetric`, `minimumPersonalizationLift`, `maxRounds`, `minimumNodesPerRound`, `roundTimeoutSeconds`, `nodeResponseTimeoutSeconds`, `localEpochs`, `batchSize`, `learningRate`, `optimizer`, `lossFunction`, `modelInputConfig`, `gradientClippingNorm`, `secureAggregationRequired`, `minimumAccuracy`, `minimumFairnessScore` |
+| `updateTrainingRunConfiguration` | `training-run-configuration-catalog:updateTrainingRunConfiguration` | `src/contexts/trainingorchestration/slices/update-training-run-configuration/update-training-run-configuration.tsx` | `configurationName`, `federationId`, `featureSchemaId`, `initialModelId`, `runtimeEngineProfileId`, `strategyName`, `aggregationAlgorithm`, `personalizationMode`, `personalizationScope`, `personalizedArtifactPolicy`, `personalizationMetric`, `minimumPersonalizationLift`, `maxRounds`, `minimumNodesPerRound`, `roundTimeoutSeconds`, `nodeResponseTimeoutSeconds`, `localEpochs`, `batchSize`, `learningRate`, `optimizer`, `lossFunction`, `modelInputConfig`, `gradientClippingNorm`, `secureAggregationRequired`, `minimumAccuracy`, `minimumFairnessScore`, `updateReason` |
 | `createTrainingJob` | `training-run-configuration-catalog:createTrainingJob` | `src/contexts/trainingorchestration/slices/create-training-job/create-training-job-training-run-configuration-catalog.tsx` | `federationId`, `trainingRunConfigurationId`, `objective` |
 
 #### Field Renderers
@@ -2373,6 +2383,7 @@ export const pageOverrides = {
 | `learningRate` | `string` | `training-run-configuration-catalog:field:learningRate` | `formatValue/display text` |
 | `optimizer` | `string` | `training-run-configuration-catalog:field:optimizer` | `formatValue/display text` |
 | `lossFunction` | `string` | `training-run-configuration-catalog:field:lossFunction` | `formatValue/display text` |
+| `modelInputConfig` | `string` | `training-run-configuration-catalog:field:modelInputConfig` | `CopyableText` |
 | `gradientClippingNorm` | `string` | `training-run-configuration-catalog:field:gradientClippingNorm` | `formatValue/display text` |
 | `secureAggregationRequired` | `boolean` | `training-run-configuration-catalog:field:secureAggregationRequired` | `formatValue/display text` |
 | `minimumAccuracy` | `string` | `training-run-configuration-catalog:field:minimumAccuracy` | `formatValue/display text` |
@@ -2469,6 +2480,7 @@ export const pageOverrides = {
 | `show` | `user-account-catalog:show` | `src/contexts/identityaccessmanagement/slices/user-account-catalog/show.tsx` |
 | `registerUserAccount` | `user-account-catalog:registerUserAccount` | `src/contexts/identityaccessmanagement/slices/register-user-account/register-user-account.tsx` |
 | `generateUserAccountLoginPassword` | `user-account-catalog:generateUserAccountLoginPassword` | `src/contexts/identityaccessmanagement/slices/generate-user-account-login-password/generate-user-account-login-password.tsx` |
+| `reactivateUserAccount` | `user-account-catalog:reactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/reactivate-user-account/reactivate-user-account.tsx` |
 | `deactivateUserAccount` | `user-account-catalog:deactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/deactivate-user-account/deactivate-user-account.tsx` |
 | `assignRoleToUser` | `user-account-catalog:assignRoleToUser` | `src/contexts/identityaccessmanagement/slices/assign-role-to-user/assign-role-to-user.tsx` |
 
@@ -2489,6 +2501,7 @@ export const pageOverrides = {
 | --- | --- | --- | --- |
 | `registerUserAccount` | `user-account-catalog:registerUserAccount` | `src/contexts/identityaccessmanagement/slices/register-user-account/register-user-account.tsx` | `username` |
 | `generateUserAccountLoginPassword` | `user-account-catalog:generateUserAccountLoginPassword` | `src/contexts/identityaccessmanagement/slices/generate-user-account-login-password/generate-user-account-login-password.tsx` | `passwordResetRequired` |
+| `reactivateUserAccount` | `user-account-catalog:reactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/reactivate-user-account/reactivate-user-account.tsx` | `reason` |
 | `deactivateUserAccount` | `user-account-catalog:deactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/deactivate-user-account/deactivate-user-account.tsx` | `reason` |
 | `assignRoleToUser` | `user-account-catalog:assignRoleToUser` | `src/contexts/identityaccessmanagement/slices/assign-role-to-user/assign-role-to-user.tsx` | `userAccountId`, `roleCodes` |
 
@@ -2498,10 +2511,13 @@ export const pageOverrides = {
 | --- | --- | --- | --- |
 | `userAccountId` | `string` | `user-account-catalog:field:userAccountId` | `formatValue/display text` |
 | `username` | `string` | `user-account-catalog:field:username` | `formatValue/display text` |
+| `displayName` | `string` | `user-account-catalog:field:displayName` | `formatValue/display text` |
+| `contactEmail` | `string` | `user-account-catalog:field:contactEmail` | `formatValue/display text` |
 | `providerSubject` | `string` | `user-account-catalog:field:providerSubject` | `formatValue/display text` |
 | `userSource` | `string` | `user-account-catalog:field:userSource` | `formatValue/display text` |
 | `passwordHash` | `string` | `user-account-catalog:field:passwordHash` | `formatValue/display text` |
 | `active` | `boolean` | `user-account-catalog:field:active` | `formatValue/display text` |
+| `state` | `&#34;Active&#34; | &#34;Deactivated&#34;` | `user-account-catalog:field:state` | `Select/display text` |
 
 ### User Organization Membership Directory
 

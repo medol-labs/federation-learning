@@ -123,11 +123,13 @@ export const ServiceAccountApiTokenCatalogIssueServiceAccountApiToken = () => {
                     field.onChange(value);
                   }}
                   placeholder={t("resources.service_account_api_token_catalog.commands.issueServiceAccountApiToken.fields.userAccountId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "userAccountId",
                     label: t("resources.service_account_api_token_catalog.commands.issueServiceAccountApiToken.fields.userAccountId.label", "User Account Catalog"),
                     aggregateRoute: "useraccount",
                     queryRoute: "useraccountcatalog",
+                    queryFields: ["state"],
                   }}
                 />
                 <FormMessage />

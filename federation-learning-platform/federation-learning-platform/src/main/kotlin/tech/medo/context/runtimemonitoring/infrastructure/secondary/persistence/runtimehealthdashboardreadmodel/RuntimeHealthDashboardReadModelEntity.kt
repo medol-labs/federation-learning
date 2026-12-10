@@ -26,8 +26,11 @@ class RuntimeHealthDashboardReadModelEntity : MetadataProjection {
     var roundExecutionId: UUID? = null
     var federationName: String? = null
     var trainingJobObjective: String? = null
+    @Column(columnDefinition = "numeric")
     var cpuLoad: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var gpuLoad: BigDecimal? = null
+    @Column(columnDefinition = "numeric")
     var memoryLoad: BigDecimal? = null
     var nodeReady: Boolean? = null
     var availableCpuCores: Int? = null

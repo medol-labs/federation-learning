@@ -29,7 +29,9 @@ class DataExportService(
     private val properties: DataExportProperties,
     private val objectMapper: ObjectMapper,
     private val requestPort: ObjectProvider<DataExportJobRequestPort>,
-    private val dictionaryLabelProviders: ObjectProvider<DataExportDictionaryLabelProvider>
+    private val dictionaryLabelProviders: ObjectProvider<DataExportDictionaryLabelProvider>,
+    private val currentUsers: tech.medo.shared.security.CurrentUserProvider,
+    private val backgroundAccess: tech.medo.shared.application.access.BackgroundDataAccess
 ) {
     private val accessorCache = java.util.concurrent.ConcurrentHashMap<String, java.lang.reflect.Method?>()
     private val columnsType = object : TypeReference<List<DataExportColumn>>() {}
@@ -59,7 +61,8 @@ class DataExportService(
         firstPage: Page<T>,
         fetchPage: (Pageable) -> Page<T>,
         requestedLocale: String? = null,
-        snapshotUpperBound: Instant? = null
+        snapshotUpperBound: Instant? = null,
+        protectedAccess: Boolean = false
     ): ResponseEntity<Any> {
         val total = firstPage.totalElements
         if (total > properties.maxRows) {
@@ -67,13 +70,14 @@ class DataExportService(
         }
         val fileName = exportFileName(resourceName)
         return if (total > properties.asyncThreshold) {
+            val requestedBy = if (protectedAccess) backgroundAccess.prepare() else exportOwner()
             val requestedAt = Instant.now()
             val effectiveSnapshotUpperBound = snapshotUpperBound ?: requestedAt
             val criteriaJson = objectMapper.writeValueAsString(criteria)
             val sortJson = objectMapper.writeValueAsString(sortOrders(sort))
             val columnsJson = objectMapper.writeValueAsString(columns)
             val requestHash = requestHash(resourceName, criteriaJson, sortJson, columnsJson, requestedLocale, effectiveSnapshotUpperBound)
-            val jobId = UUID.nameUUIDFromBytes(requestHash.toByteArray(StandardCharsets.UTF_8))
+            val jobId = UUID.nameUUIDFromBytes((requestHash + "|" + (requestedBy ?: "")).toByteArray(StandardCharsets.UTF_8))
             val request = DataExportJobRequestMessage(
                 dataExportJobId = jobId,
                 resourceName = resourceName,
@@ -84,7 +88,8 @@ class DataExportService(
                 requestedAt = requestedAt,
                 snapshotUpperBound = effectiveSnapshotUpperBound,
                 requestHash = requestHash,
-                fileName = fileName
+                fileName = fileName,
+                requestedBy = requestedBy
             )
             val port = requestPort.getIfAvailable()
                 ?: throw ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Data export job request port is not available.")
@@ -108,13 +113,35 @@ class DataExportService(
         columns: List<DataExportColumn>,
         firstPage: Page<T>,
         requestedLocale: String? = null,
+        requestedBy: String,
         fetchPage: (Pageable) -> Page<T>
     ): DataExportExecutionResult {
         val rendered = renderCsv(columns, firstPage, fetchPage, requestedLocale)
-        val directory = Path.of(properties.storagePath).createDirectories()
-        val path = directory.resolve(fileName).normalize()
-        Files.write(path, rendered.content)
+        val owner = UUID.fromString(requestedBy)
+        require(owner != UUID(0, 0)) { "Export owner is required." }
+        val directory = exportRoot().resolve("owners").resolve(owner.toString()).createDirectories()
+        val path = directory.resolve(UUID.randomUUID().toString() + "-" + Path.of(fileName).fileName).normalize()
+        Files.write(path, rendered.content, java.nio.file.StandardOpenOption.CREATE_NEW)
         return DataExportExecutionResult(fileName, path.toString(), rendered.rowCount)
+    }
+
+    private fun exportOwner(): String {
+        val actor = currentUsers.currentUser()
+        if (actor.id == UUID(0, 0)) throw org.springframework.security.access.AccessDeniedException("An authenticated export owner is required.")
+        return actor.id.toString()
+    }
+
+    private fun exportRoot(): Path = Path.of(properties.storagePath).toAbsolutePath().normalize()
+
+    fun ownedDownload(filePath: String): Path {
+        val owner = exportOwner()
+        val directory = exportRoot().resolve("owners").resolve(owner).normalize()
+        val path = Path.of(filePath).toAbsolutePath().normalize()
+        if (!path.startsWith(directory) || path == directory) throw org.springframework.security.access.AccessDeniedException("Export file does not belong to the current user.")
+        if (Files.exists(path) && (!Files.isRegularFile(path) || !path.toRealPath().startsWith(directory.toRealPath()))) {
+            throw org.springframework.security.access.AccessDeniedException("Export file is outside its owner directory.")
+        }
+        return path
     }
 
     fun columnsFromJson(columnsJson: String, allowed: List<DataExportColumn>): List<DataExportColumn> =

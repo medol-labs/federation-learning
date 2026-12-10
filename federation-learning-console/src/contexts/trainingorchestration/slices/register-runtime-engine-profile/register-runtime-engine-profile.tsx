@@ -27,9 +27,16 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCommandForm } from "@/hooks/command/useCommandForm";
+import { createElement, type ComponentType } from "react";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RegisterRuntimeEngineProfileCommandSchema, type RegisterRuntimeEngineProfileCommandInput } from "@/contexts/domain/schemas";
+const supportedModelPluginsDescriptionEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/registerRuntimeEngineProfile/supportedModelPluginsDescription.tsx"]?.default;
+const supportedAggregationAlgorithmsDescriptionEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/registerRuntimeEngineProfile/supportedAggregationAlgorithmsDescription.tsx"]?.default;
 import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
@@ -183,6 +190,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
               </FormItem>
             )}
           />
+          {supportedModelPluginsDescriptionEditor ? createElement(supportedModelPluginsDescriptionEditor) : (
           <FormField
             control={form.control}
             name="supportedModelPluginsDescription"
@@ -202,6 +210,8 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
               </FormItem>
             )}
           />
+          )}
+          {supportedAggregationAlgorithmsDescriptionEditor ? createElement(supportedAggregationAlgorithmsDescriptionEditor) : (
           <FormField
             control={form.control}
             name="supportedAggregationAlgorithmsDescription"
@@ -221,6 +231,7 @@ export const RuntimeEngineProfileCatalogRegisterRuntimeEngineProfile = () => {
               </FormItem>
             )}
           />
+          )}
           <FormField
             control={form.control}
             name="active"

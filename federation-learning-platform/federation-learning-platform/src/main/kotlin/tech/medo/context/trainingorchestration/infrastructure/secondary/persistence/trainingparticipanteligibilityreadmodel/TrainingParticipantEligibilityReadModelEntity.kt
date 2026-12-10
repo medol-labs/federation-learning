@@ -43,6 +43,7 @@ class TrainingParticipantEligibilityReadModelEntity : MetadataProjection {
     var datasetApprovedForTraining: Boolean? = null
     var schemaCompatible: Boolean? = null
     var labelCompatible: Boolean? = null
+    @Column(columnDefinition = "numeric")
     var qualityScore: BigDecimal? = null
     var securityReady: Boolean? = null
     var eligible: Boolean? = null

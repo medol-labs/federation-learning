@@ -10,6 +10,7 @@ import tech.medo.dataexchange.events.DataImportRequestedEvent
 import tech.medo.dataexchange.events.DataImportProcessingStartedEvent
 import tech.medo.dataexchange.events.DataImportCompletedEvent
 import tech.medo.dataexchange.events.DataImportFailedEvent
+import tech.medo.dataexchange.domain.states.DataImportJobStateEnum
 
 import java.util.UUID;
 import java.time.LocalDateTime;
@@ -20,6 +21,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 @EventSourced(idType = UUID::class, tagKey = DataImportJobTags.DATA_IMPORT_JOB_ID)
 class DataImportJobState @EntityCreator constructor() {
 
+    var currentState: DataImportJobStateEnum? = null
     var dataImportJobId: UUID? = null
     var commandName: String? = null
     var resourceName: String? = null
@@ -37,6 +39,7 @@ class DataImportJobState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: DataImportRequestedEvent): DataImportJobState = apply {
+        currentState = DataImportJobStateEnum.Requested
         dataImportJobId = event.dataImportJobId
         commandName = event.commandName
         resourceName = event.resourceName
@@ -50,6 +53,7 @@ class DataImportJobState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: DataImportProcessingStartedEvent): DataImportJobState = apply {
+        currentState = DataImportJobStateEnum.Processing
         dataImportJobId = event.dataImportJobId
         totalRows = event.totalRows
         status = event.status
@@ -57,6 +61,7 @@ class DataImportJobState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: DataImportCompletedEvent): DataImportJobState = apply {
+        currentState = DataImportJobStateEnum.Completed
         dataImportJobId = event.dataImportJobId
         totalRows = event.totalRows
         successRows = event.successRows
@@ -67,6 +72,7 @@ class DataImportJobState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: DataImportFailedEvent): DataImportJobState = apply {
+        currentState = DataImportJobStateEnum.Failed
         dataImportJobId = event.dataImportJobId
         errorMessage = event.errorMessage
         status = event.status

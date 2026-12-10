@@ -66,6 +66,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -108,7 +109,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.alertId.label", "Alert Id"),
-          placeholder: "Enter Alert Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -134,7 +134,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.nodeId.label", "Node Id"),
-          placeholder: "Enter Node Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -160,7 +159,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -186,7 +184,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.runtimeNodeName.label", "Runtime Node Name"),
-          placeholder: "Enter Runtime Node Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -212,7 +209,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.trainingJobObjective.label", "Training Job Objective"),
-          placeholder: "Enter Training Job Objective",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -238,7 +234,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.severity.label", "Severity"),
-          placeholder: "Enter Severity",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -264,7 +259,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.message.label", "Message"),
-          placeholder: "Enter Message",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -290,7 +284,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -326,7 +319,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.acknowledgedAt.label", "Acknowledged At"),
-          placeholder: "Enter Acknowledged At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -353,7 +345,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.resolvedAt.label", "Resolved At"),
-          placeholder: "Enter Resolved At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -380,7 +371,6 @@ export const TrainingAlertCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.training_alert_catalog.fields.resolutionSummary.label", "Resolution Summary"),
-          placeholder: "Enter Resolution Summary",
           variant: "text",
         },
         cell: ({ getValue, row }) =>

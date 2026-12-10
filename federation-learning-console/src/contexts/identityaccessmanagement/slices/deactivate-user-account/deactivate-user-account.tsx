@@ -38,6 +38,7 @@ export const UserAccountCatalogDeactivateUserAccount = () => {
   const { id } = useParsed();
   const defaultValues = {
     userAccountId: searchParams.get("userAccountId") ?? undefined,
+    reason: searchParams.get("reason") ?? undefined,
   } as unknown as Partial<DeactivateUserAccountCommandInput>;
 
   const { refineCore: { onFinish }, ...form } = useCommandForm<DeactivateUserAccountCommandInput, DeactivateUserAccountCommandInput>({

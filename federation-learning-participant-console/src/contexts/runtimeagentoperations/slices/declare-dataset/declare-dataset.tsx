@@ -166,13 +166,11 @@ export const DatasetCapabilityDeclareDataset = () => {
                     );
                   }}
                   placeholder={t("resources.dataset_capability.commands.declareDataset.fields.featureSchemaId.placeholder", t("form.placeholder.select", "Select"))}
-                  filters={[{"field":"schemaStatus","operator":"eq","value":"Published"}]}
                   meta={{
                     idField: "featureSchemaId",
                     label: t("resources.dataset_capability.commands.declareDataset.fields.featureSchemaId.label", "Agent Feature Schema Catalog"),
                     aggregateRoute: "agentfeatureschemacatalog",
                     queryRoute: "agentfeatureschemacatalog",
-                    queryFields: ["schemaStatus"],
                   }}
                 />
                 <FormMessage />

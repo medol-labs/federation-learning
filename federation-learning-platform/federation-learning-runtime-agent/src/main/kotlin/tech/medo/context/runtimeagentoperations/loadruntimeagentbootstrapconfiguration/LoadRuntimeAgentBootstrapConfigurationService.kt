@@ -21,6 +21,7 @@ sealed interface LoadRuntimeAgentBootstrapConfigurationResult {
         val bootstrapConfigurationLoaded: Boolean
     ) : LoadRuntimeAgentBootstrapConfigurationResult
 
+
     data class Rejected(
         val failureReason: String
     ) : LoadRuntimeAgentBootstrapConfigurationResult

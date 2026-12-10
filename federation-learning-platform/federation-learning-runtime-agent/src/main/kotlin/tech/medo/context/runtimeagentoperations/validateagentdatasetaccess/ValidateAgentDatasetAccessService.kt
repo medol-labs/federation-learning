@@ -30,6 +30,7 @@ sealed interface ValidateAgentDatasetAccessResult {
         val sampleBatchReadable: Boolean
     ) : ValidateAgentDatasetAccessResult
 
+
     data class Rejected(
         val failureReason: String
     ) : ValidateAgentDatasetAccessResult

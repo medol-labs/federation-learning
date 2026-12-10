@@ -63,6 +63,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -103,7 +104,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.runtimeInfrastructureId.label", "Runtime Infrastructure Id"),
-          placeholder: "Enter Runtime Infrastructure Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -129,7 +129,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -155,7 +154,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.runtimePlatformConnectionReady.label", "Runtime Platform Connection Ready"),
-          placeholder: "Enter Runtime Platform Connection Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -182,7 +180,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.platformApiReachable.label", "Platform Api Reachable"),
-          placeholder: "Enter Platform Api Reachable",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -209,7 +206,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.agentAuthenticationSucceeded.label", "Agent Authentication Succeeded"),
-          placeholder: "Enter Agent Authentication Succeeded",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -236,7 +232,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.controlChannelEstablished.label", "Control Channel Established"),
-          placeholder: "Enter Control Channel Established",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -263,7 +258,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.heartbeatAccepted.label", "Heartbeat Accepted"),
-          placeholder: "Enter Heartbeat Accepted",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -290,7 +284,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.connectedAt.label", "Connected At"),
-          placeholder: "Enter Connected At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -317,7 +310,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.connectionReportFailedAt.label", "Connection Report Failed At"),
-          placeholder: "Enter Connection Report Failed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -344,7 +336,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.connectionReportFailureReason.label", "Connection Report Failure Reason"),
-          placeholder: "Enter Connection Report Failure Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -370,7 +361,6 @@ export const AgentRuntimeInfrastructureConnectionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_infrastructure_connection_catalog.fields.connectionReportRetryable.label", "Connection Report Retryable"),
-          placeholder: "Enter Connection Report Retryable",
           variant: "boolean",
           filterOperator: "eq",
         },

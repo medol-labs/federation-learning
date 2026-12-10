@@ -223,6 +223,11 @@
       "description": "profile_agent_dataset:execute"
     },
     {
+      "code": "reactivate_user_account:execute",
+      "name": "Reactivate User Account Execute",
+      "description": "reactivate_user_account:execute"
+    },
+    {
       "code": "register_permission:execute",
       "name": "Register Permission Execute",
       "description": "register_permission:execute"
@@ -652,6 +657,10 @@
     {
       "roleCode": "ACTOR_IDENTITY_ADMINISTRATOR",
       "permissionCode": "permission_catalog:read"
+    },
+    {
+      "roleCode": "ACTOR_IDENTITY_ADMINISTRATOR",
+      "permissionCode": "reactivate_user_account:execute"
     },
     {
       "roleCode": "ACTOR_IDENTITY_ADMINISTRATOR",

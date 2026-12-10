@@ -10,6 +10,7 @@ import tech.jhipster.service.filter.RangeFilter
 import java.util.function.Function
 import java.time.LocalDateTime
 import java.util.UUID
+import tech.medo.dataexchange.domain.states.DataImportJobStateEnum
 import org.springframework.format.annotation.DateTimeFormat
 import com.fasterxml.jackson.annotation.JsonFormat
 import tech.medo.dataexchange.dataimportjob.DataImportJobCatalogReadModelCriteria
@@ -29,6 +30,7 @@ class DataImportJobCatalogReadModelQueryService() : QueryService<DataImportJobCa
             criteria.requestedAt?.let { specification = specification.and(buildLocalDateTimeRangeSpecification(it, Function<Root<DataImportJobCatalogReadModelEntity>, Expression<LocalDateTime>> { root -> root.get("requestedAt") })) }
             criteria.requestHash?.let { specification = specification.and(buildSpecification(it, Function<Root<DataImportJobCatalogReadModelEntity>, Expression<String>> { root -> root.get("requestHash") })) }
             criteria.status?.let { specification = specification.and(buildSpecification(it, Function<Root<DataImportJobCatalogReadModelEntity>, Expression<String>> { root -> root.get("status") })) }
+            criteria.state?.let { specification = specification.and(buildSpecification(it, Function<Root<DataImportJobCatalogReadModelEntity>, Expression<DataImportJobStateEnum>> { root -> root.get("state") })) }
             criteria.totalRows?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<DataImportJobCatalogReadModelEntity>, Expression<Long>> { root -> root.get("totalRows") })) }
             criteria.successRows?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<DataImportJobCatalogReadModelEntity>, Expression<Long>> { root -> root.get("successRows") })) }
             criteria.failedRows?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<DataImportJobCatalogReadModelEntity>, Expression<Long>> { root -> root.get("failedRows") })) }
@@ -101,6 +103,7 @@ class DataImportJobCatalogReadModelQueryService() : QueryService<DataImportJobCa
             it.requestedAt = this@toProjection.requestedAt
             it.requestHash = this@toProjection.requestHash
             it.status = this@toProjection.status
+            it.state = this@toProjection.state
             it.totalRows = this@toProjection.totalRows
             it.successRows = this@toProjection.successRows
             it.failedRows = this@toProjection.failedRows

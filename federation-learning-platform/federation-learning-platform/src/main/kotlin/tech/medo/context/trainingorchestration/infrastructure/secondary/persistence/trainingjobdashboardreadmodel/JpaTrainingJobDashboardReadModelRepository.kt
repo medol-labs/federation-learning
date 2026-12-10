@@ -12,6 +12,7 @@ import tech.medo.trainingorchestration.domain.states.TrainingJobStateEnum;
 import java.math.BigDecimal;
 
 import tech.medo.shared.application.access.ReadModelAccessPolicy
+import tech.medo.shared.application.access.ReadModelAccessRule
 import tech.medo.shared.application.access.ReadModelAccessPolicyFilter
 import tech.medo.trainingorchestration.trainingjobdashboard.TrainingJobDashboardReadModel
 import tech.medo.trainingorchestration.trainingjobdashboard.TrainingJobDashboardReadModelCriteria
@@ -54,10 +55,7 @@ class JpaTrainingJobDashboardReadModelRepository(
         accessPolicyFilter.specification(
             contextName = "TrainingOrchestration",
             readModelName = "TrainingJobDashboard",
-            policy = ReadModelAccessPolicy(
-            name = null,
-            fields = emptyList<String>()
-        )
+            policy = ReadModelAccessPolicy(name = null, fields = emptyList(), rules = listOf())
         )
 
     private fun TrainingJobDashboardReadModelEntity.toProjection(): TrainingJobDashboardReadModelProjection =

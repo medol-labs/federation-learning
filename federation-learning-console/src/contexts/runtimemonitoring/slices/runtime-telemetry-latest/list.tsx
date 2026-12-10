@@ -77,6 +77,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -117,7 +118,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.nodeId.label", "Node Id"),
-          placeholder: "Enter Node Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -143,7 +143,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -169,7 +168,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.federationId.label", "Federation Id"),
-          placeholder: "Enter Federation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -195,7 +193,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.federationName.label", "Federation Name"),
-          placeholder: "Enter Federation Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -221,7 +218,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.trainingJobId.label", "Training Job Id"),
-          placeholder: "Enter Training Job Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -247,7 +243,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.trainingJobObjective.label", "Training Job Objective"),
-          placeholder: "Enter Training Job Objective",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -273,7 +268,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.roundExecutionId.label", "Round Execution Id"),
-          placeholder: "Enter Round Execution Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -299,7 +293,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.runtimeNodeName.label", "Runtime Node Name"),
-          placeholder: "Enter Runtime Node Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -325,7 +318,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.cpuLoad.label", "Cpu Load"),
-          placeholder: "Enter Cpu Load",
           variant: "number",
           filterOperator: "eq",
         },
@@ -352,7 +344,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.gpuLoad.label", "Gpu Load"),
-          placeholder: "Enter Gpu Load",
           variant: "number",
           filterOperator: "eq",
         },
@@ -379,7 +370,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.memoryLoad.label", "Memory Load"),
-          placeholder: "Enter Memory Load",
           variant: "number",
           filterOperator: "eq",
         },
@@ -406,7 +396,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.lastHeartbeatAt.label", "Last Heartbeat At"),
-          placeholder: "Enter Last Heartbeat At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -433,7 +422,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.lastRecoveredAt.label", "Last Recovered At"),
-          placeholder: "Enter Last Recovered At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -460,7 +448,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.offlineDetectionPending.label", "Offline Detection Pending"),
-          placeholder: "Enter Offline Detection Pending",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -487,7 +474,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.recoveryDetectionPending.label", "Recovery Detection Pending"),
-          placeholder: "Enter Recovery Detection Pending",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -514,7 +500,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.resourcePressureDetectionPending.label", "Resource Pressure Detection Pending"),
-          placeholder: "Enter Resource Pressure Detection Pending",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -541,7 +526,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.offlineReason.label", "Offline Reason"),
-          placeholder: "Enter Offline Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -567,7 +551,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.recoveryReason.label", "Recovery Reason"),
-          placeholder: "Enter Recovery Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -593,7 +576,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.pressureType.label", "Pressure Type"),
-          placeholder: "Enter Pressure Type",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -619,7 +601,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.observedValue.label", "Observed Value"),
-          placeholder: "Enter Observed Value",
           variant: "number",
           filterOperator: "eq",
         },
@@ -646,7 +627,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.thresholdValue.label", "Threshold Value"),
-          placeholder: "Enter Threshold Value",
           variant: "number",
           filterOperator: "eq",
         },
@@ -673,7 +653,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.alertSeverity.label", "Alert Severity"),
-          placeholder: "Enter Alert Severity",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -699,7 +678,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.alertMessage.label", "Alert Message"),
-          placeholder: "Enter Alert Message",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -725,7 +703,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.healthStatus.label", "Health Status"),
-          placeholder: "Enter Health Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -751,7 +728,6 @@ export const RuntimeTelemetryLatestList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_telemetry_latest.fields.telemetryRetentionPolicy.label", "Telemetry Retention Policy"),
-          placeholder: "Enter Telemetry Retention Policy",
           variant: "text",
         },
         cell: ({ getValue, row }) =>

@@ -70,6 +70,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -110,7 +111,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.notificationId.label", "Notification Id"),
-          placeholder: "Enter Notification Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -136,7 +136,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.recipientUserId.label", "Recipient User Id"),
-          placeholder: "Enter Recipient User Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -162,7 +161,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.recipientRole.label", "Recipient Role"),
-          placeholder: "Enter Recipient Role",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -188,14 +186,11 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.category.label", "Category"),
-          placeholder: "Select Category",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
             { label: t("resources.system_notification_catalog.fields.category.options.SYSTEM", "System"), value: "SYSTEM" },
             { label: t("resources.system_notification_catalog.fields.category.options.DATA_EXCHANGE", "Data Exchange"), value: "DATA_EXCHANGE" },
-            { label: t("resources.system_notification_catalog.fields.category.options.TRAINING", "Training"), value: "TRAINING" },
-            { label: t("resources.system_notification_catalog.fields.category.options.RUNTIME", "Runtime"), value: "RUNTIME" },
             { label: t("resources.system_notification_catalog.fields.category.options.SECURITY", "Security"), value: "SECURITY" },
           ],
         },
@@ -214,8 +209,6 @@ export const SystemNotificationCatalogList = () => {
           ) ?? formatValue(getValue(), t, dictionaryLabel, [
             { label: t("resources.system_notification_catalog.fields.category.options.SYSTEM", "System"), value: "SYSTEM" },
             { label: t("resources.system_notification_catalog.fields.category.options.DATA_EXCHANGE", "Data Exchange"), value: "DATA_EXCHANGE" },
-            { label: t("resources.system_notification_catalog.fields.category.options.TRAINING", "Training"), value: "TRAINING" },
-            { label: t("resources.system_notification_catalog.fields.category.options.RUNTIME", "Runtime"), value: "RUNTIME" },
             { label: t("resources.system_notification_catalog.fields.category.options.SECURITY", "Security"), value: "SECURITY" },
           ]),
       }),
@@ -228,7 +221,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.severity.label", "Severity"),
-          placeholder: "Select Severity",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -266,7 +258,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.messageKey.label", "Message Key"),
-          placeholder: "Enter Message Key",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -292,7 +283,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.messageArgsJson.label", "Message Args Json"),
-          placeholder: "Enter Message Args Json",
           variant: "text",
           filterOperator: "eq",
         },
@@ -319,7 +309,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.fallbackTitle.label", "Fallback Title"),
-          placeholder: "Enter Fallback Title",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -345,7 +334,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.fallbackBody.label", "Fallback Body"),
-          placeholder: "Enter Fallback Body",
           variant: "text",
           filterOperator: "eq",
         },
@@ -372,7 +360,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.targetType.label", "Target Type"),
-          placeholder: "Enter Target Type",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -398,7 +385,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.targetId.label", "Target Id"),
-          placeholder: "Enter Target Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -424,7 +410,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.targetRoute.label", "Target Route"),
-          placeholder: "Enter Target Route",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -450,7 +435,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.toastPolicy.label", "Toast Policy"),
-          placeholder: "Select Toast Policy",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
@@ -486,7 +470,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.publishedAt.label", "Published At"),
-          placeholder: "Enter Published At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -513,7 +496,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.readAt.label", "Read At"),
-          placeholder: "Enter Read At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -540,7 +522,6 @@ export const SystemNotificationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.system_notification_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [

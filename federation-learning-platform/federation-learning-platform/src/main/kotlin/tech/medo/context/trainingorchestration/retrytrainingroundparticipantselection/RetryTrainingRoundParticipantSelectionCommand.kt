@@ -11,8 +11,10 @@ data class RetryTrainingRoundParticipantSelectionCommand(
     val trainingJobId: UUID,
     val roundId: UUID
 ) {
+
     @TargetEntityId
     val selection: TrainingRoundSelection = TrainingRoundSelection(roundId = roundId)
+
 
 
 }

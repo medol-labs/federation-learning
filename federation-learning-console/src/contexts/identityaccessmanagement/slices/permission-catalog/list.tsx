@@ -59,6 +59,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -101,7 +102,6 @@ export const PermissionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.permission_catalog.fields.permissionId.label", "Permission Id"),
-          placeholder: "Enter Permission Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -127,7 +127,6 @@ export const PermissionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.permission_catalog.fields.permissionCode.label", "Permission Code"),
-          placeholder: "Enter Permission Code",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -153,7 +152,6 @@ export const PermissionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.permission_catalog.fields.permissionName.label", "Permission Name"),
-          placeholder: "Enter Permission Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -179,7 +177,6 @@ export const PermissionCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.permission_catalog.fields.description.label", "Description"),
-          placeholder: "Enter Description",
           variant: "text",
         },
         cell: ({ getValue, row }) =>

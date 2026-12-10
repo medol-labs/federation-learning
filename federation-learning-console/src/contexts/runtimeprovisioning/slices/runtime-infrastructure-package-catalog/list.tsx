@@ -57,6 +57,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -97,7 +98,6 @@ export const RuntimeInfrastructurePackageCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_package_catalog.fields.runtimeInfrastructurePackageId.label", "Runtime Infrastructure Package Id"),
-          placeholder: "Enter Runtime Infrastructure Package Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -123,7 +123,6 @@ export const RuntimeInfrastructurePackageCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_package_catalog.fields.packageName.label", "Package Name"),
-          placeholder: "Enter Package Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -149,7 +148,6 @@ export const RuntimeInfrastructurePackageCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_package_catalog.fields.packageVersion.label", "Package Version"),
-          placeholder: "Enter Package Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -176,7 +174,6 @@ export const RuntimeInfrastructurePackageCatalogList = () => {
         meta: {
           label: t("resources.runtime_infrastructure_package_catalog.fields.runtimeEnvironmentType.label", "Runtime Environment Type"),
           dictionaryCode: "RUNTIME_ENVIRONMENT_TYPE",
-          placeholder: "Enter Runtime Environment Type",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -202,7 +199,6 @@ export const RuntimeInfrastructurePackageCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_package_catalog.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [

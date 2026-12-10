@@ -99,6 +99,7 @@ import {
   UserAccountCatalogShow,
   UserAccountCatalogRegisterUserAccount,
   UserAccountCatalogGenerateUserAccountLoginPassword,
+  UserAccountCatalogReactivateUserAccount,
   UserAccountCatalogDeactivateUserAccount,
   UserAccountCatalogAssignRoleToUser,
 } from "./identityaccessmanagement/read-models/user-account-catalog";
@@ -206,6 +207,7 @@ export const contextRoutes = (
       <Route path="command/register-user-account" element={resolvePageOverride("user-account-catalog", "registerUserAccount", <UserAccountCatalogRegisterUserAccount />)} />
       <Route path="show/:id" element={resolvePageOverride("user-account-catalog", "show", <UserAccountCatalogShow />)} />
       <Route path=":id/command/generate-user-account-login-password" element={resolvePageOverride("user-account-catalog", "generateUserAccountLoginPassword", <UserAccountCatalogGenerateUserAccountLoginPassword />)} />
+      <Route path=":id/command/reactivate-user-account" element={resolvePageOverride("user-account-catalog", "reactivateUserAccount", <UserAccountCatalogReactivateUserAccount />)} />
       <Route path=":id/command/deactivate-user-account" element={resolvePageOverride("user-account-catalog", "deactivateUserAccount", <UserAccountCatalogDeactivateUserAccount />)} />
       <Route path=":id/command/assign-role-to-user" element={resolvePageOverride("user-account-catalog", "assignRoleToUser", <UserAccountCatalogAssignRoleToUser />)} />
     </Route>

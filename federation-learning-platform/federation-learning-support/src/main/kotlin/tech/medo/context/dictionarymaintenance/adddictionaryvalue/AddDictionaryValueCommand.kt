@@ -8,6 +8,7 @@ import tech.medo.dictionarymaintenance.domain.types.DictionaryCode;
 import tech.medo.dictionarymaintenance.domain.types.DictionaryValueCode;
 import tech.medo.dictionarymaintenance.domain.types.DisplayOrder;
 
+import tech.medo.dictionarymaintenance.dictionaryvalue.DictionaryValueDictionaryCodeValueCodeSelection
 
 @Command
 data class AddDictionaryValueCommand(
@@ -26,4 +27,5 @@ data class AddDictionaryValueCommand(
 
 
 
+    val dictionaryValueDictionaryCodeValueCodeSelection: DictionaryValueDictionaryCodeValueCodeSelection = DictionaryValueDictionaryCodeValueCodeSelection(normalizedDictionaryCode = dictionaryCode.value.trim().lowercase(), normalizedValueCode = valueCode.value.trim().lowercase())
 }

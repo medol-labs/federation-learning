@@ -12,5 +12,5 @@ object DataImportJobTags {
 }
 
 object DataImportJobMetadata {
-    val concepts = emptyList<String>()
+    val concepts = listOf("DataImportJob")
 }

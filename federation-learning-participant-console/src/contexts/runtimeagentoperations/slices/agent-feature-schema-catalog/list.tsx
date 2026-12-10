@@ -57,6 +57,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -97,7 +98,6 @@ export const AgentFeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_feature_schema_catalog.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -123,7 +123,6 @@ export const AgentFeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_feature_schema_catalog.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -149,7 +148,6 @@ export const AgentFeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_feature_schema_catalog.fields.featureSchemaVersion.label", "Feature Schema Version"),
-          placeholder: "Enter Feature Schema Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -175,7 +173,6 @@ export const AgentFeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_feature_schema_catalog.fields.schemaStatus.label", "Schema Status"),
-          placeholder: "Enter Schema Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -201,7 +198,6 @@ export const AgentFeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_feature_schema_catalog.fields.syncedAt.label", "Synced At"),
-          placeholder: "Enter Synced At",
           variant: "date",
           filterOperator: "eq",
         },

@@ -25,10 +25,13 @@ import { renderFieldOverride, renderSlotExtensions } from "@/platform/compositio
 type UserAccountCatalogRecord = {
   userAccountId: string;
   username: string;
+  displayName?: string;
+  contactEmail?: string;
   providerSubject?: string;
   userSource?: string;
   passwordHash?: string;
   active: boolean;
+  state: "Active" | "Deactivated";
 };
 
 const normalizeWorkflowState = (value: unknown) =>
@@ -61,6 +64,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -103,7 +107,6 @@ export const UserAccountCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.user_account_catalog.fields.userAccountId.label", "User Account Id"),
-          placeholder: "Enter User Account Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -129,7 +132,6 @@ export const UserAccountCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.user_account_catalog.fields.username.label", "Username"),
-          placeholder: "Enter Username",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -146,6 +148,56 @@ export const UserAccountCatalogList = () => {
             },
           ) ?? String(getValue() ?? "-"),
       }),
+      columnHelper.accessor("displayName", {
+        id: "displayName",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.user_account_catalog.fields.displayName.label", "Display Name")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.user_account_catalog.fields.displayName.label", "Display Name"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<UserAccountCatalogRecord>(
+            frontendComposition,
+            "field:user-account-catalog:display:displayName",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "user-account-catalog",
+              field: "displayName",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("contactEmail", {
+        id: "contactEmail",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.user_account_catalog.fields.contactEmail.label", "Contact Email")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.user_account_catalog.fields.contactEmail.label", "Contact Email"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<UserAccountCatalogRecord>(
+            frontendComposition,
+            "field:user-account-catalog:display:contactEmail",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "user-account-catalog",
+              field: "contactEmail",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
       columnHelper.accessor("providerSubject", {
         id: "providerSubject",
         header: ({ column }) => (
@@ -155,7 +207,6 @@ export const UserAccountCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.user_account_catalog.fields.providerSubject.label", "Provider Subject"),
-          placeholder: "Enter Provider Subject",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -181,7 +232,6 @@ export const UserAccountCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.user_account_catalog.fields.userSource.label", "User Source"),
-          placeholder: "Enter User Source",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -207,7 +257,6 @@ export const UserAccountCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.user_account_catalog.fields.passwordHash.label", "Password Hash"),
-          placeholder: "Enter Password Hash",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -233,7 +282,6 @@ export const UserAccountCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.user_account_catalog.fields.active.label", "Active"),
-          placeholder: "Enter Active",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -251,6 +299,39 @@ export const UserAccountCatalogList = () => {
             },
           ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
+      columnHelper.accessor("state", {
+        id: "state",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.user_account_catalog.fields.state.label", "State")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.user_account_catalog.fields.state.label", "State"),
+          variant: "multiSelect",
+          filterOperator: "inArray",
+          options: [
+            { label: t("resources.user_account_catalog.fields.state.options.Active", "Active"), value: "Active" },
+            { label: t("resources.user_account_catalog.fields.state.options.Deactivated", "Deactivated"), value: "Deactivated" },
+          ],
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<UserAccountCatalogRecord>(
+            frontendComposition,
+            "field:user-account-catalog:display:state",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "user-account-catalog",
+              field: "state",
+              view: "display",
+              compact: true,
+            },
+          ) ?? formatValue(getValue(), t, dictionaryLabel, [
+            { label: t("resources.user_account_catalog.fields.state.options.Active", "Active"), value: "Active" },
+            { label: t("resources.user_account_catalog.fields.state.options.Deactivated", "Deactivated"), value: "Deactivated" },
+          ]),
+      }),
       columnHelper.display({
         id: "actions",
         header: t("table.actions", "Actions"),
@@ -263,7 +344,7 @@ export const UserAccountCatalogList = () => {
                 "rowActions.before",
                 { resource: "user-account-catalog", record: row.original },
               )}
-                {isCommandVisible(row.original, "", "", []) && (
+                {isCommandVisible(row.original, "", "state", ["Active"]) && (
                   <CommandButton
                     variant="ghost"
                     command="generateUserAccountLoginPassword"
@@ -271,7 +352,15 @@ export const UserAccountCatalogList = () => {
                     size="sm"
                   />
                 )}
-                {isCommandVisible(row.original, "", "", []) && (
+                {isCommandVisible(row.original, "", "state", ["Deactivated"]) && (
+                  <CommandButton
+                    variant="ghost"
+                    command="reactivateUserAccount"
+                    recordItemId={row.original.userAccountId}
+                    size="sm"
+                  />
+                )}
+                {isCommandVisible(row.original, "", "state", ["Active"]) && (
                   <CommandButton
                     variant="ghost"
                     command="deactivateUserAccount"
@@ -279,7 +368,7 @@ export const UserAccountCatalogList = () => {
                     size="sm"
                   />
                 )}
-                {isCommandVisible(row.original, "", "", []) && (
+                {isCommandVisible(row.original, "", "state", ["Active"]) && (
                   <CommandButton
                     variant="ghost"
                     command="assignRoleToUser"
@@ -319,7 +408,7 @@ export const UserAccountCatalogList = () => {
         tableName: "user_account_catalog_read_model_entity",
         idField: "userAccountId",
         idFields: ["userAccountId"],
-        queryFields: ["userAccountId","username","providerSubject","userSource","passwordHash","active"],
+        queryFields: ["userAccountId","username","displayName","contactEmail","providerSubject","userSource","passwordHash","active","state"],
         label: t("resources.user_account_catalog.label", "User Account Catalog"),
         aggregateRoute: "useraccount",
         queryRoute: "useraccountcatalog",

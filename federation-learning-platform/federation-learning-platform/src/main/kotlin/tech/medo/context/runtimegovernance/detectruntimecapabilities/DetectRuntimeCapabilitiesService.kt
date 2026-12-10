@@ -16,4 +16,5 @@ sealed interface DetectRuntimeCapabilitiesResult {
     class Succeeded : DetectRuntimeCapabilitiesResult
 
 
+
 }

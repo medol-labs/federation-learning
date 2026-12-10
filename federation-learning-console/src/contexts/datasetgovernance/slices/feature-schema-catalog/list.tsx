@@ -63,6 +63,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -103,7 +104,6 @@ export const FeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.feature_schema_catalog.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -129,7 +129,6 @@ export const FeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.feature_schema_catalog.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -155,7 +154,6 @@ export const FeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.feature_schema_catalog.fields.version.label", "Version"),
-          placeholder: "Enter Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -182,7 +180,6 @@ export const FeatureSchemaCatalogList = () => {
         meta: {
           label: t("resources.feature_schema_catalog.fields.dataModality.label", "Data Modality"),
           dictionaryCode: "FEATURE_SCHEMA_DATA_MODALITY",
-          placeholder: "Enter Data Modality",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -208,7 +205,7 @@ export const FeatureSchemaCatalogList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.feature_schema_catalog.fields.features.label", "Features"),
-          placeholder: "[\n  {\n    \"featureName\": \"\",\n    \"dataType\": \"\",\n    \"required\": false,\n    \"nullable\": false,\n    \"description\": \"\",\n    \"validationRules\": [],\n    \"defaultValue\": \"\",\n    \"isIdentifier\": false,\n    \"isSensitive\": false,\n    \"encodingStrategy\": \"\",\n    \"featureTags\": []\n  }\n]",
+          placeholder: t("resources.feature_schema_catalog.fields.features.placeholder", "[\n  {\n    \"featureName\": \"\",\n    \"dataType\": \"\",\n    \"required\": false,\n    \"nullable\": false,\n    \"description\": \"\",\n    \"validationRules\": [],\n    \"defaultValue\": \"\",\n    \"isIdentifier\": false,\n    \"isSensitive\": false,\n    \"encodingStrategy\": \"\",\n    \"featureTags\": []\n  }\n]"),
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -223,7 +220,7 @@ export const FeatureSchemaCatalogList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("labels", {
         id: "labels",
@@ -234,7 +231,7 @@ export const FeatureSchemaCatalogList = () => {
         enableColumnFilter: false,
         meta: {
           label: t("resources.feature_schema_catalog.fields.labels.label", "Labels"),
-          placeholder: "[\n  {\n    \"labelName\": \"\",\n    \"dataType\": \"\",\n    \"cardinality\": 0,\n    \"classLabels\": [],\n    \"isMultilabel\": false,\n    \"description\": \"\",\n    \"validationRules\": [],\n    \"defaultValue\": \"\"\n  }\n]",
+          placeholder: t("resources.feature_schema_catalog.fields.labels.placeholder", "[\n  {\n    \"labelName\": \"\",\n    \"dataType\": \"\",\n    \"cardinality\": 0,\n    \"classLabels\": [],\n    \"isMultilabel\": false,\n    \"description\": \"\",\n    \"validationRules\": [],\n    \"defaultValue\": \"\"\n  }\n]"),
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -249,7 +246,7 @@ export const FeatureSchemaCatalogList = () => {
               view: "display",
               compact: true,
             },
-          ) ?? String(getValue() ?? "-"),
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
       }),
       columnHelper.accessor("featureCount", {
         id: "featureCount",
@@ -260,7 +257,6 @@ export const FeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.feature_schema_catalog.fields.featureCount.label", "Feature Count"),
-          placeholder: "Enter Feature Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -287,7 +283,6 @@ export const FeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.feature_schema_catalog.fields.schemaStatus.label", "Schema Status"),
-          placeholder: "Enter Schema Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -313,7 +308,6 @@ export const FeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.feature_schema_catalog.fields.supersededByFeatureSchemaId.label", "Superseded By Feature Schema Id"),
-          placeholder: "Enter Superseded By Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -339,7 +333,6 @@ export const FeatureSchemaCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.feature_schema_catalog.fields.recommendedForDomain.label", "Recommended For Domain"),
-          placeholder: "Enter Recommended For Domain",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -405,7 +398,7 @@ export const FeatureSchemaCatalogList = () => {
                     }}
                   />
                 )}
-                {isCommandVisible(row.original, "", "", []) && (
+                {isCommandVisible(row.original, "", "schemaStatus", ["Published"]) && (
                   <CommandButton
                     variant="ghost"
                     command="supersedeFeatureSchemaVersion"
@@ -418,7 +411,7 @@ export const FeatureSchemaCatalogList = () => {
                     }}
                   />
                 )}
-                {isCommandVisible(row.original, "", "", []) && (
+                {isCommandVisible(row.original, "", "schemaStatus", ["Published"]) && (
                   <CommandButton
                     variant="ghost"
                     command="markCurrentRecommendedFeatureSchemaVersion"

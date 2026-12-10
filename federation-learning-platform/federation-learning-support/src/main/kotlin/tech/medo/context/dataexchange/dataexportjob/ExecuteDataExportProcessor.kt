@@ -36,7 +36,8 @@ class ExecuteDataExportProcessor(
             requestedAt = event.requestedAt.toInstant(ZoneOffset.UTC),
             snapshotUpperBound = event.snapshotUpperBound.toInstant(ZoneOffset.UTC),
             requestHash = event.requestHash,
-            fileName = event.fileName
+            fileName = event.fileName,
+            requestedBy = message.metadata()[MetadataKeys.USER_ID]?.toString()
         )
         try {
             lifecyclePort.markProcessing(event.dataExportJobId)

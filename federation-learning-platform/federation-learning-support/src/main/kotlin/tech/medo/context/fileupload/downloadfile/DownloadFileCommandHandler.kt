@@ -10,7 +10,7 @@ import tech.medo.fileupload.downloadfile.DownloadFileService
 
 
 import tech.medo.fileupload.uploadedfile.UploadedFileState
-
+import tech.medo.fileupload.domain.states.UploadedFileStateEnum
 
 
 @Component
@@ -25,6 +25,19 @@ class DownloadFileCommandHandler(
         eventAppender: EventAppender
     ) {
 
+        if (state.currentState !in setOf(UploadedFileStateEnum.Available, UploadedFileStateEnum.Referenced)) {
+            throw tech.medo.shared.domain.CommandRejectedException(
+                code = "COMMAND_REQUIRES_STATE",
+                i18nKey = "errors.fileupload.downloadFile.requiresState",
+                args = mapOf(
+                    "command" to "DownloadFile",
+                    "aggregate" to "UploadedFile",
+                    "expectedState" to "Available, Referenced",
+                    "actualState" to state.currentState.toString()
+                ),
+                message = "DownloadFile requires UploadedFile to be Available, Referenced."
+            )
+        }
         val input = DownloadFileInput(fileId = command.fileId)
         val portResult = downloadFileService.execute(input)
 

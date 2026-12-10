@@ -71,6 +71,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -111,7 +112,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -137,7 +137,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.runtimeInfrastructureId.label", "Runtime Infrastructure Id"),
-          placeholder: "Enter Runtime Infrastructure Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -163,7 +162,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.agentVersion.label", "Agent Version"),
-          placeholder: "Enter Agent Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -189,7 +187,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.runtimeAgentEndpoint.label", "Runtime Agent Endpoint"),
-          placeholder: "Enter Runtime Agent Endpoint",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -216,7 +213,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.endpointScope.label", "Endpoint Scope"),
           dictionaryCode: "RUNTIME_AGENT_ENDPOINT_SCOPE",
-          placeholder: "Enter Endpoint Scope",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -242,7 +238,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.lifecycleStatus.label", "Lifecycle Status"),
-          placeholder: "Enter Lifecycle Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -268,7 +263,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.bootstrapConfigurationLoaded.label", "Bootstrap Configuration Loaded"),
-          placeholder: "Enter Bootstrap Configuration Loaded",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -295,7 +289,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.bootstrapFailureReason.label", "Bootstrap Failure Reason"),
-          placeholder: "Enter Bootstrap Failure Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -321,7 +314,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.runtimeAgentSelfCheckPassed.label", "Runtime Agent Self Check Passed"),
-          placeholder: "Enter Runtime Agent Self Check Passed",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -348,7 +340,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.configurationLoaded.label", "Configuration Loaded"),
-          placeholder: "Enter Configuration Loaded",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -375,7 +366,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.secretStoreAccessible.label", "Secret Store Accessible"),
-          placeholder: "Enter Secret Store Accessible",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -402,7 +392,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.runtimeEngineAdapterReady.label", "Runtime Engine Adapter Ready"),
-          placeholder: "Enter Runtime Engine Adapter Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -429,7 +418,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.modelRepositoryClientReady.label", "Model Repository Client Ready"),
-          placeholder: "Enter Model Repository Client Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -456,7 +444,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.localDatasetBindingStoreReady.label", "Local Dataset Binding Store Ready"),
-          placeholder: "Enter Local Dataset Binding Store Ready",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -483,7 +470,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.workingDirectoryWritable.label", "Working Directory Writable"),
-          placeholder: "Enter Working Directory Writable",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -510,7 +496,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.bootstrappedAt.label", "Bootstrapped At"),
-          placeholder: "Enter Bootstrapped At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -537,7 +522,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.bootstrapFailedAt.label", "Bootstrap Failed At"),
-          placeholder: "Enter Bootstrap Failed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -564,7 +548,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.startedAt.label", "Started At"),
-          placeholder: "Enter Started At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -591,7 +574,6 @@ export const RuntimeAgentLifecycleCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_agent_lifecycle_catalog.fields.readyAt.label", "Ready At"),
-          placeholder: "Enter Ready At",
           variant: "date",
           filterOperator: "eq",
         },

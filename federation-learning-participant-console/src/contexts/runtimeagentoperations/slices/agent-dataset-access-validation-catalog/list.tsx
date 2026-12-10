@@ -69,6 +69,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -109,7 +110,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.datasetAccessValidationId.label", "Dataset Access Validation Id"),
-          placeholder: "Enter Dataset Access Validation Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -135,7 +135,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.runtimeDatasetBindingId.label", "Runtime Dataset Binding Id"),
-          placeholder: "Enter Runtime Dataset Binding Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -161,7 +160,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.datasetId.label", "Dataset Id"),
-          placeholder: "Enter Dataset Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -187,7 +185,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -213,7 +210,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -239,7 +235,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.featureSchemaId.label", "Feature Schema Id"),
-          placeholder: "Enter Feature Schema Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -265,7 +260,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.featureDomain.label", "Feature Domain"),
-          placeholder: "Enter Feature Domain",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -291,7 +285,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.featureSchemaVersion.label", "Feature Schema Version"),
-          placeholder: "Enter Feature Schema Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -317,7 +310,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.runtimeId.label", "Runtime Id"),
-          placeholder: "Enter Runtime Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -343,7 +335,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.datasetName.label", "Dataset Name"),
-          placeholder: "Enter Dataset Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -369,7 +360,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.runtimeName.label", "Runtime Name"),
-          placeholder: "Enter Runtime Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -395,7 +385,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.readable.label", "Readable"),
-          placeholder: "Enter Readable",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -422,7 +411,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.schemaReadable.label", "Schema Readable"),
-          placeholder: "Enter Schema Readable",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -449,7 +437,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.sampleBatchReadable.label", "Sample Batch Readable"),
-          placeholder: "Enter Sample Batch Readable",
           variant: "boolean",
           filterOperator: "eq",
         },
@@ -476,7 +463,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.validationStatus.label", "Validation Status"),
-          placeholder: "Enter Validation Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -502,7 +488,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.failureReason.label", "Failure Reason"),
-          placeholder: "Enter Failure Reason",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -528,7 +513,6 @@ export const AgentDatasetAccessValidationCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_dataset_access_validation_catalog.fields.validatedAt.label", "Validated At"),
-          placeholder: "Enter Validated At",
           variant: "date",
           filterOperator: "eq",
         },

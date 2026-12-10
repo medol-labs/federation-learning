@@ -62,6 +62,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -102,7 +103,6 @@ export const AgentRuntimeIdentityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_identity_catalog.fields.runtimeId.label", "Runtime Id"),
-          placeholder: "Enter Runtime Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -128,7 +128,6 @@ export const AgentRuntimeIdentityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_identity_catalog.fields.runtimeInfrastructureId.label", "Runtime Infrastructure Id"),
-          placeholder: "Enter Runtime Infrastructure Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -154,7 +153,6 @@ export const AgentRuntimeIdentityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_identity_catalog.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -180,7 +178,6 @@ export const AgentRuntimeIdentityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_identity_catalog.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -206,7 +203,6 @@ export const AgentRuntimeIdentityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_identity_catalog.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -232,7 +228,6 @@ export const AgentRuntimeIdentityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_identity_catalog.fields.runtimeName.label", "Runtime Name"),
-          placeholder: "Enter Runtime Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -258,7 +253,6 @@ export const AgentRuntimeIdentityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_identity_catalog.fields.identityStatus.label", "Identity Status"),
-          placeholder: "Enter Identity Status",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -284,7 +278,6 @@ export const AgentRuntimeIdentityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_identity_catalog.fields.activatedAt.label", "Activated At"),
-          placeholder: "Enter Activated At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -311,7 +304,6 @@ export const AgentRuntimeIdentityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_identity_catalog.fields.revokedAt.label", "Revoked At"),
-          placeholder: "Enter Revoked At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -338,7 +330,6 @@ export const AgentRuntimeIdentityCatalogList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.agent_runtime_identity_catalog.fields.syncedAt.label", "Synced At"),
-          placeholder: "Enter Synced At",
           variant: "date",
           filterOperator: "eq",
         },

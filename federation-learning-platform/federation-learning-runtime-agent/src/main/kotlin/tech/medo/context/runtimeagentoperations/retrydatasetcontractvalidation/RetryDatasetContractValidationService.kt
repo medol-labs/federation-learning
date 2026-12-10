@@ -14,6 +14,7 @@ data class RetryDatasetContractValidationInput(
 sealed interface RetryDatasetContractValidationResult {
     class Succeeded : RetryDatasetContractValidationResult
 
+
     data class Rejected(
         val failureReason: String
     ) : RetryDatasetContractValidationResult

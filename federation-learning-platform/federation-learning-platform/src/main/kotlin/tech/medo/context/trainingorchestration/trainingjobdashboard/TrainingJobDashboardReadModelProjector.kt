@@ -244,6 +244,7 @@ open class DefaultTrainingJobDashboardReadModelProjectionUpdater(
                 this.trainingJobId = event.trainingJobId
         }
             entity.trainingJobId = event.trainingJobId
+            entity.federationId = event.federationId
             entity.trainingRunConfigurationId = event.trainingRunConfigurationId
             entity.featureSchemaId = event.featureSchemaId
             entity.maxRounds = event.maxRounds

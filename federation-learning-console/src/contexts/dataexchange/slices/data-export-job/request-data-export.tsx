@@ -27,9 +27,19 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCommandForm } from "@/hooks/command/useCommandForm";
+import { createElement, type ComponentType } from "react";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RequestDataExportCommandSchema, type RequestDataExportCommandInput } from "@/contexts/domain/schemas";
+const criteriaJsonEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/requestDataExport/criteriaJson.tsx"]?.default;
+const sortJsonEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/requestDataExport/sortJson.tsx"]?.default;
+const columnsJsonEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/requestDataExport/columnsJson.tsx"]?.default;
 
 export const DataExportJobCatalogRequestDataExport = () => {
   const t = useTranslate();
@@ -134,6 +144,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
               </FormItem>
             )}
           />
+          {criteriaJsonEditor ? createElement(criteriaJsonEditor) : (
           <FormField
             control={form.control}
             name="criteriaJson"
@@ -152,6 +163,8 @@ export const DataExportJobCatalogRequestDataExport = () => {
               </FormItem>
             )}
           />
+          )}
+          {sortJsonEditor ? createElement(sortJsonEditor) : (
           <FormField
             control={form.control}
             name="sortJson"
@@ -170,6 +183,8 @@ export const DataExportJobCatalogRequestDataExport = () => {
               </FormItem>
             )}
           />
+          )}
+          {columnsJsonEditor ? createElement(columnsJsonEditor) : (
           <FormField
             control={form.control}
             name="columnsJson"
@@ -188,6 +203,7 @@ export const DataExportJobCatalogRequestDataExport = () => {
               </FormItem>
             )}
           />
+          )}
           <FormField
             control={form.control}
             name="requestedLocale"

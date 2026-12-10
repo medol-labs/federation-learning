@@ -122,11 +122,13 @@ export const UserOrganizationMembershipDirectoryBindUserAccountToOrganization = 
                     );
                   }}
                   placeholder={t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.userAccountId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Active"}]}
                   meta={{
                     idField: "userAccountId",
                     label: t("resources.user_organization_membership_directory.commands.bindUserAccountToOrganization.fields.userAccountId.label", "User Account Catalog"),
                     aggregateRoute: "useraccount",
                     queryRoute: "useraccountcatalog",
+                    queryFields: ["state"],
                   }}
                 />
                 <FormMessage />

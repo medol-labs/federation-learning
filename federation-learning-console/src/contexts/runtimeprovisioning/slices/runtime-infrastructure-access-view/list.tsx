@@ -78,6 +78,7 @@ const formatValue = (
     return formatted.length > 0 ? formatted.join(", ") : "-";
   }
   if (typeof value === "boolean") return value ? t("values.boolean.true", "True") : t("values.boolean.false", "False");
+  if (typeof value === "object") return JSON.stringify(value);
   const stringValue = String(value);
   if (dictionaryCode) return dictionaryLabel(dictionaryCode, stringValue, t(`dictionaries.${dictionaryCode}.${stringValue}`, stringValue));
   return options?.find((option) => option.value === stringValue)?.label ?? stringValue;
@@ -118,7 +119,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.runtimeInfrastructureId.label", "Runtime Infrastructure Id"),
-          placeholder: "Enter Runtime Infrastructure Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -144,7 +144,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.organizationId.label", "Organization Id"),
-          placeholder: "Enter Organization Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -170,7 +169,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.runtimeInstallationPlanId.label", "Runtime Installation Plan Id"),
-          placeholder: "Enter Runtime Installation Plan Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -196,7 +194,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.runtimeInfrastructurePackageId.label", "Runtime Infrastructure Package Id"),
-          placeholder: "Enter Runtime Infrastructure Package Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -222,7 +219,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.runtimeInfrastructurePackageName.label", "Runtime Infrastructure Package Name"),
-          placeholder: "Enter Runtime Infrastructure Package Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -248,7 +244,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.runtimeInfrastructurePackageVersion.label", "Runtime Infrastructure Package Version"),
-          placeholder: "Enter Runtime Infrastructure Package Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -274,7 +269,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.organizationName.label", "Organization Name"),
-          placeholder: "Enter Organization Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -300,7 +294,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.runtimeName.label", "Runtime Name"),
-          placeholder: "Enter Runtime Name",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -327,7 +320,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.runtimeEnvironmentType.label", "Runtime Environment Type"),
           dictionaryCode: "RUNTIME_ENVIRONMENT_TYPE",
-          placeholder: "Enter Runtime Environment Type",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -354,7 +346,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.agentInstallMode.label", "Agent Install Mode"),
           dictionaryCode: "RUNTIME_AGENT_INSTALL_MODE",
-          placeholder: "Enter Agent Install Mode",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -380,7 +371,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.expectedNodeCount.label", "Expected Node Count"),
-          placeholder: "Enter Expected Node Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -407,7 +397,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.runtimeAgentId.label", "Runtime Agent Id"),
-          placeholder: "Enter Runtime Agent Id",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -433,7 +422,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.runtimeAgentVersion.label", "Runtime Agent Version"),
-          placeholder: "Enter Runtime Agent Version",
           variant: "text",
         },
         cell: ({ getValue, row }) =>
@@ -459,7 +447,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.infrastructurePreparedAt.label", "Infrastructure Prepared At"),
-          placeholder: "Enter Infrastructure Prepared At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -486,7 +473,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.preparedNodeCount.label", "Prepared Node Count"),
-          placeholder: "Enter Prepared Node Count",
           variant: "number",
           filterOperator: "eq",
         },
@@ -513,7 +499,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.infrastructureVerifiedAt.label", "Infrastructure Verified At"),
-          placeholder: "Enter Infrastructure Verified At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -540,7 +525,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.infrastructureVerificationFailedAt.label", "Infrastructure Verification Failed At"),
-          placeholder: "Enter Infrastructure Verification Failed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -567,7 +551,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.infrastructureVerificationFailureReason.label", "Infrastructure Verification Failure Reason"),
-          placeholder: "Enter Infrastructure Verification Failure Reason",
           variant: "text",
           filterOperator: "eq",
         },
@@ -594,7 +577,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.agentReadyAt.label", "Agent Ready At"),
-          placeholder: "Enter Agent Ready At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -621,7 +603,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.agentDeploymentFailedAt.label", "Agent Deployment Failed At"),
-          placeholder: "Enter Agent Deployment Failed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -648,7 +629,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.agentDeploymentFailureReason.label", "Agent Deployment Failure Reason"),
-          placeholder: "Enter Agent Deployment Failure Reason",
           variant: "text",
           filterOperator: "eq",
         },
@@ -675,7 +655,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.agentDeploymentRetryFailedAt.label", "Agent Deployment Retry Failed At"),
-          placeholder: "Enter Agent Deployment Retry Failed At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -702,7 +681,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.agentDeploymentRetryFailureReason.label", "Agent Deployment Retry Failure Reason"),
-          placeholder: "Enter Agent Deployment Retry Failure Reason",
           variant: "text",
           filterOperator: "eq",
         },
@@ -729,7 +707,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.connectedAt.label", "Connected At"),
-          placeholder: "Enter Connected At",
           variant: "date",
           filterOperator: "eq",
         },
@@ -756,7 +733,6 @@ export const RuntimeInfrastructureAccessViewList = () => {
         enableColumnFilter: true,
         meta: {
           label: t("resources.runtime_infrastructure_access_view.fields.state.label", "State"),
-          placeholder: "Select State",
           variant: "multiSelect",
           filterOperator: "inArray",
           options: [
