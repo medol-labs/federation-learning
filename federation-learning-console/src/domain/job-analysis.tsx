@@ -4,7 +4,7 @@ import {
   useList,
   useResourceParams,
 } from "@refinedev/core";
-import { useEffect, useState, type ReactElement } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
   ChartNoAxesColumn,
@@ -271,19 +271,9 @@ function Readiness({ job }: { job: string }) {
     </>
   );
 }
-export function EligibilityPage({ fallback }: { fallback: ReactElement }) {
+export function EligibilityPage() {
   const [params] = useSearchParams();
   const job = params.get("job") || "";
-  if (params.get("view") === "list")
-    return (
-      <>
-        <Link className={control} to="?">
-          <Network size={16} />
-          参与方就绪分析
-        </Link>
-        {fallback}
-      </>
-    );
   return (
     <main className="mx-auto grid w-full min-w-0 max-w-screen-2xl gap-5 p-4 md:p-7">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
@@ -291,7 +281,7 @@ export function EligibilityPage({ fallback }: { fallback: ReactElement }) {
           <Network className="text-primary" />
           参与方就绪分析
         </h1>
-        <Link className={control} to="?view=list">
+        <Link className={control} to="/training-participant-eligibility">
           <List size={16} />
           明细与操作
         </Link>

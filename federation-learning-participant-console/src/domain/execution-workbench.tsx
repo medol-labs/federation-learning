@@ -1,8 +1,7 @@
-import { CanAccess, useList, useResourceParams } from "@refinedev/core";
+import { useList, useResourceParams } from "@refinedev/core";
 import {
   Activity,
   ArrowUpRight,
-  Boxes,
   CheckCheck,
   ChevronLeft,
   ChevronRight,
@@ -11,7 +10,6 @@ import {
   Radio,
 } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
-import type { ReactElement } from "react";
 
 const resource = "round_execution_catalog";
 const names: Record<string, string> = {
@@ -80,7 +78,7 @@ function Metric({
     </button>
   );
 }
-function Workbench() {
+export function Workbench() {
   const [params, set] = useSearchParams();
   const state = params.get("state") ?? "",
     page = Math.max(1, parseInt(params.get("page") ?? "1") || 1);
@@ -97,9 +95,8 @@ function Workbench() {
             <h1 className="text-2xl font-semibold">本地执行工作台</h1>
           </div>
         </div>
-        <div className="flex flex-wrap gap-2"><Link className={control} to="?view=journal"><ClipboardList size={16}/>执行日志</Link><Link className={control} to="?view=resources">
-          <Boxes size={16} />
-          资源目录
+        <div className="flex flex-wrap gap-2"><Link className={control} to="/analytics/execution-journal"><ClipboardList size={16}/>执行日志</Link><Link className={control} to="/round-execution-catalog">
+          执行目录
         </Link></div>
       </header>
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -228,37 +225,19 @@ function Workbench() {
     </main>
   );
 }
-function ExecutionJournal() {
+export function ExecutionJournal() {
   const [params,set] = useSearchParams();
   const page=Math.max(1,parseInt(params.get("page") || "1")||1);
   const {result,query}=useExecutions("",page,8);
   const rows=result.data, row=rows.find(r=>r.roundExecutionId===params.get("execution")) ?? rows[0];
   const stages=[["receivedAt","收到执行计划"],["acceptedAt","接受计划"],["rejectedAt","拒绝计划"],["startedAt","启动本地训练"],["completedAt","完成本地训练"],["failedAt","执行失败"],["submittedAt","提交模型更新"]];
   return <main className="mx-auto grid w-full max-w-screen-xl gap-5 p-6">
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4"><div><p className="text-xs text-muted-foreground">运行时代理控制台 · 机构侧</p><h1 className="text-2xl font-semibold">本地执行日志</h1></div><Link className={control} to="/dashboard"><Radio size={16}/>执行工作台</Link></header>
+    <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4"><div><p className="text-xs text-muted-foreground">运行时代理控制台 · 机构侧</p><h1 className="text-2xl font-semibold">本地执行日志</h1></div><Link className={control} to="/analytics/execution"><Radio size={16}/>执行工作台</Link></header>
     {query.isError ? <button onClick={()=>query.refetch()}>读取失败，重试</button> : !row ? <p>{query.isLoading?"正在读取…":"暂无本地执行记录"}</p> :
-    <div className="grid gap-6 md:grid-cols-[minmax(12rem,1fr)_2fr]"><section><h2 className="mb-3 font-semibold">执行记录</h2>{rows.map(r=><button key={r.roundExecutionId} aria-pressed={r===row} className={"block w-full border-b p-2 text-left text-sm "+(r===row?"border-l-2 border-l-primary bg-muted":"")} onClick={()=>set({view:"journal",page:String(page),execution:r.roundExecutionId})}><strong>第 {r.roundNumber??"—"} 轮</strong> · {names[r.state]??r.state}<small className="block break-all text-muted-foreground">{r.trainingJobId}</small></button>)}
-    <nav className="mt-3 flex items-center gap-3"><button className={control} aria-label="上一页" disabled={page<=1} onClick={()=>set({view:"journal",page:String(page-1)})}><ChevronLeft size={16}/></button>{page}<button className={control} aria-label="下一页" disabled={page*8>=(result.total??0)} onClick={()=>set({view:"journal",page:String(page+1)})}><ChevronRight size={16}/></button></nav></section>
+    <div className="grid gap-6 md:grid-cols-[minmax(12rem,1fr)_2fr]"><section><h2 className="mb-3 font-semibold">执行记录</h2>{rows.map(r=><button key={r.roundExecutionId} aria-pressed={r===row} className={"block w-full border-b p-2 text-left text-sm "+(r===row?"border-l-2 border-l-primary bg-muted":"")} onClick={()=>set({page:String(page),execution:r.roundExecutionId})}><strong>第 {r.roundNumber??"—"} 轮</strong> · {names[r.state]??r.state}<small className="block break-all text-muted-foreground">{r.trainingJobId}</small></button>)}
+    <nav className="mt-3 flex items-center gap-3"><button className={control} aria-label="上一页" disabled={page<=1} onClick={()=>set({page:String(page-1)})}><ChevronLeft size={16}/></button>{page}<button className={control} aria-label="下一页" disabled={page*8>=(result.total??0)} onClick={()=>set({page:String(page+1)})}><ChevronRight size={16}/></button></nav></section>
     <section><h2 className="font-semibold">第 {row.roundNumber??"—"} 轮 · 执行时间线</h2><p className="mb-4 break-all text-sm text-muted-foreground">训练作业：{row.trainingJobId}</p>
     <ol>{stages.filter(([k])=>row[k]).sort(([a],[b])=>String(row[a]).localeCompare(String(row[b]))).map(([k,label])=><li key={k} className="relative ml-2 border-l pb-4 pl-5"><span className="absolute -left-1 top-2 size-2 rounded-full bg-primary"/><strong className="text-sm">{label}</strong><time className="block font-mono text-xs text-muted-foreground">{String(row[k]).replace("T"," ")}</time></li>)}</ol>
     {!stages.some(([k])=>row[k]) && <p>未记录阶段时间</p>}{row.failureReason && <p className="text-destructive">{row.failureReason}</p>}</section></div>}
   </main>;
-}
-export function ExecutionHome({ fallback }: { fallback: ReactElement }) {
-  const [params] = useSearchParams();
-  if (params.get("view") === "resources")
-    return (
-      <>
-        <Link className={control} to="/dashboard">
-          <Radio size={16} />
-          返回执行工作台
-        </Link>
-        {fallback}
-      </>
-    );
-  return (
-    <CanAccess resource={resource} action="list" fallback={fallback}>
-      {params.get("view")==="journal" ? <ExecutionJournal/> : <Workbench />}
-    </CanAccess>
-  );
 }

@@ -1,5 +1,5 @@
 import { CanAccess, useList, useResourceParams } from "@refinedev/core";
-import { EligibilityPage, PersonalizationAnalysis } from "./job-analysis";
+import { PersonalizationAnalysis } from "./job-analysis";
 import { Link, useSearchParams } from "react-router";
 import {
   Activity,
@@ -11,12 +11,20 @@ import {
   Network,
   RefreshCw,
 } from "lucide-react";
-import { useState, type ReactElement } from "react";
+import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const jobs = "training-job-dashboard";
 const rounds = "training-round-progress";
 const models = "personalized-model-catalog";
+const monitorPath = "/analytics/round-monitor";
+const eligibilityPath = "/analytics/participant-readiness";
+const overviewPaths = {
+  [jobs]: "/analytics/training",
+  [rounds]: "/analytics/rounds",
+  [models]: "/analytics/models",
+} as const;
+export { eligibilityPath, monitorPath, overviewPaths };
 const boards = {
   [jobs]: {
     title: "训练任务总览",
@@ -147,66 +155,19 @@ function Count({
     </button>
   );
 }
-export function trainingOverview(route: string, fallback: ReactElement) {
-  if (route === "training-participant-eligibility")
-    return (
-      <CanAccess resource="training_participant_eligibility" action="list">
-        <EligibilityPage fallback={fallback} />
-      </CanAccess>
-    );
-  if (route === "dashboard")
-    return (
-      <CanAccess
-        resource="training_job_dashboard"
-        action="list"
-        fallback={fallback}
-      >
-        <BoardPage board={jobs} fallback={fallback} home />
-      </CanAccess>
-    );
-  return Object.hasOwn(boards, route) ? (
-    <BoardPage key={route} board={route as Board} fallback={fallback} />
-  ) : (
-    fallback
-  );
-}
-function BoardPage({
-  board,
-  fallback,
-  home = false,
-}: {
-  board: Board;
-  fallback: ReactElement;
-  home?: boolean;
-}) {
-  const [params, setParams] = useSearchParams();
-  if (board === rounds && params.get("view") === "monitor")
-    return <RoundMonitor />;
-  if (params.get("view") === "list")
-    return (
-      <>
-        <button className={button} onClick={() => setParams({})}>
-          <Activity size={16} />
-          返回统计视图
-        </button>
-        {fallback}
-      </>
-    );
-  return <Overview board={board} home={home} />;
-}
-function RoundMonitor() {
+export function RoundMonitor() {
   const [params, set] = useSearchParams();
   const job = params.get("job") || "";
   const page = Math.max(1, parseInt(params.get("page") || "1") || 1);
   const pick = useRows(jobs, job ? 1 : page, job ? 1 : 12, "", job);
   const selection = pick.result.data[0];
   function navigate(nextJob: string, nextPage = 1) {
-    set({view: "monitor", ...(nextJob ? {job: nextJob} : {}), page: String(nextPage)});
+    set({...(nextJob ? {job: nextJob} : {}), page: String(nextPage)});
   }
   return <main className="mx-auto grid w-full max-w-screen-xl gap-5 p-6">
     <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
       <div><p className="text-xs text-muted-foreground">联邦学习平台 · 训练编排</p><h1 className="text-2xl font-semibold">跨机构训练监控</h1></div>
-      <Link className={button} to={"/"+rounds+(job ? "?job="+encodeURIComponent(job) : "")}><List size={16}/>轮次明细</Link>
+      <Link className={button} to={overviewPaths[rounds]+(job ? "?job="+encodeURIComponent(job) : "")}><List size={16}/>轮次统计</Link>
     </header>
     {!job ? <section><h2 className="mb-2 font-semibold">选择训练作业</h2>
       {pick.result.data.map(r => <button key={r.trainingJobId} className="block w-full border-b py-3 text-left hover:bg-muted" onClick={()=>navigate(r.trainingJobId)}>{r.objective || r.trainingJobId}<small className="block text-muted-foreground">{r.trainingJobId}</small></button>)}
@@ -424,7 +385,7 @@ function Cell({ field, row }: { field: string; row: Record<string, any> }) {
     );
   return row[field] ?? "—";
 }
-function Overview({ board, home }: { board: Board; home: boolean }) {
+export function Overview({ board }: { board: Board }) {
   const [params, setParams] = useSearchParams();
   const job = params.get("job") || "",
     state = params.get("state") || "";
@@ -454,7 +415,11 @@ function Overview({ board, home }: { board: Board; home: boolean }) {
           </div>
         </div>
         <div className="flex gap-2">
-          <Link className={button} to={"/"+rounds+"?view=monitor"+(job?"&job="+encodeURIComponent(job):"")}><Activity size={16}/>跨机构监控</Link>
+          <CanAccess resource="training_round_progress" action="list">
+            <CanAccess resource="training_job_dashboard" action="list">
+              <Link className={button} to={monitorPath+(job?"?job="+encodeURIComponent(job):"")}><Activity size={16}/>跨机构监控</Link>
+            </CanAccess>
+          </CanAccess>
           <button
             className={button}
             onClick={() => query.refetch()}
@@ -462,16 +427,7 @@ function Overview({ board, home }: { board: Board; home: boolean }) {
           >
             <RefreshCw size={16} />
           </button>
-          {home && (
-            <button
-              className={button}
-              onClick={() => setParams({ view: "list" })}
-            >
-              <Boxes size={16} />
-              资源目录
-            </button>
-          )}
-          <Link className={button} to={"/" + board + "?view=list"}>
+          <Link className={button} to={"/" + board}>
             <List size={16} />
             明细与操作
           </Link>
@@ -479,18 +435,19 @@ function Overview({ board, home }: { board: Board; home: boolean }) {
       </header>
       <nav className="flex flex-wrap gap-5 border-b">
         {(Object.keys(boards) as Board[]).map((k) => (
+          <CanAccess key={k} resource={k.replaceAll("-", "_")} action="list">
           <Link
-            key={k}
             className={
               "pb-2 " +
               (board === k
                 ? "border-b-2 border-primary font-semibold"
                 : "text-muted-foreground")
             }
-            to={"/" + k + (job ? "?job=" + encodeURIComponent(job) : "")}
+            to={overviewPaths[k] + (job ? "?job=" + encodeURIComponent(job) : "")}
           >
             {boards[k].title}
           </Link>
+          </CanAccess>
         ))}
       </nav>
       {job && (
@@ -603,19 +560,18 @@ function Overview({ board, home }: { board: Board; home: boolean }) {
                             >
                               <Link
                                 to={
-                                  "/training-participant-eligibility?job=" +
+                                  eligibilityPath + "?job=" +
                                   encodeURIComponent(row.trainingJobId)
                                 }
                               >
                                 就绪分析
                               </Link>
                             </CanAccess>
-                            {[rounds, models].map((k, i) => (
+                            {([rounds, models] as const).map((k, i) => (
                               <Link
                                 key={k}
                                 to={
-                                  "/" +
-                                  k +
+                                  overviewPaths[k] +
                                   "?job=" +
                                   encodeURIComponent(row.trainingJobId)
                                 }

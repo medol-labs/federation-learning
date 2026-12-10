@@ -1,4 +1,4 @@
-import { Authenticated } from "@refinedev/core";
+import { Authenticated, CanAccess } from "@refinedev/core";
 import {
   CatchAllNavigate,
   NavigateToResource,
@@ -11,6 +11,7 @@ import { ErrorComponent } from "@/components/refine-ui/layout/error-component";
 import { Layout } from "@/components/refine-ui/layout/layout";
 import { Dashboard } from "@/pages/dashboard";
 import { resolvePageOverride } from "@/domain/page-overrides";
+import { customPages } from "@/domain/custom-pages";
 import { AccountProfile } from "@/pages/account/profile";
 import { ForgotPassword } from "@/pages/forgot-password";
 import { Login } from "@/pages/login";
@@ -44,6 +45,13 @@ export const AppRouter = () => {
         <Route path="/dashboard" element={resolvePageOverride("dashboard", "list", <Dashboard />)} />
         <Route path="/account/profile" element={<AccountProfile />} />
         {contextRoutes}
+        {customPages.map(({ path, resource, element }) => (
+          <Route key={path} path={path} element={
+            <CanAccess resource={resource} action="list" fallback={<ErrorComponent />}>
+              {element}
+            </CanAccess>
+          } />
+        ))}
         <Route path="*" element={<ErrorComponent />} />
       </Route>
       <Route
