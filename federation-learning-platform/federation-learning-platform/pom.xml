@@ -51,6 +51,7 @@
         </dependencies>
     </dependencyManagement>
     <dependencies>
+        <!-- MEDOL generated dependencies: begin -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -172,6 +173,7 @@
             <artifactId>axon-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- MEDOL generated dependencies: end -->
     </dependencies>
     <build>
         <sourceDirectory>${project.basedir}/src/main/kotlin</sourceDirectory>
