@@ -1380,7 +1380,7 @@ export const messages = {
     "header.switchModule": "切换后端服务",
     "header.toggleTheme": "切换主题（浅色 → 深色 → 跟随系统）",
     "header.userMenu": "账号菜单",
-    "app.brand.title": "联邦学习参与方",
+    "app.brand.title": "联邦学习运行时代理",
     "auth.fields.email": "邮箱",
     "auth.fields.password": "密码",
     "auth.fields.username": "用户名",
