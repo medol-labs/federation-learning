@@ -1,0 +1,541 @@
+{
+  "fixtures": [
+    {
+      "id": "image-1",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_0.JPEG",
+      "sha256": "edbf2df46176d60aa4629685638539a1b108a0fcaa5a27d6af323c0c9acbf705",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_0.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-2",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_1.JPEG",
+      "sha256": "b109674a7eefe31ff4eb186c8d7ca367075b1c0cc4275ee7f0c358df842bd85e",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_1.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-3",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_10.JPEG",
+      "sha256": "84ca72201ac386868320b9b5b81aec0882b17e8033f28e625392a61d050aee06",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_10.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-4",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_100.JPEG",
+      "sha256": "a3b9c17452ecb2f5df38dad3c0a1af1008716cd1ad9ec4fae9ba0377b96d825a",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_100.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-5",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_101.JPEG",
+      "sha256": "7f2c659be27ba357ba86bb482c3d9aa40a9d6994b058331f160cd0863ecd06b0",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_101.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-6",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_102.JPEG",
+      "sha256": "389c8df10b0a26b7ccd0a655db61ae36050b075ddc5143738dd3274b515eedb9",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_102.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-7",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_103.JPEG",
+      "sha256": "2614ce694cc85cd0774b101ef586355b5f34126237d33c78275648aad8c0ef71",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_103.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-8",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_104.JPEG",
+      "sha256": "2d774eb1422de284252383c7350bbb09d981ae605ebab1836a1c348ddbee7712",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_104.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-9",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_105.JPEG",
+      "sha256": "570f14c08a9f729868434efe73a490872e59388d6200b1b185d376ce964adc3b",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_105.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-10",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_106.JPEG",
+      "sha256": "4ae753ff361c8325c3ed1ede025a64cea9a1a16da031336a38255431eb41d661",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_106.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-11",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_107.JPEG",
+      "sha256": "b0f90cd0c1bfdf6659b29826b7a6b29b123adb09329f52b8b4082802b37edd85",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_107.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-12",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_108.JPEG",
+      "sha256": "f17aae555f3e1a3db929f0792b2c5bb57154dcb5acba390b074bbb33c6da4b96",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_108.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-13",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_109.JPEG",
+      "sha256": "acd951bd8767bc9039c2176b5319e32b11b6e6bd7b61055805bced3d916ab570",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_109.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-14",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_11.JPEG",
+      "sha256": "6aa5fd2f9e398c7908cf9c431a469576a5cbb637ae57cf6179d904a8d4610e52",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_11.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-15",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_110.JPEG",
+      "sha256": "db03ab49bf185f3303104ba1dd225bcb4d054775fc0f84250dd256fadf751fe4",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_110.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-16",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_111.JPEG",
+      "sha256": "15629a2f29b61cb5edb1d4dfa015db108b833f90d81ef80ff8358d915312a0e7",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01443537/images/n01443537_111.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-17",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_0.JPEG",
+      "sha256": "3d4d1654bf58e79002bedc01f837c610ec2cf2ea0b3a6df96a5d5823bb9ad6d1",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_0.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-18",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_1.JPEG",
+      "sha256": "5513fe704e4d30d4804e0079c047a0e86f996d9990e085c436eef6aaeb1b6123",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_1.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-19",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_10.JPEG",
+      "sha256": "4d49e1a36f542aa7f16c89eabc4e2255c03ed56d61ae56bd974e5a6b2bebaef3",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_10.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-20",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_100.JPEG",
+      "sha256": "ab254d32e43466cbae32bf59cfebbdbb1d577792336c170c0b4328ee2f97562e",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_100.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-21",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_101.JPEG",
+      "sha256": "d96d23e5540a248b43be29b5c0dc8e834a0a706b5ea37e35b7d4aafdf0556b27",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_101.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-22",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_102.JPEG",
+      "sha256": "d9a9e2d7a1908476d44a169ac0dae1359ec49082c9406ca3dbc1df56cd9c1cb3",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_102.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-23",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_103.JPEG",
+      "sha256": "a811399e584b475d482fa509b464b7f61691366b87421ed984a32025b3b49ed2",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_103.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-24",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_104.JPEG",
+      "sha256": "98c62658a31664fdb028b612c5396d4c236b03d3810878cbf5dd51e845b9db0c",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_104.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-25",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_105.JPEG",
+      "sha256": "23e65e3c8daf5adce9d701d920af56139e334be45c7290b66655aa9367c77967",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_105.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-26",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_106.JPEG",
+      "sha256": "f74f2f296f8192e0e14daca6466ea363ffe5771857ced272f587237a1687cf59",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_106.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-27",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_107.JPEG",
+      "sha256": "ae2030327cf38a348c27c3ec16b3cabf9aa9fa3d43b810f34e6000c22065d8bc",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_107.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-28",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_108.JPEG",
+      "sha256": "b987213dcbb2e83b6cc9ebbbae0159ee7694482a10cb333c3781e8b03cf28453",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_108.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-29",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_109.JPEG",
+      "sha256": "aa6ec1777b987b26dc223a98c50af3afb0208f75c0c5813818ea1e2e12510eec",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_109.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-30",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_11.JPEG",
+      "sha256": "4add4e6b3783987ec33fe051ff8895afe2ff8a70ac15367602cee34361419a71",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_11.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-31",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_110.JPEG",
+      "sha256": "5d23a02227d1b9ab6d2d2529891d23993e9fceea6529c403565e4aaa5d9917fd",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_110.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-32",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_111.JPEG",
+      "sha256": "17e7d634d3d1cca4606498dabbf8fb59675ebc4dc8b1cba4aa943fed60234167",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/train/n01629819/images/n01629819_111.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-33",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/val/n01443537/images/val_611.JPEG",
+      "sha256": "ef2cca8937bf115a49bcec9559550c449ffef8ef643cc248e6b6c9dd99407844",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/val/n01443537/images/val_611.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-34",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/val/n01443537/images/val_651.JPEG",
+      "sha256": "a132e25748b1a6ca3a2344d15215745b5bd04966a2bc67d8a093cf1770946e1f",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/val/n01443537/images/val_651.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-35",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/val/n01443537/images/val_653.JPEG",
+      "sha256": "3785bb4a7bae5046f53a55e2d496168682951ef71aa34ec4508f1762030e6b99",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/val/n01443537/images/val_653.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-36",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/val/n01443537/images/val_68.JPEG",
+      "sha256": "58fea0b0964e8cd1358e6152a47a8deb2de68a9ee644bc071d340186496a9ffe",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/val/n01443537/images/val_68.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-37",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/val/n01629819/images/val_1054.JPEG",
+      "sha256": "5503fdcab316d9275ae49943b033e2e585fcd4aa461a16ccddfb208adbcef4d9",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/val/n01629819/images/val_1054.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-38",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/val/n01629819/images/val_1167.JPEG",
+      "sha256": "81079cd145edbc037934f2cebfba54de39286f36b90bd4245a8683ce73e6b346",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/val/n01629819/images/val_1167.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-39",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/val/n01629819/images/val_1535.JPEG",
+      "sha256": "332dc142337cee16177907e118ea790c331608e7ba7df394c121cf14e1353c44",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/val/n01629819/images/val_1535.JPEG"
+        }
+      ]
+    },
+    {
+      "id": "image-40",
+      "source": "volumes/datasets/tiny-imagenet-densenet-dev/val/n01629819/images/val_23.JPEG",
+      "sha256": "524c76635b6ddcea442c102aa847a26f18049f9b71c4245bdf23e6f2c6cb49fd",
+      "destinations": [
+        {
+          "transport": "k3d-node-file",
+          "nodeSelector": "!node-role.kubernetes.io/control-plane,!node-role.kubernetes.io/master",
+          "path": "/workspace/datasets/tiny-imagenet-densenet-dev/val/n01629819/images/val_23.JPEG"
+        }
+      ]
+    }
+  ],
+  "dataRequirements": {
+    "participants": [
+      "prepare-participants",
+      "check-participants"
+    ],
+    "imagefolder": [
+      "prepare-participants",
+      "check-participants"
+    ]
+  },
+  "dataPlan": {
+    "steps": [
+      {
+        "id": "prepare-participants",
+        "kind": "command",
+        "operation": "PrepareParticipants",
+        "timeoutMs": 14400000
+      },
+      {
+        "id": "check-participants",
+        "kind": "wait",
+        "operation": "CheckParticipantData",
+        "expect": {
+          "path": "ready",
+          "equals": true
+        }
+      }
+    ],
+    "exports": {
+      "$ref": "steps.check-participants.response.snapshot"
+    }
+  },
+  "arguments": [
+    "--participant-count",
+    "22",
+    "--environment",
+    "local",
+    "--scenario",
+    "densenet",
+    "--federation-mode",
+    "personalized",
+    "--recreate",
+    "false",
+    "--rebuild-app-images",
+    "false",
+    "--sync-default-kubeconfig",
+    "false",
+    "--wait-for-training",
+    "--timeout",
+    "1800000",
+    "--max-rounds",
+    "2",
+    "--seed-inputs",
+    "simulation/extensions/scenarios/third-party-plain-inputs.json",
+    "--runtime-engine-image",
+    "192.168.50.2:5000/fl/federation-learning-runtime-engine:pytorch-vision-simulation-20261116"
+  ]
+}

@@ -687,6 +687,7 @@ async function runInitTraining(target, options) {
         '--target', target,
         '--scenario', scenario,
         '--federation-mode', federationMode,
+        ...(args['seed-inputs'] ? ['--seed-inputs', args['seed-inputs']] : []),
         '--minimum-nodes-per-round', String(participantCount),
         '--max-rounds', String(expectedRounds),
         ...(trainingRunKey ? ['--training-run-key', trainingRunKey] : []),

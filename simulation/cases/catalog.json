@@ -7,6 +7,8 @@
     "aki-fedamp-v2.json",
     "twenty-participant-training-workflow-v2.json",
     "system-notification.json",
-    "support-builtins.json"
+    "support-builtins.json",
+    "third-party-22-global.json",
+    "third-party-22-personalized.json"
   ]
 }
