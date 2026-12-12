@@ -28,15 +28,17 @@ export { eligibilityPath, monitorPath, overviewPaths };
 const boards = {
   [jobs]: {
     title: "训练任务总览",
+    tab: "训练任务",
     unit: "项任务",
     states: ["Running", "Paused", "Completed"],
   },
   [rounds]: {
     title: "轮次执行监控",
+    tab: "训练轮次",
     unit: "个轮次",
     states: ["CollectingUpdates", "Completed", "Failed"],
   },
-  [models]: { title: "模型与训练结果", unit: "条个性化模型记录", states: [] },
+  [models]: { title: "模型与训练结果", tab: "模型结果", unit: "条个性化模型记录", states: [] },
 };
 type Board = keyof typeof boards;
 const labels: Record<string, string> = {
@@ -433,10 +435,11 @@ export function Overview({ board }: { board: Board }) {
           </Link>
         </div>
       </header>
-      <nav className="flex flex-wrap gap-5 border-b">
+      <nav aria-label="仪表盘统计视图" className="flex flex-wrap gap-5 border-b">
         {(Object.keys(boards) as Board[]).map((k) => (
           <CanAccess key={k} resource={k.replaceAll("-", "_")} action="list">
           <Link
+            aria-current={board === k ? "page" : undefined}
             className={
               "pb-2 " +
               (board === k
@@ -445,7 +448,7 @@ export function Overview({ board }: { board: Board }) {
             }
             to={overviewPaths[k] + (job ? "?job=" + encodeURIComponent(job) : "")}
           >
-            {boards[k].title}
+            {boards[k].tab}
           </Link>
           </CanAccess>
         ))}
