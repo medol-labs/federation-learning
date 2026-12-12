@@ -138,15 +138,13 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
-            entity.agentDeploymentFailedAt = null
-            entity.agentDeploymentFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -165,16 +163,14 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.state = RuntimeInfrastructureStateEnum.Planned
-            entity.infrastructureVerificationFailedAt = null
-            entity.infrastructureVerificationFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -193,17 +189,15 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
             entity.state = RuntimeInfrastructureStateEnum.Registered
-            entity.infrastructureVerificationFailedAt = null
-            entity.infrastructureVerificationFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -222,19 +216,17 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
             entity.preparedNodeCount = event.preparedNodeCount
             entity.state = RuntimeInfrastructureStateEnum.Prepared
             entity.infrastructurePreparedAt = eventTime(message)
-            entity.infrastructureVerificationFailedAt = null
-            entity.infrastructureVerificationFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -253,18 +245,16 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
             entity.state = RuntimeInfrastructureStateEnum.Verified
             entity.infrastructureVerifiedAt = eventTime(message)
-            entity.infrastructureVerificationFailedAt = null
-            entity.infrastructureVerificationFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -283,11 +273,11 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
@@ -311,21 +301,17 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
             entity.state = RuntimeInfrastructureStateEnum.AgentReady
             entity.runtimeAgentVersion = event.agentVersion
             entity.agentReadyAt = eventTime(message)
-            entity.agentDeploymentFailedAt = null
-            entity.agentDeploymentFailureReason = null
-            entity.agentDeploymentRetryFailedAt = null
-            entity.agentDeploymentRetryFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -344,11 +330,11 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
@@ -372,18 +358,16 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
             entity.state = RuntimeInfrastructureStateEnum.Verified
             entity.infrastructureVerifiedAt = eventTime(message)
-            entity.infrastructureVerificationFailedAt = null
-            entity.infrastructureVerificationFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -402,11 +386,11 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
@@ -430,21 +414,17 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
             entity.state = RuntimeInfrastructureStateEnum.AgentReady
             entity.runtimeAgentVersion = event.agentVersion
             entity.agentReadyAt = eventTime(message)
-            entity.agentDeploymentFailedAt = null
-            entity.agentDeploymentFailureReason = null
-            entity.agentDeploymentRetryFailedAt = null
-            entity.agentDeploymentRetryFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -463,11 +443,11 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
-            entity.organizationName = event.organizationName
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
-            entity.runtimeEnvironmentType = event.runtimeEnvironmentType
+            event.runtimeEnvironmentType?.let { entity.runtimeEnvironmentType = it }
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
@@ -489,7 +469,7 @@ open class DefaultRuntimeInfrastructureAccessViewReadModelProjectionUpdater(
         }
             entity.runtimeInfrastructureId = event.runtimeInfrastructureId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.runtimeAgentId = event.runtimeAgentId

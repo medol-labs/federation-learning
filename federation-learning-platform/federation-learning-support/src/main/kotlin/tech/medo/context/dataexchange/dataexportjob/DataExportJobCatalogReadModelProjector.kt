@@ -60,7 +60,7 @@ open class DefaultDataExportJobCatalogReadModelProjectionUpdater(
             entity.criteriaJson = event.criteriaJson
             entity.sortJson = event.sortJson
             entity.columnsJson = event.columnsJson
-            entity.requestedLocale = event.requestedLocale
+            event.requestedLocale?.let { entity.requestedLocale = it }
             entity.requestedAt = event.requestedAt
             entity.snapshotUpperBound = event.snapshotUpperBound
             entity.requestHash = event.requestHash

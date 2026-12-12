@@ -40,9 +40,9 @@ open class DefaultRuntimeEngineProfileCatalogReadModelProjectionUpdater(
             entity.profileName = event.profileName
             entity.pluginProfile = event.pluginProfile
             entity.runtimeEngineImage = event.runtimeEngineImage
-            entity.imageDigest = event.imageDigest
-            entity.supportedModelPluginsDescription = event.supportedModelPluginsDescription
-            entity.supportedAggregationAlgorithmsDescription = event.supportedAggregationAlgorithmsDescription
+            event.imageDigest?.let { entity.imageDigest = it }
+            event.supportedModelPluginsDescription?.let { entity.supportedModelPluginsDescription = it }
+            event.supportedAggregationAlgorithmsDescription?.let { entity.supportedAggregationAlgorithmsDescription = it }
             entity.active = event.active
             entity.state = RuntimeEngineProfileStateEnum.Registered
             entity.registeredAt = eventTime(message)

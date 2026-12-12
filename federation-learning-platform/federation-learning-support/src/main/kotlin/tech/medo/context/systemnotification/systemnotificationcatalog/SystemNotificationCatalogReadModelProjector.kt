@@ -48,16 +48,16 @@ open class DefaultSystemNotificationCatalogReadModelProjectionUpdater(
         }
             entity.notificationId = event.notificationId
             entity.recipientUserId = event.recipientUserId
-            entity.recipientRole = event.recipientRole
+            event.recipientRole?.let { entity.recipientRole = it }
             entity.category = event.category
             entity.severity = event.severity
             entity.messageKey = event.messageKey
-            entity.messageArgsJson = event.messageArgsJson
+            event.messageArgsJson?.let { entity.messageArgsJson = it }
             entity.fallbackTitle = event.fallbackTitle
-            entity.fallbackBody = event.fallbackBody
-            entity.targetType = event.targetType
-            entity.targetId = event.targetId
-            entity.targetRoute = event.targetRoute
+            event.fallbackBody?.let { entity.fallbackBody = it }
+            event.targetType?.let { entity.targetType = it }
+            event.targetId?.let { entity.targetId = it }
+            event.targetRoute?.let { entity.targetRoute = it }
             entity.toastPolicy = event.toastPolicy
             entity.publishedAt = event.publishedAt
             entity.state = SystemNotificationStateEnum.Unread

@@ -48,7 +48,7 @@ open class DefaultDictionaryValueTranslationCatalogReadModelProjectionUpdater(
             entity.valueCode = event.valueCode.value
             entity.locale = event.locale.value
             entity.displayName = event.displayName
-            entity.description = event.description
+            event.description?.let { entity.description = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -77,7 +77,7 @@ open class DefaultDictionaryValueTranslationCatalogReadModelProjectionUpdater(
             entity.valueCode = event.valueCode.value
             entity.locale = event.locale.value
             entity.displayName = event.displayName
-            entity.description = event.description
+            event.description?.let { entity.description = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

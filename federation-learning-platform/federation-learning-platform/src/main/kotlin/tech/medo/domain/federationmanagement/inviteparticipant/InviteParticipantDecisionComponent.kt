@@ -1,6 +1,8 @@
 package tech.medo.domain.federationmanagement.inviteparticipant
 
 import org.springframework.stereotype.Component
+import tech.medo.federationmanagement.federationoverview.FederationOverviewReadModelRepository
+import tech.medo.organizationmanagement.organizationdirectory.OrganizationDirectoryReadModelRepository
 import tech.medo.federationmanagement.inviteparticipant.InviteParticipantDecision
 import tech.medo.federationmanagement.inviteparticipant.InviteParticipantCommand
 import tech.medo.federationmanagement.federationmembership.FederationMembershipFederationIdOrganizationIdReservationState
@@ -11,6 +13,8 @@ import tech.medo.shared.domain.CommandRejectedException
 @Component
 class InviteParticipantDecisionComponent(
     private val memberships: FederationMembershipDirectoryReadModelRepository,
+    private val federations: FederationOverviewReadModelRepository,
+    private val organizations: OrganizationDirectoryReadModelRepository,
 ) : InviteParticipantDecision {
     override fun decide(
         command: InviteParticipantCommand,
@@ -27,6 +31,13 @@ class InviteParticipantDecisionComponent(
                 message = "This organization already has a membership in this federation and cannot be invited again.",
             )
         }
-        return super.decide(command, federationMembershipFederationIdOrganizationIdReservation)
+        val federationName = federations.findProjectionById(command.federationId)?.federationName
+        val organizationName = organizations.findProjectionById(command.organizationId)?.organizationName
+        require(!federationName.isNullOrBlank()) { "Federation ${command.federationId} has no published name." }
+        require(!organizationName.isNullOrBlank()) { "Organization ${command.organizationId} has no published name." }
+        return super.decide(
+            command.copy(federationName = federationName, organizationName = organizationName),
+            federationMembershipFederationIdOrganizationIdReservation,
+        )
     }
 }

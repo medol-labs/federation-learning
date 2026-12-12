@@ -128,9 +128,9 @@ open class DefaultDatasetReadinessReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.featureSchemaId = event.featureSchemaId
             entity.datasetName = event.datasetName
-            entity.organizationName = event.organizationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.organizationName?.let { entity.organizationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.datasetUsage = event.datasetUsage
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
@@ -151,9 +151,9 @@ open class DefaultDatasetReadinessReadModelProjectionUpdater(
             entity.runtimeId = event.runtimeId
             entity.featureSchemaId = event.featureSchemaId
             entity.datasetName = event.datasetName
-            entity.organizationName = event.organizationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.organizationName?.let { entity.organizationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.datasetAccessValidationId = event.datasetAccessValidationId
             entity.readable = event.readable
             entity.schemaReadable = event.schemaReadable
@@ -178,9 +178,9 @@ open class DefaultDatasetReadinessReadModelProjectionUpdater(
             entity.runtimeId = event.runtimeId
             entity.featureSchemaId = event.featureSchemaId
             entity.datasetName = event.datasetName
-            entity.organizationName = event.organizationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.organizationName?.let { entity.organizationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.datasetAccessValidationId = event.datasetAccessValidationId
             entity.accessStatus = "Failed"
             entity.contractStatus = "Failed"
@@ -203,9 +203,9 @@ open class DefaultDatasetReadinessReadModelProjectionUpdater(
             entity.runtimeId = event.runtimeId
             entity.featureSchemaId = event.featureSchemaId
             entity.datasetName = event.datasetName
-            entity.organizationName = event.organizationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.organizationName?.let { entity.organizationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.datasetAccessValidationId = event.datasetAccessValidationId
             entity.readable = event.readable
             entity.schemaReadable = event.schemaReadable
@@ -230,9 +230,9 @@ open class DefaultDatasetReadinessReadModelProjectionUpdater(
             entity.runtimeId = event.runtimeId
             entity.featureSchemaId = event.featureSchemaId
             entity.datasetName = event.datasetName
-            entity.organizationName = event.organizationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.organizationName?.let { entity.organizationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.datasetAccessValidationId = event.datasetAccessValidationId
             entity.accessStatus = "Failed"
             ProjectionMetadata.assign(entity, message)
@@ -254,16 +254,16 @@ open class DefaultDatasetReadinessReadModelProjectionUpdater(
             entity.runtimeId = event.runtimeId
             entity.featureSchemaId = event.featureSchemaId
             entity.datasetName = event.datasetName
-            entity.organizationName = event.organizationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.organizationName?.let { entity.organizationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.sampleCount = event.sampleCount
             entity.featureCount = event.featureCount
-            entity.schemaCompatible = event.schemaCompatible
-            entity.labelCompatible = event.labelCompatible
-            entity.qualityScore = event.qualityScore
-            entity.nonIidScore = event.nonIidScore
-            entity.classBalanceScore = event.classBalanceScore
+            event.schemaCompatible?.let { entity.schemaCompatible = it }
+            event.labelCompatible?.let { entity.labelCompatible = it }
+            event.qualityScore?.let { entity.qualityScore = it }
+            event.nonIidScore?.let { entity.nonIidScore = it }
+            event.classBalanceScore?.let { entity.classBalanceScore = it }
             entity.metadataReportId = event.metadataReportId
             entity.metadataStatus = "Reported"
             ProjectionMetadata.assign(entity, message)
@@ -285,9 +285,9 @@ open class DefaultDatasetReadinessReadModelProjectionUpdater(
             entity.runtimeId = event.runtimeId
             entity.featureSchemaId = event.featureSchemaId
             entity.datasetName = event.datasetName
-            entity.organizationName = event.organizationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.organizationName?.let { entity.organizationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.metadataReportId = event.metadataReportId
             entity.metadataStatus = "Failed"
             ProjectionMetadata.assign(entity, message)
@@ -309,16 +309,16 @@ open class DefaultDatasetReadinessReadModelProjectionUpdater(
             entity.runtimeId = event.runtimeId
             entity.featureSchemaId = event.featureSchemaId
             entity.datasetName = event.datasetName
-            entity.organizationName = event.organizationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.organizationName?.let { entity.organizationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.sampleCount = event.sampleCount
             entity.featureCount = event.featureCount
-            entity.schemaCompatible = event.schemaCompatible
-            entity.labelCompatible = event.labelCompatible
-            entity.qualityScore = event.qualityScore
-            entity.nonIidScore = event.nonIidScore
-            entity.classBalanceScore = event.classBalanceScore
+            event.schemaCompatible?.let { entity.schemaCompatible = it }
+            event.labelCompatible?.let { entity.labelCompatible = it }
+            event.qualityScore?.let { entity.qualityScore = it }
+            event.nonIidScore?.let { entity.nonIidScore = it }
+            event.classBalanceScore?.let { entity.classBalanceScore = it }
             entity.metadataReportId = event.metadataReportId
             entity.metadataStatus = "Reported"
             ProjectionMetadata.assign(entity, message)
@@ -340,9 +340,9 @@ open class DefaultDatasetReadinessReadModelProjectionUpdater(
             entity.runtimeId = event.runtimeId
             entity.featureSchemaId = event.featureSchemaId
             entity.datasetName = event.datasetName
-            entity.organizationName = event.organizationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.organizationName?.let { entity.organizationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.metadataReportId = event.metadataReportId
             entity.metadataStatus = "Failed"
             ProjectionMetadata.assign(entity, message)

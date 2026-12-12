@@ -39,14 +39,14 @@ open class DefaultAgentRuntimeNodeInventoryCatalogReadModelProjectionUpdater(
             entity.organizationId = event.organizationId
             entity.runtimeInfrastructureId = event.runtimeInfrastructureId
             entity.runtimeAgentId = event.runtimeAgentId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeNodeName = event.runtimeNodeName
-            entity.infrastructureNodeId = event.infrastructureNodeId
+            event.infrastructureNodeId?.let { entity.infrastructureNodeId = it }
             entity.runtimeNodeRole = event.runtimeNodeRole
             entity.nodeReady = event.nodeReady
-            entity.runtimeEngineVersion = event.runtimeEngineVersion
-            entity.containerEngineVersion = event.containerEngineVersion
-            entity.operatingSystem = event.operatingSystem
+            event.runtimeEngineVersion?.let { entity.runtimeEngineVersion = it }
+            event.containerEngineVersion?.let { entity.containerEngineVersion = it }
+            event.operatingSystem?.let { entity.operatingSystem = it }
             entity.architecture = event.architecture
             entity.inventoryHash = event.inventoryHash
             ProjectionMetadata.assign(entity, message)

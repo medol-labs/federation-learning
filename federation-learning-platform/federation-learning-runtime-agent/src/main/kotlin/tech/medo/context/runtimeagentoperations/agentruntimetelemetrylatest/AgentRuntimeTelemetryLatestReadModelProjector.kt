@@ -36,13 +36,13 @@ open class DefaultAgentRuntimeTelemetryLatestReadModelProjectionUpdater(
         }
             entity.nodeId = event.nodeId
             entity.runtimeAgentId = event.runtimeAgentId
-            entity.federationId = event.federationId
-            entity.trainingJobId = event.trainingJobId
-            entity.roundExecutionId = event.roundExecutionId
-            entity.cpuLoad = event.cpuLoad
-            entity.gpuLoad = event.gpuLoad
-            entity.memoryLoad = event.memoryLoad
-            entity.lastHeartbeatAt = event.lastHeartbeatAt
+            event.federationId?.let { entity.federationId = it }
+            event.trainingJobId?.let { entity.trainingJobId = it }
+            event.roundExecutionId?.let { entity.roundExecutionId = it }
+            event.cpuLoad?.let { entity.cpuLoad = it }
+            event.gpuLoad?.let { entity.gpuLoad = it }
+            event.memoryLoad?.let { entity.memoryLoad = it }
+            event.lastHeartbeatAt?.let { entity.lastHeartbeatAt = it }
             entity.telemetryRetentionPolicy = event.telemetryRetentionPolicy
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)

@@ -136,18 +136,16 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeInfrastructureId = event.runtimeInfrastructureId
             entity.planStatus = "Planned"
             entity.plannedAt = eventTime(message)
-            entity.agentDeploymentFailedAt = null
-            entity.agentDeploymentFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -164,10 +162,10 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
@@ -189,10 +187,10 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
@@ -214,10 +212,10 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
@@ -241,10 +239,10 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
@@ -268,15 +266,15 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeInfrastructureId = event.runtimeInfrastructureId
-            entity.observedNodeCount = event.observedNodeCount
+            event.observedNodeCount?.let { entity.observedNodeCount = it }
             entity.runtimeAgentId = event.runtimeAgentId
             entity.verificationFailedAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
@@ -295,10 +293,10 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
@@ -306,10 +304,6 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
             entity.runtimeAgentId = event.runtimeAgentId
             entity.runtimeAgentVersion = event.agentVersion
             entity.agentReadyAt = eventTime(message)
-            entity.agentDeploymentFailedAt = null
-            entity.agentDeploymentFailureReason = null
-            entity.agentDeploymentRetryFailedAt = null
-            entity.agentDeploymentRetryFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -326,10 +320,10 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
@@ -352,10 +346,10 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
@@ -363,8 +357,6 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
             entity.observedNodeCount = event.observedNodeCount
             entity.runtimeAgentId = event.runtimeAgentId
             entity.verifiedAt = eventTime(message)
-            entity.verificationFailedAt = null
-            entity.verificationFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -381,15 +373,15 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
             entity.runtimeInfrastructureId = event.runtimeInfrastructureId
-            entity.observedNodeCount = event.observedNodeCount
+            event.observedNodeCount?.let { entity.observedNodeCount = it }
             entity.runtimeAgentId = event.runtimeAgentId
             entity.verificationFailedAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
@@ -408,10 +400,10 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount
@@ -419,10 +411,6 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
             entity.runtimeAgentId = event.runtimeAgentId
             entity.runtimeAgentVersion = event.agentVersion
             entity.agentReadyAt = eventTime(message)
-            entity.agentDeploymentFailedAt = null
-            entity.agentDeploymentFailureReason = null
-            entity.agentDeploymentRetryFailedAt = null
-            entity.agentDeploymentRetryFailureReason = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -439,10 +427,10 @@ open class DefaultRuntimeInstallationPlanCatalogReadModelProjectionUpdater(
         }
             entity.runtimeInstallationPlanId = event.runtimeInstallationPlanId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeInfrastructurePackageId = event.runtimeInfrastructurePackageId
-            entity.runtimeInfrastructurePackageName = event.runtimeInfrastructurePackageName
-            entity.runtimeInfrastructurePackageVersion = event.runtimeInfrastructurePackageVersion
+            event.runtimeInfrastructurePackageName?.let { entity.runtimeInfrastructurePackageName = it }
+            event.runtimeInfrastructurePackageVersion?.let { entity.runtimeInfrastructurePackageVersion = it }
             entity.runtimeName = event.runtimeName
             entity.agentInstallMode = event.agentInstallMode
             entity.expectedNodeCount = event.expectedNodeCount

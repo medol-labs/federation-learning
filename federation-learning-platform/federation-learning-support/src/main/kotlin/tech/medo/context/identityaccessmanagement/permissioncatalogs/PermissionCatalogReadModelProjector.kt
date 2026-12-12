@@ -37,7 +37,7 @@ open class DefaultPermissionCatalogReadModelProjectionUpdater(
             entity.permissionId = event.permissionId
             entity.permissionCode = event.permissionCode
             entity.permissionName = event.permissionName
-            entity.description = event.description
+            event.description?.let { entity.description = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

@@ -51,7 +51,7 @@ open class DefaultDictionaryCatalogReadModelProjectionUpdater(
             entity.dictionaryId = event.dictionaryId
             entity.dictionaryCode = event.dictionaryCode.value
             entity.dictionaryName = event.dictionaryName
-            entity.description = event.description
+            event.description?.let { entity.description = it }
             entity.state = DictionaryStateEnum.Registered
             entity.registeredAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
@@ -70,7 +70,7 @@ open class DefaultDictionaryCatalogReadModelProjectionUpdater(
         }
             entity.dictionaryId = event.dictionaryId
             entity.dictionaryName = event.dictionaryName
-            entity.description = event.description
+            event.description?.let { entity.description = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

@@ -60,8 +60,6 @@ open class DefaultRuntimeAgentLifecycleCatalogReadModelProjectionUpdater(
             entity.runtimeAgentEndpoint = event.runtimeAgentEndpoint
             entity.endpointScope = event.endpointScope
             entity.bootstrapConfigurationLoaded = event.bootstrapConfigurationLoaded
-            entity.bootstrapFailureReason = null
-            entity.bootstrapFailedAt = null
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

@@ -36,8 +36,8 @@ open class DefaultAgentRuntimeNodeResourceLatestReadModelProjectionUpdater(
         }
             entity.nodeId = event.nodeId
             entity.runtimeAgentId = event.runtimeAgentId
-            entity.runtimeInfrastructureId = event.runtimeInfrastructureId
-            entity.runtimeNodeName = event.runtimeNodeName
+            event.runtimeInfrastructureId?.let { entity.runtimeInfrastructureId = it }
+            event.runtimeNodeName?.let { entity.runtimeNodeName = it }
             entity.nodeReady = event.nodeReady
             entity.allocatableCpuCores = event.allocatableCpuCores
             entity.allocatableMemoryGb = event.allocatableMemoryGb

@@ -177,9 +177,9 @@ open class DefaultTrainingParticipantEligibilityReadModelProjectionUpdater(
             entity.trainingJobId = event.trainingJobId
             entity.federationId = event.federationId
             entity.featureSchemaId = event.featureSchemaId
-            entity.federationName = event.federationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.federationName?.let { entity.federationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -197,9 +197,9 @@ open class DefaultTrainingParticipantEligibilityReadModelProjectionUpdater(
             entity.trainingJobId = event.trainingJobId
             entity.federationId = event.federationId
             entity.featureSchemaId = event.featureSchemaId
-            entity.federationName = event.federationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.federationName?.let { entity.federationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -215,9 +215,9 @@ open class DefaultTrainingParticipantEligibilityReadModelProjectionUpdater(
         val entity = repository.findProjectionById(key) ?: TrainingParticipantEligibilityReadModelProjection().apply {
                 this.trainingJobId = key
         }
-            entity.trainingJobId = event.trainingJobId
-            entity.federationId = event.federationId
-            entity.federationName = event.federationName
+            event.trainingJobId?.let { entity.trainingJobId = it }
+            event.federationId?.let { entity.federationId = it }
+            event.federationName?.let { entity.federationName = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -233,9 +233,9 @@ open class DefaultTrainingParticipantEligibilityReadModelProjectionUpdater(
         val entity = repository.findProjectionById(key) ?: TrainingParticipantEligibilityReadModelProjection().apply {
                 this.trainingJobId = key
         }
-            entity.trainingJobId = event.trainingJobId
-            entity.federationId = event.federationId
-            entity.federationName = event.federationName
+            event.trainingJobId?.let { entity.trainingJobId = it }
+            event.federationId?.let { entity.federationId = it }
+            event.federationName?.let { entity.federationName = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

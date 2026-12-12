@@ -49,10 +49,10 @@ open class DefaultUserOrganizationMembershipDirectoryReadModelProjectionUpdater(
         }
             entity.userOrganizationMembershipId = event.userOrganizationMembershipId
             entity.userAccountId = event.userAccountId
-            entity.username = event.username
+            event.username?.let { entity.username = it }
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
-            entity.organizationUserRole = event.organizationUserRole
+            event.organizationName?.let { entity.organizationName = it }
+            event.organizationUserRole?.let { entity.organizationUserRole = it }
             entity.state = UserOrganizationMembershipStateEnum.Active
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)

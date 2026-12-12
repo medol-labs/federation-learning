@@ -53,12 +53,12 @@ open class DefaultRuntimeDatasetBindingCatalogReadModelProjectionUpdater(
             entity.datasetId = event.datasetId
             entity.organizationId = event.organizationId
             entity.runtimeId = event.runtimeId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.featureSchemaId = event.featureSchemaId
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.datasetName = event.datasetName
-            entity.runtimeName = event.runtimeName
+            event.runtimeName?.let { entity.runtimeName = it }
             entity.filePath = event.filePath
             entity.dataFormat = event.dataFormat
             entity.configuredAt = eventTime(message)

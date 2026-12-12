@@ -55,8 +55,8 @@ open class DefaultDictionaryValueCatalogReadModelProjectionUpdater(
             entity.dictionaryCode = event.dictionaryCode.value
             entity.valueCode = event.valueCode.value
             entity.defaultDisplayName = event.defaultDisplayName
-            entity.displayOrder = event.displayOrder?.value
-            entity.description = event.description
+            event.displayOrder?.let { entity.displayOrder = it.value }
+            event.description?.let { entity.description = it }
             entity.active = event.active
             entity.state = DictionaryValueStateEnum.Active
             ProjectionMetadata.assign(entity, message)

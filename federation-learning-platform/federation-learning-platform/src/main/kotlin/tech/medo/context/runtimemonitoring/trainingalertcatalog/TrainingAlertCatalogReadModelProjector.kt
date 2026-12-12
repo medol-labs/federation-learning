@@ -50,9 +50,9 @@ open class DefaultTrainingAlertCatalogReadModelProjectionUpdater(
         }
             entity.alertId = event.alertId
             entity.nodeId = event.nodeId
-            entity.trainingJobId = event.trainingJobId
-            entity.runtimeNodeName = event.runtimeNodeName
-            entity.trainingJobObjective = event.trainingJobObjective
+            event.trainingJobId?.let { entity.trainingJobId = it }
+            event.runtimeNodeName?.let { entity.runtimeNodeName = it }
+            event.trainingJobObjective?.let { entity.trainingJobObjective = it }
             entity.severity = event.severity
             entity.message = event.message
             entity.state = TrainingAlertStateEnum.Raised

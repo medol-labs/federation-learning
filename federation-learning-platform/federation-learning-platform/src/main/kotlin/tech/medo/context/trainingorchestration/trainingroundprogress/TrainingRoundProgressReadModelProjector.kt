@@ -141,8 +141,8 @@ open class DefaultTrainingRoundProgressReadModelProjectionUpdater(
             entity.trainingRunConfigurationId = event.trainingRunConfigurationId
             entity.featureSchemaId = event.featureSchemaId
             entity.trainingJobObjective = event.trainingJobObjective
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             ProjectionMetadata.assign(entity, message)
             repository.save(entity)
 
@@ -164,8 +164,8 @@ open class DefaultTrainingRoundProgressReadModelProjectionUpdater(
             entity.featureSchemaId = event.featureSchemaId
             entity.roundId = event.roundId
             entity.trainingJobObjective = event.trainingJobObjective
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.roundNumber = event.roundNumber
             entity.selectedOrganizationIds = event.selectedOrganizationIds
             entity.selectedParticipants = event.selectedParticipants
@@ -194,8 +194,8 @@ open class DefaultTrainingRoundProgressReadModelProjectionUpdater(
             entity.featureSchemaId = event.featureSchemaId
             entity.roundId = event.roundId
             entity.trainingJobObjective = event.trainingJobObjective
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.roundNumber = event.roundNumber
             entity.selectedOrganizationIds = event.selectedOrganizationIds
             entity.selectedParticipants = event.selectedParticipants
@@ -225,8 +225,8 @@ open class DefaultTrainingRoundProgressReadModelProjectionUpdater(
             entity.featureSchemaId = event.featureSchemaId
             entity.roundId = event.roundId
             entity.trainingJobObjective = event.trainingJobObjective
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.roundNumber = event.roundNumber
             entity.selectedOrganizationIds = event.selectedOrganizationIds
             entity.selectedParticipants = event.selectedParticipants
@@ -255,8 +255,8 @@ open class DefaultTrainingRoundProgressReadModelProjectionUpdater(
             entity.featureSchemaId = event.featureSchemaId
             entity.roundId = event.roundId
             entity.trainingJobObjective = event.trainingJobObjective
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.roundNumber = event.roundNumber
             entity.selectedOrganizationIds = event.selectedOrganizationIds
             entity.selectedParticipants = event.selectedParticipants
@@ -421,8 +421,8 @@ open class DefaultTrainingRoundProgressReadModelProjectionUpdater(
             entity.featureSchemaId = event.featureSchemaId
             entity.roundId = event.roundId
             entity.trainingJobObjective = event.trainingJobObjective
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.roundNumber = event.roundNumber
             entity.selectedOrganizationIds = event.selectedOrganizationIds
             entity.selectedOrganizationCount = event.selectedOrganizationCount
@@ -475,7 +475,7 @@ open class DefaultTrainingRoundProgressReadModelProjectionUpdater(
             entity.roundNumber = event.roundNumber
             entity.aggregatedModelId = event.aggregatedModelId
             entity.globalAccuracy = event.globalAccuracy
-            entity.globalFairnessScore = event.globalFairnessScore
+            event.globalFairnessScore?.let { entity.globalFairnessScore = it }
             entity.validationDatasetVersion = event.validationDatasetVersion
             entity.validationDatasetDigest = event.validationDatasetDigest
             entity.evaluatedSampleCount = event.evaluatedSampleCount

@@ -61,7 +61,7 @@ open class DefaultRuntimeIdentityCatalogReadModelProjectionUpdater(
             entity.runtimeInfrastructureId = event.runtimeInfrastructureId
             entity.runtimeAgentId = event.runtimeAgentId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeName = event.runtimeName
             entity.identityStatus = "Active"
             ProjectionMetadata.assign(entity, message)

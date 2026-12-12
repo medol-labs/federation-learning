@@ -60,7 +60,7 @@ open class DefaultDataImportJobCatalogReadModelProjectionUpdater(
             entity.resourceName = event.resourceName
             entity.originalFileName = event.originalFileName
             entity.filePath = event.filePath
-            entity.requestedLocale = event.requestedLocale
+            event.requestedLocale?.let { entity.requestedLocale = it }
             entity.requestedAt = event.requestedAt
             entity.requestHash = event.requestHash
             entity.status = event.status
@@ -102,7 +102,7 @@ open class DefaultDataImportJobCatalogReadModelProjectionUpdater(
             entity.totalRows = event.totalRows
             entity.successRows = event.successRows
             entity.failedRows = event.failedRows
-            entity.failureIndexPath = event.failureIndexPath
+            event.failureIndexPath?.let { entity.failureIndexPath = it }
             entity.state = DataImportJobStateEnum.Completed
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)

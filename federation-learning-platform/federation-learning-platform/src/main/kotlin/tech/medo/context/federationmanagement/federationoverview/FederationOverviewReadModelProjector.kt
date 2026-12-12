@@ -173,7 +173,6 @@ open class DefaultFederationOverviewReadModelProjectionUpdater(
                 this.federationId = event.federationId
         }
             entity.federationId = event.federationId
-            entity.federationName = event.federationName
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -189,7 +188,6 @@ open class DefaultFederationOverviewReadModelProjectionUpdater(
                 this.federationId = event.federationId
         }
             entity.federationId = event.federationId
-            entity.federationName = event.federationName
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -205,7 +203,6 @@ open class DefaultFederationOverviewReadModelProjectionUpdater(
                 this.federationId = event.federationId
         }
             entity.federationId = event.federationId
-            entity.federationName = event.federationName
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -221,7 +218,6 @@ open class DefaultFederationOverviewReadModelProjectionUpdater(
                 this.federationId = event.federationId
         }
             entity.federationId = event.federationId
-            entity.federationName = event.federationName
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -237,7 +233,6 @@ open class DefaultFederationOverviewReadModelProjectionUpdater(
                 this.federationId = event.federationId
         }
             entity.federationId = event.federationId
-            entity.federationName = event.federationName
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -253,7 +248,6 @@ open class DefaultFederationOverviewReadModelProjectionUpdater(
                 this.federationId = event.federationId
         }
             entity.federationId = event.federationId
-            entity.federationName = event.federationName
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -269,7 +263,6 @@ open class DefaultFederationOverviewReadModelProjectionUpdater(
                 this.federationId = event.federationId
         }
             entity.federationId = event.federationId
-            entity.federationName = event.federationName
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

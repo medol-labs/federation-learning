@@ -36,7 +36,7 @@ open class DefaultCurrentRecommendedFeatureSchemaCatalogReadModelProjectionUpdat
         }
             entity.featureDomain = event.featureDomain
             entity.recommendedVersion = event.recommendedVersion
-            entity.recommendationNote = event.recommendationNote
+            event.recommendationNote?.let { entity.recommendationNote = it }
             entity.recommendedFeatureSchemaId = event.featureSchemaId
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)

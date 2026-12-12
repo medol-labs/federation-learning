@@ -70,22 +70,22 @@ open class DefaultRuntimeDatasetMetadataCatalogReadModelProjectionUpdater(
             entity.metadataReportId = event.metadataReportId
             entity.datasetId = event.datasetId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeId = event.runtimeId
-            entity.runtimeName = event.runtimeName
+            event.runtimeName?.let { entity.runtimeName = it }
             entity.featureSchemaId = event.featureSchemaId
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.datasetName = event.datasetName
             entity.sampleCount = event.sampleCount
             entity.featureCount = event.featureCount
-            entity.schemaCompatible = event.schemaCompatible
-            entity.labelCompatible = event.labelCompatible
-            entity.missingValueRate = event.missingValueRate
-            entity.duplicateRate = event.duplicateRate
-            entity.qualityScore = event.qualityScore
-            entity.nonIidScore = event.nonIidScore
-            entity.classBalanceScore = event.classBalanceScore
+            event.schemaCompatible?.let { entity.schemaCompatible = it }
+            event.labelCompatible?.let { entity.labelCompatible = it }
+            event.missingValueRate?.let { entity.missingValueRate = it }
+            event.duplicateRate?.let { entity.duplicateRate = it }
+            event.qualityScore?.let { entity.qualityScore = it }
+            event.nonIidScore?.let { entity.nonIidScore = it }
+            event.classBalanceScore?.let { entity.classBalanceScore = it }
             entity.profilingStatus = "MetadataReported"
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
@@ -105,22 +105,22 @@ open class DefaultRuntimeDatasetMetadataCatalogReadModelProjectionUpdater(
             entity.metadataReportId = event.metadataReportId
             entity.datasetId = event.datasetId
             entity.organizationId = event.organizationId
-            entity.organizationName = event.organizationName
+            event.organizationName?.let { entity.organizationName = it }
             entity.runtimeId = event.runtimeId
-            entity.runtimeName = event.runtimeName
+            event.runtimeName?.let { entity.runtimeName = it }
             entity.featureSchemaId = event.featureSchemaId
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.datasetName = event.datasetName
             entity.sampleCount = event.sampleCount
             entity.featureCount = event.featureCount
-            entity.schemaCompatible = event.schemaCompatible
-            entity.labelCompatible = event.labelCompatible
-            entity.missingValueRate = event.missingValueRate
-            entity.duplicateRate = event.duplicateRate
-            entity.qualityScore = event.qualityScore
-            entity.nonIidScore = event.nonIidScore
-            entity.classBalanceScore = event.classBalanceScore
+            event.schemaCompatible?.let { entity.schemaCompatible = it }
+            event.labelCompatible?.let { entity.labelCompatible = it }
+            event.missingValueRate?.let { entity.missingValueRate = it }
+            event.duplicateRate?.let { entity.duplicateRate = it }
+            event.qualityScore?.let { entity.qualityScore = it }
+            event.nonIidScore?.let { entity.nonIidScore = it }
+            event.classBalanceScore?.let { entity.classBalanceScore = it }
             entity.profilingStatus = "MetadataReported"
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)

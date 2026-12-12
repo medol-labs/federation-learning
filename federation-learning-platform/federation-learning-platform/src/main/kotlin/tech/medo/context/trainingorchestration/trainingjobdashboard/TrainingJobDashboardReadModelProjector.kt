@@ -106,9 +106,9 @@ open class DefaultTrainingJobDashboardReadModelProjectionUpdater(
             entity.federationId = event.federationId
             entity.trainingRunConfigurationId = event.trainingRunConfigurationId
             entity.featureSchemaId = event.featureSchemaId
-            entity.federationName = event.federationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.federationName?.let { entity.federationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.objective = event.objective
             entity.state = TrainingJobStateEnum.Draft
             ProjectionMetadata.assign(entity, message)
@@ -129,9 +129,9 @@ open class DefaultTrainingJobDashboardReadModelProjectionUpdater(
             entity.federationId = event.federationId
             entity.trainingRunConfigurationId = event.trainingRunConfigurationId
             entity.featureSchemaId = event.featureSchemaId
-            entity.federationName = event.federationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
+            event.federationName?.let { entity.federationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
             entity.objective = event.objective
             entity.state = TrainingJobStateEnum.Submitted
             ProjectionMetadata.assign(entity, message)
@@ -218,13 +218,13 @@ open class DefaultTrainingJobDashboardReadModelProjectionUpdater(
             entity.federationId = event.federationId
             entity.trainingRunConfigurationId = event.trainingRunConfigurationId
             entity.featureSchemaId = event.featureSchemaId
-            entity.federationName = event.federationName
-            entity.featureDomain = event.featureDomain
-            entity.featureSchemaVersion = event.featureSchemaVersion
-            entity.aggregationAlgorithm = event.aggregationAlgorithm
-            entity.personalizationMode = event.personalizationMode
-            entity.personalizationScope = event.personalizationScope
-            entity.personalizedArtifactPolicy = event.personalizedArtifactPolicy
+            event.federationName?.let { entity.federationName = it }
+            event.featureDomain?.let { entity.featureDomain = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
+            event.aggregationAlgorithm?.let { entity.aggregationAlgorithm = it }
+            event.personalizationMode?.let { entity.personalizationMode = it }
+            event.personalizationScope?.let { entity.personalizationScope = it }
+            event.personalizedArtifactPolicy?.let { entity.personalizedArtifactPolicy = it }
             entity.secureAggregationRequired = event.secureAggregationRequired
             entity.minimumNodesPerRound = event.minimumNodesPerRound
             entity.maxRounds = event.maxRounds

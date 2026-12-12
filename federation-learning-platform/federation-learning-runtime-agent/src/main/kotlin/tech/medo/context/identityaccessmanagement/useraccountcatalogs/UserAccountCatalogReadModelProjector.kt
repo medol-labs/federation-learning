@@ -66,9 +66,9 @@ open class DefaultUserAccountCatalogReadModelProjectionUpdater(
         }
             entity.userAccountId = event.userAccountId
             entity.username = event.username
-            entity.providerSubject = event.providerSubject
-            entity.userSource = event.userSource
-            entity.passwordHash = event.passwordHash
+            event.providerSubject?.let { entity.providerSubject = it }
+            event.userSource?.let { entity.userSource = it }
+            event.passwordHash?.let { entity.passwordHash = it }
             entity.state = UserAccountStateEnum.Active
             entity.active = true
             ProjectionMetadata.assign(entity, message)
@@ -136,8 +136,8 @@ open class DefaultUserAccountCatalogReadModelProjectionUpdater(
                 this.userAccountId = event.userAccountId
         }
             entity.userAccountId = event.userAccountId
-            entity.displayName = event.displayName
-            entity.contactEmail = event.contactEmail
+            event.displayName?.let { entity.displayName = it }
+            event.contactEmail?.let { entity.contactEmail = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

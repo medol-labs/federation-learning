@@ -71,7 +71,7 @@ open class DefaultFeatureSchemaCatalogReadModelProjectionUpdater(
             entity.version = event.version
             entity.dataModality = event.dataModality
             entity.features = event.features
-            entity.labels = event.labels
+            event.labels?.let { entity.labels = it }
             entity.featureCount = event.featureCount
             entity.supersededByFeatureSchemaId = event.featureSchemaId
             entity.schemaStatus = "Draft"

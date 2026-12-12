@@ -35,29 +35,29 @@ open class DefaultPersonalizedModelCatalogReadModelProjectionUpdater(
                 this.personalizedModelId = event.personalizedModelId
         }
             entity.personalizedModelId = event.personalizedModelId
-            entity.modelUpdateSubmissionId = event.modelUpdateSubmissionId
+            event.modelUpdateSubmissionId?.let { entity.modelUpdateSubmissionId = it }
             entity.trainingJobId = event.trainingJobId
             entity.trainingRunConfigurationId = event.trainingRunConfigurationId
             entity.roundId = event.roundId
             entity.roundNumber = event.roundNumber
             entity.runtimeId = event.runtimeId
             entity.featureSchemaId = event.featureSchemaId
-            entity.personalizationMode = event.personalizationMode
-            entity.personalizationScope = event.personalizationScope
-            entity.personalizedArtifactPolicy = event.personalizedArtifactPolicy
-            entity.personalizationMetric = event.personalizationMetric
-            entity.minimumPersonalizationLift = event.minimumPersonalizationLift
-            entity.personalizationTargetType = event.personalizationTargetType
-            entity.personalizationTargetId = event.personalizationTargetId
-            entity.personalizationCohortId = event.personalizationCohortId
-            entity.personalizationProfileId = event.personalizationProfileId
+            event.personalizationMode?.let { entity.personalizationMode = it }
+            event.personalizationScope?.let { entity.personalizationScope = it }
+            event.personalizedArtifactPolicy?.let { entity.personalizedArtifactPolicy = it }
+            event.personalizationMetric?.let { entity.personalizationMetric = it }
+            event.minimumPersonalizationLift?.let { entity.minimumPersonalizationLift = it }
+            event.personalizationTargetType?.let { entity.personalizationTargetType = it }
+            event.personalizationTargetId?.let { entity.personalizationTargetId = it }
+            event.personalizationCohortId?.let { entity.personalizationCohortId = it }
+            event.personalizationProfileId?.let { entity.personalizationProfileId = it }
             entity.personalizedModelArtifactRef = event.personalizedModelArtifactRef
             entity.personalizedModelArtifactDigest = event.personalizedModelArtifactDigest
             entity.personalizedModelStorageLocation = event.personalizedModelStorageLocation
-            entity.platformManagedArtifactRef = event.platformManagedArtifactRef
-            entity.personalizedMetricsArtifactRef = event.personalizedMetricsArtifactRef
-            entity.personalizedAccuracy = event.personalizedAccuracy
-            entity.personalizationLift = event.personalizationLift
+            event.platformManagedArtifactRef?.let { entity.platformManagedArtifactRef = it }
+            event.personalizedMetricsArtifactRef?.let { entity.personalizedMetricsArtifactRef = it }
+            event.personalizedAccuracy?.let { entity.personalizedAccuracy = it }
+            event.personalizationLift?.let { entity.personalizationLift = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

@@ -49,10 +49,10 @@ open class DefaultAgentRuntimeInfrastructureConnectionCatalogReadModelProjection
             entity.agentAuthenticationSucceeded = event.agentAuthenticationSucceeded
             entity.controlChannelEstablished = event.controlChannelEstablished
             entity.heartbeatAccepted = event.heartbeatAccepted
-            entity.connectionReportRetryable = event.retryable
+            event.retryable?.let { entity.connectionReportRetryable = it }
             entity.connectedAt = eventTime(message)
-            entity.connectionReportFailedAt = null
-            entity.connectionReportFailureReason = null
+            entity.connectionReportFailedAt = eventTime(message)
+            entity.connectionReportFailureReason = event.failureReason
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

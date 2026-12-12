@@ -72,16 +72,16 @@ open class DefaultRuntimeHealthDashboardReadModelProjectionUpdater(
         }
             entity.nodeId = event.nodeId
             entity.runtimeAgentId = event.runtimeAgentId
-            entity.federationId = event.federationId
-            entity.trainingJobId = event.trainingJobId
-            entity.roundExecutionId = event.roundExecutionId
-            entity.federationName = event.federationName
-            entity.trainingJobObjective = event.trainingJobObjective
-            entity.cpuLoad = event.cpuLoad
-            entity.gpuLoad = event.gpuLoad
-            entity.memoryLoad = event.memoryLoad
+            event.federationId?.let { entity.federationId = it }
+            event.trainingJobId?.let { entity.trainingJobId = it }
+            event.roundExecutionId?.let { entity.roundExecutionId = it }
+            event.federationName?.let { entity.federationName = it }
+            event.trainingJobObjective?.let { entity.trainingJobObjective = it }
+            event.cpuLoad?.let { entity.cpuLoad = it }
+            event.gpuLoad?.let { entity.gpuLoad = it }
+            event.memoryLoad?.let { entity.memoryLoad = it }
             entity.healthStatus = event.healthStatus
-            entity.lastHeartbeatAt = event.lastHeartbeatAt
+            event.lastHeartbeatAt?.let { entity.lastHeartbeatAt = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -98,11 +98,11 @@ open class DefaultRuntimeHealthDashboardReadModelProjectionUpdater(
         }
             entity.nodeId = event.nodeId
             entity.runtimeAgentId = event.runtimeAgentId
-            entity.federationId = event.federationId
-            entity.trainingJobId = event.trainingJobId
-            entity.roundExecutionId = event.roundExecutionId
-            entity.federationName = event.federationName
-            entity.trainingJobObjective = event.trainingJobObjective
+            event.federationId?.let { entity.federationId = it }
+            event.trainingJobId?.let { entity.trainingJobId = it }
+            event.roundExecutionId?.let { entity.roundExecutionId = it }
+            event.federationName?.let { entity.federationName = it }
+            event.trainingJobObjective?.let { entity.trainingJobObjective = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -119,11 +119,11 @@ open class DefaultRuntimeHealthDashboardReadModelProjectionUpdater(
         }
             entity.nodeId = event.nodeId
             entity.runtimeAgentId = event.runtimeAgentId
-            entity.federationId = event.federationId
-            entity.trainingJobId = event.trainingJobId
-            entity.roundExecutionId = event.roundExecutionId
-            entity.federationName = event.federationName
-            entity.trainingJobObjective = event.trainingJobObjective
+            event.federationId?.let { entity.federationId = it }
+            event.trainingJobId?.let { entity.trainingJobId = it }
+            event.roundExecutionId?.let { entity.roundExecutionId = it }
+            event.federationName?.let { entity.federationName = it }
+            event.trainingJobObjective?.let { entity.trainingJobObjective = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -140,11 +140,11 @@ open class DefaultRuntimeHealthDashboardReadModelProjectionUpdater(
         }
             entity.nodeId = event.nodeId
             entity.runtimeAgentId = event.runtimeAgentId
-            entity.federationId = event.federationId
-            entity.trainingJobId = event.trainingJobId
-            entity.roundExecutionId = event.roundExecutionId
-            entity.federationName = event.federationName
-            entity.trainingJobObjective = event.trainingJobObjective
+            event.federationId?.let { entity.federationId = it }
+            event.trainingJobId?.let { entity.trainingJobId = it }
+            event.roundExecutionId?.let { entity.roundExecutionId = it }
+            event.federationName?.let { entity.federationName = it }
+            event.trainingJobObjective?.let { entity.trainingJobObjective = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -200,8 +200,8 @@ open class DefaultRuntimeHealthDashboardReadModelProjectionUpdater(
                 this.nodeId = event.nodeId
         }
             entity.nodeId = event.nodeId
-            entity.trainingJobId = event.trainingJobId
-            entity.trainingJobObjective = event.trainingJobObjective
+            event.trainingJobId?.let { entity.trainingJobId = it }
+            event.trainingJobObjective?.let { entity.trainingJobObjective = it }
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

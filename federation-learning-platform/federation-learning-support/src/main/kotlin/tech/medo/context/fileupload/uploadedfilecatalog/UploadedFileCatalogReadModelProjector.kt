@@ -56,11 +56,11 @@ open class DefaultUploadedFileCatalogReadModelProjectionUpdater(
         }
             entity.fileId = event.fileId
             entity.originalFileName = event.originalFileName
-            entity.contentType = event.contentType
-            entity.sizeBytes = event.sizeBytes
+            event.contentType?.let { entity.contentType = it }
+            event.sizeBytes?.let { entity.sizeBytes = it }
             entity.purpose = event.purpose
             entity.fileLocation = event.fileLocation
-            entity.checksum = event.checksum
+            event.checksum?.let { entity.checksum = it }
             entity.expiresAt = event.expiresAt
             entity.state = UploadedFileStateEnum.Available
             ProjectionMetadata.assign(entity, message)
@@ -80,7 +80,7 @@ open class DefaultUploadedFileCatalogReadModelProjectionUpdater(
             entity.fileId = event.fileId
             entity.referencedByContext = event.referencedByContext
             entity.referencedByCommand = event.referencedByCommand
-            entity.referencedByCommandId = event.referencedByCommandId
+            event.referencedByCommandId?.let { entity.referencedByCommandId = it }
             entity.state = UploadedFileStateEnum.Referenced
             entity.referencedAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
@@ -98,7 +98,7 @@ open class DefaultUploadedFileCatalogReadModelProjectionUpdater(
                 this.fileId = event.fileId
         }
             entity.fileId = event.fileId
-            entity.discardReason = event.discardReason
+            event.discardReason?.let { entity.discardReason = it }
             entity.state = UploadedFileStateEnum.Discarded
             entity.discardedAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
