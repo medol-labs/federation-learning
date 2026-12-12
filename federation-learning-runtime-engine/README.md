@@ -608,6 +608,35 @@ Verify a real CUDA operation, not only device discovery:
 docker compose -f docker-compose.yml -f docker-compose.gb10.yml exec federation-learning-runtime-engine python -c 'import torch; print(torch.__version__, torch.version.cuda); assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0)); x=torch.randn(128,128,device="cuda"); print((x@x).sum().item()); torch.cuda.synchronize()'
 ```
 
+### Generic NVIDIA GPU Compose deployment
+
+The default Compose remains CPU-compatible. For other NVIDIA hosts, use a
+validated CUDA-enabled Runtime Engine image, not the default CPU-wheel image:
+
+```bash
+export RUNTIME_ENGINE_GPU_IMAGE='<registry>/<namespace>/federation-learning-runtime-engine:<cuda-tag>'
+export RUNTIME_ENGINE_GPU_ID=0
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml config --quiet
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml exec federation-learning-runtime-engine python -c 'import torch; assert torch.cuda.is_available(); print(torch.version.cuda, torch.cuda.get_device_name(0)); x=torch.ones(2,device="cuda"); print(x.sum().item()); torch.cuda.synchronize()'
+```
+
+The Docker host needs the NVIDIA driver and NVIDIA Container Toolkit configured
+for Docker. The image CPU architecture and CUDA support must match the host and
+GPU. A GPU reservation alone cannot enable CUDA in a CPU-only PyTorch image.
+`device_ids` selects a host GPU; inside this single-GPU container it is `cuda:0`.
+
+For the participant site, use the project-owned
+`operations/docker-compose/runtime/participant-gpu.yml` after its regular Compose
+files. It sets both the Engine image and the Agent prestarted-image setting.
+Set `PARTICIPANT_ENGINE_GPU_IMAGE` and `PARTICIPANT_ENGINE_GPU_ID` in that site's
+`.env`. With the merged test deployment, copy that file next to docker-compose.yml
+and run `docker compose -f docker-compose.yml -f participant-gpu.yml up -d`.
+Two participants may use GPU IDs 0 and 1 when two GPUs exist; using the same GPU
+shares VRAM and compute, not GPU isolation. The execution plan must reference
+the same GPU image. These overrides are optional and are not automatically
+included by the existing delivery packager or test-stack.sh.
+
 The torchvision DenseNet plugin resolves the device in this order:
 `modelParameter.device`, `RUNTIME_ENGINE_DEVICE`, then `cpu`. The GB10
 override defaults the environment to `cuda`, so Agent requests without a

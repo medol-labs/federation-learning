@@ -1,0 +1,17 @@
+# Use after the participant Compose and runtime files. No GPU is required by the Agent itself.
+services:
+  federation-learning-runtime-agent:
+    environment:
+      RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_PRESTARTED_IMAGE: ${PARTICIPANT_ENGINE_GPU_IMAGE:?Set a CUDA-enabled Runtime Engine image}
+  training-engine:
+    image: ${PARTICIPANT_ENGINE_GPU_IMAGE:?Set a CUDA-enabled Runtime Engine image}
+    environment:
+      RUNTIME_ENGINE_DEVICE: cuda:0
+    shm_size: "2gb"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${PARTICIPANT_ENGINE_GPU_ID:-0}"]
+              capabilities: [gpu]

@@ -1,0 +1,15 @@
+# Use with docker-compose.yml and a validated CUDA-enabled Runtime Engine image.
+services:
+  federation-learning-runtime-engine:
+    image: ${RUNTIME_ENGINE_GPU_IMAGE:?Set a CUDA-enabled Runtime Engine image matching the host architecture}
+    environment:
+      RUNTIME_ENGINE_DEVICE: cuda:0
+      RUNTIME_ENGINE_PLUGIN_PROFILE: ${RUNTIME_ENGINE_PLUGIN_PROFILE:-pytorch-vision}
+    shm_size: "2gb"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${RUNTIME_ENGINE_GPU_ID:-0}"]
+              capabilities: [gpu]
