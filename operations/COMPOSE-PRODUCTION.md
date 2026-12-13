@@ -28,9 +28,10 @@ vi .env
 | MEDOL_SECURITY_JWT_SECRET | 随机签名密钥，HS256 至少 32 字节 |
 | MEDOL_SECURITY_ADMIN_BOOTSTRAP_ENABLED | 首次创建管理员时设为 true，可在完成后关闭 |
 | MEDOL_SECURITY_ADMIN_BOOTSTRAP_SETUP_TOKEN | 自行设置的管理员初始化口令 |
-| MEDOL_SECURITY_ALLOWED_ORIGINS | 浏览器访问本站点的实际 Origin，含协议、端口 |
 | GATEWAY_PORT | 默认 9080；同机不同站点用不同端口 |
 | 各项 *_IMAGE | 与导入镜像的名称、标签一致 |
+
+当前后端允许任意浏览器 Origin，并支持携带凭据的跨域请求。既有 `MEDOL_SECURITY_ALLOWED_ORIGINS` 和平台的 `PLATFORM_RUNTIME_K3S_AGENT_ALLOWED_ORIGINS` 配置对更新后的后端不再产生白名单限制。升级时重新构建并更新 Platform、Support 和 Runtime Agent 镜像；平台动态部署的 Agent 也需要更新镜像。
 
 平台额外填写：
 
