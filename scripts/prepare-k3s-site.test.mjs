@@ -36,23 +36,31 @@ test('renders isolated Rancher-managed K3s sites with business-selected dynamic 
         const central = render(platform);
         assert.match(central.yaml, /name: PLATFORM_RUNTIME_K3S_ENABLED\s+value: "false"/);
         assert.match(central.yaml, /automountServiceAccountToken: false/);
-        assert.match(central.yaml, /zot.example.com:5000\/fl\/library\/postgres:16/);
+        assert.match(central.yaml, /zot.example.com\/fl\/library\/postgres:16/);
+        assert.match(central.yaml, /hostPort: 443/);
+        assert.match(central.yaml, /server_name rancher.example.com/);
+        assert.match(central.yaml, /server_name zot.example.com/);
+        assert.match(central.yaml, /proxy_request_buffering off/);
         assert.doesNotMatch(central.yaml, /name: (training-engine|aggregation-engine)/);
         const participant = JSON.parse(readFileSync(join(project, 'operations/k3s/standalone/participant.example.json')));
-        const first = render({...participant, imagePullSecret: 'registry-pull'});
+        const first = render({...participant, imagePullSecret: 'registry-pull', javaTrustStoreSecret: 'java-ca', engineCaSecret: 'service-ca'});
         assert.match(first.yaml, /name: RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_MODE\s+value: kubernetes/);
         assert.match(first.yaml, /name: RUNTIME_AGENT_ENDPOINT\s+value: https:\/\/participant-a.example.com\/api\/federation-learning-runtime-agent/);
         assert.match(first.yaml, /name: FEDERATION_LEARNING_SUPPORT_URL\s+value: https:\/\/platform.example.com\/api\/federation-learning-support/);
         assert.match(first.yaml, /automountServiceAccountToken: true/);
         assert.match(first.yaml, /kind: RoleBinding/);
         assert.doesNotMatch(first.yaml, /kind: ClusterRole|name: training-engine|prestarted|fl\/federation-learning-runtime-engine:/);
-        const rbac = JSON.parse(readFileSync(join(first.output, 'runtime-rbac.yaml'))).items;
+        assert.match(first.yaml, /name: JDK_JAVA_OPTIONS/);
+        assert.match(first.yaml, /secretName: java-ca/);
+        assert.match(first.yaml, /name: RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_KUBERNETES_CA_SECRET\s+value: service-ca/);
+        const rbac = JSON.parse(readFileSync(join(first.output, 'site-resources.yaml'))).items;
         const engineAccount = rbac.find(item => item.kind === 'ServiceAccount' && item.metadata.name === 'runtime-engine');
         assert.equal(engineAccount.automountServiceAccountToken, false);
         assert.deepEqual(engineAccount.imagePullSecrets, [{name: 'registry-pull'}]);
         const role = rbac.find(item => item.kind === 'Role');
         assert.deepEqual(role.rules.flatMap(rule => rule.resources).sort(), ['deployments', 'pods', 'services']);
         const second = render({...participant, instance: 'participant-b', node: 'participant-b-01',
+            tls: {...participant.tls, domain: 'participant-b.example.com'},
             agentEndpoint: 'https://participant-b.example.com/api/federation-learning-runtime-agent',
             runtimeAgentId: '44444444-4444-4444-8444-444444444444'});
         assert.notEqual(second.output, first.output);
@@ -61,6 +69,8 @@ test('renders isolated Rancher-managed K3s sites with business-selected dynamic 
         const rerendered = spawnSync('kubectl', ['kustomize', first.output], {encoding: 'utf8'});
         assert.equal(rerendered.stdout, first.yaml);
         assert.match(render({...participant, environment: 'test'}).yaml, /federation-learning-runtime-agent-test-config/);
+        const withoutTls = render({...participant, instance: 'external-proxy', tls: undefined});
+        assert.doesNotMatch(withoutTls.yaml, /hostPort: 443/);
         const invalid = run({...participant, platformUrl: 'file:///tmp/platform'});
         assert.notEqual(invalid.status, 0);
         assert.match(invalid.stderr, /platformUrl must be an HTTP/);

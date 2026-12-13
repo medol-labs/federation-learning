@@ -17,5 +17,20 @@ class KubernetesRuntimeEngineManagerTest {
         val environment = container.env.associate { it.name to it.value }
         assertEquals("test-token", environment["MEDOL_SECURITY_INTERNAL_TOKEN"])
         assertFalse(environment.containsKey("RUNTIME_ENGINE_FILE_ACCESS_BASE_URL"))
+        assertFalse(environment.containsKey("SSL_CERT_FILE"))
+    }
+
+    @Test
+    fun `engine mounts configured CA bundle for HTTPS artifact downloads`() {
+        val manager = KubernetesRuntimeEngineManager(
+            LocalRuntimeEngineProperties(kubernetesCaSecret = "service-ca"), mock(KubernetesClient::class.java)
+        )
+        val container = manager.engineContainer("zot.example.com/fl/engine:sklearn")
+        val environment = container.env.associate { it.name to it.value }
+        assertEquals("/etc/runtime-ca/ca-bundle.pem", environment["SSL_CERT_FILE"])
+        assertEquals("/etc/runtime-ca/ca-bundle.pem", environment["REQUESTS_CA_BUNDLE"])
+        val mount = container.volumeMounts.single { it.name == "runtime-ca" }
+        assertEquals("/etc/runtime-ca", mount.mountPath)
+        assertEquals(true, mount.readOnly)
     }
 }

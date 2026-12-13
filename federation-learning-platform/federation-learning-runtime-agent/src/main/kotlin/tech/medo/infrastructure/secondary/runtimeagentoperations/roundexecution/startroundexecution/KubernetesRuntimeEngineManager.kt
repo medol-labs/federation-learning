@@ -30,6 +30,13 @@ class KubernetesRuntimeEngineManager(
             .addNewEnv().withName("RUNTIME_ENGINE_ROOT").withValue(properties.runtimeRoot).endEnv()
             .addNewEnv().withName("MEDOL_SECURITY_INTERNAL_TOKEN").withValue(internalToken).endEnv()
             .apply {
+                if (properties.kubernetesCaSecret.isNotBlank()) {
+                    addNewEnv().withName("SSL_CERT_FILE").withValue("/etc/runtime-ca/ca-bundle.pem").endEnv()
+                    addNewEnv().withName("REQUESTS_CA_BUNDLE").withValue("/etc/runtime-ca/ca-bundle.pem").endEnv()
+                    addToVolumeMounts(VolumeMountBuilder().withName("runtime-ca").withMountPath("/etc/runtime-ca").withReadOnly(true).build())
+                }
+            }
+            .apply {
                 if (runtimeCredentialSecret.isNotBlank()) addToVolumeMounts(
                     VolumeMountBuilder().withName("custody-enrollment").withMountPath("/run/secrets/custody-runtime").withReadOnly(true).build()
                 )
@@ -80,6 +87,9 @@ class KubernetesRuntimeEngineManager(
                     .build()
             )
             .apply {
+                if (properties.kubernetesCaSecret.isNotBlank()) addToVolumes(
+                    VolumeBuilder().withName("runtime-ca").withNewSecret().withSecretName(properties.kubernetesCaSecret).endSecret().build()
+                )
                 if (runtimeCredentialSecret.isNotBlank()) addToVolumes(
                     VolumeBuilder().withName("custody-enrollment").withNewSecret().withSecretName(runtimeCredentialSecret).endSecret().build()
                 )

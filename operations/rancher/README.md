@@ -2,7 +2,7 @@
 
 Rancher 管理平台集群及各参与方独立 K3s 集群。参与方管理 Agent 主动建立 HTTPS/WebSocket 连接，云端通过 Rancher 代理访问其 Kubernetes API。完整业务部署流程见 [独立 K3s 与 Rancher 运维](../k3s/STANDALONE-RANCHER.md)。
 
-本目录是项目手工维护的管理配置。示例将 Rancher 单副本部署到云端平台集群的 `cattle-system`，使用独立 HTTPS 域名。NodePort 30090 供云端 TLS 代理访问，业务 APISIX 继续使用 30080。管理服务与平台同机时，共享该服务器的故障域。
+本目录是项目手工维护的管理配置。示例将 Rancher 单副本部署到云端平台集群的 `cattle-system`，使用独立 HTTPS 域名。默认通过 [站点 TLS 代理](../tls/README.md) 直连 Rancher ClusterIP Service。`service.yaml` 和 `nginx.conf.example` 供使用独立外部代理时选用，该路径使用 NodePort 30090。管理服务与平台同机时，共享该服务器的故障域。
 
 ## 安装
 
@@ -18,11 +18,10 @@ helm repo update
 helm upgrade --install rancher rancher-stable/rancher \
   --kube-context "$PLATFORM_CONTEXT" --namespace cattle-system --create-namespace \
   --version "$RANCHER_CHART_VERSION" -f operations/rancher/values.private.yaml
-kubectl --context "$PLATFORM_CONTEXT" apply -f operations/rancher/service.yaml
 kubectl --context "$PLATFORM_CONTEXT" -n cattle-system rollout status deployment/rancher --timeout=600s
 ```
 
-部署云端 TLS 代理，参考 `nginx.conf.example` 替换平台节点 IP、Rancher 域名和证书路径。域名需能被各参与方解析。代理保留 Host、转发协议和端口，并支持长连接 WebSocket。用 `https://rancher.example.com/healthz` 检查，再访问控制台按所选版本流程设置管理员。平台节点 30090 仅允许 TLS 代理来源访问。[外部 TLS 终止要求](https://ranchermanager.docs.rancher.com/getting-started/installation-and-upgrade/installation-references/helm-chart-options#external-tls-termination)
+通过平台实例的 tls 配置部署站点 HTTPS 代理，创建平台证书 Secret。域名需能被各参与方解析。代理保留 Host、转发协议和端口，并支持长连接 WebSocket。用 `https://rancher.example.com/healthz` 检查，再访问控制台按所选版本流程设置管理员。已有外部代理时可应用 service.yaml 并参考 nginx.conf.example 配置转发，30090 限于代理来源。[外部 TLS 终止要求](https://ranchermanager.docs.rancher.com/getting-started/installation-and-upgrade/installation-references/helm-chart-options#external-tls-termination)
 
 示例 `agentTLSMode: system-store` 要求证书受 Agent 的系统证书库信任。使用私有 CA 时按官方流程设置 `privateCA` 和 `tls-ca`，确认管理 Agent 的信任配置。TLS 代理模式无需 Rancher chart 创建 Ingress，也无需为本示例额外安装 cert-manager。保持代理与 Rancher 的 `server-url` 为相同的完整 HTTPS 地址。
 

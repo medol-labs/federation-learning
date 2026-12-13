@@ -1,0 +1,3 @@
+# Apply after values.example.yaml for an internal-CA HTTPS endpoint.
+privateCA: true
+agentTLSMode: strict

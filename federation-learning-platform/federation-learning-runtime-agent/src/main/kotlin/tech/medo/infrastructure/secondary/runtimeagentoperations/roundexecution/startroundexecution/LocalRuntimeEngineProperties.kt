@@ -33,7 +33,8 @@ data class LocalRuntimeEngineProperties(
     val kubernetesRuntimeInfrastructureId: String = "",
     val kubernetesDatasetHostPath: String = "/workspace/datasets",
     val kubernetesRuntimeHostPath: String = "/workspace/tmp/runtime-engine",
-    val prestartedImage: String = ""
+    val prestartedImage: String = "",
+    val kubernetesCaSecret: String = ""
 ) {
     fun usesPrestartedEngine(): Boolean = mode.equals("prestarted", ignoreCase = true)
 

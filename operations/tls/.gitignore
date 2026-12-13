@@ -1,0 +1,7 @@
+*.private.yaml
+*.private.json
+*.pem
+*.crt
+*.key
+*.p12
+*.tar

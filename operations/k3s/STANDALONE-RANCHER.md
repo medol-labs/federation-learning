@@ -16,7 +16,7 @@
 
 ## 1. 安装云端管理服务
 
-按 [Rancher 管理服务配置](../rancher/README.md) 在云端安装 Rancher，准备稳定的 HTTPS 域名、证书和 WebSocket 转发。示例使用平台集群的 `cattle-system` Namespace，独立 NodePort 30090 供 TLS 代理访问，外部通过 Rancher 域名的 443 连接。管理服务与平台同机部署时共享故障域。
+按 [Rancher 管理服务配置](../rancher/README.md) 在云端安装 Rancher。按 [各服务 TLS 配置](../tls/README.md) 准备 DNS、证书和平台站点 HTTPS 代理，由代理直接转发 Rancher 的 ClusterIP Service，同时提供平台业务和 Zot 的 443 入口。平台首次安装使用云端本地管理权限，先启动 Rancher chart、平台 TLS Secret 和站点 overlay，确认 Rancher HTTPS 可用后再接入参与方。管理服务与平台同机部署时共享故障域。
 
 ## 2. 参与方本地首次准备
 
@@ -38,16 +38,20 @@ sudo k3s kubectl apply -f /secure/rancher-registration.yaml
 sudo k3s kubectl -n cattle-system get pods
 ```
 
-当前公共 Zot 默认 HTTP 5000。在 `/etc/rancher/k3s/registries.yaml` 中使用实际域名配置，然后在安装时生效或安排重启 K3s。
+Zot 的容器后端监听 HTTP 5000，站点代理对外提供 HTTPS 443。在 `/etc/rancher/k3s/registries.yaml` 中配置实际 HTTPS 域名，内部 CA 还需指定 ca_file，然后在安装时生效或安排重启 K3s。
 
 ```yaml
 mirrors:
-  "zot.example.com:5000":
+  "zot.example.com":
     endpoint:
-      - "http://zot.example.com:5000"
+      - "https://zot.example.com"
+configs:
+  "zot.example.com":
+    tls:
+      ca_file: /etc/rancher/k3s/certs/internal-ca.pem
 ```
 
-HTTPS Zot 使用实际 HTTPS endpoint，并按证书配置 CA。Zot 当前示例未开启认证，实例默认不引用拉取 Secret。若启用认证，可在实例 JSON 设置 `imagePullSecret`，并在该集群 Namespace 内预先创建同名 `kubernetes.io/dockerconfigjson` Secret。脚本会把它配置给应用 Pod 和动态 Engine 使用的 ServiceAccount。Rancher 管理镜像另按 Rancher 私有仓库流程准备。
+公网 CA 证书可使用节点默认信任，省略私有 ca_file。Zot 当前示例未开启认证，实例默认不引用拉取 Secret。若启用认证，可在实例 JSON 设置 `imagePullSecret`，并在该集群 Namespace 内预先创建同名 `kubernetes.io/dockerconfigjson` Secret。脚本会把它配置给应用 Pod 和动态 Engine 使用的 ServiceAccount。Rancher 管理镜像另按 Rancher 私有仓库流程准备。
 
 ## 3. 准备业务配置和镜像
 
@@ -61,19 +65,19 @@ gen --generator operations --generator-type all --environment prod
 
 ```bash
 node operations/images/images.mjs build --environment prod --platform linux/amd64 --prefix fl --version 0.0.1-SNAPSHOT
-node operations/images/images.mjs push --environment prod --platform linux/amd64 --prefix fl --push-prefix zot.example.com:5000/fl --version 0.0.1-SNAPSHOT
+node operations/images/images.mjs push --environment prod --platform linux/amd64 --prefix fl --push-prefix zot.example.com/fl --version 0.0.1-SNAPSHOT
 node operations/images/images.mjs pull-dependencies --environment prod --platform linux/amd64
-node operations/images/images.mjs push-dependencies --environment prod --dependency-prefix zot.example.com:5000/fl
+node operations/images/images.mjs push-dependencies --environment prod --dependency-prefix zot.example.com/fl
 ```
 
 所需 Engine profile 由独立项目脚本构建和上传，例如在 `federation-learning-runtime-engine` 下执行。
 
 ```bash
 node scripts/image-bundle.mjs build --plugin-profile sklearn --platform linux/amd64 --prefix fl --version 0.0.1-SNAPSHOT
-node scripts/image-bundle.mjs push --plugin-profile sklearn --platform linux/amd64 --prefix fl --push-prefix zot.example.com:5000/fl --version 0.0.1-SNAPSHOT
+node scripts/image-bundle.mjs push --plugin-profile sklearn --platform linux/amd64 --prefix fl --push-prefix zot.example.com/fl --version 0.0.1-SNAPSHOT
 ```
 
-在业务 RuntimeEngineProfile 中填写 `zot.example.com:5000/fl/federation-learning-runtime-engine:sklearn-0.0.1-SNAPSHOT`，或使用相应 pytorch-vision 等 profile 镜像。训练配置引用所需 Profile。实例 JSON 的 `images` 仅改写静态应用和中间件镜像；动态 Engine 使用业务执行计划中的引用。
+在业务 RuntimeEngineProfile 中填写 `zot.example.com/fl/federation-learning-runtime-engine:sklearn-0.0.1-SNAPSHOT`，或使用相应 pytorch-vision 等 profile 镜像。训练配置引用所需 Profile。实例 JSON 的 `images` 仅改写静态应用和中间件镜像；动态 Engine 使用业务执行计划中的引用。
 
 复制实例配置并填写真实地址、身份和节点名。
 
@@ -92,8 +96,10 @@ cp operations/k3s/standalone/participant.example.json operations/k3s/standalone/
 | agentEndpoint | 平台可达的该参与方 Agent API 基址 |
 | runtimeAgentId、runtimeInfrastructureId、organizationId、runtimeName | 与平台登记匹配的参与方身份，替换示例 ID，重启后保持一致 |
 | imagePullSecret | 可选，仅在使用 Registry 认证时填写 |
+| tls | 站点域名、TLS Secret、Nginx 镜像；平台另填 Rancher/Zot 域名及 Zot 内部 upstream |
+| javaTrustStoreSecret、engineCaSecret | 使用内部 CA 时的 Java 和动态 Engine 信任配置，见 TLS 文档 |
 
-先部署平台，再准备组织、基础设施和 Agent 身份，安装模式选 `MANUAL_GUIDED`。平台网关默认 `http://平台IP:30080`，参与方同理。JSON 中的 HTTPS 示例要求已有 TLS 入口，直接用 NodePort 时填写真实 HTTP 地址和端口。API 地址分别带 `/api/federation-learning-platform`、`/api/federation-learning-support`、`/api/federation-learning-runtime-agent`。
+先部署平台，再准备组织、基础设施和 Agent 身份，安装模式选 `MANUAL_GUIDED`。JSON 示例的 tls 块生成站点 Nginx 代理，通过节点 443 提供 HTTPS。提前创建 site-tls 和所需 CA Secret，确认节点 443 可用。API 地址分别带 `/api/federation-learning-platform`、`/api/federation-learning-support`、`/api/federation-learning-runtime-agent`。
 
 ## 4. 云端生成与发布
 
@@ -140,11 +146,10 @@ kubectl --context "$PARTICIPANT_CONTEXT" -n federation-learning-platform get pod
 | --- | --- | --- |
 | 各参与方集群出口 IP | 云端 Rancher 域名 | TCP 443，HTTPS/WebSocket 管理连接 |
 | 云端运维用户 | Rancher 域名 | TCP 443，控制台和代理 kubectl |
-| 云端 TLS 代理 | 平台 Rancher NodePort | TCP 30090，仅管理服务内部转发 |
-| 平台业务出口 IP | 各参与方网关 | TCP 30080 或实际 HTTPS 端口，任务下发 |
-| 各参与方业务出口 IP | 平台网关 | TCP 30080 或实际 HTTPS 端口，注册、上报、同步及文件服务 |
-| 构建机出口 IP | 平台 Zot | TCP 5000 或实际 Registry 端口，推送镜像 |
-| 平台及参与方节点出口 IP | 平台 Zot | TCP 5000 或实际 Registry 端口，拉取镜像 |
+| 平台业务出口 IP | 各参与方网关域名 | TCP 443，任务下发 |
+| 各参与方业务出口 IP | 平台网关域名 | TCP 443，注册、上报、同步及文件服务 |
+| 构建机出口 IP | 平台 Zot 域名 | TCP 443，推送镜像 |
+| 平台及参与方节点出口 IP | 平台 Zot 域名 | TCP 443，拉取镜像 |
 | 相关客户端 | DNS 服务 | UDP/TCP 53，按现网 DNS 配置 |
 | 授权用户网络 | 对应业务网关 | 页面访问端口 |
 

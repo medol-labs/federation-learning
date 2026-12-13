@@ -19,7 +19,7 @@ const model = JSON.parse(readFileSync(join(root, 'operations/model', environment
 const namespace = model.name;
 const participant = site === 'participant';
 const app = participant ? 'federation-learning-runtime-agent' : 'federation-learning-platform';
-const appEnv = {PLATFORM_RUNTIME_K3S_ENABLED: 'false'};
+const appEnv = {PLATFORM_RUNTIME_K3S_ENABLED: 'false', SERVER_FORWARD_HEADERS_STRATEGY: 'framework'};
 const resources = [];
 const patches = [];
 const pullSecrets = imagePullSecret ? [{name: imagePullSecret}] : [];
@@ -74,6 +74,7 @@ if (participant) {
         RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_NODE_NAME: node,
         RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_HEALTH_TIMEOUT: 'PT5M'
     });
+    if (config.engineCaSecret) appEnv.RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_KUBERNETES_CA_SECRET = config.engineCaSecret;
     resources.push(
         {apiVersion: 'v1', kind: 'ServiceAccount', metadata: {name: agentAccount}, imagePullSecrets: pullSecrets},
         {apiVersion: 'v1', kind: 'ServiceAccount', metadata: {name: engineAccount}, automountServiceAccountToken: false, imagePullSecrets: pullSecrets},
@@ -85,6 +86,71 @@ if (participant) {
             subjects: [{kind: 'ServiceAccount', name: agentAccount, namespace}],
             roleRef: {apiGroup: 'rbac.authorization.k8s.io', kind: 'Role', name: agentAccount}}
     );
+}
+if (config.tls) {
+    const tls = config.tls;
+    const domains = [tls.domain, ...(site === 'platform' ? [tls.rancherDomain, tls.zotDomain] : [])];
+    if (!tls.image || !tls.secretName || domains.some(domain => !/^[a-zA-Z0-9.-]+$/.test(domain ?? ''))) {
+        throw new Error('tls requires image, secretName and DNS domain(s).');
+    }
+    const routes = [{domain: tls.domain, upstream: 'http://apisix:9080'}];
+    if (site === 'platform') {
+        const upstream = new URL(tls.zotUpstream);
+        if (upstream.protocol !== 'http:' || upstream.username || upstream.password || upstream.pathname !== '/' || upstream.search || upstream.hash) {
+            throw new Error('tls.zotUpstream must be a plain internal HTTP origin.');
+        }
+        routes.push({domain: tls.rancherDomain, upstream: 'http://rancher.cattle-system.svc.cluster.local:80'},
+            {domain: tls.zotDomain, upstream: upstream.origin});
+    }
+    const nginx = `map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+${routes.map(route => `server {
+    listen 443 ssl;
+    server_name ${route.domain};
+    ssl_certificate /etc/nginx/tls/tls.crt;
+    ssl_certificate_key /etc/nginx/tls/tls.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    client_max_body_size 0;
+    location / {
+        proxy_pass ${route.upstream};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Port 443;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_connect_timeout 30s;
+        proxy_read_timeout 1800s;
+        proxy_send_timeout 1800s;
+        proxy_request_buffering off;
+        proxy_buffering off;
+    }
+}`).join('\n')}\n`;
+    resources.push(
+        {apiVersion: 'v1', kind: 'ConfigMap', metadata: {name: 'site-https'}, data: {'default.conf': nginx}},
+        {apiVersion: 'apps/v1', kind: 'Deployment', metadata: {name: 'site-https'}, spec: {
+            replicas: 1, strategy: {type: 'Recreate'}, selector: {matchLabels: {app: 'site-https'}},
+            template: {metadata: {labels: {app: 'site-https'}}, spec: {
+                automountServiceAccountToken: false, nodeSelector: {'kubernetes.io/hostname': node},
+                containers: [{name: 'nginx', image: tls.image, ports: [{name: 'https', containerPort: 443, hostPort: 443}],
+                    readinessProbe: {tcpSocket: {port: 443}, periodSeconds: 5},
+                    volumeMounts: [{name: 'config', mountPath: '/etc/nginx/conf.d', readOnly: true},
+                        {name: 'tls', mountPath: '/etc/nginx/tls', readOnly: true}]}],
+                volumes: [{name: 'config', configMap: {name: 'site-https'}}, {name: 'tls', secret: {secretName: tls.secretName}}]
+            }}
+        }}
+    );
+}
+for (const backend of participant ? [app] : [app, 'federation-learning-support']) {
+    patches.push({target: {kind: 'Deployment', name: backend}, patch: JSON.stringify({
+        apiVersion: 'apps/v1', kind: 'Deployment', metadata: {name: backend}, spec: {template: {spec: {
+            containers: [{name: backend, env: [
+                {name: 'SERVER_FORWARD_HEADERS_STRATEGY', value: 'framework'},
+                ...(config.javaTrustStoreSecret ? [{name: 'JDK_JAVA_OPTIONS', value: '-Djavax.net.ssl.trustStore=/etc/medol/tls/truststore.p12 -Djavax.net.ssl.trustStoreType=PKCS12 -Djavax.net.ssl.trustStorePassword=changeit'}] : [])
+            ], ...(config.javaTrustStoreSecret ? {volumeMounts: [{name: 'java-truststore', mountPath: '/etc/medol/tls', readOnly: true}]} : {})}],
+            ...(config.javaTrustStoreSecret ? {volumes: [{name: 'java-truststore', secret: {secretName: config.javaTrustStoreSecret}}]} : {})
+        }}}
+    })});
 }
 patches.push({path: 'application.yaml'});
 if (imagePullSecret) patches.push({target: {kind: 'Deployment'}, patch: JSON.stringify([
@@ -105,9 +171,9 @@ write('application.yaml', {apiVersion: 'apps/v1', kind: 'Deployment', metadata: 
             ...(participant ? {volumeMounts: mounts} : {})}]
     }}
 }});
-if (participant) write('runtime-rbac.yaml', {apiVersion: 'v1', kind: 'List', items: resources});
+if (resources.length) write('site-resources.yaml', {apiVersion: 'v1', kind: 'List', items: resources});
 write('kustomization.yaml', {apiVersion: 'kustomize.config.k8s.io/v1beta1', kind: 'Kustomization', namespace,
-    resources: [relative(output, source), ...(participant ? ['runtime-rbac.yaml'] : [])], patches,
+    resources: [relative(output, source), ...(resources.length ? ['site-resources.yaml'] : [])], patches,
     ...(config.images ? {images: config.images} : {})});
 console.log(`Prepared ${relative(root, output)}. Render with kubectl kustomize and apply through the matching Rancher cluster context.`);
 if (participant) console.log(`Label node ${node} with medol.dev/node-role=runtime and medol.dev/runtime-infrastructure-id=${config.runtimeInfrastructureId}.`);
