@@ -1,0 +1,167 @@
+# 独立单节点 K3s 与 Rancher 统一运维
+
+平台及每个参与方各运行独立的单节点 K3s。云端 Rancher 统一管理集群，参与方本地管理员完成首次安装与注册，后续在云端部署、升级、查看日志和排障。各参与方集群通过主动连接云端 Rancher 的 HTTPS/WebSocket 管理通道接入。
+
+```text
+云端 Rancher ← HTTPS 443 ← 参与方 A 管理 Agent → A 的 Kubernetes API
+             ← HTTPS 443 ← 参与方 B 管理 Agent → B 的 Kubernetes API
+
+平台业务网关 ↔ 各参与方业务网关
+平台 Zot     ← 各参与方 K3s/containerd 拉取镜像
+```
+
+业务 Runtime Agent 使用 `kubernetes` 模式。平台按训练配置选定 RuntimeEngineProfile，把 Zot 完整镜像引用及可选 digest 放入执行计划。Agent 在自己的集群创建 Engine Deployment 和 Service，K3s 拉取镜像后启动训练。结束后的回收由现有执行观察和释放逻辑处理。引擎镜像缓存按现有 `IfNotPresent` 策略复用，生产发布采用不同标签或 digest。
+
+平台关闭创建 Runtime Agent 的 K3s 部署功能，参与方工作负载由云端运维通过 Rancher 部署。平台聚合沿用现有默认 `embedded` 模式；平台代码中配置独立聚合 Engine 的路径依赖指定 HTTP endpoint，本方案没有把这条路径改为动态创建聚合 Engine。
+
+## 1. 安装云端管理服务
+
+按 [Rancher 管理服务配置](../rancher/README.md) 在云端安装 Rancher，准备稳定的 HTTPS 域名、证书和 WebSocket 转发。示例使用平台集群的 `cattle-system` Namespace，独立 NodePort 30090 供 TLS 代理访问，外部通过 Rancher 域名的 443 连接。管理服务与平台同机部署时共享故障域。
+
+## 2. 参与方本地首次准备
+
+由参与方本地管理员完成以下步骤。
+
+1. 按 [K3s 安装文档](INSTALLATION.md) 安装独立 server，保留 CoreDNS 和 local-path-provisioner，关闭 Traefik。不要把参与方节点加入平台或其他参与方集群。
+2. 检查节点时间、DNS 和出口网络。安装匹配架构的 K3s，确认 Rancher 所选版本支持该 Kubernetes 版本。
+3. 创建并填充 `/data/federation-learning/datasets`，创建 `/data/federation-learning/training-work`。Engine 使用 hostPath，目录权限按镜像运行用户配置。
+4. 配置 Zot 的 containerd 拉取地址和证书信任。Docker 登录状态与 K3s/containerd 分别维护。
+5. 使用该参与方专属的 Rancher 注册清单，在本地以集群管理员权限执行一次。注册凭据通过受控方式交付，保存的文件限制读取权限。
+
+本地初始化命令示例，实际注册命令从 Rancher 的 Generic 集群注册页面获取。
+
+```bash
+sudo mkdir -p /data/federation-learning/datasets /data/federation-learning/training-work
+sudo k3s kubectl get nodes -L kubernetes.io/hostname
+# 将本参与方的注册清单交付为本地文件后执行
+sudo k3s kubectl apply -f /secure/rancher-registration.yaml
+sudo k3s kubectl -n cattle-system get pods
+```
+
+当前公共 Zot 默认 HTTP 5000。在 `/etc/rancher/k3s/registries.yaml` 中使用实际域名配置，然后在安装时生效或安排重启 K3s。
+
+```yaml
+mirrors:
+  "zot.example.com:5000":
+    endpoint:
+      - "http://zot.example.com:5000"
+```
+
+HTTPS Zot 使用实际 HTTPS endpoint，并按证书配置 CA。Zot 当前示例未开启认证，实例默认不引用拉取 Secret。若启用认证，可在实例 JSON 设置 `imagePullSecret`，并在该集群 Namespace 内预先创建同名 `kubernetes.io/dockerconfigjson` Secret。脚本会把它配置给应用 Pod 和动态 Engine 使用的 ServiceAccount。Rancher 管理镜像另按 Rancher 私有仓库流程准备。
+
+## 3. 准备业务配置和镜像
+
+生成器容器从 `/workspace` 根目录生成目标环境。所有环境使用同一项目脚本，下面以 prod 为例。
+
+```bash
+gen --generator operations --generator-type all --environment prod
+```
+
+在构建机根据节点架构构建应用并推送到平台 Zot。build 和 push 使用相同 platform。
+
+```bash
+node operations/images/images.mjs build --environment prod --platform linux/amd64 --prefix fl --version 0.0.1-SNAPSHOT
+node operations/images/images.mjs push --environment prod --platform linux/amd64 --prefix fl --push-prefix zot.example.com:5000/fl --version 0.0.1-SNAPSHOT
+node operations/images/images.mjs pull-dependencies --environment prod --platform linux/amd64
+node operations/images/images.mjs push-dependencies --environment prod --dependency-prefix zot.example.com:5000/fl
+```
+
+所需 Engine profile 由独立项目脚本构建和上传，例如在 `federation-learning-runtime-engine` 下执行。
+
+```bash
+node scripts/image-bundle.mjs build --plugin-profile sklearn --platform linux/amd64 --prefix fl --version 0.0.1-SNAPSHOT
+node scripts/image-bundle.mjs push --plugin-profile sklearn --platform linux/amd64 --prefix fl --push-prefix zot.example.com:5000/fl --version 0.0.1-SNAPSHOT
+```
+
+在业务 RuntimeEngineProfile 中填写 `zot.example.com:5000/fl/federation-learning-runtime-engine:sklearn-0.0.1-SNAPSHOT`，或使用相应 pytorch-vision 等 profile 镜像。训练配置引用所需 Profile。实例 JSON 的 `images` 仅改写静态应用和中间件镜像；动态 Engine 使用业务执行计划中的引用。
+
+复制实例配置并填写真实地址、身份和节点名。
+
+```bash
+cp operations/k3s/standalone/platform.example.json operations/k3s/standalone/platform.private.json
+cp operations/k3s/standalone/participant.example.json operations/k3s/standalone/participant-a.private.json
+```
+
+| 配置 | 含义 |
+| --- | --- |
+| environment、site、instance | 环境、站点类型和云端产物实例名，每个参与方单独一份 |
+| node | Rancher 中可见的节点 kubernetes.io/hostname 值 |
+| images | 静态服务的 Zot 镜像及版本 |
+| datasetDir、workDir | 已由本地管理员准备的参与方宿主机目录 |
+| platformUrl、supportUrl | 参与方访问的平台 API 和 Support API 完整基址 |
+| agentEndpoint | 平台可达的该参与方 Agent API 基址 |
+| runtimeAgentId、runtimeInfrastructureId、organizationId、runtimeName | 与平台登记匹配的参与方身份，替换示例 ID，重启后保持一致 |
+| imagePullSecret | 可选，仅在使用 Registry 认证时填写 |
+
+先部署平台，再准备组织、基础设施和 Agent 身份，安装模式选 `MANUAL_GUIDED`。平台网关默认 `http://平台IP:30080`，参与方同理。JSON 中的 HTTPS 示例要求已有 TLS 入口，直接用 NodePort 时填写真实 HTTP 地址和端口。API 地址分别带 `/api/federation-learning-platform`、`/api/federation-learning-support`、`/api/federation-learning-runtime-agent`。
+
+## 4. 云端生成与发布
+
+运维机需 Node.js 和 kubectl，本地渲染不连接参与方。实例配置和生成 overlay 已被 Git 忽略。
+
+```bash
+node scripts/prepare-k3s-site.mjs --config operations/k3s/standalone/platform.private.json
+node scripts/prepare-k3s-site.mjs --config operations/k3s/standalone/participant-a.private.json
+kubectl kustomize operations/k3s/overlays/standalone/prod/platform/platform > operations/k3s/standalone/platform.rendered.yaml
+kubectl kustomize operations/k3s/overlays/standalone/prod/participant/participant-a > operations/k3s/standalone/participant-a.rendered.yaml
+```
+
+通过 Rancher 的目标集群页面导入 YAML，或下载 Rancher 代理 kubeconfig 并逐次指定 context。云端 kubeconfig 的 server 应指向 Rancher HTTPS 地址的 `/k8s/clusters/...`。参与方本地 `127.0.0.1:6443` 配置留给本地初始化。
+
+```bash
+export KUBECONFIG=/secure/rancher-proxy.kubeconfig
+PARTICIPANT_CONTEXT=填写Rancher中参与方A的context
+kubectl --context "$PARTICIPANT_CONTEXT" get nodes -L kubernetes.io/hostname
+```
+
+确认目标后，创建业务 Namespace 和对应站点的实际 Secret。Secret 结构参考 `operations/k3s/environments/prod/sites/<site>/secrets.example.yaml`。数据库密码和 DB_PASSWORD 保持一致，平台与参与方的服务间认证按现有业务配置匹配。Secret 可以通过 Rancher 页面管理；文件和 kubeconfig 放在受控目录。
+
+```bash
+kubectl --context "$PARTICIPANT_CONTEXT" create namespace federation-learning-platform --dry-run=client -o yaml \
+  | kubectl --context "$PARTICIPANT_CONTEXT" apply -f -
+kubectl --context "$PARTICIPANT_CONTEXT" -n federation-learning-platform apply -f /secure/participant-a-secrets.yaml
+# 使用 Registry 认证时，在此创建实例 imagePullSecret 指定的拉取 Secret。
+# 标签值使用实例 JSON 中的实际 node 和 runtimeInfrastructureId。
+kubectl --context "$PARTICIPANT_CONTEXT" label node participant-a-01 \
+  medol.dev/node-role=runtime \
+  medol.dev/runtime-infrastructure-id=22222222-2222-4222-8222-222222222222 --overwrite
+kubectl --context "$PARTICIPANT_CONTEXT" apply -f operations/k3s/standalone/participant-a.rendered.yaml
+kubectl --context "$PARTICIPANT_CONTEXT" -n federation-learning-platform rollout status deployment/federation-learning-runtime-agent --timeout=300s
+kubectl --context "$PARTICIPANT_CONTEXT" -n federation-learning-platform get pods,svc,pvc
+```
+
+平台使用自己的 Rancher context、平台 Secret 和 platform.rendered.yaml。检查 Platform、Support、Console、APISIX、PostgreSQL、UmaDB 就绪。参与方部署完成时应有 Agent、Console 和基础设施；提交训练后再检查按任务生成的 Engine Deployment。
+
+参与方 Agent 使用 Namespace 内的调度 Role，动态 Engine 使用独立且不挂载 API Token 的 ServiceAccount。Agent 和 Engine 挂载同一台服务器的数据集及工作目录。节点标签只是本集群的选址约束，参与方之间的资源边界来自独立集群及各自权限。
+
+## 5. 网络开通
+
+| 来源 | 目标 | 端口与用途 |
+| --- | --- | --- |
+| 各参与方集群出口 IP | 云端 Rancher 域名 | TCP 443，HTTPS/WebSocket 管理连接 |
+| 云端运维用户 | Rancher 域名 | TCP 443，控制台和代理 kubectl |
+| 云端 TLS 代理 | 平台 Rancher NodePort | TCP 30090，仅管理服务内部转发 |
+| 平台业务出口 IP | 各参与方网关 | TCP 30080 或实际 HTTPS 端口，任务下发 |
+| 各参与方业务出口 IP | 平台网关 | TCP 30080 或实际 HTTPS 端口，注册、上报、同步及文件服务 |
+| 构建机出口 IP | 平台 Zot | TCP 5000 或实际 Registry 端口，推送镜像 |
+| 平台及参与方节点出口 IP | 平台 Zot | TCP 5000 或实际 Registry 端口，拉取镜像 |
+| 相关客户端 | DNS 服务 | UDP/TCP 53，按现网 DNS 配置 |
+| 授权用户网络 | 对应业务网关 | 页面访问端口 |
+
+来源填写防火墙实际看到的出口/NAT IP。管理通道由参与方主动建立，参与方 SSH 22 和直接 API 6443 不作为云端接入入口。独立集群之间也无需开通 VXLAN 8472、kubelet 10250 或 etcd 2379–2380。业务层仍需平台与参与方的双向网关访问，Rancher 管理通道不代理业务请求。参与方网关限制为平台和授权用户来源，避免参与方之间横向调用。
+
+## 6. 更新、回滚与故障处理
+
+应用升级时更新实例配置和镜像引用，重新渲染后通过同一 Rancher context 应用，保存每次发布的 YAML。业务 Engine 版本在 RuntimeEngineProfile 和训练配置中管理，对新任务生效。更新 Agent 前先处理正在执行的训练，Agent 挂载 hostPath 的更新使用 Recreate 策略。
+
+```bash
+kubectl --context "$PARTICIPANT_CONTEXT" -n federation-learning-platform get deployments,pods,pvc
+kubectl --context "$PARTICIPANT_CONTEXT" -n federation-learning-platform get events --sort-by=.lastTimestamp
+kubectl --context "$PARTICIPANT_CONTEXT" -n federation-learning-platform logs deployment/federation-learning-runtime-agent --tail=100
+kubectl --context "$PARTICIPANT_CONTEXT" auth can-i create deployments \
+  --as=system:serviceaccount:federation-learning-platform:runtime-engine-scheduler -n federation-learning-platform
+```
+
+在 Rancher 中查看 Pod 日志、事件及容器 Shell。Engine Pending 时检查节点标签和目录；ImagePullBackOff 时检查业务镜像引用、节点 Zot 网络/证书/凭据；Forbidden 时检查本集群调度 RoleBinding。管理集群显示离线时由参与方本地管理员检查 K3s、DNS、证书、管理 Agent 和出口连接。
+
+单节点和本地磁盘属于单点部署。各方备份数据库、上传文件、数据集和 K3s 配置。回滚应用时确认数据库兼容，旧 manifest 不会回滚 Secret 或数据。宿主机系统、磁盘或网络失效需要本地或带外运维。合并平台与参与方的 `single-node` 目录属于本地调试方案，正式站点使用本文的独立 `sites/platform` 和 `sites/participant`。

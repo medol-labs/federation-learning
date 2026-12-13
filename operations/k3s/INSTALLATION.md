@@ -1,5 +1,9 @@
 # Native K3s Installation: v1.33.5+k3s1
 
+For the project's platform and per-participant independent single-node deployments
+managed through Rancher, install one server per site and continue with
+[Standalone K3s with Rancher](STANDALONE-RANCHER.md).
+
 This manual installs a new native Linux K3s cluster, not k3d. The example pins
 `v1.33.5+k3s1` (the release tag contains `+`, not `-`). It is a reproducible
 version example, not a recommendation to use an old patch release indefinitely.

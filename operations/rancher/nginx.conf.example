@@ -1,0 +1,28 @@
+# Install in the http context of the cloud HTTPS proxy after replacing host, IP and certificate paths.
+map $http_upgrade $rancher_connection_upgrade {
+    default upgrade;
+    '' close;
+}
+
+server {
+    listen 443 ssl;
+    server_name rancher.example.com;
+    ssl_certificate /etc/nginx/tls/rancher/fullchain.pem;
+    ssl_certificate_key /etc/nginx/tls/rancher/privkey.pem;
+    client_max_body_size 0;
+
+    location / {
+        proxy_pass http://PLATFORM_NODE_IP:30090;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Port 443;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $rancher_connection_upgrade;
+        proxy_connect_timeout 30s;
+        proxy_read_timeout 1800s;
+        proxy_send_timeout 1800s;
+        proxy_buffering off;
+    }
+}

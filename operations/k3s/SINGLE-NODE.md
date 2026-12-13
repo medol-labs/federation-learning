@@ -1,5 +1,8 @@
 # Native Single-Node Debugging
 
+For independent production platform and participant clusters managed from a cloud
+host through Rancher, use [Standalone K3s with Rancher](STANDALONE-RANCHER.md).
+
 Install the Linux server first using [Native K3s Installation](INSTALLATION.md).
 The example pins `v1.33.5+k3s1`; a single server can run workloads without
 joining any additional K3s agents.

@@ -1,0 +1,9 @@
+# Helm values for the cloud management service. Select a compatible chart version separately.
+hostname: rancher.example.com
+replicas: 1
+tls: external
+ingress:
+  enabled: false
+# The public HTTPS endpoint uses a certificate trusted by the agents' system store.
+agentTLSMode: system-store
+privateCA: false

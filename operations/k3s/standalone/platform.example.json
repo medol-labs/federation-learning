@@ -1,0 +1,38 @@
+{
+  "environment": "prod",
+  "site": "platform",
+  "instance": "platform",
+  "node": "platform-01",
+  "images": [
+    {
+      "name": "fl/federation-learning-console",
+      "newName": "zot.example.com:5000/fl/federation-learning-console",
+      "newTag": "0.0.1-SNAPSHOT"
+    },
+    {
+      "name": "fl/federation-learning-platform",
+      "newName": "zot.example.com:5000/fl/federation-learning-platform",
+      "newTag": "0.0.1-SNAPSHOT"
+    },
+    {
+      "name": "fl/federation-learning-support",
+      "newName": "zot.example.com:5000/fl/federation-learning-support",
+      "newTag": "0.0.1-SNAPSHOT"
+    },
+    {
+      "name": "postgres",
+      "newName": "zot.example.com:5000/fl/library/postgres",
+      "newTag": "16"
+    },
+    {
+      "name": "umadb/umadb",
+      "newName": "zot.example.com:5000/fl/umadb/umadb",
+      "newTag": "0.7.8"
+    },
+    {
+      "name": "apache/apisix",
+      "newName": "zot.example.com:5000/fl/apache/apisix",
+      "newTag": "3.13.0-debian"
+    }
+  ]
+}

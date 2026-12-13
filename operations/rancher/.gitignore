@@ -1,0 +1,4 @@
+*.private.yaml
+*.private.json
+*.kubeconfig
+*.tgz

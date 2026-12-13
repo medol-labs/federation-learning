@@ -1,5 +1,7 @@
 # Kubernetes 固定 Runtime Engine 部署
 
+平台和每个参与方各自单节点 K3s、Rancher 运维及按业务动态启动 Engine 的流程见 [独立单节点部署](k3s/STANDALONE-RANCHER.md)。该模式使用 `scripts/prepare-k3s-site.mjs`。本文继续描述显式选用固定 Engine 时的部署方式。
+
 本方案复用 Compose 的 prestarted 模式。平台固定部署 aggregation-engine，参与方固定部署 training-engine。Agent 经 ClusterIP Service 提交、查询和释放作业，不创建或删除 Kubernetes Engine Deployment。不需要 runtime-engine-scheduler RBAC，也不要叠加原 runtime-scheduling 动态调度组件。
 
 ## 1. 准备
