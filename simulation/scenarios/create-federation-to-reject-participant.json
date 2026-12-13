@@ -61,7 +61,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "federation-name-330"
           }
         },
@@ -82,7 +82,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "description-987"
           }
         },
@@ -103,7 +103,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": 217
           }
         }
@@ -267,7 +267,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "invitation-note-743"
           }
         }
@@ -343,10 +343,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "ParticipantInvited",
-            "eventTitle": "Participant Invited",
-            "field": "federationId"
+            "kind": "Unresolved",
+            "previewValue": "0cb9259a-046c-4ac7-b66c-43d624745f8d"
           }
         },
         {
@@ -389,10 +387,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "ParticipantInvited",
-            "eventTitle": "Participant Invited",
-            "field": "organizationId"
+            "kind": "Unresolved",
+            "previewValue": "11a3a1a8-09a1-481d-81a0-f61cf39d033f"
           }
         },
         {
@@ -435,7 +431,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "rejection-reason-744"
           }
         }

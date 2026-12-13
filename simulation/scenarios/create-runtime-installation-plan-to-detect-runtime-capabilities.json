@@ -220,7 +220,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "runtime-name-231"
           }
         },
@@ -241,7 +241,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "agent-install-mode-435"
           }
         },
@@ -262,7 +262,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": 517
           }
         }
@@ -1351,7 +1351,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": 574
           }
         },
@@ -1372,7 +1372,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "preparation-notes-060"
           }
         }
@@ -1911,10 +1911,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "RuntimeInfrastructureVerificationFailed",
-            "eventTitle": "Runtime Infrastructure Verification Failed",
-            "field": "runtimeInfrastructureId"
+            "kind": "Unresolved",
+            "previewValue": "baa23afe-b26b-4013-b06b-b19a8e72a561"
           }
         },
         {
@@ -2334,10 +2332,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "RuntimeAgentInstallationFailed",
-            "eventTitle": "Runtime Agent Installation Failed",
-            "field": "runtimeInfrastructureId"
+            "kind": "Unresolved",
+            "previewValue": "5ed78e33-665f-4890-9f5f-29cddd581c2a"
           }
         },
         {
@@ -2357,10 +2353,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "RuntimeAgentInstallationFailed",
-            "eventTitle": "Runtime Agent Installation Failed",
-            "field": "runtimeAgentId"
+            "kind": "Unresolved",
+            "previewValue": "04f784f5-0c9b-4c62-b59b-dafff79de728"
           }
         },
         {
@@ -2531,7 +2525,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "capability-types-868"
           }
         }

@@ -132,7 +132,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "invitation-note-743"
           }
         }
@@ -208,10 +208,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "ParticipantInvited",
-            "eventTitle": "Participant Invited",
-            "field": "federationId"
+            "kind": "Unresolved",
+            "previewValue": "5f2f9242-57da-499f-9eda-ea9e2ce0de65"
           }
         },
         {
@@ -254,10 +252,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "ParticipantInvited",
-            "eventTitle": "Participant Invited",
-            "field": "organizationId"
+            "kind": "Unresolved",
+            "previewValue": "dd837250-e5f7-4c75-baf7-6654ccf55a77"
           }
         },
         {
@@ -300,7 +296,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "approval-note-803"
           }
         }
@@ -376,10 +372,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "ParticipantJoined",
-            "eventTitle": "Participant Joined",
-            "field": "federationId"
+            "kind": "Unresolved",
+            "previewValue": "69312c3b-6173-4f28-a273-8685806c9362"
           }
         },
         {
@@ -422,10 +416,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "ParticipantJoined",
-            "eventTitle": "Participant Joined",
-            "field": "organizationId"
+            "kind": "Unresolved",
+            "previewValue": "f95b4235-01a0-4b22-aea0-59bfe0a266e8"
           }
         },
         {
@@ -468,7 +460,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "suspension-reason-226"
           }
         }
@@ -544,10 +536,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "ParticipantSuspended",
-            "eventTitle": "Participant Suspended",
-            "field": "federationId"
+            "kind": "Unresolved",
+            "previewValue": "4fab6f09-57ea-4bde-b2ea-e02364ecfd4c"
           }
         },
         {
@@ -590,10 +580,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "ParticipantSuspended",
-            "eventTitle": "Participant Suspended",
-            "field": "organizationId"
+            "kind": "Unresolved",
+            "previewValue": "7dcf01ff-8568-4e64-ac68-0da9da611906"
           }
         },
         {
@@ -636,7 +624,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "removal-reason-960"
           }
         }

@@ -1,0 +1,69 @@
+{
+  "tasks": {
+    "select-cases": {
+      "module": "simulation/src/workflow-tasks.mjs",
+      "export": "select",
+      "scope": "execution",
+      "inputs": {
+        "library": {
+          "path": "simulation/cases/catalog.json"
+        },
+        "environment": {
+          "artifact": "deployment.json",
+          "binding": "deployment",
+          "env": "MEDOL_ENVIRONMENT_MANIFEST",
+          "status": "ready"
+        },
+        "selection": {
+          "path": "simulation/pipelines/case-selection.json",
+          "env": "MEDOL_CASE_SELECTION"
+        }
+      },
+      "output": "execution-plan.json",
+      "successStatuses": [
+        "ready"
+      ]
+    },
+    "prepare-baseline": {
+      "module": "simulation/src/workflow-tasks.mjs",
+      "export": "prepareWorkflow",
+      "scope": "execution",
+      "inputs": {
+        "environment": {
+          "artifact": "deployment.json",
+          "binding": "deployment"
+        },
+        "workflow": {
+          "path": "simulation/cases/approved/baseline.json"
+        },
+        "config": {
+          "path": "simulation/pipelines/http-executor.json"
+        }
+      },
+      "output": "baseline.json"
+    },
+    "test": {
+      "module": "simulation/src/workflow-tasks.mjs",
+      "export": "test",
+      "scope": "execution",
+      "inputs": {
+        "environment": {
+          "artifact": "deployment.json",
+          "binding": "deployment"
+        },
+        "data": {
+          "artifact": "data.json",
+          "binding": "data"
+        },
+        "cases": {
+          "artifact": "execution-plan.json",
+          "binding": "plan"
+        },
+        "config": {
+          "path": "simulation/pipelines/http-executor.json"
+        }
+      },
+      "output": "test.json"
+    }
+  }
+}

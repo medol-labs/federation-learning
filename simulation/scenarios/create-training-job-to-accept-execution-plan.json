@@ -199,7 +199,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "objective-787"
           }
         }
@@ -299,10 +299,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "TrainingJobCreated",
-            "eventTitle": "Training Job Created",
-            "field": "trainingJobId"
+            "kind": "Unresolved",
+            "previewValue": "4d4e94d9-55bd-456e-aabd-b1335cbfbe5c"
           }
         }
       ],
@@ -386,7 +384,7 @@
           "type": "UUID",
           "cardinality": "Single",
           "optional": false,
-          "idAttribute": true,
+          "idAttribute": false,
           "generated": false,
           "kotlinType": "java.util.UUID",
           "typeInfo": {
@@ -401,6 +399,52 @@
             "event": "TrainingJobSubmitted",
             "eventTitle": "Training Job Submitted",
             "field": "trainingJobId"
+          }
+        },
+        {
+          "name": "roundId",
+          "label": "Round Id",
+          "type": "UUID",
+          "cardinality": "Single",
+          "optional": false,
+          "idAttribute": true,
+          "generated": true,
+          "kotlinType": "java.util.UUID",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "java.util.UUID",
+            "baseType": "UUID",
+            "list": false,
+            "optional": false
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "TrainingRoundCompleted",
+            "eventTitle": "Training Round Completed",
+            "field": "nextRoundId"
+          }
+        },
+        {
+          "name": "previousRoundNumber",
+          "label": "Previous Round Number",
+          "type": "Int",
+          "cardinality": "Single",
+          "optional": false,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "Int",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "Int",
+            "baseType": "Int",
+            "list": false,
+            "optional": false
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "TrainingRoundCompleted",
+            "eventTitle": "Training Round Completed",
+            "field": "roundNumber"
           }
         },
         {
@@ -600,6 +644,10 @@
               "type": "UUID"
             },
             {
+              "name": "previousRoundNumber",
+              "type": "Int"
+            },
+            {
               "name": "federationId",
               "type": "UUID"
             },
@@ -710,6 +758,10 @@
             {
               "name": "trainingJobId",
               "type": "UUID"
+            },
+            {
+              "name": "previousRoundNumber",
+              "type": "Int"
             },
             {
               "name": "federationId",
@@ -2096,6 +2148,29 @@
           }
         },
         {
+          "name": "datasetId",
+          "label": "Dataset Id",
+          "type": "UUID",
+          "cardinality": "Single",
+          "optional": true,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "java.util.UUID?",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "java.util.UUID?",
+            "baseType": "UUID",
+            "list": false,
+            "optional": true
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "participant",
+            "eventTitle": "participant",
+            "field": "datasetId"
+          }
+        },
+        {
           "name": "organizationId",
           "label": "Organization Id",
           "type": "UUID",
@@ -2392,6 +2467,27 @@
             "event": "TrainingRunConfiguration",
             "eventTitle": "TrainingRunConfiguration",
             "field": "initialModelRegistryRef"
+          }
+        },
+        {
+          "name": "modelInputConfig",
+          "label": "Model Input Config",
+          "type": "Text",
+          "cardinality": "Single",
+          "optional": true,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "String?",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "String?",
+            "baseType": "String",
+            "list": false,
+            "optional": true
+          },
+          "source": {
+            "kind": "Unresolved",
+            "previewValue": "model-input-config-680"
           }
         },
         {
@@ -2865,6 +2961,10 @@
               "type": "UUID"
             },
             {
+              "name": "datasetId",
+              "type": "UUID"
+            },
+            {
               "name": "organizationId",
               "type": "UUID"
             },
@@ -2915,6 +3015,10 @@
             {
               "name": "baseModelRegistryRef",
               "type": "String"
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text"
             },
             {
               "name": "baseModelPlugin",
@@ -3197,6 +3301,29 @@
             "event": "ParticipantExecutionPlanGenerated",
             "eventTitle": "Participant Execution Plan Generated",
             "field": "runtimeId"
+          }
+        },
+        {
+          "name": "datasetId",
+          "label": "Dataset Id",
+          "type": "UUID",
+          "cardinality": "Single",
+          "optional": true,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "java.util.UUID?",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "java.util.UUID?",
+            "baseType": "UUID",
+            "list": false,
+            "optional": true
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "ParticipantExecutionPlanGenerated",
+            "eventTitle": "Participant Execution Plan Generated",
+            "field": "datasetId"
           }
         },
         {
@@ -3496,6 +3623,29 @@
             "event": "ParticipantExecutionPlanGenerated",
             "eventTitle": "Participant Execution Plan Generated",
             "field": "baseModelRegistryRef"
+          }
+        },
+        {
+          "name": "modelInputConfig",
+          "label": "Model Input Config",
+          "type": "Text",
+          "cardinality": "Single",
+          "optional": true,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "String?",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "String?",
+            "baseType": "String",
+            "list": false,
+            "optional": true
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "ParticipantExecutionPlanGenerated",
+            "eventTitle": "Participant Execution Plan Generated",
+            "field": "modelInputConfig"
           }
         },
         {
@@ -3953,6 +4103,10 @@
               "type": "UUID"
             },
             {
+              "name": "datasetId",
+              "type": "UUID"
+            },
+            {
               "name": "organizationId",
               "type": "UUID"
             },
@@ -4003,6 +4157,10 @@
             {
               "name": "baseModelRegistryRef",
               "type": "String"
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text"
             },
             {
               "name": "baseModelPlugin",
@@ -4311,6 +4469,29 @@
           }
         },
         {
+          "name": "datasetId",
+          "label": "Dataset Id",
+          "type": "UUID",
+          "cardinality": "Single",
+          "optional": true,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "java.util.UUID?",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "java.util.UUID?",
+            "baseType": "UUID",
+            "list": false,
+            "optional": true
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "ParticipantExecutionPlanDispatched",
+            "eventTitle": "Participant Execution Plan Dispatched",
+            "field": "datasetId"
+          }
+        },
+        {
           "name": "organizationId",
           "label": "Organization Id",
           "type": "UUID",
@@ -4607,6 +4788,29 @@
             "event": "ParticipantExecutionPlanDispatched",
             "eventTitle": "Participant Execution Plan Dispatched",
             "field": "baseModelRegistryRef"
+          }
+        },
+        {
+          "name": "modelInputConfig",
+          "label": "Model Input Config",
+          "type": "Text",
+          "cardinality": "Single",
+          "optional": true,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "String?",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "String?",
+            "baseType": "String",
+            "list": false,
+            "optional": true
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "ParticipantExecutionPlanDispatched",
+            "eventTitle": "Participant Execution Plan Dispatched",
+            "field": "modelInputConfig"
           }
         },
         {
@@ -5068,6 +5272,10 @@
               "type": "UUID"
             },
             {
+              "name": "datasetId",
+              "type": "UUID"
+            },
+            {
               "name": "organizationId",
               "type": "UUID"
             },
@@ -5118,6 +5326,10 @@
             {
               "name": "baseModelRegistryRef",
               "type": "String"
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text"
             },
             {
               "name": "baseModelPlugin",
@@ -5426,6 +5638,29 @@
           }
         },
         {
+          "name": "datasetId",
+          "label": "Dataset Id",
+          "type": "UUID",
+          "cardinality": "Single",
+          "optional": true,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "java.util.UUID?",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "java.util.UUID?",
+            "baseType": "UUID",
+            "list": false,
+            "optional": true
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "ExecutionPlanReceived",
+            "eventTitle": "Execution Plan Received",
+            "field": "datasetId"
+          }
+        },
+        {
           "name": "organizationId",
           "label": "Organization Id",
           "type": "UUID",
@@ -5722,6 +5957,29 @@
             "event": "ExecutionPlanReceived",
             "eventTitle": "Execution Plan Received",
             "field": "baseModelRegistryRef"
+          }
+        },
+        {
+          "name": "modelInputConfig",
+          "label": "Model Input Config",
+          "type": "Text",
+          "cardinality": "Single",
+          "optional": true,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "String?",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "String?",
+            "baseType": "String",
+            "list": false,
+            "optional": true
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "ExecutionPlanReceived",
+            "eventTitle": "Execution Plan Received",
+            "field": "modelInputConfig"
           }
         },
         {
@@ -6183,6 +6441,10 @@
               "type": "UUID"
             },
             {
+              "name": "datasetId",
+              "type": "UUID"
+            },
+            {
               "name": "organizationId",
               "type": "UUID"
             },
@@ -6233,6 +6495,10 @@
             {
               "name": "baseModelRegistryRef",
               "type": "String"
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text"
             },
             {
               "name": "baseModelPlugin",
@@ -6383,6 +6649,10 @@
               "type": "UUID"
             },
             {
+              "name": "datasetId",
+              "type": "UUID"
+            },
+            {
               "name": "organizationId",
               "type": "UUID"
             },
@@ -6433,6 +6703,10 @@
             {
               "name": "baseModelRegistryRef",
               "type": "String"
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text"
             },
             {
               "name": "baseModelPlugin",

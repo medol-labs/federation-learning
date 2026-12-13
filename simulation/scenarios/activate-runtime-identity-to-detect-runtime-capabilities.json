@@ -63,7 +63,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "5ed78e33-665f-4890-9f5f-29cddd581c2a"
           }
         },
@@ -84,7 +84,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "04f784f5-0c9b-4c62-b59b-dafff79de728"
           }
         },
@@ -256,7 +256,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "capability-types-868"
           }
         }

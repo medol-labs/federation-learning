@@ -61,7 +61,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "federation-name-330"
           }
         },
@@ -82,7 +82,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "description-987"
           }
         },
@@ -103,7 +103,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": 217
           }
         }
@@ -175,10 +175,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "FederationCreated",
-            "eventTitle": "Federation Created",
-            "field": "federationId"
+            "kind": "Unresolved",
+            "previewValue": "698333e8-6194-42dd-9694-31dc88913eff"
           }
         },
         {
@@ -198,7 +196,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "activation-note-348"
           }
         }
@@ -262,10 +260,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "FederationActivated",
-            "eventTitle": "Federation Activated",
-            "field": "federationId"
+            "kind": "Unresolved",
+            "previewValue": "8f1e6991-87e9-4ad6-ace9-a80bbeeb9c34"
           }
         },
         {
@@ -285,7 +281,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "suspension-reason-124"
           }
         }
@@ -349,10 +345,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "FederationSuspended",
-            "eventTitle": "Federation Suspended",
-            "field": "federationId"
+            "kind": "Unresolved",
+            "previewValue": "6a24060b-62c0-48b8-90c0-3695beb94372"
           }
         },
         {
@@ -372,7 +366,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "reactivation-reason-931"
           }
         }

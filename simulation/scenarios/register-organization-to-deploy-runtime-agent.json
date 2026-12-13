@@ -61,7 +61,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "organization-name-127"
           }
         },
@@ -90,7 +90,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "organization-type-504"
           }
         },
@@ -111,7 +111,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "sample-7645@example.test"
           }
         }
@@ -183,10 +183,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "OrganizationRegistered",
-            "eventTitle": "Organization Registered",
-            "field": "organizationId"
+            "kind": "Unresolved",
+            "previewValue": "ea05490c-f249-4749-8749-df60c946dc03"
           }
         },
         {
@@ -229,7 +227,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "activation-note-037"
           }
         }
@@ -477,7 +475,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "runtime-name-231"
           }
         },
@@ -498,7 +496,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "agent-install-mode-435"
           }
         },
@@ -519,7 +517,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": 517
           }
         }
@@ -1608,7 +1606,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": 574
           }
         },
@@ -1629,7 +1627,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "preparation-notes-060"
           }
         }
@@ -2168,10 +2166,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "RuntimeInfrastructureVerificationFailed",
-            "eventTitle": "Runtime Infrastructure Verification Failed",
-            "field": "runtimeInfrastructureId"
+            "kind": "Unresolved",
+            "previewValue": "baa23afe-b26b-4013-b06b-b19a8e72a561"
           }
         },
         {

@@ -1,0 +1,9 @@
+{
+  "id": "shared-test-cluster",
+  "mode": "existing",
+  "environment": "test",
+  "target": "kubernetes",
+  "provisioner": "existing",
+  "kubeconfigFile": "/path/to/dedicated-kubeconfig",
+  "output": "simulation/reports/environment-shared.json"
+}

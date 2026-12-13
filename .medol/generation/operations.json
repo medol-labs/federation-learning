@@ -3,35 +3,32 @@
   "target": "operations",
   "scope": "partial",
   "selection": {
-    "environment": "test"
+    "environment": "prod"
   },
-  "generatedAt": "2026-12-10T14:43:44.612Z",
+  "generatedAt": "2026-12-13T08:46:50.052Z",
   "generator": {
     "name": "medol-codegen",
     "version": "1.0.0",
-    "sha256": "9e86305298a90ffda2690f33cec8bbf0170db8ee951ece70a030986e7fd00773"
+    "sha256": "ae79ec5adf4dc26c3159b4e6fb4c1fc0d794a12214e554ef75a23941d6137831"
   },
   "model": {
-    "sha256": "704bf8578de821c3ec8d7802fee9635037a0701b833a2812afdec9720d657557",
+    "sha256": "47945d9d4e28e6b4a785e438e8e39c1fddc7c9008ea074d921fab103c990de72",
     "metadata": {
       "schemaVersion": 1,
       "medolVersion": "0.1.0",
       "source": {
-        "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad",
-        "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc",
-        "versionId": "ac8756a6-f4b9-41c1-a760-54015387a02b",
-        "versionNo": 1,
-        "modelHash": "fnv1a-e059d1b8"
+        "sha256": "066710afc773efba139b938af7651d6bb8e93dcda586e9dc480f1f9cf96ae7b9",
+        "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
       }
     }
   },
   "config": {
-    "sha256": "51ed7ca24893eb01425c8f256eb765cfa6d84e04252b426e4f1dbada82a23d80"
+    "sha256": "9ed3c85f5b5a5ca4821a373f52fd54158474d77bcb542f6be481440f76a2112f"
   },
   "inputs": [
     {
       "path": ".medol/codegen-model.json",
-      "sha256": "704bf8578de821c3ec8d7802fee9635037a0701b833a2812afdec9720d657557"
+      "sha256": "47945d9d4e28e6b4a785e438e8e39c1fddc7c9008ea074d921fab103c990de72"
     },
     {
       "path": ".medol/medol.yml",
@@ -39,11 +36,11 @@
     },
     {
       "path": ".medol/source.medol",
-      "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad"
+      "sha256": "066710afc773efba139b938af7651d6bb8e93dcda586e9dc480f1f9cf96ae7b9"
     },
     {
       "path": ".medol/model-translations.json",
-      "sha256": "05df4e574288bbca1b3b168dad59229cb35c600d2bcbdfffca50a15fb62202d9"
+      "sha256": "5cdab6ff17b0aea7e023759c198877072bcd3e90b3623b84b279727547bb531f"
     },
     {
       "path": ".medol/translations.json",

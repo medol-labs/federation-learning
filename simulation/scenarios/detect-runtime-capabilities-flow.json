@@ -63,7 +63,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "capability-types-868"
           }
         }

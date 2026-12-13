@@ -61,7 +61,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "profile-name-203"
           }
         },
@@ -82,7 +82,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "plugin-profile-475"
           }
         },
@@ -103,7 +103,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "runtime-engine-image-345"
           }
         },
@@ -124,7 +124,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "image-digest-444"
           }
         },
@@ -145,7 +145,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "supported-model-plugins-description-487"
           }
         },
@@ -166,7 +166,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "supported-aggregation-algorithms-description-623"
           }
         },
@@ -187,7 +187,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": false
           }
         }

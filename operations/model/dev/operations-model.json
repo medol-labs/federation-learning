@@ -4,11 +4,8 @@
     "schemaVersion": 1,
     "medolVersion": "0.1.0",
     "source": {
-      "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad",
-      "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc",
-      "versionId": "ac8756a6-f4b9-41c1-a760-54015387a02b",
-      "versionNo": 1,
-      "modelHash": "fnv1a-e059d1b8"
+      "sha256": "066710afc773efba139b938af7651d6bb8e93dcda586e9dc480f1f9cf96ae7b9",
+      "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
     }
   },
   "name": "federation-learning-platform",

@@ -1,0 +1,56 @@
+- op: "replace"
+  path: "/spec"
+  value:
+    replicas: 2
+    selector:
+      matchLabels:
+        app: "federation-learning-runtime-agent"
+    template:
+      metadata:
+        labels:
+          app: "federation-learning-runtime-agent"
+      spec:
+        containers:
+          - name: "federation-learning-runtime-agent"
+            image: "fl/federation-learning-runtime-agent:0.0.1-SNAPSHOT"
+            resources:
+              requests:
+                cpu: "250m"
+                memory: "512Mi"
+              limits:
+                cpu: "2"
+                memory: "1536Mi"
+            ports:
+              - containerPort: 8082
+            env:
+              - name: "DB_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                    name: "postgres-secret"
+                    key: "password"
+              - name: "DB_USERNAME"
+                valueFrom:
+                  secretKeyRef:
+                    name: "postgres-secret"
+                    key: "username"
+            readinessProbe:
+              httpGet:
+                path: "/actuator/health"
+                port: 8082
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 12
+            livenessProbe:
+              httpGet:
+                path: "/actuator/health"
+                port: 8082
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 12
+            startupProbe:
+              httpGet:
+                path: "/actuator/health"
+                port: 8082
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 18

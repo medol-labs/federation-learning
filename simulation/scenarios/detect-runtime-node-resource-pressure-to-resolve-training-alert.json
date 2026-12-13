@@ -648,10 +648,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "TrainingAlertRaised",
-            "eventTitle": "Training Alert Raised",
-            "field": "alertId"
+            "kind": "Unresolved",
+            "previewValue": "f8c41df5-f0b0-4762-80b0-b5ffc2b2c228"
           }
         },
         {
@@ -671,7 +669,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "acknowledgement-note-740"
           }
         }
@@ -735,10 +733,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "TrainingAlertAcknowledged",
-            "eventTitle": "Training Alert Acknowledged",
-            "field": "alertId"
+            "kind": "Unresolved",
+            "previewValue": "79803f9d-71d9-4e1a-90d8-153752dc0900"
           }
         },
         {
@@ -758,7 +754,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "resolution-summary-970"
           }
         }

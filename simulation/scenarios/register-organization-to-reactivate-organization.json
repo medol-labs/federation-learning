@@ -61,7 +61,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "organization-name-127"
           }
         },
@@ -90,7 +90,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "organization-type-504"
           }
         },
@@ -111,7 +111,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "sample-7645@example.test"
           }
         }
@@ -183,10 +183,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "OrganizationRegistered",
-            "eventTitle": "Organization Registered",
-            "field": "organizationId"
+            "kind": "Unresolved",
+            "previewValue": "ea05490c-f249-4749-8749-df60c946dc03"
           }
         },
         {
@@ -229,7 +227,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "activation-note-037"
           }
         }
@@ -297,10 +295,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "OrganizationActivated",
-            "eventTitle": "Organization Activated",
-            "field": "organizationId"
+            "kind": "Unresolved",
+            "previewValue": "b36c7489-bbc5-435e-bbc5-99a3edc8a5cc"
           }
         },
         {
@@ -343,7 +339,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "deactivation-reason-794"
           }
         }
@@ -411,10 +407,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "OrganizationDeactivated",
-            "eventTitle": "Organization Deactivated",
-            "field": "organizationId"
+            "kind": "Unresolved",
+            "previewValue": "651eaa93-6d50-4570-9150-a6ad5f48998a"
           }
         },
         {
@@ -457,7 +451,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "reactivation-reason-557"
           }
         }

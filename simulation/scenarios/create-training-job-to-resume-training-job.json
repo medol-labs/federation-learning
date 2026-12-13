@@ -199,7 +199,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "objective-787"
           }
         }
@@ -299,10 +299,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "TrainingJobCreated",
-            "eventTitle": "Training Job Created",
-            "field": "trainingJobId"
+            "kind": "Unresolved",
+            "previewValue": "4d4e94d9-55bd-456e-aabd-b1335cbfbe5c"
           }
         }
       ],
@@ -386,7 +384,7 @@
           "type": "UUID",
           "cardinality": "Single",
           "optional": false,
-          "idAttribute": true,
+          "idAttribute": false,
           "generated": false,
           "kotlinType": "java.util.UUID",
           "typeInfo": {
@@ -401,6 +399,52 @@
             "event": "TrainingJobSubmitted",
             "eventTitle": "Training Job Submitted",
             "field": "trainingJobId"
+          }
+        },
+        {
+          "name": "roundId",
+          "label": "Round Id",
+          "type": "UUID",
+          "cardinality": "Single",
+          "optional": false,
+          "idAttribute": true,
+          "generated": true,
+          "kotlinType": "java.util.UUID",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "java.util.UUID",
+            "baseType": "UUID",
+            "list": false,
+            "optional": false
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "TrainingRoundCompleted",
+            "eventTitle": "Training Round Completed",
+            "field": "nextRoundId"
+          }
+        },
+        {
+          "name": "previousRoundNumber",
+          "label": "Previous Round Number",
+          "type": "Int",
+          "cardinality": "Single",
+          "optional": false,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "Int",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "Int",
+            "baseType": "Int",
+            "list": false,
+            "optional": false
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "TrainingRoundCompleted",
+            "eventTitle": "Training Round Completed",
+            "field": "roundNumber"
           }
         },
         {
@@ -600,6 +644,10 @@
               "type": "UUID"
             },
             {
+              "name": "previousRoundNumber",
+              "type": "Int"
+            },
+            {
               "name": "federationId",
               "type": "UUID"
             },
@@ -710,6 +758,10 @@
             {
               "name": "trainingJobId",
               "type": "UUID"
+            },
+            {
+              "name": "previousRoundNumber",
+              "type": "Int"
             },
             {
               "name": "federationId",
@@ -1840,10 +1892,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "TrainingRoundStartFailed",
-            "eventTitle": "Training Round Start Failed",
-            "field": "trainingJobId"
+            "kind": "Unresolved",
+            "previewValue": "a622bc71-9eb9-4fb6-88b9-176b1abc0a94"
           }
         },
         {
@@ -1863,7 +1913,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "pause-reason-624"
           }
         }
@@ -1927,10 +1977,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "TrainingJobPaused",
-            "eventTitle": "Training Job Paused",
-            "field": "trainingJobId"
+            "kind": "Unresolved",
+            "previewValue": "ea8c4438-e2da-416d-a7da-09ec59d8168f"
           }
         },
         {
@@ -1950,7 +1998,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "resume-reason-676"
           }
         }

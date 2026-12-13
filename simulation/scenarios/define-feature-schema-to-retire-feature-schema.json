@@ -61,7 +61,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "feature-domain-380"
           }
         },
@@ -82,7 +82,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "version-494"
           }
         },
@@ -103,7 +103,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "data-modality-048"
           }
         },
@@ -283,7 +283,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "features-874"
           }
         },
@@ -420,7 +420,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "labels-595"
           }
         }
@@ -504,10 +504,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "FeatureSchemaDefined",
-            "eventTitle": "Feature Schema Defined",
-            "field": "featureSchemaId"
+            "kind": "Unresolved",
+            "previewValue": "1885b2ca-106d-4cb7-996d-25c60775317d"
           }
         },
         {
@@ -527,7 +525,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "publish-note-602"
           }
         }
@@ -591,10 +589,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "FeatureSchemaPublished",
-            "eventTitle": "Feature Schema Published",
-            "field": "featureSchemaId"
+            "kind": "Unresolved",
+            "previewValue": "d708e26a-dff2-43d7-a1f2-4ce65ffa581d"
           }
         },
         {
@@ -614,7 +610,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "deprecation-reason-271"
           }
         }
@@ -678,10 +674,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "FeatureSchemaDeprecated",
-            "eventTitle": "Feature Schema Deprecated",
-            "field": "featureSchemaId"
+            "kind": "Unresolved",
+            "previewValue": "dcd73f54-d4b6-4b91-8fb6-53b851b4465b"
           }
         },
         {
@@ -701,7 +695,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "retirement-reason-612"
           }
         }

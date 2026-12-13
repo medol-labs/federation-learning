@@ -199,7 +199,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "objective-787"
           }
         }
@@ -299,10 +299,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "TrainingJobCreated",
-            "eventTitle": "Training Job Created",
-            "field": "trainingJobId"
+            "kind": "Unresolved",
+            "previewValue": "4d4e94d9-55bd-456e-aabd-b1335cbfbe5c"
           }
         }
       ],

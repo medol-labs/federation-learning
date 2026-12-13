@@ -29,7 +29,7 @@
           "type": "UUID",
           "cardinality": "Single",
           "optional": false,
-          "idAttribute": true,
+          "idAttribute": false,
           "generated": false,
           "kotlinType": "java.util.UUID",
           "typeInfo": {
@@ -44,6 +44,52 @@
             "event": "TrainingJobSubmitted",
             "eventTitle": "Training Job Submitted",
             "field": "trainingJobId"
+          }
+        },
+        {
+          "name": "roundId",
+          "label": "Round Id",
+          "type": "UUID",
+          "cardinality": "Single",
+          "optional": false,
+          "idAttribute": true,
+          "generated": true,
+          "kotlinType": "java.util.UUID",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "java.util.UUID",
+            "baseType": "UUID",
+            "list": false,
+            "optional": false
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "TrainingRoundCompleted",
+            "eventTitle": "Training Round Completed",
+            "field": "nextRoundId"
+          }
+        },
+        {
+          "name": "previousRoundNumber",
+          "label": "Previous Round Number",
+          "type": "Int",
+          "cardinality": "Single",
+          "optional": false,
+          "idAttribute": false,
+          "generated": false,
+          "kotlinType": "Int",
+          "typeInfo": {
+            "kind": "scalar",
+            "kotlinType": "Int",
+            "baseType": "Int",
+            "list": false,
+            "optional": false
+          },
+          "source": {
+            "kind": "PreviousEvent",
+            "event": "TrainingRoundCompleted",
+            "eventTitle": "Training Round Completed",
+            "field": "roundNumber"
           }
         },
         {
@@ -243,6 +289,10 @@
               "type": "UUID"
             },
             {
+              "name": "previousRoundNumber",
+              "type": "Int"
+            },
+            {
               "name": "federationId",
               "type": "UUID"
             },
@@ -353,6 +403,10 @@
             {
               "name": "trainingJobId",
               "type": "UUID"
+            },
+            {
+              "name": "previousRoundNumber",
+              "type": "Int"
             },
             {
               "name": "federationId",
@@ -2001,10 +2055,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "SecureAggregationSessionCreated",
-            "eventTitle": "Secure Aggregation Session Created",
-            "field": "secureAggregationSessionId"
+            "kind": "Unresolved",
+            "previewValue": "a4872ba7-9cbf-443c-a6bf-05d1b4b8f8ce"
           }
         },
         {
@@ -2024,7 +2076,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "failure-reason-516"
           }
         }

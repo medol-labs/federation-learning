@@ -1,0 +1,36 @@
+resources:
+  - "../../base"
+  - "configmap.yaml"
+namespace: "federation-learning-platform"
+labels:
+  - pairs:
+      "app.kubernetes.io/part-of": "federation-learning-platform"
+      "medol.dev/environment": "prod"
+    includeSelectors: true
+    includeTemplates: true
+patches:
+  - path: "patches/federation-learning-console-envfrom.yaml"
+  - path: "patches/federation-learning-participant-console-envfrom.yaml"
+  - path: "patches/federation-learning-platform-envfrom.yaml"
+  - path: "patches/federation-learning-runtime-agent-envfrom.yaml"
+  - path: "patches/federation-learning-support-envfrom.yaml"
+  - path: "patches/deployment-federation-learning-console-environment.yaml"
+    target:
+      kind: "Deployment"
+      name: "federation-learning-console"
+  - path: "patches/deployment-federation-learning-participant-console-environment.yaml"
+    target:
+      kind: "Deployment"
+      name: "federation-learning-participant-console"
+  - path: "patches/deployment-federation-learning-platform-environment.yaml"
+    target:
+      kind: "Deployment"
+      name: "federation-learning-platform"
+  - path: "patches/deployment-federation-learning-runtime-agent-environment.yaml"
+    target:
+      kind: "Deployment"
+      name: "federation-learning-runtime-agent"
+  - path: "patches/deployment-federation-learning-support-environment.yaml"
+    target:
+      kind: "Deployment"
+      name: "federation-learning-support"

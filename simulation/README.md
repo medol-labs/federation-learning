@@ -2,6 +2,11 @@
 
 Generated service for executing business flows against a running business system.
 
+See [WORKFLOW.md](WORKFLOW.md) for the seven-step workflow: environment preparation,
+build and publish, service deployment, case design, data preparation, test execution,
+and result collection. Build and publish are separate CLI stages. The existing
+scenario service below is not a substitute for reviewing candidate test cases.
+
 ## Start
 
 ```bash

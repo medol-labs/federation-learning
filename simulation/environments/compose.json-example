@@ -5,5 +5,5 @@
   "target": "docker-compose",
   "provisioner": "existing",
   "dockerContext": "default",
-  "output": "simulation/reports/environment-desktop-docker.json"
+  "output": "simulation/reports/environment-docker.json"
 }

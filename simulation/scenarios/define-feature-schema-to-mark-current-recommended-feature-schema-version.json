@@ -61,7 +61,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "feature-domain-380"
           }
         },
@@ -82,7 +82,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "version-494"
           }
         },
@@ -103,7 +103,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "data-modality-048"
           }
         },
@@ -283,7 +283,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "features-874"
           }
         },
@@ -420,7 +420,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "labels-595"
           }
         }
@@ -504,10 +504,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "FeatureSchemaDefined",
-            "eventTitle": "Feature Schema Defined",
-            "field": "featureSchemaId"
+            "kind": "Unresolved",
+            "previewValue": "1885b2ca-106d-4cb7-996d-25c60775317d"
           }
         },
         {
@@ -527,7 +525,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "publish-note-602"
           }
         }
@@ -591,10 +589,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "FeatureSchemaPublished",
-            "eventTitle": "Feature Schema Published",
-            "field": "featureSchemaId"
+            "kind": "Unresolved",
+            "previewValue": "c8c6ed30-d032-4fd5-b632-7034c82f6457"
           }
         },
         {
@@ -614,7 +610,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "recommendation-note-549"
           }
         }

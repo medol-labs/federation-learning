@@ -1,0 +1,16 @@
+{
+  "endpoints": {
+    "service": {
+      "bearerTokenEnv": "SIMULATION_API_TOKEN"
+    }
+  },
+  "probes": [
+    {
+      "endpoint": "service",
+      "path": "/actuator/health",
+      "expect": {
+        "status": "UP"
+      }
+    }
+  ]
+}

@@ -1365,10 +1365,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "PersonalizedModelArtifactRegistered",
-            "eventTitle": "Personalized Model Artifact Registered",
-            "field": "modelId"
+            "kind": "Unresolved",
+            "previewValue": "38ba80f7-20a7-4fcc-a3a7-4f6131a0435e"
           }
         }
       ],

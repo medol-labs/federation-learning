@@ -61,7 +61,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "feature-domain-380"
           }
         },
@@ -82,7 +82,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "version-494"
           }
         },
@@ -103,7 +103,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "data-modality-048"
           }
         },
@@ -283,7 +283,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "features-874"
           }
         },
@@ -420,7 +420,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "labels-595"
           }
         }
@@ -504,10 +504,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "FeatureSchemaDefined",
-            "eventTitle": "Feature Schema Defined",
-            "field": "featureSchemaId"
+            "kind": "Unresolved",
+            "previewValue": "1885b2ca-106d-4cb7-996d-25c60775317d"
           }
         },
         {
@@ -527,7 +525,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "publish-note-602"
           }
         }
@@ -727,7 +725,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "dataset-name-491"
           }
         },
@@ -748,7 +746,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "dataset-usage-627"
           }
         }
@@ -1072,7 +1070,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "file-path-598"
           }
         },
@@ -1093,7 +1091,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "data-format-354"
           }
         }
@@ -2235,10 +2233,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "DatasetContractValidationFailed",
-            "eventTitle": "Dataset Contract Validation Failed",
-            "field": "datasetId"
+            "kind": "Unresolved",
+            "previewValue": "72952b2d-6ac9-4bea-9cc9-4a87decc3d50"
           }
         },
         {
@@ -2258,7 +2254,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "rejection-reason-231"
           }
         }

@@ -1,0 +1,6 @@
+{
+  "id": "test-instance-01",
+  "environmentId": "shared-test-cluster",
+  "namespace": "test-instance-01",
+  "configFile": "simulation/pipelines/deployment-config.json"
+}

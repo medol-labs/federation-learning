@@ -61,7 +61,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "model-name-626"
           }
         },
@@ -82,7 +82,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "model-plugin-541"
           }
         },
@@ -103,7 +103,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "model-version-966"
           }
         },
@@ -124,7 +124,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "model-description-769"
           }
         },
@@ -145,7 +145,7 @@
             "optional": false
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "source-type-584"
           }
         },
@@ -166,7 +166,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "0d30c101-05e3-4586-b3e4-43bbc5e636e4"
           }
         },
@@ -187,7 +187,7 @@
             "optional": true
           },
           "source": {
-            "kind": "Generated",
+            "kind": "Unresolved",
             "previewValue": "model-format-604"
           }
         }
@@ -291,10 +291,8 @@
             "optional": false
           },
           "source": {
-            "kind": "PreviousEvent",
-            "event": "ModelArtifactRegistered",
-            "eventTitle": "Model Artifact Registered",
-            "field": "modelId"
+            "kind": "Unresolved",
+            "previewValue": "38ba80f7-20a7-4fcc-a3a7-4f6131a0435e"
           }
         }
       ],

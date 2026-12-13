@@ -1,0 +1,31 @@
+- op: "replace"
+  path: "/spec"
+  value:
+    replicas: 2
+    selector:
+      matchLabels:
+        app: "federation-learning-console"
+    template:
+      metadata:
+        labels:
+          app: "federation-learning-console"
+      spec:
+        containers:
+          - name: "federation-learning-console"
+            image: "fl/federation-learning-console:0.0.1-SNAPSHOT"
+            ports:
+              - containerPort: 80
+            readinessProbe:
+              httpGet:
+                path: "/health"
+                port: 80
+              periodSeconds: 10
+              timeoutSeconds: 3
+              failureThreshold: 5
+            livenessProbe:
+              httpGet:
+                path: "/health"
+                port: 80
+              periodSeconds: 10
+              timeoutSeconds: 3
+              failureThreshold: 5

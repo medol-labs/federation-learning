@@ -1,0 +1,56 @@
+- op: "replace"
+  path: "/spec"
+  value:
+    replicas: 2
+    selector:
+      matchLabels:
+        app: "federation-learning-platform"
+    template:
+      metadata:
+        labels:
+          app: "federation-learning-platform"
+      spec:
+        containers:
+          - name: "federation-learning-platform"
+            image: "fl/federation-learning-platform:0.0.1-SNAPSHOT"
+            resources:
+              requests:
+                cpu: "250m"
+                memory: "512Mi"
+              limits:
+                cpu: "2"
+                memory: "1536Mi"
+            ports:
+              - containerPort: 8081
+            env:
+              - name: "DB_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                    name: "postgres-secret"
+                    key: "password"
+              - name: "DB_USERNAME"
+                valueFrom:
+                  secretKeyRef:
+                    name: "postgres-secret"
+                    key: "username"
+            readinessProbe:
+              httpGet:
+                path: "/actuator/health"
+                port: 8081
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 12
+            livenessProbe:
+              httpGet:
+                path: "/actuator/health"
+                port: 8081
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 12
+            startupProbe:
+              httpGet:
+                path: "/actuator/health"
+                port: 8081
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 18
