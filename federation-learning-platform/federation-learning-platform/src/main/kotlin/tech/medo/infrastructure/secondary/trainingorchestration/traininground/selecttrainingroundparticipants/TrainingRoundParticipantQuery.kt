@@ -97,6 +97,21 @@ class TrainingRoundParticipantQuery(private val jdbc: NamedParameterJdbcTemplate
 
 data class TrainingRoundCandidate(val organizationId: UUID, val runtimeId: UUID, val datasetId: UUID)
 
+// Approval and metadata are projected independently. Never merge snapshots or relax eligibility.
+internal fun awaitParticipantProjection(
+    minimum: Int,
+    pause: (Long) -> Unit = Thread::sleep,
+    read: () -> TrainingRoundParticipantSelection,
+): TrainingRoundParticipantSelection {
+    var snapshot = read()
+    for (delay in longArrayOf(100, 200, 400, 800, 1600)) {
+        if (snapshot.selectedRuntimeCount >= minimum) break
+        pause(delay)
+        snapshot = read()
+    }
+    return snapshot
+}
+
 data class TrainingRoundParticipantSelection(
     val joinedCount: Long,
     val compatibleCount: Long,

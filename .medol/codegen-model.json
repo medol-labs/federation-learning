@@ -43236,6 +43236,166 @@
                   "TrainingRoundParticipantSelectionFailed.previousRoundNumber"
                 ]
               }
+            },
+            {
+              "name": "federationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "TrainingRoundParticipantSelectionFailed.federationId"
+                ]
+              }
+            },
+            {
+              "name": "federationName",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "TrainingRoundParticipantSelectionFailed.federationName"
+                ]
+              }
+            },
+            {
+              "name": "trainingRunConfigurationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "TrainingRoundParticipantSelectionFailed.trainingRunConfigurationId"
+                ]
+              }
+            },
+            {
+              "name": "configurationName",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "TrainingRoundParticipantSelectionFailed.configurationName"
+                ]
+              }
+            },
+            {
+              "name": "featureSchemaId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "TrainingRoundParticipantSelectionFailed.featureSchemaId"
+                ]
+              }
+            },
+            {
+              "name": "featureDomain",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "TrainingRoundParticipantSelectionFailed.featureDomain"
+                ]
+              }
+            },
+            {
+              "name": "featureSchemaVersion",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "TrainingRoundParticipantSelectionFailed.featureSchemaVersion"
+                ]
+              }
+            },
+            {
+              "name": "trainingJobObjective",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "TrainingRoundParticipantSelectionFailed.trainingJobObjective"
+                ]
+              }
             }
           ],
           "dependencies": [
@@ -43442,6 +43602,30 @@
                 },
                 {
                   "name": "previousRoundNumber"
+                },
+                {
+                  "name": "federationId"
+                },
+                {
+                  "name": "federationName"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "configurationName"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "featureDomain"
+                },
+                {
+                  "name": "featureSchemaVersion"
+                },
+                {
+                  "name": "trainingJobObjective"
                 }
               ]
             }
@@ -119503,7 +119687,7 @@
     "schemaVersion": 1,
     "medolVersion": "0.1.0",
     "source": {
-      "sha256": "8fe54876606158e96a4de39f44246067fce22af78d8f0363f26a3774b2cbcc50",
+      "sha256": "6a937d5646198d3864da61a85dad9baf8d1ea2f31b62417c99bad4828a0b1366",
       "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
     }
   }

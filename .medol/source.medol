@@ -3481,6 +3481,14 @@ context TrainingOrchestration {
       trainingJobId: UUID id technical
       roundId: UUID
       previousRoundNumber: Int? from TrainingRoundParticipantSelectionFailed.previousRoundNumber
+      federationId: UUID from TrainingRoundParticipantSelectionFailed.federationId
+      federationName: String? from TrainingRoundParticipantSelectionFailed.federationName
+      trainingRunConfigurationId: UUID from TrainingRoundParticipantSelectionFailed.trainingRunConfigurationId
+      configurationName: String? from TrainingRoundParticipantSelectionFailed.configurationName
+      featureSchemaId: UUID from TrainingRoundParticipantSelectionFailed.featureSchemaId
+      featureDomain: String? from TrainingRoundParticipantSelectionFailed.featureDomain
+      featureSchemaVersion: String? from TrainingRoundParticipantSelectionFailed.featureSchemaVersion
+      trainingJobObjective: String from TrainingRoundParticipantSelectionFailed.trainingJobObjective
     }
 
     automation SelectTrainingRoundParticipantsWhenRetryRequested {

@@ -46,7 +46,10 @@ class RoundProgressUpdater(
 
     override fun update(event: TrainingRoundParticipantsSelectedEvent, message: EventMessage) {
         super.update(event, message)
-        refresh(event.trainingJobId, event.roundId)
+        refresh(event.trainingJobId, event.roundId) {
+            failureReason = null
+            failedAt = null
+        }
     }
 
     override fun update(event: TrainingRoundParticipantSelectionFailedEvent, message: EventMessage) {

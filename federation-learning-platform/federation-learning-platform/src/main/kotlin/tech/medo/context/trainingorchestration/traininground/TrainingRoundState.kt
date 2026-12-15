@@ -195,6 +195,14 @@ class TrainingRoundState @EntityCreator constructor() {
         trainingJobId = event.trainingJobId
         roundId = event.roundId
         previousRoundNumber = event.previousRoundNumber
+        federationId = event.federationId
+        federationName = event.federationName
+        trainingRunConfigurationId = event.trainingRunConfigurationId
+        configurationName = event.configurationName
+        featureSchemaId = event.featureSchemaId
+        featureDomain = event.featureDomain
+        featureSchemaVersion = event.featureSchemaVersion
+        trainingJobObjective = event.trainingJobObjective
     }
 
     @EventSourcingHandler

@@ -253,6 +253,31 @@ class TrainingRoundParticipantQueryTest(
     }
 
     @Test
+    fun successfulReselectionClearsThePreviousFailure() {
+        val job = UUID.randomUUID()
+        val round = UUID.randomUUID()
+        rounds.save(TrainingRoundProgressReadModelProjection().apply {
+            trainingJobId = job
+            roundId = round
+            state = TrainingRoundStateEnum.Failed
+            failedAt = LocalDateTime.now()
+            failureReason = "Below quorum"
+            blockedReason = failureReason
+        })
+        val selected = TrainingRoundParticipantsSelectedEvent(
+            job, 0, UUID.randomUUID(), null, UUID.randomUUID(), null, UUID.randomUUID(), null, null,
+            "binary", round, 1, 2, java.math.BigDecimal.ZERO, "FED_AVG", null, null, null, null, null,
+            1, false, listOf(UUID.randomUUID()), listOf(UUID.randomUUID()), emptyList(), 1, 1,
+        )
+        progress.update(selected, message(selected))
+        val row = checkNotNull(rounds.findProjectionById(TrainingRoundProgressReadModelKey(job, round)))
+        assertEquals(TrainingRoundStateEnum.ParticipantsSelected, row.state)
+        assertEquals(null, row.failureReason)
+        assertEquals(null, row.failedAt)
+        assertEquals(null, row.blockedReason)
+    }
+
+    @Test
     fun lateExecutionReportsDoNotReplaceCompletionOrInflateDashboard() {
         val job = UUID.randomUUID()
         val round = UUID.randomUUID()

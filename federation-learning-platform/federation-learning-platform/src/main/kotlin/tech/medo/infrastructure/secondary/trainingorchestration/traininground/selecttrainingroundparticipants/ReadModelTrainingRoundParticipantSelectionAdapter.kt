@@ -21,9 +21,8 @@ class ReadModelTrainingRoundParticipantSelectionAdapter(
 
     override fun execute(input: SelectTrainingRoundParticipantsInput): SelectTrainingRoundParticipantsResult {
         val trainingJob = trainingJobDashboard.findProjectionById(input.trainingJobId)
-        val trainingRunConfiguration = trainingJob?.trainingRunConfigurationId
-            ?.let { trainingRunConfigurationCatalog.findProjectionById(it) }
         val trainingRunConfigurationId = input.trainingRunConfigurationId
+        val trainingRunConfiguration = trainingRunConfigurationCatalog.findProjectionById(trainingRunConfigurationId)
         val federationId = input.federationId
         val featureSchemaId = input.featureSchemaId
         val maxRounds = trainingRunConfiguration?.maxRounds ?: trainingJob?.maxRounds
@@ -62,13 +61,16 @@ class ReadModelTrainingRoundParticipantSelectionAdapter(
         val roundNumber = input.previousRoundNumber + 1
 
         val contextMismatches = buildList {
-            if (trainingJob.federationId != null && trainingJob.federationId != federationId) {
+            if (trainingJob?.trainingRunConfigurationId != null && trainingJob.trainingRunConfigurationId != trainingRunConfigurationId) {
+                add("training job trainingRunConfigurationId=${trainingJob.trainingRunConfigurationId}")
+            }
+            if (trainingJob?.federationId != null && trainingJob.federationId != federationId) {
                 add("training job federationId=${trainingJob.federationId}")
             }
             if (trainingRunConfiguration?.federationId != null && trainingRunConfiguration.federationId != federationId) {
                 add("training configuration federationId=${trainingRunConfiguration.federationId}")
             }
-            if (trainingJob.featureSchemaId != null && trainingJob.featureSchemaId != featureSchemaId) {
+            if (trainingJob?.featureSchemaId != null && trainingJob.featureSchemaId != featureSchemaId) {
                 add("training job featureSchemaId=${trainingJob.featureSchemaId}")
             }
             if (trainingRunConfiguration?.featureSchemaId != null && trainingRunConfiguration.featureSchemaId != featureSchemaId) {
@@ -97,7 +99,9 @@ class ReadModelTrainingRoundParticipantSelectionAdapter(
             )
         }
 
-        val selection = participantQuery.select(federationId, featureSchemaId)
+        val selection = awaitParticipantProjection(minimumNodesPerRound) {
+            participantQuery.select(federationId, featureSchemaId)
+        }
         val eligibilityFailure = when {
             selection.joinedCount == 0L ->
                 "Federation $federationId has no joined organizations available for participant selection."

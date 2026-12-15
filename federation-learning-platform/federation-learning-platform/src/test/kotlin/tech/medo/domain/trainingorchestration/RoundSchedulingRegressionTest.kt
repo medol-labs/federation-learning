@@ -5,6 +5,11 @@ import java.time.LocalDateTime
 import java.util.UUID
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
+import org.axonframework.messaging.commandhandling.gateway.CommandGateway
+import org.mockito.Mockito
+import tech.medo.domain.trainingorchestration.retrytrainingroundparticipantselection.RetryTrainingRoundParticipantSelectionDecisionComponent
+import tech.medo.trainingorchestration.retrytrainingroundparticipantselection.RetryTrainingRoundParticipantSelectionCommand
+import tech.medo.trainingorchestration.retrytrainingroundparticipantselection.SelectTrainingRoundParticipantsWhenRetryRequestedProcessor
 import tech.medo.domain.trainingorchestration.completetraininground.CompleteTrainingRoundDecisionComponent
 import tech.medo.domain.trainingorchestration.selecttrainingroundparticipants.SelectTrainingRoundParticipantsDecisionComponent
 import tech.medo.trainingorchestration.completetraininground.CompleteTrainingRoundCommand
@@ -13,6 +18,25 @@ import tech.medo.trainingorchestration.selecttrainingroundparticipants.*
 import tech.medo.trainingorchestration.traininground.*
 
 class RoundSchedulingRegressionTest {
+    @Test
+    fun retryRedispatchesOriginalSelectionContext() {
+        val original = SelectTrainingRoundParticipantsCommand(
+            UUID.randomUUID(), UUID.randomUUID(), 1, UUID.randomUUID(), "Federation",
+            UUID.randomUUID(), "Configuration", UUID.randomUUID(), "Features", "v1", "binary"
+        )
+        val failed = SelectTrainingRoundParticipantsDecisionComponent().decide(
+            original, TrainingRoundTrainingJobIdPreviousRoundNumberReservationState(),
+            SelectTrainingRoundParticipantsResult.Unavailable(failureReason = "Not ready"), LocalDateTime.now()
+        ).single() as TrainingRoundParticipantSelectionFailedEvent
+        val retry = RetryTrainingRoundParticipantSelectionDecisionComponent().decide(
+            RetryTrainingRoundParticipantSelectionCommand(original.trainingJobId, original.roundId),
+            TrainingRoundState().evolve(failed)
+        ).single() as TrainingRoundParticipantSelectionRetryRequestedEvent
+        val gateway = Mockito.mock(CommandGateway::class.java, Mockito.RETURNS_DEEP_STUBS)
+        SelectTrainingRoundParticipantsWhenRetryRequestedProcessor(gateway).on(retry)
+        Mockito.verify(gateway).send(original)
+    }
+
     @Test
     fun repeatedEvaluationAndRepeatedSelectionDoNotForkTheRound() {
         val id = UUID.randomUUID()
