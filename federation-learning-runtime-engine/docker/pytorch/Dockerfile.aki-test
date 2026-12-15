@@ -4,5 +4,5 @@ ARG PYTORCH_BASE=192.168.50.2:5000/fl/federation-learning-runtime-engine@sha256:
 FROM ${PYTORCH_BASE}
 COPY python/gemifl/runtime/ /workspace/app/python/gemifl/runtime/
 ENV RUNTIME_ENGINE_PLUGIN_PROFILE=pytorch-tabular \
-    RUNTIME_ENGINE_ENABLED_MODEL_PLUGINS=PYTORCH_LSTM_CLASSIFIER,PYTORCH_GRU_CLASSIFIER
-RUN python -c "from gemifl.runtime.plugins import get_model_plugin,get_aggregation_plugin; assert all(get_model_plugin(c).code == c for c in ('PYTORCH_LSTM_CLASSIFIER','PYTORCH_GRU_CLASSIFIER')); assert get_aggregation_plugin('FED_AVG_PYTORCH_STATE_DICT')"
+    RUNTIME_ENGINE_ENABLED_MODEL_PLUGINS=PYTORCH_LSTM_CLASSIFIER,PYTORCH_GRU_CLASSIFIER,PYTORCH_EVENT_GRU_CLASSIFIER,PYTORCH_GRUD_CLASSIFIER
+RUN python -c "import os; from gemifl.runtime.plugins import get_model_plugin,get_aggregation_plugin; assert all(get_model_plugin(c).code == c for c in os.environ['RUNTIME_ENGINE_ENABLED_MODEL_PLUGINS'].split(',')); assert get_aggregation_plugin('FED_AVG_PYTORCH_STATE_DICT')"

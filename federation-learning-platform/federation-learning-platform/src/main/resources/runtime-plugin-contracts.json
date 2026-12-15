@@ -1,6 +1,28 @@
 {
   "models": [
     {
+      "code": "PYTORCH_EVENT_GRU_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "event-sequence-v1",
+      "lossFunction": "BINARY_CROSS_ENTROPY",
+      "aliases": [],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "PYTORCH_GRUD_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "time-grid-v1",
+      "lossFunction": "BINARY_CROSS_ENTROPY",
+      "aliases": [],
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
       "code": "PYTORCH_ELECTROLYTE_BILSTM",
       "optimizer": "ADAM",
       "lossFunction": "CROSS_ENTROPY",

@@ -72,12 +72,12 @@ class CsvFileProfileAgentDatasetAdapter(
         bindingRepository.find(input.datasetId, RuntimeDatasetFormat.CSV, input.runtimeDatasetBindingId)
 
     private fun readCsvProfile(path: Path, expectedLabelColumns: Set<String>): CsvProfile? {
-        Files.newBufferedReader(path).useLines { lines ->
-            val iterator = lines.iterator()
-            val header = iterator.nextNonBlankLine() ?: return null
-            val headerColumns = header.toCsvColumns().filter { it.isNotBlank() }
+        org.apache.commons.csv.CSVFormat.DEFAULT.parse(Files.newBufferedReader(path)).use { parser ->
+            val iterator = parser.iterator()
+            if (!iterator.hasNext()) return null
+            val headerColumns = iterator.next().map { it.removePrefix("\uFEFF").trim() }
             val labelIndex = headerColumns.indexOfFirst { it.normalized() in expectedLabelColumns }.takeIf { it >= 0 }
-            val rows = mutableSetOf<String>()
+            val rows = mutableSetOf<List<String>>()
             val labelCounts = mutableMapOf<String, Int>()
             var sampleRowCount = 0
             var invalidRowCount = 0
@@ -86,15 +86,12 @@ class CsvFileProfileAgentDatasetAdapter(
             var totalCellCount = 0
 
             while (iterator.hasNext()) {
-                val row = iterator.next().trim()
-                if (row.isBlank()) {
-                    continue
-                }
+                val cells = iterator.next().map { it.trim() }
+                if (cells.size == 1 && cells.first().isBlank()) continue
                 sampleRowCount += 1
-                if (!rows.add(row)) {
+                if (!rows.add(cells)) {
                     duplicateRowCount += 1
                 }
-                val cells = row.toCsvColumns()
                 if (cells.size != headerColumns.size) {
                     invalidRowCount += 1
                 }
@@ -123,19 +120,6 @@ class CsvFileProfileAgentDatasetAdapter(
             )
         }
     }
-
-    private fun Iterator<String>.nextNonBlankLine(): String? {
-        while (hasNext()) {
-            val line = next().trim()
-            if (line.isNotEmpty()) {
-                return line
-            }
-        }
-        return null
-    }
-
-    private fun String.toCsvColumns(): List<String> =
-        split(',').map { it.trim().trim('"') }
 
     private fun String?.normalized(): String =
         this?.trim()?.lowercase()?.replace("-", "_") ?: ""

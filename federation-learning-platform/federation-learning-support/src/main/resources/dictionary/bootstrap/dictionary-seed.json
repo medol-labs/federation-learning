@@ -828,6 +828,18 @@
           "active": true
         },
         {
+          "valueCode": "PYTORCH_EVENT_GRU_CLASSIFIER",
+          "displayName": "Event GRU Classifier",
+          "displayOrder": 49,
+          "active": true
+        },
+        {
+          "valueCode": "PYTORCH_GRUD_CLASSIFIER",
+          "displayName": "GRU-D Classifier",
+          "displayOrder": 50,
+          "active": true
+        },
+        {
           "valueCode": "PYTORCH_TABNET_CLASSIFIER",
           "displayName": "PyTorch TabNet Classifier",
           "displayOrder": 50,

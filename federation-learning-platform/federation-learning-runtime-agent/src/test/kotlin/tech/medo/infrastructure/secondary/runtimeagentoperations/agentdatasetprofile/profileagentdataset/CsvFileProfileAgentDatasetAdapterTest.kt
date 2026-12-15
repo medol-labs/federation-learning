@@ -22,6 +22,16 @@ class CsvFileProfileAgentDatasetAdapterTest {
     lateinit var tempDir: Path
 
     @Test
+    fun profilesQuotedEventsAsOneField() {
+        val csv = tempDir.resolve("events.csv")
+        Files.writeString(csv, "events,label\n\"[[-2,\"\"a\"\",1]]\",1\n[],0\n")
+        val adapter = CsvFileProfileAgentDatasetAdapter(repository(binding(filePath = csv.toString())), csvDatasetProperties())
+        val result = adapter.execute(input()) as ProfileAgentDatasetResult.Succeeded
+        assertEquals(2, result.sampleCount)
+        assertTrue(result.schemaCompatible == true && result.labelCompatible == true)
+    }
+
+    @Test
     fun profilesReadableCsvFile() {
         val csv = tempDir.resolve("dataset.csv")
         Files.writeString(csv, "age,income,label\n42,1000,yes\n36,900,no\n42,1000,yes\n")

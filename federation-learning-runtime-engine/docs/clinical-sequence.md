@@ -102,3 +102,68 @@ The engine emits the standard local update descriptor, sample count, weights
 and training loss. Second and subsequent rounds load the aggregated state.
 The tests exercise training and aggregation; they do not validate clinical
 accuracy, cohort eligibility or threshold selection.
+## Irregular observations: EventGRU and GRU-D
+
+Use the pytorch-tabular or full profile, PYTORCH_STATE_DICT, BINARY_CLASSIFICATION,
+ADAM, BINARY_CROSS_ENTROPY and FED_AVG_PYTORCH_STATE_DICT. If the image uses
+an explicit model allowlist, enable the selected code there too. Bootstrap
+the MODEL_PLUGIN dictionary and select the plugin on the initial model.
+
+Bind a UTF-8 CSV with one row per sample. Declare events as a STRING feature,
+age as a numeric feature and y as a binary label. Example synthetic rows:
+
+```csv
+events,age,y
+"[[-12,""a"",1],[-6,""b"",2,""<""],[0,""a"",""positive""]]",40,1
+[],60,0
+```
+
+Each event is [hours relative to prediction, variable, value, optional comparator].
+Keep numeric measurements as JSON numbers, qualitative tokens as strings.
+Use <, >, ≤ or ≥ only with numbers. Prepare labels, units, timestamps and
+sample splits locally. Events outside [-lookbackHours, 0] are rejected.
+Variables not selected in the shared list are ignored; [] represents no readings.
+
+PYTORCH_EVENT_GRU_CLASSIFIER modelInputConfig:
+
+```json
+{
+  "eventsField": "events", "staticFields": ["age"], "label": "y",
+  "variables": ["a", "b"], "lookbackHours": 72,
+  "stats": {"a": [0, 1], "b": [0, 1], "age": [50, 15]},
+  "categories": {"a": ["positive"]}, "positiveWeight": 1
+}
+```
+
+For PYTORCH_GRUD_CLASSIFIER replace categories with "binHours": 6.
+Bins are right-closed and include the oldest boundary in the first bin.
+EventGRU pools simultaneous measurements and uses a shared category vocabulary
+(unknown text maps to index zero). GRU-D tracks means, masks, bounds, text
+presence and log counts. Missing static values use the configured mean.
+
+Freeze variable order, category order and [mean, standard deviation] per model
+version. The example statistics are illustrative, not fitted values. Use shared
+training-only statistics; never derive these independently per site or round.
+No automatic feature selection is performed. Raw research checkpoints and
+joblib preprocessors are not an import format. Start with builtin initialization
+or a matching state dict. Verify preprocessing parity before reusing any weights.
+
+For engine evaluation use a separate holdout CSV. In its validation manifest
+set features to ["events","age"], label to "y", and sequenceContract to the
+same input configuration plus modelPlugin. Set file, sha256 and version as
+for other binary sequence holdouts.
+
+### Two-center synthetic smoke test
+
+Set both agent settings `RUNTIME_AGENT_CSV_DATASET_LABEL_COLUMNS` and
+`RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_LABEL_COLUMN` to `y` for the events,y CSV.
+Wait for both sites' compatible metadata and training approvals before submitting.
+For 24 training rows per site, use this run configuration as a smoke-test example:
+
+```json
+{"maxRounds":2,"minimumNodesPerRound":2,"localEpochs":5,"batchSize":8,"learningRate":0.003,"optimizer":"ADAM","lossFunction":"BINARY_CROSS_ENTROPY","aggregationAlgorithm":"FED_AVG_PYTORCH_STATE_DICT"}
+```
+
+This gives 15 optimizer steps per site per round versus one with a batch of 32
+and one local epoch. Check the confusion matrix for single-class predictions.
+These settings exercise the pipeline, not a recommended clinical operating point.

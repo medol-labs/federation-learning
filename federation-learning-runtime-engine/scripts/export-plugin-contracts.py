@@ -42,6 +42,10 @@ if __name__ == "__main__":
             "staticFields": [], "label": "y",
         }
         examples = {"sequence-classifier-v1": example}
+        events = dict(eventsField="events", variables=["a", "b"], staticFields=["age"],
+                      label="y", lookbackHours=72, stats={"a": [0, 1], "b": [0, 1], "age": [50, 15]})
+        examples["event-sequence-v1"] = dict(events, categories={"a": ["positive"]})
+        examples["time-grid-v1"] = dict(events, binHours=6)
         content = json.dumps({p.code: examples[p.input_layout] for p in MODEL_PLUGIN_REGISTRY
                               if p.input_layout}, indent=2) + "\n"
         if args.check:

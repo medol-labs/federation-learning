@@ -1,4 +1,62 @@
 {
+  "PYTORCH_EVENT_GRU_CLASSIFIER": {
+    "eventsField": "events",
+    "variables": [
+      "a",
+      "b"
+    ],
+    "staticFields": [
+      "age"
+    ],
+    "label": "y",
+    "lookbackHours": 72,
+    "stats": {
+      "a": [
+        0,
+        1
+      ],
+      "b": [
+        0,
+        1
+      ],
+      "age": [
+        50,
+        15
+      ]
+    },
+    "categories": {
+      "a": [
+        "positive"
+      ]
+    }
+  },
+  "PYTORCH_GRUD_CLASSIFIER": {
+    "eventsField": "events",
+    "variables": [
+      "a",
+      "b"
+    ],
+    "staticFields": [
+      "age"
+    ],
+    "label": "y",
+    "lookbackHours": 72,
+    "stats": {
+      "a": [
+        0,
+        1
+      ],
+      "b": [
+        0,
+        1
+      ],
+      "age": [
+        50,
+        15
+      ]
+    },
+    "binHours": 6
+  },
   "PYTORCH_LSTM_CLASSIFIER": {
     "channels": [
       [

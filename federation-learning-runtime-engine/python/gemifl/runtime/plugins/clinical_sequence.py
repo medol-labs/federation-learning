@@ -93,6 +93,9 @@ class ClinicalPlugin:
         nclasses = 2 if self.kind else 3
         if not len(y) or not ((y == y.long()) & (y >= 0) & (y < nclasses)).all():
             raise ValueError("Invalid or empty clinical labels")
+        self.fit(config, frame, contract, y)
+
+    def fit(self, config, frame, contract, y):
         params = config.get("modelParameter", {})
         device = resolve_torch_device(params, torch)
         owner = config["input"].get("personalizedBaseModel")
@@ -109,7 +112,7 @@ class ClinicalPlugin:
             torch.manual_seed(int(params.get("initialSeed", 711)))
             model, inputs, loss_fn = self.prepare(frame, contract)
         if checkpoint is not None:
-            if self.kind and self.kind in checkpoint:
+            if self.kind in ("LSTM", "GRU") and self.kind in checkpoint:
                 entry = checkpoint[self.kind]
                 layout = contract.get("mappedChannels")
                 if layout is not None and (len(layout) != 4 or len(layout[0]) != 6):
@@ -120,9 +123,10 @@ class ClinicalPlugin:
             model.load_state_dict(checkpoint.get("state_dict", checkpoint), strict=True)
         model.to(device)
         loss_fn.to(device)
-        optimizer_cls = torch.optim.AdamW if self.kind else torch.optim.Adam
+        use_adamw = self.kind in ("LSTM", "GRU")
+        optimizer_cls = torch.optim.AdamW if use_adamw else torch.optim.Adam
         optimizer = optimizer_cls(model.parameters(), lr=float(params.get("learningRate", .002 if self.kind else .001)),
-                                  weight_decay=.002 if self.kind else 0)
+                                  weight_decay=.002 if use_adamw else 0)
         loader = DataLoader(TensorDataset(*inputs, y if self.kind else y.long()),
                             batch_size=int(params.get("batchSize", 64)), shuffle=True)
         epochs = int(params.get("epochs", 1))

@@ -13,13 +13,18 @@ class ModelInputConfigs(private val schemas: FeatureSchemaCatalogReadModelReposi
 
     fun validate(raw: String?, plugin: String?, schemaId: UUID): String? {
         if (raw.isNullOrBlank()) {
-            require(plugin !in setOf("PYTORCH_LSTM_CLASSIFIER", "PYTORCH_GRU_CLASSIFIER")) { "$plugin requires an input mapping." }
+            require(inputLayout(plugin) == null || plugin in setOf("PYTORCH_AKI_LSTM", "PYTORCH_AKI_GRU")) { "$plugin requires an input mapping." }
             return null
         }
-        require(inputLayout(plugin) == "sequence-classifier-v1") { "$plugin does not support a model input configuration." }
+        val layout = inputLayout(plugin)
         val config = try { reader.readTree(raw) } catch (e: com.fasterxml.jackson.core.JsonProcessingException) {
             throw IllegalArgumentException("Model input configuration must be valid JSON.", e)
         }
+        if (layout == "event-sequence-v1" || layout == "time-grid-v1") {
+            validateEvents(config, schemaId, layout == "time-grid-v1")
+            return config.toString()
+        }
+        require(layout == "sequence-classifier-v1") { "$plugin does not support a model input configuration." }
         require(config.isObject && config.fieldNames().asSequence().toSet() == setOf("channels", "staticFields", "label")) {
             "Expected channels, staticFields and label."
         }
@@ -48,5 +53,46 @@ class ModelInputConfigs(private val schemas: FeatureSchemaCatalogReadModelReposi
             "Select a binary label from the feature schema."
         }
         return config.toString()
+    }
+
+    private fun validateEvents(c: com.fasterxml.jackson.databind.JsonNode, id: UUID, grid: Boolean) {
+        val allowed = setOf("eventsField", "variables", "staticFields", "label", "lookbackHours", "stats", "positiveWeight") +
+            (if (grid) "binHours" else "categories")
+        require(c.isObject && c.fieldNames().asSequence().all { it in allowed }) { "Unexpected event configuration field." }
+        fun names(key: String): List<String> {
+            val list = c.path(key)
+            require(list.isArray && list.all { it.isTextual && it.asText().isNotBlank() }) { "Invalid $key." }
+            return list.map { it.asText() }
+        }
+        val variables = names("variables")
+        val static = names("staticFields")
+        val fields = variables + static
+        val events = c.path("eventsField").textValue()
+        val label = c.path("label").textValue()
+        require(variables.isNotEmpty() && (fields + listOf(events, label)).distinct().size == fields.size + 2) {
+            "Event variables, static fields, event column and label must be distinct."
+        }
+        val schema = requireNotNull(schemas.findProjectionById(id)) { "Feature schema not found." }
+        val features = schema.features.filterNot { it.isIdentifier }.associateBy { it.featureName }
+        require(features[events]?.dataType in setOf("STRING", "TEXT") &&
+            static.all { features[it]?.dataType in setOf("INTEGER", "DECIMAL") } &&
+            schema.labels.any { it.labelName == label && it.cardinality == 2 }) { "Invalid event schema or binary label." }
+        val hours = c.path("lookbackHours")
+        require(hours.isInt && hours.asInt() > 0) { "Expected positive lookbackHours." }
+        if (grid) {
+            val width = c.path("binHours")
+            require(width.isInt && width.asInt() > 0 && hours.asInt() % width.asInt() == 0 &&
+                hours.asInt() / width.asInt() <= 2000) { "Invalid time grid." }
+        }
+        val stats = c.path("stats")
+        require(stats.isObject && stats.fieldNames().asSequence().toSet() == fields.toSet() &&
+            stats.all { pair -> pair.isArray && pair.size() == 2 && pair.all { it.isNumber && it.asDouble().isFinite() } &&
+                pair[1].asDouble() > 0 }) { "Expected [mean, positive standard deviation] for each variable and static field." }
+        c.get("positiveWeight")?.let { require(it.isNumber && it.asDouble().isFinite() && it.asDouble() > 0) }
+        c.get("categories")?.let { cats ->
+            require(cats.isObject && cats.fieldNames().asSequence().all { it in variables } &&
+                cats.all { list -> list.isArray && list.all { it.isTextual && it.asText().isNotBlank() } &&
+                    list.distinct().size == list.size() }) { "Invalid category vocabulary." }
+        }
     }
 }

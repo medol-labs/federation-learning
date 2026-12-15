@@ -35,6 +35,14 @@ class RoundEvaluationTest(unittest.TestCase):
         self.assertEqual(first["validationDatasetDigest"], second["validationDatasetDigest"])
         self.assertNotEqual(first["modelArtifactDigest"], second["modelArtifactDigest"])
 
+    def test_single_class_predictions_warn_without_altering_metrics(self):
+        for bias, predicted in [(-1000, 0), (1000, 1)]:
+            with self.subTest(predicted=predicted), self.assertLogs("gemifl.runtime.evaluation", "WARNING") as logs:
+                result = evaluate(self.request(bias))
+                self.assertIn(f"predictedClass={predicted}", logs.output[0])
+                self.assertEqual(result["globalAccuracy"], 0.5)
+                self.assertEqual(result["truePositiveCount"], 4 * predicted)
+
     def test_digest_mismatch_fails_closed(self):
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             evaluate(dict(self.request(), modelArtifactDigest="0" * 64))

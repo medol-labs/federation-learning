@@ -36,6 +36,14 @@ PROFILE_ALIASES = {
 
 
 MODEL_PLUGIN_REGISTRY = (
+    *(PluginRegistration(code=code, aliases=(), module="gemifl.runtime.plugins.event_sequence",
+                         class_name=cls, supported_formats=("PYTORCH_STATE_DICT",),
+                         supported_tasks=("BINARY_CLASSIFICATION",), profiles=("pytorch-tabular", "full"),
+                         optimizer="ADAM", loss_function="BINARY_CROSS_ENTROPY", input_layout=layout)
+      for code, cls, layout in (
+          ("PYTORCH_EVENT_GRU_CLASSIFIER", "EventPlugin", "event-sequence-v1"),
+          ("PYTORCH_GRUD_CLASSIFIER", "GridPlugin", "time-grid-v1"),
+      )),
     *(PluginRegistration(code=code, aliases=aliases,
                          module="gemifl.runtime.plugins.clinical_sequence",
                          class_name=cls, supported_formats=("PYTORCH_STATE_DICT",), supported_tasks=(task,),

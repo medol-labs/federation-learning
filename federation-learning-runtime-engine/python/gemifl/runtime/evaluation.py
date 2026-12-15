@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+import logging
 import math
 import os
 from pathlib import Path
@@ -12,7 +13,8 @@ from pathlib import Path
 
 def evaluate(request):
     plugin = request["modelPlugin"]
-    sequence = plugin in ("PYTORCH_LSTM_CLASSIFIER", "PYTORCH_GRU_CLASSIFIER")
+    events = plugin in ("PYTORCH_EVENT_GRU_CLASSIFIER", "PYTORCH_GRUD_CLASSIFIER")
+    sequence = events or plugin in ("PYTORCH_LSTM_CLASSIFIER", "PYTORCH_GRU_CLASSIFIER")
     if not sequence and plugin not in ("linear.LogisticRegression", "SKLEARN_LOGISTIC_REGRESSION", "HARMOFGL_MLP"):
         raise ValueError("Unsupported model plugin for binary holdout evaluation")
     raw = base64.b64decode(request["modelContent"], validate=True)
@@ -40,13 +42,21 @@ def evaluate(request):
         import torch
         from .plugins.clinical_sequence import GruClassifierPlugin, LstmClassifierPlugin
         contract = config["sequenceContract"]
-        ordered = [column for step in zip(*contract["mappedChannels"], strict=True) for column in step]
-        if contract["modelPlugin"] != plugin or ordered + contract["staticFeatures"] != features:
+        if events:
+            from .plugins.registry import get_model_plugin
+            implementation = get_model_plugin(plugin)
+            ordered = [contract["eventsField"], *contract["staticFields"]]
+            if contract["label"] != label:
+                raise ValueError("Event holdout label mismatch")
+        else:
+            implementation = LstmClassifierPlugin() if plugin == "PYTORCH_LSTM_CLASSIFIER" else GruClassifierPlugin()
+            ordered = [column for step in zip(*contract["mappedChannels"], strict=True) for column in step]
+            ordered.extend(contract["staticFeatures"])
+        if contract["modelPlugin"] != plugin or ordered != features:
             raise ValueError("Sequence holdout must match model plugin and ordered columns")
         frame = pd.read_csv(io.BytesIO(data))
         if frame.empty:
             raise ValueError("Empty validation dataset")
-        implementation = LstmClassifierPlugin() if plugin == "PYTORCH_LSTM_CLASSIFIER" else GruClassifierPlugin()
         network, tensors, _ = implementation.prepare(frame, contract)
         checkpoint = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
         network.load_state_dict(checkpoint.get("state_dict", checkpoint))
@@ -84,6 +94,12 @@ def evaluate(request):
     n = tn + fp + fn + tp
     if not n:
         raise ValueError("Empty validation dataset")
+    if tn + fp and fn + tp and (tp + fp == 0 or tn + fn == 0):
+        logging.getLogger(__name__).warning(
+            "Single-class predictions on mixed-label holdout: plugin=%s digest=%s "
+            "predictedClass=%d samples=%d tp=%d tn=%d fp=%d fn=%d",
+            plugin, digest, int(tp + fp > 0), n, tp, tn, fp, fn,
+        )
     return dict(modelArtifactDigest=digest, validationDatasetVersion=config["version"],
                 validationDatasetDigest=data_digest, evaluatedSampleCount=n,
                 truePositiveCount=tp, trueNegativeCount=tn, falsePositiveCount=fp,
