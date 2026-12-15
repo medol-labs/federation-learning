@@ -3,13 +3,14 @@
   "target": "operations",
   "scope": "partial",
   "selection": {
+    "generatorType": "rancher",
     "environment": "prod"
   },
-  "generatedAt": "2026-12-13T08:46:50.052Z",
+  "generatedAt": "2026-12-15T00:20:12.471Z",
   "generator": {
     "name": "medol-codegen",
     "version": "1.0.0",
-    "sha256": "ae79ec5adf4dc26c3159b4e6fb4c1fc0d794a12214e554ef75a23941d6137831"
+    "sha256": "8343e205ebb0fa2a4bfdad5ec4b7bd79b534af8fde11ed8efaaa52aad1c7186b"
   },
   "model": {
     "sha256": "47945d9d4e28e6b4a785e438e8e39c1fddc7c9008ea074d921fab103c990de72",
@@ -23,7 +24,7 @@
     }
   },
   "config": {
-    "sha256": "9ed3c85f5b5a5ca4821a373f52fd54158474d77bcb542f6be481440f76a2112f"
+    "sha256": "1acd0a83a4ef7b6026dc092a62d185c42bfd75b4167087cca3d5e98b064e593d"
   },
   "inputs": [
     {

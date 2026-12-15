@@ -1,0 +1,39 @@
+services:
+  rancher:
+    image: rancher/rancher:v2.13.1
+    container_name: federation-learning-platform-rancher-local
+    privileged: true
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:24443:24443
+    command:
+      - --https-listen-port=24443
+    environment:
+      CATTLE_BOOTSTRAP_PASSWORD: ${RANCHER_BOOTSTRAP_PASSWORD:?Run node rancher.mjs prepare}
+      CATTLE_SERVER_URL: https://rancher.k3d.test:24443
+      CATTLE_AGENT_TLS_MODE: strict
+      HTTP_PROXY: ${RANCHER_OUTBOUND_PROXY:-}
+      HTTPS_PROXY: ${RANCHER_OUTBOUND_PROXY:-}
+      ALL_PROXY: ${RANCHER_OUTBOUND_PROXY:-}
+      http_proxy: ${RANCHER_OUTBOUND_PROXY:-}
+      https_proxy: ${RANCHER_OUTBOUND_PROXY:-}
+      all_proxy: ${RANCHER_OUTBOUND_PROXY:-}
+      NO_PROXY: ${RANCHER_NO_PROXY:-localhost,127.0.0.1,rancher.k3d.test,.svc,.cluster.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
+      no_proxy: ${RANCHER_NO_PROXY:-localhost,127.0.0.1,rancher.k3d.test,.svc,.cluster.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
+    volumes:
+      - rancher-data:/var/lib/rancher
+      - ./.work/cert.pem:/etc/rancher/ssl/cert.pem:ro
+      - ./.work/key.pem:/etc/rancher/ssl/key.pem:ro
+      - ./.work/ca.crt:/etc/rancher/ssl/cacerts.pem:ro
+    extra_hosts:
+      - rancher.k3d.test:127.0.0.1
+    networks:
+      management:
+        aliases:
+          - rancher.k3d.test
+volumes:
+  rancher-data: {}
+networks:
+  management:
+    external: true
+    name: federation-learning-platform-rancher-local

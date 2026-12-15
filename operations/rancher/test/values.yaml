@@ -1,0 +1,7 @@
+hostname: rancher.example.com
+replicas: 1
+privateCA: true
+agentTLSMode: strict
+tls: external
+ingress:
+  enabled: false

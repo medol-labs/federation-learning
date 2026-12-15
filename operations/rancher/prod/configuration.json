@@ -1,0 +1,28 @@
+{
+  "managedBy": "medol-codegen/operations/rancher",
+  "enabled": true,
+  "mode": "helm",
+  "site": "platform",
+  "version": "v2.13.1",
+  "hostname": "rancher.example.com",
+  "privateCA": true,
+  "tlsTermination": "external",
+  "replicas": 1,
+  "image": "rancher/rancher:v2.13.1",
+  "systemDefaultRegistry": "",
+  "httpsPort": 443,
+  "apiPort": 26443,
+  "k3sImage": "rancher/k3s:v1.33.5-k3s1",
+  "name": "federation-learning-platform-rancher-prod",
+  "nodePort": 30090,
+  "environment": "prod",
+  "generatedFiles": [
+    ".gitignore",
+    "configuration.json",
+    "rancher.mjs",
+    "README.md",
+    "values.yaml",
+    "service.nodeport.yaml",
+    "nginx.conf.example"
+  ]
+}

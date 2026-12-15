@@ -1,6 +1,12 @@
 # Reference monitoring stack for local tests only. Production uses external mode.
 environments:
   local:
+    rancher:
+      mode: docker
+      hostname: rancher.k3d.test
+      httpsPort: 24443
+      apiPort: 26443
+      k3sImage: rancher/k3s:v1.33.5-k3s1
     browserOrigins:
       - http://192.168.50.2:31080
       - http://localhost:31080

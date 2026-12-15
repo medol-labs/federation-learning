@@ -90,14 +90,14 @@ sudo k3s ctr images import /secure/site-nginx.tar
 
 ### Rancher 与浏览器
 
-浏览器和运维机操作系统导入企业根 CA。Rancher Helm 使用 `values.example.yaml` 加 `values.internal-ca.example.yaml`，创建其 CA Secret 后安装或更新。
+浏览器和运维机操作系统导入企业根 CA。Rancher 配置在 `operations/config/common.yml` 和环境覆盖的 `rancher` 中维护。启用 `privateCA: true` 后，生成的 `operations/rancher/<environment>/values.yaml` 会包含 `privateCA: true` 和 `agentTLSMode: strict`。生成的安装脚本接收运行时 `--ca-file` 并创建 CA Secret；手工安装时也可先按下面的命令创建。
 
 ```bash
 kubectl --context "$PLATFORM_CONTEXT" -n cattle-system create secret generic tls-ca \
   --from-file=cacerts.pem=/secure/internal-ca/cacerts.pem --dry-run=client -o yaml \
   | kubectl --context "$PLATFORM_CONTEXT" apply -f -
 # Helm 安装/升级命令同时指定
-# -f operations/rancher/values.private.yaml -f operations/rancher/values.internal-ca.example.yaml
+# -f operations/rancher/prod/values.yaml
 ```
 
 Rancher 的 TLS 证书由平台 `site-tls` 提供，`tls-ca` 提供 Agent 验证用的 CA。先确认 HTTPS 域名和 server-url 一致，再生成参与方注册清单。已有 Rancher 更换 CA 时遵循官方 Agent 证书更新流程。

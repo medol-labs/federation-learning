@@ -71,3 +71,12 @@ applications:
       limits: {cpu: "2", memory: 1536Mi}
     healthCheck:
       startupTimeoutSeconds: 180
+
+# One optional Rancher management deployment, outside business site manifests.
+rancher:
+  enabled: true
+  site: platform
+  version: v2.13.1
+  hostname: rancher.example.com
+  privateCA: true
+  tlsTermination: external

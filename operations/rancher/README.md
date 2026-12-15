@@ -4,14 +4,30 @@ Rancher 管理平台集群及各参与方独立 K3s 集群。参与方管理 Age
 
 本地独立 Docker Rancher 与 k3d 的 HTTPS 测试使用 [本地验证配置](LOCAL-HTTPS.md)，包含私有 CA、单节点集群接入和代理运维检查。
 
-本目录是项目手工维护的管理配置。示例将 Rancher 单副本部署到云端平台集群的 `cattle-system`，使用独立 HTTPS 域名。默认通过 [站点 TLS 代理](../tls/README.md) 直连 Rancher ClusterIP Service。`service.yaml` 和 `nginx.conf.example` 供使用独立外部代理时选用，该路径使用 NodePort 30090。管理服务与平台同机时，共享该服务器的故障域。
+当前部署入口由 operations 生成器维护，配置位于 `operations/config/common.yml` 的 `rancher` 和各环境覆盖中。默认关闭；本项目已启用，管理站点为 platform，local 使用 Docker/k3d，其余环境使用 Helm。
+
+```bash
+gen /opt/codegen/.generator/app/ --generator operations --generator-type rancher --environment prod
+gen /opt/codegen/.generator/app/ --generator operations --generator-type rancher --environment local
+```
+
+生成结果见 [生产 Helm 部署](prod/README.md) 和 [本地 Docker/k3d 验证](local/README.md)。其他环境采用 `operations/rancher/<environment>/`，每个环境仅生成一套管理配置，不加入各参与方站点的业务清单。安装时显式指定管理 context，证书、私钥和密码在运行时注入。
+
+本目录根部的配置及 LOCAL-HTTPS.md 保留为前次实测记录，新的部署使用环境目录中的生成结果。示例将 Rancher 单副本部署到云端平台集群的 `cattle-system`，使用独立 HTTPS 域名。默认通过 [站点 TLS 代理](../tls/README.md) 直连 Rancher ClusterIP Service。`service.yaml` 和 `nginx.conf.example` 供使用独立外部代理时选用，该路径使用 NodePort 30090。管理服务与平台同机时，共享该服务器的故障域。
 
 ## 安装
 
-先按 Rancher 支持矩阵选择与平台、参与方 K3s 兼容的 Rancher chart 版本，记录具体版本。安装命令在有平台集群管理权限的云端机器执行。此时云端可以管理平台自己的集群，各参与方后续通过注册建立管理连接。官方 Helm chart、TLS 终止及 Agent 证书校验配置以所选版本为准。[Rancher 安装文档](https://ranchermanager.docs.rancher.com/getting-started/installation-and-upgrade/install-upgrade-on-a-kubernetes-cluster/) · [Helm 参数](https://ranchermanager.docs.rancher.com/getting-started/installation-and-upgrade/installation-references/helm-chart-options)
+可优先使用生成的安装命令（内部 CA 参数按实际证书填写）：
 
 ```bash
-cp operations/rancher/values.example.yaml operations/rancher/values.private.yaml
+node operations/rancher/prod/rancher.mjs install --context PLATFORM_CONTEXT --ca-file /secure/internal-ca/cacerts.pem --dry-run
+# 核对后移除 --dry-run 执行安装/升级。
+```
+
+如需手工 Helm 安装，先按 Rancher 支持矩阵选择与平台、参与方 K3s 兼容的 Rancher chart 版本，记录具体版本。安装命令在有平台集群管理权限的云端机器执行。此时云端可以管理平台自己的集群，各参与方后续通过注册建立管理连接。官方 Helm chart、TLS 终止及 Agent 证书校验配置以所选版本为准。[Rancher 安装文档](https://ranchermanager.docs.rancher.com/getting-started/installation-and-upgrade/install-upgrade-on-a-kubernetes-cluster/) · [Helm 参数](https://ranchermanager.docs.rancher.com/getting-started/installation-and-upgrade/installation-references/helm-chart-options)
+
+```bash
+cp operations/rancher/prod/values.yaml operations/rancher/prod/values.private.yaml
 # 编辑 hostname。安装与升级均填写实际 chart 版本。
 RANCHER_CHART_VERSION=填写选定版本
 PLATFORM_CONTEXT=填写平台集群context
@@ -19,7 +35,7 @@ helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
 helm repo update
 helm upgrade --install rancher rancher-stable/rancher \
   --kube-context "$PLATFORM_CONTEXT" --namespace cattle-system --create-namespace \
-  --version "$RANCHER_CHART_VERSION" -f operations/rancher/values.private.yaml
+  --version "$RANCHER_CHART_VERSION" -f operations/rancher/prod/values.private.yaml
 kubectl --context "$PLATFORM_CONTEXT" -n cattle-system rollout status deployment/rancher --timeout=600s
 ```
 

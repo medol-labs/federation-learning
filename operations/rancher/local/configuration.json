@@ -1,0 +1,36 @@
+{
+  "managedBy": "medol-codegen/operations/rancher",
+  "enabled": true,
+  "mode": "docker",
+  "site": "platform",
+  "version": "v2.13.1",
+  "hostname": "rancher.k3d.test",
+  "privateCA": true,
+  "tlsTermination": "external",
+  "replicas": 1,
+  "image": "rancher/rancher:v2.13.1",
+  "systemDefaultRegistry": "",
+  "httpsPort": 24443,
+  "apiPort": 26443,
+  "k3sImage": "rancher/k3s:v1.33.5-k3s1",
+  "name": "federation-learning-platform-rancher-local",
+  "nodePort": 30090,
+  "environment": "local",
+  "compatibility": {
+    "version": "v2.13.1",
+    "capiCrds": "https://raw.githubusercontent.com/rancher/rancher/v2.13.1/pkg/crds/provisioningv2/capi-crds.yaml",
+    "capiChart": "rancher-provisioning-capi-108.0.0+up0.9.0.tgz",
+    "capiImageRepository": "rancher/cluster-api-controller",
+    "capiImageTag": "v1.10.6",
+    "apiExtensionSecretWatch": true
+  },
+  "generatedFiles": [
+    ".gitignore",
+    "configuration.json",
+    "rancher.mjs",
+    "README.md",
+    "docker-compose.yml",
+    "k3d.yaml",
+    "api-extension-watch.yaml"
+  ]
+}

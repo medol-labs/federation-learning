@@ -88,6 +88,7 @@ operations/
   apisix/<environment>/             standalone gateway configuration
   docker-compose/<environment>/     Compose file, env example, database init files
   harbor/<environment>/             optional Harbor installation assets
+  rancher/<environment>/            optional shared management plane (Helm or local Docker/k3d)
   zot/<environment>/                optional Zot registry assets
   k3s/base/                         common K3s resources
   k3s/environments/<environment>/   environment ConfigMaps and patches
