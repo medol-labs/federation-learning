@@ -1,0 +1,25 @@
+# Rancher v2.13.1 Docker test: remotedialer-proxy v0.6.0 watches its CA Secret.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: local-api-extension-ca-watch
+  namespace: cattle-system
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    resourceNames: [api-extension-ca]
+    verbs: [list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: local-api-extension-ca-watch
+  namespace: cattle-system
+subjects:
+  - kind: ServiceAccount
+    name: api-extension
+    namespace: cattle-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: local-api-extension-ca-watch

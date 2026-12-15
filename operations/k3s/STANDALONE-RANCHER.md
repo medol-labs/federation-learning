@@ -14,6 +14,8 @@
 
 平台关闭创建 Runtime Agent 的 K3s 部署功能，参与方工作负载由云端运维通过 Rancher 部署。平台聚合沿用现有默认 `embedded` 模式；平台代码中配置独立聚合 Engine 的路径依赖指定 HTTP endpoint，本方案没有把这条路径改为动态创建聚合 Engine。
 
+平台全局模型评估使用独立 Kubernetes Job，复用训练配置锁定的 Engine 镜像、digest 和 plugin profile，由平台节点从 Zot 拉取。评估完成或失败后删除 Job 和 Service；Job 同时设置运行期限和结束后的 TTL。平台只获得当前 Namespace 的 Job 创建、查询、删除以及 Service 创建、删除权限，评估 Engine 不挂载 API Token。当前 embedded 聚合仅支持单参与方明文更新；多方或安全聚合仍需另行配置支持的聚合实现。
+
 ## 1. 安装云端管理服务
 
 按 [Rancher 管理服务配置](../rancher/README.md) 在云端安装 Rancher。按 [各服务 TLS 配置](../tls/README.md) 准备 DNS、证书和平台站点 HTTPS 代理，由代理直接转发 Rancher 的 ClusterIP Service，同时提供平台业务和 Zot 的 443 入口。平台首次安装使用云端本地管理权限，先启动 Rancher chart、平台 TLS Secret 和站点 overlay，确认 Rancher HTTPS 可用后再接入参与方。管理服务与平台同机部署时共享故障域。
@@ -101,6 +103,32 @@ cp operations/k3s/standalone/participant.example.json operations/k3s/standalone/
 
 先部署平台，再准备组织、基础设施和 Agent 身份，安装模式选 `MANUAL_GUIDED`。JSON 示例的 tls 块生成站点 Nginx 代理，通过节点 443 提供 HTTPS。提前创建 site-tls 和所需 CA Secret，确认节点 443 可用。API 地址分别带 `/api/federation-learning-platform`、`/api/federation-learning-support`、`/api/federation-learning-runtime-agent`。
 
+### 平台评估验证集
+
+平台节点先创建上传目录 `sudo mkdir -p /data/federation-learning/uploads`，实例 `uploadDir` 可修改该位置。Support 文件存储挂载此持久目录，平台数据库及上传目录需同时备份。已有部署从临时目录迁移时，先停止业务写入，备份 Support 的 `/tmp/medo/file-upload` 内容并迁移到该目录，再应用更新；否则历史模型引用仍在数据库中，但文件会丢失。目录权限按实际镜像用户设置。
+
+平台实例的 `evaluationDatasetDir` 默认为 `/data/federation-learning/evaluation`，先在平台节点创建并准备数据。按 Feature Schema ID 分目录，Engine 只读挂载到 `/workspace/evaluation`。例如：
+
+```text
+/data/federation-learning/evaluation/<featureSchemaId>/manifest.json
+/data/federation-learning/evaluation/<featureSchemaId>/holdout.csv
+```
+
+`manifest.json` 示例：
+
+```json
+{
+  "featureSchemaId": "替换为实际 UUID",
+  "version": "readmission-holdout-v1",
+  "file": "holdout.csv",
+  "sha256": "替换为 CSV 内容的 SHA-256",
+  "features": ["age_years", "systolic_bp_mm_hg", "fasting_glucose_mg_dl"],
+  "label": "readmission_risk"
+}
+```
+
+使用独立于训练数据的固定验证集，字段及顺序匹配模型输入。Engine 校验数据摘要，返回实际混淆矩阵、样本数、验证集版本及摘要；平台校验响应后记录评估结果。缺少目录、清单或镜像不支持 `/evaluations` 都会导致评估失败。发布前确认业务 RuntimeEngineProfile 的镜像同时支持训练及评估，不要复用已缓存的可变标签。此配置不需要固定运行一个评估 Engine。Compose 或其他显式配置 `remote` 模式的部署仍使用原有 HTTP endpoint。
+
 ## 4. 云端生成与发布
 
 运维机需 Node.js 和 kubectl，本地渲染不连接参与方。实例配置和生成 overlay 已被 Git 忽略。
@@ -170,3 +198,12 @@ kubectl --context "$PARTICIPANT_CONTEXT" auth can-i create deployments \
 在 Rancher 中查看 Pod 日志、事件及容器 Shell。Engine Pending 时检查节点标签和目录；ImagePullBackOff 时检查业务镜像引用、节点 Zot 网络/证书/凭据；Forbidden 时检查本集群调度 RoleBinding。管理集群显示离线时由参与方本地管理员检查 K3s、DNS、证书、管理 Agent 和出口连接。
 
 单节点和本地磁盘属于单点部署。各方备份数据库、上传文件、数据集和 K3s 配置。回滚应用时确认数据库兼容，旧 manifest 不会回滚 Secret 或数据。宿主机系统、磁盘或网络失效需要本地或带外运维。合并平台与参与方的 `single-node` 目录属于本地调试方案，正式站点使用本文的独立 `sites/platform` 和 `sites/participant`。
+
+
+## 7. 本地 k3d 完整链路验证记录
+
+2026-12-13，在平台与参与方两个独立单节点 k3d 集群上，使用 HTTPS Zot、内部 CA 和业务配置锁定的 sklearn 镜像 digest，完成单参与方明文训练任务。任务经过两轮参与方动态 Engine 训练、模型上传、embedded 聚合、平台动态评估 Job，最终状态为 `Completed`，最终模型文件可下载。
+
+训练使用 80 行合成数据；固定验证集版本为 `synthetic-readmission-holdout-v1`，共 8 行，SHA-256 为 `ca8f8a187e1cc4594e2a5eeeb38fe38bdbfe5e5dee97c9be115aaebe9d5f6ccd`。第 1 轮 TP/TN/FP/FN 为 4/0/4/0，第 2 轮为 0/4/0/4，两轮准确率均为 0.5。此结果用于验证业务及部署链路，不代表模型质量。
+
+同时验证：两轮 Engine 回收；平台评估调度账号可以在业务 Namespace 创建 Job，不能创建 Deployment，也不能在 default Namespace 创建 Job；Support 使用持久目录后重启，最终模型内容摘要保持一致。多参与方、安全聚合和其他模型插件未在本次测试中覆盖。

@@ -13,6 +13,10 @@ import org.springframework.http.MediaType
 import tech.medo.infrastructure.secondary.secureaggregation.secureaggregationsession.completehomomorphicaggregationsession.AggregationRuntimeProperties
 import tech.medo.trainingorchestration.submitglobalmodelevaluation.SubmitGlobalModelEvaluationInput
 import tech.medo.trainingorchestration.submitglobalmodelevaluation.SubmitGlobalModelEvaluationResult
+import io.fabric8.kubernetes.client.KubernetesClient
+import org.mockito.Mockito.mock
+import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelRepository
+import tech.medo.trainingorchestration.runtimeengineprofilecatalog.RuntimeEngineProfileCatalogReadModelRepository
 
 class LocalSubmitGlobalModelEvaluationAdapterTest {
     @Test
@@ -25,8 +29,11 @@ class LocalSubmitGlobalModelEvaluationAdapterTest {
         server.expect(requestTo("http://engine/evaluations")).andRespond(withSuccess(
             """{"modelArtifactDigest":"$digest","validationDatasetVersion":"v1","validationDatasetDigest":"$digest","evaluatedSampleCount":4,"truePositiveCount":1,"trueNegativeCount":2,"falsePositiveCount":1,"falseNegativeCount":0}""",
             MediaType.APPLICATION_JSON))
-        val adapter = LocalSubmitGlobalModelEvaluationAdapter(builder,
-            AggregationRuntimeProperties(supportEndpoint = "http://support", runtimeEngineEndpoint = "http://engine"))
+        val properties = AggregationRuntimeProperties(supportEndpoint = "http://support", runtimeEngineEndpoint = "http://engine")
+        val runtime = GlobalModelEvaluationRuntime(GlobalModelEvaluationProperties(), properties,
+            mock(KubernetesClient::class.java), mock(TrainingRunConfigurationCatalogReadModelRepository::class.java),
+            mock(RuntimeEngineProfileCatalogReadModelRepository::class.java))
+        val adapter = LocalSubmitGlobalModelEvaluationAdapter(builder, properties, runtime)
         val input = SubmitGlobalModelEvaluationInput(
             trainingJobId = UUID.fromString("11111111-1111-4111-8111-111111111111"),
             trainingRunConfigurationId = UUID.fromString("22222222-2222-4222-8222-222222222222"),

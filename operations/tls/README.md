@@ -82,6 +82,8 @@ sudo k3s ctr images import /secure/site-nginx.tar
 
 使用现有 `prepare-k3s-site.mjs --config` 命令重新生成、渲染并部署。生成的 `site-https` Deployment 与 Secret 位于业务 Namespace，代理关闭请求缓冲并支持大文件上传、WebSocket 和长时间请求。后端通过 `SERVER_FORWARD_HEADERS_STRATEGY=framework` 处理 HTTPS 转发头。
 
+平台脚本同时将 Support 的 `FILE_UPLOAD_PUBLIC_BASE_URL` 设为平台 HTTPS 域名下的 `/api/federation-learning-support`，供上传结果和后续训练计划引用。若 Support 使用独立入口，可在平台实例设置 `supportPublicUrl`。使用无 tls 的 HTTP 平台时，也应显式填写这个字段，避免文件 URI 使用默认 localhost。
+
 ## 3. 内部 CA 的客户端信任
 
 浏览器、Rancher 管理 Agent、Java 后端、Python Engine 和 containerd 各有自己的证书信任来源。使用内部 CA 时逐项配置。[Rancher CA Secret](https://ranchermanager.docs.rancher.com/getting-started/installation-and-upgrade/resources/add-tls-secrets) · [Java TLS 信任库](https://docs.oracle.com/en/java/javase/21/security/java-secure-socket-extension-jsse-reference-guide.html)
@@ -118,7 +120,7 @@ keytool -importcert -noprompt -alias federation-internal-root \
 ```bash
 kubectl --context "$TARGET_CONTEXT" -n federation-learning-platform create secret generic java-ca \
   --from-file=truststore.p12=/secure/truststore.p12 --dry-run=client -o yaml \
-  | kubectl --context "$TARGET_CONTEXT" apply -f -
+  | kubectl --context "$TARGET_CONTEXT" apply --server-side -f -
 ```
 
 实例 JSON 增加 `"javaTrustStoreSecret": "java-ca"`。脚本为 Platform、Support 或本参与方 Agent 挂载该信任库，并设置 `JDK_JAVA_OPTIONS`。该 truststore 存公共 CA 证书，示例密码 changeit 用于加载文件，证书私钥放在独立 TLS Secret。若项目已有 JDK_JAVA_OPTIONS，在部署 overlay 中合并原有选项和这里的 trustStore 参数。
@@ -131,10 +133,10 @@ kubectl --context "$TARGET_CONTEXT" -n federation-learning-platform create secre
 cat /etc/ssl/certs/ca-certificates.crt /secure/internal-ca/cacerts.pem > /secure/ca-bundle.pem
 kubectl --context "$PARTICIPANT_CONTEXT" -n federation-learning-platform create secret generic service-ca \
   --from-file=ca-bundle.pem=/secure/ca-bundle.pem --dry-run=client -o yaml \
-  | kubectl --context "$PARTICIPANT_CONTEXT" apply -f -
+  | kubectl --context "$PARTICIPANT_CONTEXT" apply --server-side -f -
 ```
 
-参与方实例 JSON 增加 `"engineCaSecret": "service-ca"`，使用包含此功能的新版 Runtime Agent 镜像。Agent 创建 Engine 时挂载这个 Secret，设置 `SSL_CERT_FILE` 和 `REQUESTS_CA_BUNDLE`，供 urllib/requests 访问 HTTPS 文件服务。安全聚合已有专用 custody CA 挂载继续按其业务流程配置。
+参与方实例 JSON 增加 `"engineCaSecret": "service-ca"`，使用包含此功能的新版 Runtime Agent 镜像。Agent 创建 Engine 时挂载这个 Secret，设置 `SSL_CERT_FILE` 和 `REQUESTS_CA_BUNDLE`，供 urllib/requests 访问 HTTPS 文件服务。完整 CA 包可能超过客户端 apply 的配置注解大小限制，上面的证书包 Secret 使用 server-side apply。安全聚合已有专用 custody CA 挂载继续按其业务流程配置。
 
 ### K3s/containerd 与构建机 Docker
 

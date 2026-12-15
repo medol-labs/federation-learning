@@ -31,6 +31,10 @@ data:
             regex_uri:
               - "^/api/federation-learning-runtime-agent/(.*)"
               - "/$1"
+      - id: "federation-learning-participant-console-site-root"
+        name: "Federation Learning Participant Console Root"
+        uri: "/*"
+        upstream_id: "federation-learning-participant-console"
     upstreams:
       - id: "federation-learning-participant-console"
         type: "roundrobin"

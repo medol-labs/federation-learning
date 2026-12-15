@@ -42,5 +42,7 @@
     "rancherDomain": "rancher.example.com",
     "zotDomain": "zot.example.com",
     "zotUpstream": "http://10.0.0.10:5000"
-  }
+  },
+  "evaluationDatasetDir": "/data/federation-learning/evaluation",
+  "uploadDir": "/data/federation-learning/uploads"
 }

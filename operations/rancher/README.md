@@ -2,6 +2,8 @@
 
 Rancher 管理平台集群及各参与方独立 K3s 集群。参与方管理 Agent 主动建立 HTTPS/WebSocket 连接，云端通过 Rancher 代理访问其 Kubernetes API。完整业务部署流程见 [独立 K3s 与 Rancher 运维](../k3s/STANDALONE-RANCHER.md)。
 
+本地独立 Docker Rancher 与 k3d 的 HTTPS 测试使用 [本地验证配置](LOCAL-HTTPS.md)，包含私有 CA、单节点集群接入和代理运维检查。
+
 本目录是项目手工维护的管理配置。示例将 Rancher 单副本部署到云端平台集群的 `cattle-system`，使用独立 HTTPS 域名。默认通过 [站点 TLS 代理](../tls/README.md) 直连 Rancher ClusterIP Service。`service.yaml` 和 `nginx.conf.example` 供使用独立外部代理时选用，该路径使用 NodePort 30090。管理服务与平台同机时，共享该服务器的故障域。
 
 ## 安装

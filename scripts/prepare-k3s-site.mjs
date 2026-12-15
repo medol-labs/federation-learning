@@ -22,9 +22,12 @@ const app = participant ? 'federation-learning-runtime-agent' : 'federation-lear
 const appEnv = {PLATFORM_RUNTIME_K3S_ENABLED: 'false', SERVER_FORWARD_HEADERS_STRATEGY: 'framework'};
 const resources = [];
 const patches = [];
+const uploadDir = config.uploadDir ?? '/data/federation-learning/uploads';
+if (!participant && !uploadDir.startsWith('/')) throw new Error('uploadDir must be absolute.');
 const pullSecrets = imagePullSecret ? [{name: imagePullSecret}] : [];
 const agentAccount = 'runtime-engine-scheduler';
 const engineAccount = 'runtime-engine';
+const evaluationAccount = 'global-evaluation-scheduler';
 let volumes = [];
 let mounts = [];
 if (participant) {
@@ -86,6 +89,27 @@ if (participant) {
             subjects: [{kind: 'ServiceAccount', name: agentAccount, namespace}],
             roleRef: {apiGroup: 'rbac.authorization.k8s.io', kind: 'Role', name: agentAccount}}
     );
+} else {
+    const evaluationDir = config.evaluationDatasetDir ?? '/data/federation-learning/evaluation';
+    if (!evaluationDir.startsWith('/')) throw new Error('evaluationDatasetDir must be absolute.');
+    Object.assign(appEnv, {
+        PLATFORM_RUNTIME_EVALUATION_MODE: 'kubernetes',
+        PLATFORM_RUNTIME_EVALUATION_NAMESPACE: namespace,
+        PLATFORM_RUNTIME_EVALUATION_NODE_NAME: node,
+        PLATFORM_RUNTIME_EVALUATION_SERVICE_ACCOUNT_NAME: 'global-evaluation-engine',
+        PLATFORM_RUNTIME_EVALUATION_DATASET_HOST_PATH: evaluationDir
+    });
+    resources.push(
+        {apiVersion: 'v1', kind: 'ServiceAccount', metadata: {name: evaluationAccount}, imagePullSecrets: pullSecrets},
+        {apiVersion: 'v1', kind: 'ServiceAccount', metadata: {name: 'global-evaluation-engine'}, automountServiceAccountToken: false, imagePullSecrets: pullSecrets},
+        {apiVersion: 'rbac.authorization.k8s.io/v1', kind: 'Role', metadata: {name: evaluationAccount}, rules: [
+            {apiGroups: ['batch'], resources: ['jobs'], verbs: ['get', 'create', 'delete']},
+            {apiGroups: [''], resources: ['services'], verbs: ['create', 'delete']}
+        ]},
+        {apiVersion: 'rbac.authorization.k8s.io/v1', kind: 'RoleBinding', metadata: {name: evaluationAccount},
+            subjects: [{kind: 'ServiceAccount', name: evaluationAccount, namespace}],
+            roleRef: {apiGroup: 'rbac.authorization.k8s.io', kind: 'Role', name: evaluationAccount}}
+    );
 }
 if (config.tls) {
     const tls = config.tls;
@@ -142,13 +166,27 @@ ${routes.map(route => `server {
     );
 }
 for (const backend of participant ? [app] : [app, 'federation-learning-support']) {
+    const publicSupportUrl = config.supportPublicUrl ?? (config.tls ? `https://${config.tls.domain}/api/federation-learning-support` : undefined);
+    const support = backend === 'federation-learning-support';
+    const backendVolumes = [
+        ...(config.javaTrustStoreSecret ? [{name: 'java-truststore', secret: {secretName: config.javaTrustStoreSecret}}] : []),
+        ...(support ? [{name: 'uploaded-files', hostPath: {path: uploadDir, type: 'Directory'}}] : [])
+    ];
+    const backendMounts = [
+        ...(config.javaTrustStoreSecret ? [{name: 'java-truststore', mountPath: '/etc/medol/tls', readOnly: true}] : []),
+        ...(support ? [{name: 'uploaded-files', mountPath: '/workspace/uploads'}] : [])
+    ];
     patches.push({target: {kind: 'Deployment', name: backend}, patch: JSON.stringify({
         apiVersion: 'apps/v1', kind: 'Deployment', metadata: {name: backend}, spec: {template: {spec: {
             containers: [{name: backend, env: [
                 {name: 'SERVER_FORWARD_HEADERS_STRATEGY', value: 'framework'},
+                ...(support ? [{name: 'FILE_UPLOAD_LOCAL_ROOT_DIRECTORY', value: '/workspace/uploads'}] : []),
+                ...(!participant && backend === 'federation-learning-support' && publicSupportUrl
+                    ? [{name: 'FILE_UPLOAD_PUBLIC_BASE_URL', value: publicSupportUrl}] : []),
                 ...(config.javaTrustStoreSecret ? [{name: 'JDK_JAVA_OPTIONS', value: '-Djavax.net.ssl.trustStore=/etc/medol/tls/truststore.p12 -Djavax.net.ssl.trustStoreType=PKCS12 -Djavax.net.ssl.trustStorePassword=changeit'}] : [])
-            ], ...(config.javaTrustStoreSecret ? {volumeMounts: [{name: 'java-truststore', mountPath: '/etc/medol/tls', readOnly: true}]} : {})}],
-            ...(config.javaTrustStoreSecret ? {volumes: [{name: 'java-truststore', secret: {secretName: config.javaTrustStoreSecret}}]} : {})
+            ], ...(backendMounts.length ? {volumeMounts: backendMounts} : {})}],
+            ...(backendVolumes.length ? {volumes: backendVolumes} : {}),
+            ...(support ? {nodeSelector: {'kubernetes.io/hostname': node}} : {})
         }}}
     })});
 }
@@ -164,8 +202,8 @@ write('application.yaml', {apiVersion: 'apps/v1', kind: 'Deployment', metadata: 
     ...(participant ? {strategy: {type: 'Recreate', rollingUpdate: null}} : {}),
     template: {spec: {
         nodeSelector: {'kubernetes.io/hostname': node},
-        automountServiceAccountToken: participant,
-        serviceAccountName: participant ? agentAccount : 'default',
+        automountServiceAccountToken: true,
+        serviceAccountName: participant ? agentAccount : evaluationAccount,
         ...(participant ? {volumes} : {}),
         containers: [{name: app, env: Object.entries(appEnv).map(([name, value]) => ({name, value})),
             ...(participant ? {volumeMounts: mounts} : {})}]

@@ -1,5 +1,13 @@
 platform:
   runtime:
+    evaluation:
+      mode: ${PLATFORM_RUNTIME_EVALUATION_MODE:remote}
+      namespace: ${PLATFORM_RUNTIME_EVALUATION_NAMESPACE:default}
+      node-name: ${PLATFORM_RUNTIME_EVALUATION_NODE_NAME:}
+      service-account-name: ${PLATFORM_RUNTIME_EVALUATION_SERVICE_ACCOUNT_NAME:global-evaluation-engine}
+      dataset-host-path: ${PLATFORM_RUNTIME_EVALUATION_DATASET_HOST_PATH:/data/federation-learning/evaluation}
+      startup-timeout: ${PLATFORM_RUNTIME_EVALUATION_STARTUP_TIMEOUT:PT5M}
+      execution-timeout: ${PLATFORM_RUNTIME_EVALUATION_EXECUTION_TIMEOUT:PT5M}
     docker-compose:
       enabled: ${PLATFORM_RUNTIME_DOCKER_COMPOSE_ENABLED:true}
       compose-file: ${PLATFORM_RUNTIME_DOCKER_COMPOSE_FILE:../docker-compose-runtime-agent.yml}

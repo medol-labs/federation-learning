@@ -1,0 +1,40 @@
+services:
+  rancher:
+    image: ${RANCHER_IMAGE:-rancher/rancher:v2.13.1}
+    container_name: fl-rancher-https
+    privileged: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RANCHER_HTTPS_PORT:-24443}:${RANCHER_HTTPS_PORT:-24443}"
+    command:
+      - --https-listen-port=${RANCHER_HTTPS_PORT:-24443}
+    environment:
+      CATTLE_BOOTSTRAP_PASSWORD: ${RANCHER_BOOTSTRAP_PASSWORD:?Set RANCHER_BOOTSTRAP_PASSWORD in the private env file}
+      CATTLE_SERVER_URL: https://rancher.k3d.test:${RANCHER_HTTPS_PORT:-24443}
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      ALL_PROXY: ""
+      http_proxy: ""
+      https_proxy: ""
+      all_proxy: ""
+      NO_PROXY: localhost,127.0.0.1,.k3d.test,.svc,.cluster.local,10.42.0.0/16,10.43.0.0/16
+      no_proxy: localhost,127.0.0.1,.k3d.test,.svc,.cluster.local,10.42.0.0/16,10.43.0.0/16
+    volumes:
+      - rancher-data:/var/lib/rancher
+      - ./.work/docker-https/cert.pem:/etc/rancher/ssl/cert.pem:ro
+      - ./.work/docker-https/key.pem:/etc/rancher/ssl/key.pem:ro
+      - ./.work/docker-https/ca.crt:/etc/rancher/ssl/cacerts.pem:ro
+    extra_hosts:
+      - rancher.k3d.test:127.0.0.1
+    networks:
+      rancher-test:
+        aliases:
+          - rancher.k3d.test
+
+volumes:
+  rancher-data:
+
+networks:
+  rancher-test:
+    external: true
+    name: fl-rancher-https
