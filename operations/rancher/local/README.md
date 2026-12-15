@@ -25,7 +25,7 @@ cluster creates only one k3d server, preserves the default kubeconfig/context, s
 
 ### v2.13.1 Docker management dependencies
 
-This pinned compatibility profile installs the matching official CAPI CRDs and packaged chart, then grants the API extension list/watch access only to its own CA Secret. Other versions do not receive these workarounds automatically. First download the Rancher local management cluster kubeconfig to secure storage:
+This pinned compatibility profile preserves a Turtles-managed CAPI installation. Otherwise it installs Rancher Turtles with cluster-api-operator.cluster-api.enabled=false before the standalone CAPI chart so only one manager provisions CAPI. Never delete cattle-capi-system or transfer its ownership to resolve a conflict. The profile grants the API extension list/watch access only to its own CA Secret. Other versions do not receive these workarounds automatically. First download the Rancher local management cluster kubeconfig to secure storage:
 
 ```bash
 node rancher.mjs dependencies --kubeconfig /secure/rancher-local.kubeconfig --context MANAGEMENT_CONTEXT --dry-run

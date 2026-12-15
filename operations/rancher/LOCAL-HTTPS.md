@@ -134,3 +134,14 @@ k3d cluster start fl-rancher-https
 停止保留数据。不要在需要保留管理配置时执行 `docker compose down -v`。k3d 节点 IP 改变后需要检查节点网络和自定义 DNS；此处模拟单节点 K3s 的管理与 TLS 通道，生产参与方使用独立 K3s 服务器。
 
 此次重启测试曾出现内置 webhook 尚未就绪而阻止 Rancher 启动的情况。恢复时备份了 webhook 配置，临时调整启动失败策略，组件就绪后已还原原策略；未关闭 TLS 或 Agent 的 strict 校验。排查时先检查 Rancher 内部的 webhook、CAPI、API 扩展 Pod 和镜像，再检查下游 Agent，不能仅凭 /healthz 返回 200 判断完整接入成功。
+# 如果命名空间已归 rancher-turtles 管理，跳过下方两个 chart 的安装，保留原有 CAPI。
+docker exec fl-rancher-https kubectl get ns cattle-capi-system --ignore-not-found -o yaml
+# 独立 CAPI 模式：仅在尚未安装 Turtles 时执行以下安装。已有 Turtles 时先核对其 CAPI 开关已关闭。
+TURTLES_CHART_PATH=$(docker exec fl-rancher-https find /var/lib/rancher-data/local-catalogs \
+  -name 'rancher-turtles-108.0.1+up0.25.1.tgz' -print -quit)
+docker cp "fl-rancher-https:$TURTLES_CHART_PATH" .work/docker-https/rancher-turtles.tgz
+helm install rancher-turtles .work/docker-https/rancher-turtles.tgz \
+  --kubeconfig .work/docker-https/rancher-management.kubeconfig \
+  --namespace cattle-turtles-system --create-namespace \
+  --set cluster-api-operator.cluster-api.enabled=false --set features.no-cert-manager.enabled=true \
+  --labels catalog.cattle.io/cluster-repo-name=rancher-charts --wait --timeout 300s
