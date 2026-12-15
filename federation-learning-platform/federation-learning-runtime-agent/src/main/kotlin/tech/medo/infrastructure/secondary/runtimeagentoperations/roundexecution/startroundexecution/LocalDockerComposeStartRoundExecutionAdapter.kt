@@ -14,6 +14,7 @@ import java.time.Instant
 
 @Component
 class LocalDockerComposeStartRoundExecutionAdapter(
+    private val approval: tech.medo.infrastructure.secondary.runtimeagentoperations.roundexecution.DatasetApproval,
     private val properties: LocalRuntimeEngineProperties,
     private val commandRunner: LocalRuntimeEngineCommandRunner,
     private val runtimeEngineClient: RuntimeEngineClient,
@@ -26,6 +27,9 @@ class LocalDockerComposeStartRoundExecutionAdapter(
         properties.enabled && (properties.usesDockerCompose() || properties.usesPrestartedEngine())
 
     override fun start(input: StartRoundExecutionInput, jobId: String): StartRoundExecutionResult {
+        if (!approval.granted(input.organizationId, input.datasetId)) {
+            return StartRoundExecutionResult.Rejected(null, "Dataset ${input.datasetId} is not approved for training.")
+        }
         input.personalizationParameters()
         val binding = findBinding(input)
             ?: return StartRoundExecutionResult.Rejected(

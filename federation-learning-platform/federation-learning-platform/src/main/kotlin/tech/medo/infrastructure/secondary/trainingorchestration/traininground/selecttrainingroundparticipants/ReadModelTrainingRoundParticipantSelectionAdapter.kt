@@ -102,7 +102,7 @@ class ReadModelTrainingRoundParticipantSelectionAdapter(
             selection.joinedCount == 0L ->
                 "Federation $federationId has no joined organizations available for participant selection."
             selection.compatibleCount == 0L ->
-                "No schema-compatible and label-compatible dataset metadata was found for feature schema " +
+                "No approved dataset with compatible schema and labels was found for feature schema " +
                     "$featureSchemaId in joined federation organizations."
             selection.activeCount == 0L ->
                 "No active runtime identity was found for organizations with compatible datasets."

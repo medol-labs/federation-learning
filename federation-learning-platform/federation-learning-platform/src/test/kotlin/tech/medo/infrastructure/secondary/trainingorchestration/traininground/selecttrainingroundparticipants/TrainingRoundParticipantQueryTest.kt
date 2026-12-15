@@ -2,6 +2,12 @@ package tech.medo.infrastructure.secondary.trainingorchestration.traininground.s
 
 import java.time.LocalDateTime
 import tech.medo.trainingorchestration.events.*
+import tech.medo.trainingorchestration.trainingroundprogress.*
+import tech.medo.trainingorchestration.domain.states.TrainingRoundStateEnum
+import tech.medo.trainingorchestration.domain.types.TrainingRoundParticipant
+import tech.medo.infrastructure.secondary.trainingorchestration.RoundProgressFacts
+import tech.medo.infrastructure.secondary.trainingorchestration.RoundProgressFact
+import tech.medo.infrastructure.secondary.trainingorchestration.factId
 import tech.medo.trainingorchestration.trainingjobdashboard.TrainingJobDashboardReadModelProjectionUpdater
 import tech.medo.trainingorchestration.trainingroundprogress.TrainingRoundProgressReadModelProjectionUpdater
 import tech.medo.trainingorchestration.trainingparticipanteligibility.TrainingParticipantEligibilityReadModelProjectionUpdater
@@ -40,12 +46,15 @@ import tech.medo.infrastructure.secondary.trainingorchestration.traininground.st
 ])
 class TrainingRoundParticipantQueryTest(
     @Autowired private val query: TrainingRoundParticipantQuery,
+    @Autowired private val organizations: tech.medo.organizationmanagement.organizationdirectory.OrganizationDirectoryReadModelProjectionUpdater,
     @Autowired private val eligibility: TrainingParticipantEligibilityReadModelProjectionUpdater,
     @Autowired private val slots: TrainingRoundSlotLookup,
     @Autowired private val dashboard: TrainingJobDashboardReadModelProjectionUpdater,
     @Autowired private val progress: TrainingRoundProgressReadModelProjectionUpdater,
     @Autowired private val directory: FederationMembershipDirectoryReadModelProjectionUpdater,
     @Autowired private val jdbc: JdbcTemplate,
+    @Autowired private val rounds: TrainingRoundProgressReadModelRepository,
+    @Autowired private val facts: RoundProgressFacts,
 ) {
     private fun message(event: Any) = GenericEventMessage(MessageType(event.javaClass), event)
 
@@ -97,6 +106,11 @@ class TrainingRoundParticipantQueryTest(
             metadata,
         )
 
+        assertTrue(query.select(federationId, schemaId).candidates.isEmpty())
+        jdbc.update("""insert into runtime_dataset_approval
+            (id, organization_id, dataset_id, approval_status, occurred_at, source_sequence)
+            select runtime_dataset_binding_id, organization_id, dataset_id, 'Approved', current_timestamp, 1
+            from runtime_dataset_metadata_catalog where feature_schema_id=?""", schemaId)
         val selection = query.select(federationId, schemaId)
         assertEquals(2L, selection.joinedCount)
         assertEquals(29L, selection.compatibleCount)
@@ -153,7 +167,20 @@ class TrainingRoundParticipantQueryTest(
         jdbc.update("insert into runtime_identity_catalog (runtime_id,organization_id) values (?,?)", runtime, org)
         jdbc.update("""insert into runtime_dataset_metadata_catalog
             (runtime_dataset_binding_id, organization_id, runtime_id, dataset_id, feature_schema_id, schema_compatible, label_compatible)
-            values (?,?,?,?,?,true,true)""", UUID.randomUUID(), org, runtime, UUID.randomUUID(), schema)
+            values (?,?,?,?,?,true,true)""", UUID.randomUUID(), org, runtime, org, schema)
+        fun report(sequence: Long, status: String) {
+            val event = tech.medo.datasetgovernance.events.RuntimeDatasetApprovalRecordedEvent(
+                UUID.nameUUIDFromBytes("$org:$sequence".toByteArray()), org, LocalDateTime.of(2026, 1, 1, 12, 0),
+                sequence.toString(), org, status,
+            )
+            organizations.update(event, message(event))
+        }
+        jdbc.update("insert into organization_directory (organization_id) values (?)", org)
+        fun approvedCount() = jdbc.queryForObject(
+            "select approved_dataset_count from organization_directory where organization_id=?", Int::class.java, org,
+        )
+        report(1, "Approved")
+        assertEquals(1, approvedCount())
         jdbc.update("insert into federation_membership_directory (federation_id,organization_id) values (?,?)", federation, org)
         assertEquals(0L, query.select(federation, schema).joinedCount)
         ParticipantInvitedEvent(federation, "Study", org, "Hospital", "invite").also { directory.update(it, message(it)) }
@@ -163,6 +190,12 @@ class TrainingRoundParticipantQueryTest(
         checkStatus(federation, "Active")
         assertTrue(query.select(federation, schema).candidates.isEmpty())
         jdbc.update("update runtime_identity_catalog set identity_status='Active' where runtime_id=?", runtime)
+        assertEquals(1, query.select(federation, schema).selectedRuntimeCount)
+        report(2, "ApprovalRevoked")
+        report(1, "Approved")
+        assertEquals(0, approvedCount())
+        assertTrue(query.select(federation, schema).candidates.isEmpty())
+        report(3, "Approved")
         assertEquals(1, query.select(federation, schema).selectedRuntimeCount)
         ParticipantRejectedEvent(other, null, org, null, "no").also { directory.update(it, message(it)) }
         checkStatus(other, "Rejected")
@@ -217,6 +250,43 @@ class TrainingRoundParticipantQueryTest(
         assertEquals(1, active())
         TrainingJobCanceledEvent(job, null).also { dashboard.update(it, message(it)) }
         assertEquals(0, active())
+    }
+
+    @Test
+    fun lateExecutionReportsDoNotReplaceCompletionOrInflateDashboard() {
+        val job = UUID.randomUUID()
+        val round = UUID.randomUUID()
+        val runtime = UUID.randomUUID()
+        val org = UUID.randomUUID()
+        val plan = UUID.randomUUID()
+        rounds.save(TrainingRoundProgressReadModelProjection().apply {
+            trainingJobId = job
+            roundId = round
+            roundNumber = 1
+            minimumNodesPerRound = 1
+            selectedRuntimeCount = 1
+            state = TrainingRoundStateEnum.Running
+            selectedParticipants = listOf(TrainingRoundParticipant(org, runtime, UUID.randomUUID(), null, null, null, null))
+        })
+        facts.save(RoundProgressFact(factId(round, "plan", plan), round, "Dispatched", runtimeId = runtime))
+        jdbc.update("insert into training_job_dashboard (training_job_id, current_round_number) values (?,1)", job)
+        val completed = ParticipantExecutionStatusRecordedEvent(
+            UUID.randomUUID(), org, LocalDateTime.now(), "3", job, round, 1, runtime, plan,
+            UUID.randomUUID(), "attempt-2", "Completed", null,
+        )
+        val late = completed.copy(reportId = UUID.randomUUID(), sourceSequence = "1",
+            runtimeEngineJobId = "attempt-1", executionStatus = "Failed")
+        for (event in listOf(completed, late, completed)) {
+            progress.update(event, message(event))
+            dashboard.update(event, message(event))
+        }
+        val row = checkNotNull(rounds.findProjectionById(TrainingRoundProgressReadModelKey(job, round)))
+        assertEquals(1, row.completedRoundExecutionCount)
+        assertEquals(0, row.failedRoundExecutionCount)
+        assertEquals(0, row.submittedModelUpdateCount)
+        assertEquals(1, jdbc.queryForObject(
+            "select started_runtime_count from training_job_dashboard where training_job_id=?", Int::class.java, job,
+        ))
     }
 
     @Test

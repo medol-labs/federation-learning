@@ -25,8 +25,20 @@ class LocalAcceptExecutionPlanAdapterTest {
     private val organizationId = UUID.fromString("22222222-2222-4222-8222-222222222222")
 
     @Test
+    fun rejectsUnapprovedDatasetEvenWithMatchingBinding() {
+        val adapter = LocalAcceptExecutionPlanAdapter(
+            { _, _ -> false },
+            bindingRepository(binding(runtimeId = runtimeId, organizationId = organizationId)),
+            roundExecutionRepository(),
+        )
+        val result = adapter.execute(input()) as AcceptExecutionPlanResult.Rejected
+        assertTrue(result.rejectionReasons.any { "not approved" in it })
+    }
+
+    @Test
     fun acceptsWhenLocalRequirementsAreSatisfied() {
         val adapter = LocalAcceptExecutionPlanAdapter(
+            { _, _ -> true },
             bindingRepository = bindingRepository(
                 binding(runtimeId = runtimeId, organizationId = organizationId)
             ),
@@ -47,6 +59,7 @@ class LocalAcceptExecutionPlanAdapterTest {
     @Test
     fun rejectsWhenRuntimeDatasetBindingIsMissing() {
         val adapter = LocalAcceptExecutionPlanAdapter(
+            { _, _ -> true },
             bindingRepository = bindingRepository(),
             roundExecutionRepository = roundExecutionRepository()
         )
@@ -64,6 +77,7 @@ class LocalAcceptExecutionPlanAdapterTest {
     fun rejectsMissingPlanDatasetAndAmbiguousBindingsWithoutFallingBack() {
         val first = binding(runtimeId, organizationId)
         val adapter = LocalAcceptExecutionPlanAdapter(
+            { _, _ -> true },
             bindingRepository(first, first.copy(runtimeDatasetBindingId = UUID.randomUUID(), filePath = "/data/duplicate.csv")),
             roundExecutionRepository()
         )

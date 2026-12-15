@@ -144,7 +144,7 @@ context OrganizationManagement {
       subscribe OrganizationActivated
       subscribe OrganizationDeactivated
       subscribe OrganizationReactivated
-      subscribe DatasetApprovedForTraining
+      subscribe RuntimeDatasetApprovalRecorded
       eligible for InviteParticipant when {
         Organization.state == Active
       }
@@ -1929,6 +1929,50 @@ context DatasetGovernance {
     }
   }
 
+  concept RuntimeDatasetApprovalReport {
+    state Recorded
+    slice RecordRuntimeDatasetApproval
+  }
+
+  slice RecordRuntimeDatasetApproval {
+    actor RuntimeAgent
+    startsLifecycle
+
+    command RecordRuntimeDatasetApproval {
+      reportId: UUID id technical
+      organizationId: UUID
+      sourceOccurredAt: DateTime
+      sourceSequence: String
+      datasetId: UUID
+      approvalStatus: String
+    }
+
+    event RuntimeDatasetApprovalRecorded {
+      reportId: UUID id technical
+      organizationId: UUID
+      sourceOccurredAt: DateTime
+      sourceSequence: String
+      datasetId: UUID
+      approvalStatus: String
+    }
+
+    specification "Record RuntimeDatasetApproval from the participant" {
+      rule """
+        Count each organization and dataset once. Only the latest Approved decision allows training. Rejection and revocation remove approval.
+      """
+      scenario "Record approval revocation" {
+        when RecordRuntimeDatasetApproval {
+          reportId = "report-1"
+          sourceSequence = "1"
+          approvalStatus = "ApprovalRevoked"
+        }
+        then RuntimeDatasetApprovalRecorded
+      }
+    }
+
+    state Recorded
+  }
+
   concept RuntimeDatasetMetadata {
     state MetadataReported
 
@@ -3078,6 +3122,7 @@ context TrainingOrchestration {
       subscribe TrainingJobPaused
       subscribe TrainingJobResumed
       subscribe TrainingJobCanceled
+      subscribe ParticipantExecutionStatusRecorded
       subscribe TrainingRoundStarted
       subscribe TrainingRoundCompleted
       subscribe TrainingJobCompleted
@@ -3261,6 +3306,7 @@ context TrainingOrchestration {
     personalizationProfileId: UUID?
   }
 
+  // Require explicit current approval of the organization dataset in addition to compatible metadata.
   slice SelectTrainingRoundParticipants {
     startsLifecycle
     reactsTo TrainingJobSubmitted
@@ -4753,38 +4799,69 @@ context TrainingOrchestration {
     }
   }
 
+  concept ParticipantExecutionStatusReport {
+    state Recorded
+    slice RecordParticipantExecutionStatus
+  }
+
+  slice RecordParticipantExecutionStatus {
+    actor RuntimeAgent
+    startsLifecycle
+
+    command RecordParticipantExecutionStatus {
+      reportId: UUID id technical
+      organizationId: UUID
+      sourceOccurredAt: DateTime
+      sourceSequence: String
+      trainingJobId: UUID
+      roundId: UUID
+      roundNumber: Int
+      runtimeId: UUID
+      executionPlanId: UUID
+      roundExecutionId: UUID
+      runtimeEngineJobId: String?
+      executionStatus: String
+      failureReason: String?
+    }
+
+    event ParticipantExecutionStatusRecorded {
+      reportId: UUID id technical
+      organizationId: UUID
+      sourceOccurredAt: DateTime
+      sourceSequence: String
+      trainingJobId: UUID
+      roundId: UUID
+      roundNumber: Int
+      runtimeId: UUID
+      executionPlanId: UUID
+      roundExecutionId: UUID
+      runtimeEngineJobId: String?
+      executionStatus: String
+      failureReason: String?
+    }
+
+    specification "Record ParticipantExecutionStatus from the participant" {
+      rule """
+        Count distinct executions, not deliveries. Retain attempt history and use the latest source status per runtime for quorum.
+      """
+      scenario "Record execution completion" {
+        when RecordParticipantExecutionStatus {
+          reportId = "report-2"
+          sourceSequence = "1"
+          executionStatus = "Completed"
+        }
+        then ParticipantExecutionStatusRecorded
+      }
+    }
+
+    state Recorded
+  }
+
   slice FailTrainingRound {
     actor AggregationRuntime
 
-    automation FailRoundWhenRejectedUpdatesBreakQuorum {
-      on ModelUpdateSubmissionRejected
-      condition roundQuorumLost == true
-      emits FailTrainingRound
-    }
-
-    automation FailRoundWhenRuntimeExecutionFailureBreaksQuorum {
-      on RoundExecutionFailed
-      condition roundQuorumLost == true
-      emits FailTrainingRound
-    }
-
-    automation FailRoundWhenRuntimeExecutionStartFailureBreaksQuorum {
-      on RoundExecutionStartFailed
-      condition roundQuorumLost == true
-      emits FailTrainingRound
-    }
-
-    automation FailRoundWhenRuntimeExecutionStartRetryFailureBreaksQuorum {
-      on RoundExecutionStartRetryFailed
-      condition roundQuorumLost == true
-      emits FailTrainingRound
-    }
-
-    automation FailRoundWhenRuntimeExecutionRetryFailureBreaksQuorum {
-      on RoundExecutionRuntimeRetryFailed
-      condition roundQuorumLost == true
-      emits FailTrainingRound
-    }
+    // Fail only when terminal losses (rejected plans/updates or failed retries)
+    // make quorum impossible. Initial failures remain retryable.
 
     command FailTrainingRound {
       trainingJobId: UUID id technical
@@ -4876,14 +4953,7 @@ context TrainingOrchestration {
       subscribe TrainingRoundStartFailed
       subscribe ParticipantExecutionPlanGenerated
       subscribe ParticipantExecutionPlanDispatched
-      subscribe RoundExecutionStarted
-      subscribe RoundExecutionStartFailed
-      subscribe RoundExecutionStartRetryStarted
-      subscribe RoundExecutionStartRetryFailed
-      subscribe RoundExecutionCompleted
-      subscribe RoundExecutionFailed
-      subscribe RoundExecutionRuntimeRetryStarted
-      subscribe RoundExecutionRuntimeRetryFailed
+      subscribe ParticipantExecutionStatusRecorded
       subscribe ModelUpdateSubmissionReceived
       subscribe ModelUpdateSubmissionAccepted
       subscribe ModelUpdateSubmissionRejected
@@ -6161,6 +6231,97 @@ context RuntimeAgentOperations {
     emits SubmitAgentLocalModelUpdate
   }
 
+  integration ReportDatasetApprovedForTrainingToPlatform {
+    source Dataset
+    target DatasetGovernance
+    reactsTo DatasetApprovedForTraining
+    emits RecordRuntimeDatasetApproval
+  }
+
+  integration ReportDatasetRejectedForTrainingToPlatform {
+    source Dataset
+    target DatasetGovernance
+    reactsTo DatasetRejectedForTraining
+    emits RecordRuntimeDatasetApproval
+  }
+
+  integration ReportDatasetTrainingApprovalRevokedToPlatform {
+    source Dataset
+    target DatasetGovernance
+    reactsTo DatasetTrainingApprovalRevoked
+    emits RecordRuntimeDatasetApproval
+  }
+
+  integration ReportExecutionPlanAcceptedToPlatform {
+    source RoundExecution
+    target TrainingOrchestration
+    reactsTo ExecutionPlanAccepted
+    emits RecordParticipantExecutionStatus
+  }
+
+  integration ReportExecutionPlanRejectedToPlatform {
+    source RoundExecution
+    target TrainingOrchestration
+    reactsTo ExecutionPlanRejected
+    emits RecordParticipantExecutionStatus
+  }
+
+  integration ReportRoundExecutionStartedToPlatform {
+    source RoundExecution
+    target TrainingOrchestration
+    reactsTo RoundExecutionStarted
+    emits RecordParticipantExecutionStatus
+  }
+
+  integration ReportRoundExecutionStartFailedToPlatform {
+    source RoundExecution
+    target TrainingOrchestration
+    reactsTo RoundExecutionStartFailed
+    emits RecordParticipantExecutionStatus
+  }
+
+  integration ReportRoundExecutionStartRetryStartedToPlatform {
+    source RoundExecution
+    target TrainingOrchestration
+    reactsTo RoundExecutionStartRetryStarted
+    emits RecordParticipantExecutionStatus
+  }
+
+  integration ReportRoundExecutionStartRetryFailedToPlatform {
+    source RoundExecution
+    target TrainingOrchestration
+    reactsTo RoundExecutionStartRetryFailed
+    emits RecordParticipantExecutionStatus
+  }
+
+  integration ReportRoundExecutionCompletedToPlatform {
+    source RoundExecution
+    target TrainingOrchestration
+    reactsTo RoundExecutionCompleted
+    emits RecordParticipantExecutionStatus
+  }
+
+  integration ReportRoundExecutionFailedToPlatform {
+    source RoundExecution
+    target TrainingOrchestration
+    reactsTo RoundExecutionFailed
+    emits RecordParticipantExecutionStatus
+  }
+
+  integration ReportRoundExecutionRuntimeRetryStartedToPlatform {
+    source RoundExecution
+    target TrainingOrchestration
+    reactsTo RoundExecutionRuntimeRetryStarted
+    emits RecordParticipantExecutionStatus
+  }
+
+  integration ReportRoundExecutionRuntimeRetryFailedToPlatform {
+    source RoundExecution
+    target TrainingOrchestration
+    reactsTo RoundExecutionRuntimeRetryFailed
+    emits RecordParticipantExecutionStatus
+  }
+
   integration PlatformDatasetMetadataReporting {
     source AgentDatasetProfile
     target DatasetGovernance
@@ -7332,6 +7493,7 @@ context RuntimeAgentOperations {
     state PlanReceived
   }
 
+  // Verify local dataset approval at acceptance and again before each start or retry.
   slice AcceptExecutionPlan {
     reactsTo ExecutionPlanReceived
     port

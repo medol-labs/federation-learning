@@ -41,11 +41,17 @@ interface AcceptedRoundPlans : JpaRepository<AcceptedRoundPlan, UUID>
 @Primary
 @Transactional
 class RoundRetryProjectionUpdater(
+    private val reports: tech.medo.infrastructure.secondary.runtimeagentoperations.reporting.PlatformReports,
     private val catalog: RoundExecutionCatalogReadModelRepository,
     private val plans: AcceptedRoundPlans,
     private val mapper: ObjectMapper,
 ) : DefaultRoundExecutionCatalogReadModelProjectionUpdater(catalog) {
     override fun update(event: ExecutionPlanAcceptedEvent, message: EventMessage) {
+        reports.execution(
+            message, event.organizationId, event.trainingJobId, event.roundId, event.roundNumber,
+            event.runtimeId, event.executionPlanId, event.roundExecutionId, "PlanAccepted",
+            null, null,
+        )
         plans.save(AcceptedRoundPlan(event.executionPlanId, mapper.writeValueAsString(event)))
         super.update(event, message)
         stamp(event.roundExecutionId, message) { acceptedAt = it }
@@ -57,21 +63,41 @@ class RoundRetryProjectionUpdater(
     }
 
     override fun update(event: ExecutionPlanRejectedEvent, message: EventMessage) {
+        reports.execution(
+            message, event.organizationId, event.trainingJobId, event.roundId, event.roundNumber,
+            event.runtimeId, event.executionPlanId, event.roundExecutionId, "PlanRejected",
+            null, event.rejectionReasons.joinToString("; "),
+        )
         super.update(event, message)
         stamp(event.roundExecutionId, message) { rejectedAt = it }
     }
 
     override fun update(event: RoundExecutionStartedEvent, message: EventMessage) {
+        reports.execution(
+            message, event.organizationId, event.trainingJobId, event.roundId, event.roundNumber,
+            event.runtimeId, event.executionPlanId, event.roundExecutionId, "Started",
+            event.runtimeEngineJobId, null,
+        )
         super.update(event, message)
         stamp(event.roundExecutionId, message) { startedAt = it }
     }
 
     override fun update(event: RoundExecutionStartRetryStartedEvent, message: EventMessage) {
+        reports.execution(
+            message, event.organizationId, event.trainingJobId, event.roundId, event.roundNumber,
+            event.runtimeId, event.executionPlanId, event.roundExecutionId, "StartRetryStarted",
+            event.runtimeEngineJobId, null,
+        )
         super.update(event, message)
         stamp(event.roundExecutionId, message) { startedAt = it }
     }
 
     override fun update(event: RoundExecutionRuntimeRetryStartedEvent, message: EventMessage) {
+        reports.execution(
+            message, event.organizationId, event.trainingJobId, event.roundId, event.roundNumber,
+            event.runtimeId, event.executionPlanId, event.roundExecutionId, "RuntimeRetryStarted",
+            event.runtimeEngineJobId, null,
+        )
         super.update(event, message)
         stamp(event.roundExecutionId, message) { startedAt = it }
     }
@@ -79,6 +105,51 @@ class RoundRetryProjectionUpdater(
     override fun update(event: AgentLocalModelUpdateSubmittedEvent, message: EventMessage) {
         super.update(event, message)
         stamp(event.roundExecutionId, message) { submittedAt = it }
+    }
+
+    override fun update(event: RoundExecutionStartFailedEvent, message: EventMessage) {
+        super.update(event, message)
+        reports.execution(
+            message, event.organizationId, event.trainingJobId, event.roundId, event.roundNumber,
+            event.runtimeId, event.executionPlanId, event.roundExecutionId, "StartFailed",
+            event.runtimeEngineJobId, event.failureReason,
+        )
+    }
+
+    override fun update(event: RoundExecutionStartRetryFailedEvent, message: EventMessage) {
+        super.update(event, message)
+        reports.execution(
+            message, event.organizationId, event.trainingJobId, event.roundId, event.roundNumber,
+            event.runtimeId, event.executionPlanId, event.roundExecutionId, "StartRetryFailed",
+            event.runtimeEngineJobId, event.failureReason,
+        )
+    }
+
+    override fun update(event: RoundExecutionCompletedEvent, message: EventMessage) {
+        super.update(event, message)
+        reports.execution(
+            message, event.organizationId, event.trainingJobId, event.roundId, event.roundNumber,
+            event.runtimeId, event.executionPlanId, event.roundExecutionId, "Completed",
+            event.runtimeEngineJobId, null,
+        )
+    }
+
+    override fun update(event: RoundExecutionFailedEvent, message: EventMessage) {
+        super.update(event, message)
+        reports.execution(
+            message, event.organizationId, event.trainingJobId, event.roundId, event.roundNumber,
+            event.runtimeId, event.executionPlanId, event.roundExecutionId, "Failed",
+            event.runtimeEngineJobId, event.failureReason,
+        )
+    }
+
+    override fun update(event: RoundExecutionRuntimeRetryFailedEvent, message: EventMessage) {
+        super.update(event, message)
+        reports.execution(
+            message, event.organizationId, event.trainingJobId, event.roundId, event.roundNumber,
+            event.runtimeId, event.executionPlanId, event.roundExecutionId, "RuntimeRetryFailed",
+            event.runtimeEngineJobId, event.failureReason,
+        )
     }
 
     private fun stamp(

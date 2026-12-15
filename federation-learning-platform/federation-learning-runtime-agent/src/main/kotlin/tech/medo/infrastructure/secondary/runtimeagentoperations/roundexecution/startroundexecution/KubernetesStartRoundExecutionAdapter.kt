@@ -13,6 +13,7 @@ import java.time.Instant
 
 @Component
 class KubernetesStartRoundExecutionAdapter(
+    private val approval: tech.medo.infrastructure.secondary.runtimeagentoperations.roundexecution.DatasetApproval,
     private val properties: LocalRuntimeEngineProperties,
     private val manager: RuntimeEngineResourceManager,
     private val runtimeEngineClient: RuntimeEngineClient,
@@ -22,6 +23,9 @@ class KubernetesStartRoundExecutionAdapter(
     override fun supports(input: StartRoundExecutionInput): Boolean = properties.enabled && properties.usesKubernetes()
 
     override fun start(input: StartRoundExecutionInput, jobId: String): StartRoundExecutionResult {
+        if (!approval.granted(input.organizationId, input.datasetId)) {
+            return StartRoundExecutionResult.Rejected(null, "Dataset ${input.datasetId} is not approved for training.")
+        }
         val binding = bindingRepository.forExecutionPlan(input.runtimeId, input.organizationId, input.featureSchemaId, input.datasetId)
             ?: return StartRoundExecutionResult.Rejected(null, "No unique binding for planned dataset ${input.datasetId} on runtime ${input.runtimeId}.")
         val datasetPath = binding.filePath?.takeIf(String::isNotBlank)

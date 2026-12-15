@@ -36,6 +36,7 @@ class LocalDockerComposeStartRoundExecutionAdapterTest {
         val client = RecordingClient()
         val plan = input()
         val adapter = KubernetesStartRoundExecutionAdapter(
+            { _, _ -> true },
             LocalRuntimeEngineProperties(mode = "kubernetes", kubernetesImage = "registry.example/old-engine:v1"),
             manager, client, bindingRepository(listOf(binding(filePath = "/workspace/datasets/images"))),
             PlatformTrainingParametersClient { id ->
@@ -69,6 +70,7 @@ class LocalDockerComposeStartRoundExecutionAdapterTest {
         val client = RecordingClient()
         val image = "registry.example/engine:v1"
         val adapter = LocalDockerComposeStartRoundExecutionAdapter(
+            { _, _ -> true },
             LocalRuntimeEngineProperties(mode = "prestarted", endpoint = "http://training-engine:8080", prestartedImage = image),
             runner, client, bindingRepository(listOf(binding(filePath = "/workspace/datasets/alice.csv"))),
             PlatformTrainingParametersClient { ExecutionTrainingParameters(1, .001) }
@@ -208,6 +210,7 @@ class LocalDockerComposeStartRoundExecutionAdapterTest {
         bindings: List<RuntimeDatasetBindingCatalogReadModel>
     ): LocalDockerComposeStartRoundExecutionAdapter =
         LocalDockerComposeStartRoundExecutionAdapter(
+            { _, _ -> true },
             properties = LocalRuntimeEngineProperties(
                 composeFile = "../federation-learning-runtime-engine/docker-compose.yml",
                 projectName = "runtime-engine",

@@ -18,6 +18,7 @@ import tech.medo.shared.application.outbox.MedolOutboxAppender
 @Component
 class OrganizationDirectoryReadModelOutboxProjectionUpdater(
     private val repository: OrganizationDirectoryReadModelRepository,
+    private val approvals: DatasetApprovals,
     private val outbox: MedolOutboxAppender
 ) : OrganizationDirectoryReadModelProjectionUpdater {
     @Transactional
@@ -76,6 +77,15 @@ class OrganizationDirectoryReadModelOutboxProjectionUpdater(
         entity.state = OrganizationStateEnum.Active
         ProjectionMetadata.assign(entity, message)
         saveAndPublish(entity, event.organizationId.toString(), message)
+    }
+
+    @Transactional
+    override fun update(event: tech.medo.datasetgovernance.events.RuntimeDatasetApprovalRecordedEvent, message: EventMessage) {
+        approvals.record(event)
+        val row = repository.findProjectionById(event.organizationId) ?: return
+        row.approvedDatasetCount = approvals.countByOrganizationIdAndApprovalStatus(event.organizationId, "Approved")
+        ProjectionMetadata.assign(row, message)
+        saveAndPublish(row, event.organizationId.toString(), message)
     }
 
     private fun saveAndPublish(

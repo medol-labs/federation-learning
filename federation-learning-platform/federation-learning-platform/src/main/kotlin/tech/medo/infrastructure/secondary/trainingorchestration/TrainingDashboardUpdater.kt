@@ -19,6 +19,7 @@ class TrainingDashboardUpdater(
     private val rows: TrainingJobDashboardReadModelRepository,
     private val configurations: TrainingRunConfigurationCatalogReadModelRepository,
     private val counts: FederationCounts,
+    private val starts: DashboardStarts,
 ) : DefaultTrainingJobDashboardReadModelProjectionUpdater(rows) {
     override fun update(event: tech.medo.datasetgovernance.events.FeatureSchemaDefinedEvent, message: EventMessage) {
         refs.fill("training_job_dashboard", "feature_schema_id", event.featureSchemaId, "feature_domain", event.featureDomain)
@@ -61,7 +62,19 @@ class TrainingDashboardUpdater(
 
     override fun update(event: TrainingRoundStartedEvent, message: EventMessage) {
         super.update(event, message)
-        refresh(event.trainingJobId) { if (state == TrainingJobStateEnum.Submitted) state = TrainingJobStateEnum.Running }
+        refresh(event.trainingJobId) {
+            if (state == TrainingJobStateEnum.Submitted) state = TrainingJobStateEnum.Running
+            startedRuntimeCount = starts.countByRoundId(event.roundId).takeIf { it > 0 }
+        }
+    }
+
+    override fun update(event: ParticipantExecutionStatusRecordedEvent, message: EventMessage) {
+        if (event.executionStatus !in startedStatuses) return
+        if (rows.findProjectionById(event.trainingJobId)?.currentRoundNumber != event.roundNumber) return
+        starts.save(DashboardStart(factId(event.roundId, "started", event.runtimeId), event.roundId))
+        refresh(event.trainingJobId) {
+            if (currentRoundNumber == event.roundNumber) startedRuntimeCount = starts.countByRoundId(event.roundId)
+        }
     }
 
     override fun update(event: TrainingRoundCompletedEvent, message: EventMessage) {

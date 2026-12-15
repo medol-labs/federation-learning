@@ -12,6 +12,7 @@ import tech.medo.runtimeagentoperations.roundexecutioncatalog.RoundExecutionCata
 
 @Component
 class LocalAcceptExecutionPlanAdapter(
+    private val approval: tech.medo.infrastructure.secondary.runtimeagentoperations.roundexecution.DatasetApproval,
     private val bindingRepository: RuntimeDatasetBindingCatalogReadModelRepository,
     private val roundExecutionRepository: RoundExecutionCatalogReadModelRepository
 ) : AcceptExecutionPlanService {
@@ -30,6 +31,9 @@ class LocalAcceptExecutionPlanAdapter(
             // .none { it.runtimeId == input.runtimeId && it.state in busyStates }
 
         val rejectionReasons = buildList {
+            if (!approval.granted(input.organizationId, input.datasetId)) {
+                add("Dataset ${input.datasetId} is not approved for training.")
+            }
             if (!runtimeIdentityMatched) {
                 add("Execution plan runtimeId ${input.runtimeId} and organizationId ${input.organizationId} do not match a local runtime dataset binding.")
             }

@@ -21,6 +21,7 @@ import tech.medo.trainingorchestration.events.TrainingJobCanceledEvent
 import tech.medo.trainingorchestration.events.TrainingJobCompletedEvent
 import tech.medo.trainingorchestration.events.TrainingRoundStartedEvent
 import tech.medo.trainingorchestration.events.TrainingRoundCompletedEvent
+import tech.medo.trainingorchestration.events.ParticipantExecutionStatusRecordedEvent
 import tech.medo.trainingorchestration.domain.states.TrainingJobStateEnum
 
 
@@ -72,6 +73,11 @@ interface TrainingJobDashboardReadModelProjectionUpdater {
 
     fun update(
         event: TrainingRoundCompletedEvent,
+        message: EventMessage
+    )
+
+    fun update(
+        event: ParticipantExecutionStatusRecordedEvent,
         message: EventMessage
     )
 }
@@ -255,6 +261,22 @@ open class DefaultTrainingJobDashboardReadModelProjectionUpdater(
 
     }
 
+    @Transactional
+    open override fun update(
+        event: ParticipantExecutionStatusRecordedEvent,
+        message: EventMessage
+    ) {
+
+        val entity = repository.findProjectionById(event.trainingJobId) ?: TrainingJobDashboardReadModelProjection().apply {
+                this.trainingJobId = event.trainingJobId
+        }
+            entity.trainingJobId = event.trainingJobId
+            entity.currentRoundNumber = event.roundNumber
+            ProjectionMetadata.assign(entity, message)
+        repository.save(entity)
+
+    }
+
 }
 
 @Configuration(proxyBeanMethods = false)
@@ -347,6 +369,14 @@ class TrainingJobDashboardReadModelProjector(
     @EventHandler
     fun on(
         event: TrainingRoundCompletedEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
+        event: ParticipantExecutionStatusRecordedEvent,
         message: EventMessage
     ) {
         updater.update(event, message)

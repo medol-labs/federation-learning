@@ -16,6 +16,7 @@ import tech.medo.organizationmanagement.events.OrganizationRegisteredEvent
 import tech.medo.organizationmanagement.events.OrganizationActivatedEvent
 import tech.medo.organizationmanagement.events.OrganizationDeactivatedEvent
 import tech.medo.organizationmanagement.events.OrganizationReactivatedEvent
+import tech.medo.datasetgovernance.events.RuntimeDatasetApprovalRecordedEvent
 import tech.medo.organizationmanagement.domain.states.OrganizationStateEnum
 
 
@@ -37,6 +38,11 @@ interface OrganizationDirectoryReadModelProjectionUpdater {
 
     fun update(
         event: OrganizationReactivatedEvent,
+        message: EventMessage
+    )
+
+    fun update(
+        event: RuntimeDatasetApprovalRecordedEvent,
         message: EventMessage
     )
 }
@@ -146,6 +152,29 @@ open class DefaultOrganizationDirectoryReadModelProjectionUpdater(
         )
     }
 
+    @Transactional
+    open override fun update(
+        event: RuntimeDatasetApprovalRecordedEvent,
+        message: EventMessage
+    ) {
+
+        val entity = repository.findProjectionById(event.organizationId) ?: OrganizationDirectoryReadModelProjection().apply {
+                this.organizationId = event.organizationId
+        }
+            entity.organizationId = event.organizationId
+            ProjectionMetadata.assign(entity, message)
+        repository.save(entity)
+
+        outbox.appendReadModel(
+            sourceContext = "OrganizationManagement",
+            sourceReadModel = "OrganizationDirectory",
+            readModelKey = event.organizationId.toString(),
+            operation = "UPSERT",
+            payload = entity.toReadModel(),
+            message = message
+        )
+    }
+
 }
 
 @Configuration(proxyBeanMethods = false)
@@ -191,6 +220,14 @@ class OrganizationDirectoryReadModelProjector(
     @EventHandler
     fun on(
         event: OrganizationReactivatedEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
+        event: RuntimeDatasetApprovalRecordedEvent,
         message: EventMessage
     ) {
         updater.update(event, message)

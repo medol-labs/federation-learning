@@ -27,6 +27,7 @@ import tech.medo.trainingorchestration.events.SecureAggregationRequestedEvent
 import tech.medo.trainingorchestration.events.GlobalModelUpdatedEvent
 import tech.medo.trainingorchestration.events.GlobalModelEvaluationSubmittedEvent
 import tech.medo.trainingorchestration.events.TrainingRoundCompletedEvent
+import tech.medo.trainingorchestration.events.ParticipantExecutionStatusRecordedEvent
 import tech.medo.trainingorchestration.events.TrainingRoundFailedEvent
 import tech.medo.trainingorchestration.domain.states.TrainingRoundStateEnum
 import java.time.LocalDateTime
@@ -111,6 +112,11 @@ interface TrainingRoundProgressReadModelProjectionUpdater {
 
     fun update(
         event: TrainingRoundCompletedEvent,
+        message: EventMessage
+    )
+
+    fun update(
+        event: ParticipantExecutionStatusRecordedEvent,
         message: EventMessage
     )
 
@@ -515,6 +521,26 @@ open class DefaultTrainingRoundProgressReadModelProjectionUpdater(
 
     @Transactional
     open override fun update(
+        event: ParticipantExecutionStatusRecordedEvent,
+        message: EventMessage
+    ) {
+
+        val entity = repository.findProjectionById(TrainingRoundProgressReadModelKey(trainingJobId = event.trainingJobId, roundId = event.roundId)) ?: TrainingRoundProgressReadModelProjection().apply {
+                this.trainingJobId = event.trainingJobId
+                this.roundId = event.roundId
+        }
+            entity.trainingJobId = event.trainingJobId
+            entity.roundId = event.roundId
+            entity.roundNumber = event.roundNumber
+            event.failureReason?.let { entity.failureReason = it }
+            entity.quorumStatus = "Recorded"
+            ProjectionMetadata.assign(entity, message)
+        repository.save(entity)
+
+    }
+
+    @Transactional
+    open override fun update(
         event: TrainingRoundFailedEvent,
         message: EventMessage
     ) {
@@ -680,6 +706,14 @@ class TrainingRoundProgressReadModelProjector(
     @EventHandler
     fun on(
         event: TrainingRoundCompletedEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
+        event: ParticipantExecutionStatusRecordedEvent,
         message: EventMessage
     ) {
         updater.update(event, message)

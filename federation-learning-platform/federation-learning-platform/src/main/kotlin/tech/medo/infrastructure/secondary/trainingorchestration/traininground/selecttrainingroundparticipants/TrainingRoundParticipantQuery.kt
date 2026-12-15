@@ -51,6 +51,8 @@ class TrainingRoundParticipantQuery(private val jdbc: NamedParameterJdbcTemplate
                        coalesce(metadata.profiled_at, metadata.projection_updated_at) as report_time
                 from runtime_dataset_metadata_catalog metadata
                 join joined_organizations joined on joined.organization_id = metadata.organization_id
+                join runtime_dataset_approval approval on approval.organization_id = metadata.organization_id
+                  and approval.dataset_id = metadata.dataset_id and approval.approval_status = 'Approved'
                 where metadata.feature_schema_id = :featureSchemaId
                   and metadata.runtime_id is not null and metadata.dataset_id is not null
                   and metadata.schema_compatible = true and metadata.label_compatible = true

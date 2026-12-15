@@ -14,6 +14,7 @@ import tech.medo.runtimeagentoperations.events.*
 @Primary
 @Transactional
 class DatasetReadinessUpdater(
+    private val reports: tech.medo.infrastructure.secondary.runtimeagentoperations.reporting.PlatformReports,
     private val rows: DatasetReadinessReadModelRepository,
 ) : DefaultDatasetReadinessReadModelProjectionUpdater(rows) {
     override fun update(event: DatasetDeclaredEvent, message: EventMessage) {
@@ -24,16 +25,19 @@ class DatasetReadinessUpdater(
     override fun update(event: DatasetApprovedForTrainingEvent, message: EventMessage) {
         super.update(event, message)
         refresh(event.datasetId, message) { approvalStatus = "Approved" }
+        reports.approval(message, checkNotNull(rows.findProjectionById(event.datasetId)?.organizationId), event.datasetId, "Approved")
     }
 
     override fun update(event: DatasetRejectedForTrainingEvent, message: EventMessage) {
         super.update(event, message)
         refresh(event.datasetId, message) { approvalStatus = "Rejected" }
+        reports.approval(message, checkNotNull(rows.findProjectionById(event.datasetId)?.organizationId), event.datasetId, "Rejected")
     }
 
     override fun update(event: DatasetTrainingApprovalRevokedEvent, message: EventMessage) {
         super.update(event, message)
         refresh(event.datasetId, message) { approvalStatus = "ApprovalRevoked" }
+        reports.approval(message, checkNotNull(rows.findProjectionById(event.datasetId)?.organizationId), event.datasetId, "ApprovalRevoked")
     }
 
     override fun update(event: AgentDatasetAccessValidatedEvent, message: EventMessage) {

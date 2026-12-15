@@ -762,6 +762,14 @@
           ]
         },
         {
+          "id": "concept-ac2682ea",
+          "name": "RuntimeDatasetApprovalReport",
+          "title": "Runtime Dataset Approval Report",
+          "states": [
+            "Recorded"
+          ]
+        },
+        {
           "id": "concept-d33e2c96",
           "name": "RuntimeDatasetMetadata",
           "title": "Runtime Dataset Metadata",
@@ -826,6 +834,11 @@
           "id": "slice-1ed8c787",
           "name": "RuntimeDatasetMetadataCatalog",
           "title": "Runtime Dataset Metadata Catalog"
+        },
+        {
+          "id": "slice-f343e5d7",
+          "name": "RecordRuntimeDatasetApproval",
+          "title": "Record Runtime Dataset Approval"
         }
       ]
     },
@@ -960,6 +973,14 @@
             "Paused",
             "Canceled",
             "Completed"
+          ]
+        },
+        {
+          "id": "concept-30ccab4f",
+          "name": "ParticipantExecutionStatusReport",
+          "title": "Participant Execution Status Report",
+          "states": [
+            "Recorded"
           ]
         },
         {
@@ -1135,6 +1156,11 @@
           "id": "slice-4a16b8df",
           "name": "CompleteTrainingRound",
           "title": "Complete Training Round"
+        },
+        {
+          "id": "slice-d39fe7e6",
+          "name": "RecordParticipantExecutionStatus",
+          "title": "Record Participant Execution Status"
         },
         {
           "id": "slice-8107a71a",
@@ -3555,6 +3581,22 @@
       ]
     },
     {
+      "id": "concept-ac2682ea",
+      "name": "RuntimeDatasetApprovalReport",
+      "title": "Runtime Dataset Approval Report",
+      "context": "DatasetGovernance",
+      "states": [
+        "Recorded"
+      ],
+      "slices": [
+        {
+          "id": "slice-f343e5d7",
+          "name": "RecordRuntimeDatasetApproval",
+          "title": "Record Runtime Dataset Approval"
+        }
+      ]
+    },
+    {
       "id": "concept-d33e2c96",
       "name": "RuntimeDatasetMetadata",
       "title": "Runtime Dataset Metadata",
@@ -3732,6 +3774,22 @@
           "id": "slice-ba4b3f70",
           "name": "TrainingParticipantEligibility",
           "title": "Training Participant Eligibility"
+        }
+      ]
+    },
+    {
+      "id": "concept-30ccab4f",
+      "name": "ParticipantExecutionStatusReport",
+      "title": "Participant Execution Status Report",
+      "context": "TrainingOrchestration",
+      "states": [
+        "Recorded"
+      ],
+      "slices": [
+        {
+          "id": "slice-d39fe7e6",
+          "name": "RecordParticipantExecutionStatus",
+          "title": "Record Participant Execution Status"
         }
       ]
     },
@@ -5904,6 +5962,33 @@
       "startsLifecycle": false
     },
     {
+      "id": "transition-9a0b0c05",
+      "context": "DatasetGovernance",
+      "owner": {
+        "id": "concept-ac2682ea",
+        "type": "concept",
+        "name": "RuntimeDatasetApprovalReport",
+        "title": "Runtime Dataset Approval Report"
+      },
+      "slice": {
+        "id": "slice-f343e5d7",
+        "name": "RecordRuntimeDatasetApproval",
+        "title": "Record Runtime Dataset Approval"
+      },
+      "command": {
+        "id": "command-d583d8c4",
+        "name": "RecordRuntimeDatasetApproval",
+        "title": "Record Runtime Dataset Approval"
+      },
+      "event": {
+        "id": "event-a42c1b16",
+        "name": "RuntimeDatasetApprovalRecorded",
+        "title": "Runtime Dataset Approval Recorded"
+      },
+      "to": "Recorded",
+      "startsLifecycle": true
+    },
+    {
       "id": "transition-f6739f3e",
       "context": "ModelRepository",
       "owner": {
@@ -6697,6 +6782,33 @@
       },
       "to": "Completed",
       "startsLifecycle": false
+    },
+    {
+      "id": "transition-18dbd544",
+      "context": "TrainingOrchestration",
+      "owner": {
+        "id": "concept-30ccab4f",
+        "type": "concept",
+        "name": "ParticipantExecutionStatusReport",
+        "title": "Participant Execution Status Report"
+      },
+      "slice": {
+        "id": "slice-d39fe7e6",
+        "name": "RecordParticipantExecutionStatus",
+        "title": "Record Participant Execution Status"
+      },
+      "command": {
+        "id": "command-6a157c03",
+        "name": "RecordParticipantExecutionStatus",
+        "title": "Record Participant Execution Status"
+      },
+      "event": {
+        "id": "event-c0d6b7a9",
+        "name": "ParticipantExecutionStatusRecorded",
+        "title": "Participant Execution Status Recorded"
+      },
+      "to": "Recorded",
+      "startsLifecycle": true
     },
     {
       "id": "transition-7b5d75ce",
@@ -9364,6 +9476,11 @@
       "title": "Data Steward"
     },
     {
+      "id": "actor-898f5927",
+      "name": "RuntimeAgent",
+      "title": "Runtime Agent"
+    },
+    {
       "id": "actor-420dea2d",
       "name": "MLOpsEngineer",
       "title": "MLOps Engineer"
@@ -10572,9 +10689,9 @@
               "elementType": "EVENT"
             },
             {
-              "id": "event-e7487a2a",
+              "id": "event-a42c1b16",
               "direction": "INBOUND",
-              "title": "Dataset Approved For Training",
+              "title": "Runtime Dataset Approval Recorded",
               "elementType": "EVENT"
             }
           ],
@@ -28073,8 +28190,324 @@
       "hotspots": []
     },
     {
-      "id": "slice-7ccc677e",
+      "id": "slice-f343e5d7",
       "index": 45,
+      "name": "RecordRuntimeDatasetApproval",
+      "title": "Record Runtime Dataset Approval",
+      "chapter": "DatasetGovernance",
+      "context": "DatasetGovernance",
+      "tags": [],
+      "concepts": [
+        "RuntimeDatasetApprovalReport"
+      ],
+      "commands": [
+        {
+          "id": "command-d583d8c4",
+          "name": "RecordRuntimeDatasetApproval",
+          "title": "Record Runtime Dataset Approval",
+          "type": "COMMAND",
+          "modelContext": "DatasetGovernance",
+          "slice": "Record Runtime Dataset Approval",
+          "fields": [
+            {
+              "name": "reportId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "organizationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "sourceOccurredAt",
+              "type": "DateTime",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "sourceSequence",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "datasetId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "approvalStatus",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "event-a42c1b16",
+              "direction": "OUTBOUND",
+              "title": "Runtime Dataset Approval Recorded",
+              "elementType": "EVENT"
+            }
+          ],
+          "startsLifecycle": true
+        }
+      ],
+      "events": [
+        {
+          "id": "event-a42c1b16",
+          "name": "RuntimeDatasetApprovalRecorded",
+          "title": "Runtime Dataset Approval Recorded",
+          "type": "EVENT",
+          "modelContext": "DatasetGovernance",
+          "slice": "Record Runtime Dataset Approval",
+          "fields": [
+            {
+              "name": "reportId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "organizationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "sourceOccurredAt",
+              "type": "DateTime",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "sourceSequence",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "datasetId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "approvalStatus",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "readmodel-bfa22344",
+              "direction": "OUTBOUND",
+              "title": "Organization Directory",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "command-d583d8c4",
+              "direction": "INBOUND",
+              "title": "Record Runtime Dataset Approval",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "processors": [],
+      "specifications": [
+        {
+          "id": "gwt-321fa74a",
+          "chapter": "DatasetGovernance",
+          "sliceName": "Record Runtime Dataset Approval",
+          "title": "Record approval revocation",
+          "specification": "Record RuntimeDatasetApproval from the participant",
+          "rule": "Count each organization and dataset once. Only the latest Approved decision allows training. Rejection and revocation remove approval.",
+          "expressions": [],
+          "validates": [],
+          "given": [],
+          "when": [
+            {
+              "title": "Record Runtime Dataset Approval",
+              "id": "command-d583d8c4",
+              "type": "COMMAND",
+              "fields": [
+                {
+                  "name": "reportId",
+                  "example": "report-1"
+                },
+                {
+                  "name": "organizationId"
+                },
+                {
+                  "name": "sourceOccurredAt"
+                },
+                {
+                  "name": "sourceSequence",
+                  "example": "1"
+                },
+                {
+                  "name": "datasetId"
+                },
+                {
+                  "name": "approvalStatus",
+                  "example": "ApprovalRevoked"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "title": "Runtime Dataset Approval Recorded",
+              "id": "event-a42c1b16",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "reportId",
+                  "example": "report-1"
+                },
+                {
+                  "name": "organizationId"
+                },
+                {
+                  "name": "sourceOccurredAt"
+                },
+                {
+                  "name": "sourceSequence",
+                  "example": "1"
+                },
+                {
+                  "name": "datasetId"
+                },
+                {
+                  "name": "approvalStatus",
+                  "example": "ApprovalRevoked"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "actor-898f5927",
+          "name": "RuntimeAgent",
+          "title": "Runtime Agent"
+        }
+      ],
+      "hotspots": [],
+      "stateChange": {
+        "event": "RuntimeDatasetApprovalRecorded",
+        "eventId": "event-a42c1b16",
+        "to": "Recorded"
+      }
+    },
+    {
+      "id": "slice-7ccc677e",
+      "index": 46,
       "name": "RegisterModelArtifact",
       "title": "Register Model Artifact",
       "chapter": "ModelRepository",
@@ -28578,7 +29011,7 @@
     },
     {
       "id": "slice-e846ef48",
-      "index": 46,
+      "index": 47,
       "name": "ModelArtifactCatalog",
       "title": "Model Artifact Catalog",
       "chapter": "ModelRepository",
@@ -29015,7 +29448,7 @@
     },
     {
       "id": "slice-d38fbaed",
-      "index": 47,
+      "index": 48,
       "name": "DownloadModelArtifact",
       "title": "Download Model Artifact",
       "chapter": "ModelRepository",
@@ -29416,7 +29849,7 @@
     },
     {
       "id": "slice-eef6ed6c",
-      "index": 48,
+      "index": 49,
       "name": "RegisterFederatedModelArtifact",
       "title": "Register Federated Model Artifact",
       "chapter": "ModelRepository",
@@ -30192,7 +30625,7 @@
     },
     {
       "id": "slice-51eda624",
-      "index": 49,
+      "index": 50,
       "name": "RegisterPersonalizedModelArtifact",
       "title": "Register Personalized Model Artifact",
       "chapter": "ModelRepository",
@@ -31229,7 +31662,7 @@
     },
     {
       "id": "slice-71ddc63c",
-      "index": 50,
+      "index": 51,
       "name": "PersonalizedModelCatalog",
       "title": "Personalized Model Catalog",
       "chapter": "ModelRepository",
@@ -31611,7 +32044,7 @@
     },
     {
       "id": "slice-6c9882da",
-      "index": 51,
+      "index": 52,
       "name": "RegisterRuntimeEngineProfile",
       "title": "Register Runtime Engine Profile",
       "chapter": "TrainingOrchestration",
@@ -32029,7 +32462,7 @@
     },
     {
       "id": "slice-9dc78266",
-      "index": 52,
+      "index": 53,
       "name": "RuntimeEngineProfileCatalog",
       "title": "Runtime Engine Profile Catalog",
       "chapter": "TrainingOrchestration",
@@ -32250,7 +32683,7 @@
     },
     {
       "id": "slice-83322758",
-      "index": 53,
+      "index": 54,
       "name": "DefineTrainingRunConfiguration",
       "title": "Define Training Run Configuration",
       "chapter": "TrainingOrchestration",
@@ -34184,7 +34617,7 @@
     },
     {
       "id": "slice-017ad176",
-      "index": 54,
+      "index": 55,
       "name": "UpdateTrainingRunConfiguration",
       "title": "Update Training Run Configuration",
       "chapter": "TrainingOrchestration",
@@ -36286,7 +36719,7 @@
     },
     {
       "id": "slice-e7dd4f24",
-      "index": 55,
+      "index": 56,
       "name": "LockTrainingRunConfiguration",
       "title": "Lock Training Run Configuration",
       "chapter": "TrainingOrchestration",
@@ -36459,7 +36892,7 @@
     },
     {
       "id": "slice-04d3f902",
-      "index": 56,
+      "index": 57,
       "name": "TrainingRunConfigurationCatalog",
       "title": "Training Run Configuration Catalog",
       "chapter": "TrainingOrchestration",
@@ -37179,7 +37612,7 @@
     },
     {
       "id": "slice-6537d1cd",
-      "index": 57,
+      "index": 58,
       "name": "CreateTrainingJob",
       "title": "Create Training Job",
       "chapter": "TrainingOrchestration",
@@ -37919,7 +38352,7 @@
     },
     {
       "id": "slice-201ffbf1",
-      "index": 58,
+      "index": 59,
       "name": "SubmitTrainingJob",
       "title": "Submit Training Job",
       "chapter": "TrainingOrchestration",
@@ -38457,7 +38890,7 @@
     },
     {
       "id": "slice-b90f5d7f",
-      "index": 59,
+      "index": 60,
       "name": "TrainingJobDashboard",
       "title": "Training Job Dashboard",
       "chapter": "TrainingOrchestration",
@@ -39059,6 +39492,12 @@
               "elementType": "EVENT"
             },
             {
+              "id": "event-c0d6b7a9",
+              "direction": "INBOUND",
+              "title": "Participant Execution Status Recorded",
+              "elementType": "EVENT"
+            },
+            {
               "id": "event-229f5549",
               "direction": "INBOUND",
               "title": "Training Round Started",
@@ -39088,7 +39527,7 @@
     },
     {
       "id": "slice-ba4b3f70",
-      "index": 60,
+      "index": 61,
       "name": "TrainingParticipantEligibility",
       "title": "Training Participant Eligibility",
       "chapter": "TrainingOrchestration",
@@ -39658,7 +40097,7 @@
     },
     {
       "id": "slice-dde5a363",
-      "index": 61,
+      "index": 62,
       "name": "PauseTrainingJob",
       "title": "Pause Training Job",
       "chapter": "TrainingOrchestration",
@@ -39825,7 +40264,7 @@
     },
     {
       "id": "slice-c1c60d34",
-      "index": 62,
+      "index": 63,
       "name": "ResumeTrainingJob",
       "title": "Resume Training Job",
       "chapter": "TrainingOrchestration",
@@ -39986,7 +40425,7 @@
     },
     {
       "id": "slice-3af09f8b",
-      "index": 63,
+      "index": 64,
       "name": "CancelTrainingJob",
       "title": "Cancel Training Job",
       "chapter": "TrainingOrchestration",
@@ -40147,7 +40586,7 @@
     },
     {
       "id": "slice-6ad9864e",
-      "index": 64,
+      "index": 65,
       "name": "ScheduleNextTrainingRound",
       "title": "Schedule Next Training Round",
       "chapter": "TrainingOrchestration",
@@ -40197,7 +40636,7 @@
     },
     {
       "id": "slice-44fd29f8",
-      "index": 65,
+      "index": 66,
       "name": "CompleteTrainingJob",
       "title": "Complete Training Job",
       "chapter": "TrainingOrchestration",
@@ -40562,7 +41001,7 @@
     },
     {
       "id": "slice-093e2668",
-      "index": 66,
+      "index": 67,
       "name": "SelectTrainingRoundParticipants",
       "title": "Select Training Round Participants",
       "chapter": "TrainingOrchestration",
@@ -42669,7 +43108,7 @@
     },
     {
       "id": "slice-3afb3435",
-      "index": 67,
+      "index": 68,
       "name": "RetryTrainingRoundParticipantSelection",
       "title": "Retry Training Round Participant Selection",
       "chapter": "TrainingOrchestration",
@@ -43020,7 +43459,7 @@
     },
     {
       "id": "slice-6a16fc72",
-      "index": 68,
+      "index": 69,
       "name": "StartTrainingRound",
       "title": "Start Training Round",
       "chapter": "TrainingOrchestration",
@@ -45199,7 +45638,7 @@
     },
     {
       "id": "slice-fabbea45",
-      "index": 69,
+      "index": 70,
       "name": "GenerateParticipantExecutionPlan",
       "title": "Generate Participant Execution Plan",
       "chapter": "TrainingOrchestration",
@@ -47633,7 +48072,7 @@
     },
     {
       "id": "slice-04a9daf0",
-      "index": 70,
+      "index": 71,
       "name": "DispatchParticipantExecutionPlan",
       "title": "Dispatch Participant Execution Plan",
       "chapter": "TrainingOrchestration",
@@ -49153,7 +49592,7 @@
     },
     {
       "id": "slice-ff26cad0",
-      "index": 71,
+      "index": 72,
       "name": "SubmitModelUpdateSubmission",
       "title": "Submit Model Update Submission",
       "chapter": "TrainingOrchestration",
@@ -50397,7 +50836,7 @@
     },
     {
       "id": "slice-fc1ff76d",
-      "index": 72,
+      "index": 73,
       "name": "EvaluateModelUpdateSubmission",
       "title": "Evaluate Model Update Submission",
       "chapter": "TrainingOrchestration",
@@ -51958,12 +52397,6 @@
           ],
           "dependencies": [
             {
-              "id": "automation-bc1bc6e9",
-              "direction": "OUTBOUND",
-              "title": "Fail Round When Rejected Updates Break Quorum",
-              "elementType": "PROCESSOR"
-            },
-            {
               "id": "readmodel-b866abe9",
               "direction": "OUTBOUND",
               "title": "Training Round Progress",
@@ -52899,7 +53332,7 @@
     },
     {
       "id": "slice-7c327b31",
-      "index": 73,
+      "index": 74,
       "name": "RecordPersonalizedModelResult",
       "title": "Record Personalized Model Result",
       "chapter": "TrainingOrchestration",
@@ -54160,7 +54593,7 @@
     },
     {
       "id": "slice-1a9b72f8",
-      "index": 74,
+      "index": 75,
       "name": "AggregatePlainModelUpdates",
       "title": "Aggregate Plain Model Updates",
       "chapter": "TrainingOrchestration",
@@ -55516,7 +55949,7 @@
     },
     {
       "id": "slice-a46e905e",
-      "index": 75,
+      "index": 76,
       "name": "RequestSecureAggregation",
       "title": "Request Secure Aggregation",
       "chapter": "TrainingOrchestration",
@@ -56510,7 +56943,7 @@
     },
     {
       "id": "slice-4b6bcf1e",
-      "index": 76,
+      "index": 77,
       "name": "CompleteModelAggregation",
       "title": "Complete Model Aggregation",
       "chapter": "TrainingOrchestration",
@@ -57415,7 +57848,7 @@
     },
     {
       "id": "slice-129ead8e",
-      "index": 77,
+      "index": 78,
       "name": "SubmitGlobalModelEvaluation",
       "title": "Submit Global Model Evaluation",
       "chapter": "TrainingOrchestration",
@@ -58129,7 +58562,7 @@
     },
     {
       "id": "slice-4a16b8df",
-      "index": 78,
+      "index": 79,
       "name": "CompleteTrainingRound",
       "title": "Complete Training Round",
       "chapter": "TrainingOrchestration",
@@ -59258,8 +59691,568 @@
       }
     },
     {
+      "id": "slice-d39fe7e6",
+      "index": 80,
+      "name": "RecordParticipantExecutionStatus",
+      "title": "Record Participant Execution Status",
+      "chapter": "TrainingOrchestration",
+      "context": "TrainingOrchestration",
+      "tags": [],
+      "concepts": [
+        "ParticipantExecutionStatusReport"
+      ],
+      "commands": [
+        {
+          "id": "command-6a157c03",
+          "name": "RecordParticipantExecutionStatus",
+          "title": "Record Participant Execution Status",
+          "type": "COMMAND",
+          "modelContext": "TrainingOrchestration",
+          "slice": "Record Participant Execution Status",
+          "fields": [
+            {
+              "name": "reportId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "organizationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "sourceOccurredAt",
+              "type": "DateTime",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "sourceSequence",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingJobId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundNumber",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "runtimeId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "executionPlanId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundExecutionId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "runtimeEngineJobId",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "executionStatus",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "failureReason",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "event-c0d6b7a9",
+              "direction": "OUTBOUND",
+              "title": "Participant Execution Status Recorded",
+              "elementType": "EVENT"
+            }
+          ],
+          "startsLifecycle": true
+        }
+      ],
+      "events": [
+        {
+          "id": "event-c0d6b7a9",
+          "name": "ParticipantExecutionStatusRecorded",
+          "title": "Participant Execution Status Recorded",
+          "type": "EVENT",
+          "modelContext": "TrainingOrchestration",
+          "slice": "Record Participant Execution Status",
+          "fields": [
+            {
+              "name": "reportId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "organizationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "sourceOccurredAt",
+              "type": "DateTime",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "sourceSequence",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingJobId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundNumber",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "runtimeId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "executionPlanId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundExecutionId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "runtimeEngineJobId",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "executionStatus",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "failureReason",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "readmodel-37cc6ebd",
+              "direction": "OUTBOUND",
+              "title": "Training Job Dashboard",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "command-6a157c03",
+              "direction": "INBOUND",
+              "title": "Record Participant Execution Status",
+              "elementType": "COMMAND"
+            },
+            {
+              "id": "readmodel-b866abe9",
+              "direction": "OUTBOUND",
+              "title": "Training Round Progress",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "processors": [],
+      "specifications": [
+        {
+          "id": "gwt-3d8fd49e",
+          "chapter": "TrainingOrchestration",
+          "sliceName": "Record Participant Execution Status",
+          "title": "Record execution completion",
+          "specification": "Record ParticipantExecutionStatus from the participant",
+          "rule": "Count distinct executions, not deliveries. Retain attempt history and use the latest source status per runtime for quorum.",
+          "expressions": [],
+          "validates": [],
+          "given": [],
+          "when": [
+            {
+              "title": "Record Participant Execution Status",
+              "id": "command-6a157c03",
+              "type": "COMMAND",
+              "fields": [
+                {
+                  "name": "reportId",
+                  "example": "report-2"
+                },
+                {
+                  "name": "organizationId"
+                },
+                {
+                  "name": "sourceOccurredAt"
+                },
+                {
+                  "name": "sourceSequence",
+                  "example": "1"
+                },
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "runtimeId"
+                },
+                {
+                  "name": "executionPlanId"
+                },
+                {
+                  "name": "roundExecutionId"
+                },
+                {
+                  "name": "runtimeEngineJobId"
+                },
+                {
+                  "name": "executionStatus",
+                  "example": "Completed"
+                },
+                {
+                  "name": "failureReason"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "title": "Participant Execution Status Recorded",
+              "id": "event-c0d6b7a9",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "reportId",
+                  "example": "report-2"
+                },
+                {
+                  "name": "organizationId"
+                },
+                {
+                  "name": "sourceOccurredAt"
+                },
+                {
+                  "name": "sourceSequence",
+                  "example": "1"
+                },
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "runtimeId"
+                },
+                {
+                  "name": "executionPlanId"
+                },
+                {
+                  "name": "roundExecutionId"
+                },
+                {
+                  "name": "runtimeEngineJobId"
+                },
+                {
+                  "name": "executionStatus",
+                  "example": "Completed"
+                },
+                {
+                  "name": "failureReason"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "actor-e0b3b07a",
+          "name": "RuntimeAgent",
+          "title": "Runtime Agent"
+        }
+      ],
+      "hotspots": [],
+      "stateChange": {
+        "event": "ParticipantExecutionStatusRecorded",
+        "eventId": "event-c0d6b7a9",
+        "to": "Recorded"
+      }
+    },
+    {
       "id": "slice-8107a71a",
-      "index": 79,
+      "index": 81,
       "name": "FailTrainingRound",
       "title": "Fail Training Round",
       "chapter": "TrainingOrchestration",
@@ -59377,36 +60370,6 @@
             }
           ],
           "dependencies": [
-            {
-              "id": "automation-bc1bc6e9",
-              "direction": "INBOUND",
-              "title": "Fail Round When Rejected Updates Break Quorum",
-              "elementType": "PROCESSOR"
-            },
-            {
-              "id": "automation-22683354",
-              "direction": "INBOUND",
-              "title": "Fail Round When Runtime Execution Failure Breaks Quorum",
-              "elementType": "PROCESSOR"
-            },
-            {
-              "id": "automation-d4e03e4a",
-              "direction": "INBOUND",
-              "title": "Fail Round When Runtime Execution Start Failure Breaks Quorum",
-              "elementType": "PROCESSOR"
-            },
-            {
-              "id": "automation-f5f73362",
-              "direction": "INBOUND",
-              "title": "Fail Round When Runtime Execution Start Retry Failure Breaks Quorum",
-              "elementType": "PROCESSOR"
-            },
-            {
-              "id": "automation-edc80780",
-              "direction": "INBOUND",
-              "title": "Fail Round When Runtime Execution Retry Failure Breaks Quorum",
-              "elementType": "PROCESSOR"
-            },
             {
               "id": "event-876853b1",
               "direction": "OUTBOUND",
@@ -59584,153 +60547,7 @@
       ],
       "readmodels": [],
       "screens": [],
-      "processors": [
-        {
-          "id": "automation-bc1bc6e9",
-          "name": "FailRoundWhenRejectedUpdatesBreakQuorum",
-          "title": "Fail Round When Rejected Updates Break Quorum",
-          "type": "PROCESSOR",
-          "modelContext": "TrainingOrchestration",
-          "slice": "Fail Training Round",
-          "fields": [],
-          "dependencies": [
-            {
-              "id": "event-500284b3",
-              "direction": "INBOUND",
-              "title": "Model Update Submission Rejected",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "command-6b132cc9",
-              "direction": "OUTBOUND",
-              "title": "Fail Training Round",
-              "elementType": "COMMAND"
-            }
-          ],
-          "metadata": {
-            "on": "ModelUpdateSubmissionRejected",
-            "onKind": "event",
-            "condition": "roundQuorumLost == true",
-            "emits": "FailTrainingRound"
-          }
-        },
-        {
-          "id": "automation-22683354",
-          "name": "FailRoundWhenRuntimeExecutionFailureBreaksQuorum",
-          "title": "Fail Round When Runtime Execution Failure Breaks Quorum",
-          "type": "PROCESSOR",
-          "modelContext": "TrainingOrchestration",
-          "slice": "Fail Training Round",
-          "fields": [],
-          "dependencies": [
-            {
-              "id": "event-2475ddcf",
-              "direction": "INBOUND",
-              "title": "Round Execution Failed",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "command-6b132cc9",
-              "direction": "OUTBOUND",
-              "title": "Fail Training Round",
-              "elementType": "COMMAND"
-            }
-          ],
-          "metadata": {
-            "on": "RoundExecutionFailed",
-            "onKind": "event",
-            "condition": "roundQuorumLost == true",
-            "emits": "FailTrainingRound"
-          }
-        },
-        {
-          "id": "automation-d4e03e4a",
-          "name": "FailRoundWhenRuntimeExecutionStartFailureBreaksQuorum",
-          "title": "Fail Round When Runtime Execution Start Failure Breaks Quorum",
-          "type": "PROCESSOR",
-          "modelContext": "TrainingOrchestration",
-          "slice": "Fail Training Round",
-          "fields": [],
-          "dependencies": [
-            {
-              "id": "event-8a1d24b8",
-              "direction": "INBOUND",
-              "title": "Round Execution Start Failed",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "command-6b132cc9",
-              "direction": "OUTBOUND",
-              "title": "Fail Training Round",
-              "elementType": "COMMAND"
-            }
-          ],
-          "metadata": {
-            "on": "RoundExecutionStartFailed",
-            "onKind": "event",
-            "condition": "roundQuorumLost == true",
-            "emits": "FailTrainingRound"
-          }
-        },
-        {
-          "id": "automation-f5f73362",
-          "name": "FailRoundWhenRuntimeExecutionStartRetryFailureBreaksQuorum",
-          "title": "Fail Round When Runtime Execution Start Retry Failure Breaks Quorum",
-          "type": "PROCESSOR",
-          "modelContext": "TrainingOrchestration",
-          "slice": "Fail Training Round",
-          "fields": [],
-          "dependencies": [
-            {
-              "id": "event-b9a820d4",
-              "direction": "INBOUND",
-              "title": "Round Execution Start Retry Failed",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "command-6b132cc9",
-              "direction": "OUTBOUND",
-              "title": "Fail Training Round",
-              "elementType": "COMMAND"
-            }
-          ],
-          "metadata": {
-            "on": "RoundExecutionStartRetryFailed",
-            "onKind": "event",
-            "condition": "roundQuorumLost == true",
-            "emits": "FailTrainingRound"
-          }
-        },
-        {
-          "id": "automation-edc80780",
-          "name": "FailRoundWhenRuntimeExecutionRetryFailureBreaksQuorum",
-          "title": "Fail Round When Runtime Execution Retry Failure Breaks Quorum",
-          "type": "PROCESSOR",
-          "modelContext": "TrainingOrchestration",
-          "slice": "Fail Training Round",
-          "fields": [],
-          "dependencies": [
-            {
-              "id": "event-f5faed74",
-              "direction": "INBOUND",
-              "title": "Round Execution Runtime Retry Failed",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "command-6b132cc9",
-              "direction": "OUTBOUND",
-              "title": "Fail Training Round",
-              "elementType": "COMMAND"
-            }
-          ],
-          "metadata": {
-            "on": "RoundExecutionRuntimeRetryFailed",
-            "onKind": "event",
-            "condition": "roundQuorumLost == true",
-            "emits": "FailTrainingRound"
-          }
-        }
-      ],
+      "processors": [],
       "specifications": [],
       "actors": [
         {
@@ -59748,7 +60565,7 @@
     },
     {
       "id": "slice-158bd8b1",
-      "index": 80,
+      "index": 82,
       "name": "TrainingRoundProgress",
       "title": "Training Round Progress",
       "chapter": "TrainingOrchestration",
@@ -60617,51 +61434,9 @@
               "elementType": "EVENT"
             },
             {
-              "id": "event-82cf8a97",
+              "id": "event-c0d6b7a9",
               "direction": "INBOUND",
-              "title": "Round Execution Started",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-8a1d24b8",
-              "direction": "INBOUND",
-              "title": "Round Execution Start Failed",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-806e765b",
-              "direction": "INBOUND",
-              "title": "Round Execution Start Retry Started",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-b9a820d4",
-              "direction": "INBOUND",
-              "title": "Round Execution Start Retry Failed",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-9616ce0c",
-              "direction": "INBOUND",
-              "title": "Round Execution Completed",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-2475ddcf",
-              "direction": "INBOUND",
-              "title": "Round Execution Failed",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-0af4631b",
-              "direction": "INBOUND",
-              "title": "Round Execution Runtime Retry Started",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-f5faed74",
-              "direction": "INBOUND",
-              "title": "Round Execution Runtime Retry Failed",
+              "title": "Participant Execution Status Recorded",
               "elementType": "EVENT"
             },
             {
@@ -60730,7 +61505,7 @@
     },
     {
       "id": "slice-d3e8d49e",
-      "index": 81,
+      "index": 83,
       "name": "RecoverHistoricalTrainingRound",
       "title": "Recover Historical Training Round",
       "chapter": "TrainingOrchestration",
@@ -61116,7 +61891,7 @@
     },
     {
       "id": "slice-97531d57",
-      "index": 82,
+      "index": 84,
       "name": "RuntimeTelemetryLatest",
       "title": "Runtime Telemetry Latest",
       "chapter": "RuntimeMonitoring",
@@ -61506,7 +62281,7 @@
     },
     {
       "id": "slice-e2404d65",
-      "index": 83,
+      "index": 85,
       "name": "RecordRuntimeTelemetry",
       "title": "Record Runtime Telemetry",
       "chapter": "RuntimeMonitoring",
@@ -62299,7 +63074,7 @@
     },
     {
       "id": "slice-d498ecb8",
-      "index": 84,
+      "index": 86,
       "name": "DetectRuntimeAgentOffline",
       "title": "Detect Runtime Agent Offline",
       "chapter": "RuntimeMonitoring",
@@ -62729,7 +63504,7 @@
     },
     {
       "id": "slice-fd282504",
-      "index": 85,
+      "index": 87,
       "name": "MarkRuntimeAgentRecovered",
       "title": "Mark Runtime Agent Recovered",
       "chapter": "RuntimeMonitoring",
@@ -63158,7 +63933,7 @@
     },
     {
       "id": "slice-7aeba98f",
-      "index": 86,
+      "index": 88,
       "name": "DetectRuntimeNodeResourcePressure",
       "title": "Detect Runtime Node Resource Pressure",
       "chapter": "RuntimeMonitoring",
@@ -63712,7 +64487,7 @@
     },
     {
       "id": "slice-3f7c280e",
-      "index": 87,
+      "index": 89,
       "name": "RecordRuntimeNodeInventory",
       "title": "Record Runtime Node Inventory",
       "chapter": "RuntimeMonitoring",
@@ -64367,7 +65142,7 @@
     },
     {
       "id": "slice-79929d9e",
-      "index": 88,
+      "index": 90,
       "name": "RuntimeNodeInventoryView",
       "title": "Runtime Node Inventory View",
       "chapter": "RuntimeMonitoring",
@@ -64662,7 +65437,7 @@
     },
     {
       "id": "slice-c5ab698a",
-      "index": 89,
+      "index": 91,
       "name": "RuntimeNodeResourceLatest",
       "title": "Runtime Node Resource Latest",
       "chapter": "RuntimeMonitoring",
@@ -64968,7 +65743,7 @@
     },
     {
       "id": "slice-c3869f79",
-      "index": 90,
+      "index": 92,
       "name": "RecordRuntimeNodeResourceTelemetry",
       "title": "Record Runtime Node Resource Telemetry",
       "chapter": "RuntimeMonitoring",
@@ -65576,7 +66351,7 @@
     },
     {
       "id": "slice-dc4e224d",
-      "index": 91,
+      "index": 93,
       "name": "RuntimeHealthDashboard",
       "title": "Runtime Health Dashboard",
       "chapter": "RuntimeMonitoring",
@@ -65921,7 +66696,7 @@
     },
     {
       "id": "slice-f43e8d0f",
-      "index": 92,
+      "index": 94,
       "name": "RaiseTrainingAlert",
       "title": "Raise Training Alert",
       "chapter": "RuntimeMonitoring",
@@ -66270,7 +67045,7 @@
     },
     {
       "id": "slice-102e6798",
-      "index": 93,
+      "index": 95,
       "name": "TrainingAlertCatalog",
       "title": "Training Alert Catalog",
       "chapter": "RuntimeMonitoring",
@@ -66507,7 +67282,7 @@
     },
     {
       "id": "slice-63ac1487",
-      "index": 94,
+      "index": 96,
       "name": "AcknowledgeTrainingAlert",
       "title": "Acknowledge Training Alert",
       "chapter": "RuntimeMonitoring",
@@ -66674,7 +67449,7 @@
     },
     {
       "id": "slice-c3edeeef",
-      "index": 95,
+      "index": 97,
       "name": "ResolveTrainingAlert",
       "title": "Resolve Training Alert",
       "chapter": "RuntimeMonitoring",
@@ -66835,7 +67610,7 @@
     },
     {
       "id": "slice-6883883e",
-      "index": 96,
+      "index": 98,
       "name": "ActivateRuntimeIdentity",
       "title": "Activate Runtime Identity",
       "chapter": "RuntimeGovernance",
@@ -67229,7 +68004,7 @@
     },
     {
       "id": "slice-6949bdab",
-      "index": 97,
+      "index": 99,
       "name": "RevokeRuntimeIdentity",
       "title": "Revoke Runtime Identity",
       "chapter": "RuntimeGovernance",
@@ -67408,7 +68183,7 @@
     },
     {
       "id": "slice-267be0b4",
-      "index": 98,
+      "index": 100,
       "name": "DetectRuntimeCapabilities",
       "title": "Detect Runtime Capabilities",
       "chapter": "RuntimeGovernance",
@@ -67585,7 +68360,7 @@
     },
     {
       "id": "slice-53705008",
-      "index": 99,
+      "index": 101,
       "name": "RuntimeIdentityCatalog",
       "title": "Runtime Identity Catalog",
       "chapter": "RuntimeGovernance",
@@ -67763,7 +68538,7 @@
     },
     {
       "id": "slice-a09f6b28",
-      "index": 100,
+      "index": 102,
       "name": "RuntimeCapabilityCatalog",
       "title": "Runtime Capability Catalog",
       "chapter": "RuntimeGovernance",
@@ -67860,7 +68635,7 @@
     },
     {
       "id": "slice-0df6c6b1",
-      "index": 101,
+      "index": 103,
       "name": "CreateSecureAggregationSession",
       "title": "Create Secure Aggregation Session",
       "chapter": "SecureAggregation",
@@ -68893,7 +69668,7 @@
     },
     {
       "id": "slice-af59eab5",
-      "index": 102,
+      "index": 104,
       "name": "SelectSecureAggregationParticipants",
       "title": "Select Secure Aggregation Participants",
       "chapter": "SecureAggregation",
@@ -69887,7 +70662,7 @@
     },
     {
       "id": "slice-a903d2aa",
-      "index": 103,
+      "index": 105,
       "name": "PrepareHomomorphicEncryptionContext",
       "title": "Prepare Homomorphic Encryption Context",
       "chapter": "SecureAggregation",
@@ -70943,7 +71718,7 @@
     },
     {
       "id": "slice-5d843deb",
-      "index": 104,
+      "index": 106,
       "name": "RecordEncryptedModelUpdate",
       "title": "Record Encrypted Model Update",
       "chapter": "SecureAggregation",
@@ -71686,7 +72461,7 @@
     },
     {
       "id": "slice-74fb7a88",
-      "index": 105,
+      "index": 107,
       "name": "CompleteHomomorphicAggregationSession",
       "title": "Complete Homomorphic Aggregation Session",
       "chapter": "SecureAggregation",
@@ -72671,7 +73446,7 @@
     },
     {
       "id": "slice-5c7bd7e5",
-      "index": 106,
+      "index": 108,
       "name": "FailSecureAggregationSession",
       "title": "Fail Secure Aggregation Session",
       "chapter": "SecureAggregation",
@@ -72814,7 +73589,7 @@
     },
     {
       "id": "slice-ae5b24d8",
-      "index": 107,
+      "index": 109,
       "name": "SecureAggregationSessionCatalog",
       "title": "Secure Aggregation Session Catalog",
       "chapter": "SecureAggregation",
@@ -73291,7 +74066,7 @@
     },
     {
       "id": "slice-33df9783",
-      "index": 108,
+      "index": 110,
       "name": "AgentOrganizationDirectory",
       "title": "Agent Organization Directory",
       "chapter": "RuntimeAgentOperations",
@@ -73424,7 +74199,7 @@
     },
     {
       "id": "slice-f3bd320b",
-      "index": 109,
+      "index": 111,
       "name": "AgentFeatureSchemaCatalog",
       "title": "Agent Feature Schema Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -73551,7 +74326,7 @@
     },
     {
       "id": "slice-368c3f63",
-      "index": 110,
+      "index": 112,
       "name": "AgentDictionaryValueCatalog",
       "title": "Agent Dictionary Value Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -73773,7 +74548,7 @@
     },
     {
       "id": "slice-c77ee2ba",
-      "index": 111,
+      "index": 113,
       "name": "AgentDictionaryValueTranslationCatalog",
       "title": "Agent Dictionary Value Translation Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -73974,7 +74749,7 @@
     },
     {
       "id": "slice-06111262",
-      "index": 112,
+      "index": 114,
       "name": "AgentRuntimeIdentityCatalog",
       "title": "Agent Runtime Identity Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -74207,7 +74982,7 @@
     },
     {
       "id": "slice-725195cc",
-      "index": 113,
+      "index": 115,
       "name": "DeclareDataset",
       "title": "Declare Dataset",
       "chapter": "RuntimeAgentOperations",
@@ -74801,7 +75576,7 @@
     },
     {
       "id": "slice-5a2194a7",
-      "index": 114,
+      "index": 116,
       "name": "ConfigureRuntimeDatasetBinding",
       "title": "Configure Runtime Dataset Binding",
       "chapter": "RuntimeAgentOperations",
@@ -75476,7 +76251,7 @@
     },
     {
       "id": "slice-358d4122",
-      "index": 115,
+      "index": 117,
       "name": "RuntimeDatasetBindingCatalog",
       "title": "Runtime Dataset Binding Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -75705,7 +76480,7 @@
     },
     {
       "id": "slice-c31ba9a1",
-      "index": 116,
+      "index": 118,
       "name": "ValidateAgentDatasetAccess",
       "title": "Validate Agent Dataset Access",
       "chapter": "RuntimeAgentOperations",
@@ -76583,7 +77358,7 @@
     },
     {
       "id": "slice-b5e1f859",
-      "index": 117,
+      "index": 119,
       "name": "RecordAgentDatasetAccessValidationFailure",
       "title": "Record Agent Dataset Access Validation Failure",
       "chapter": "RuntimeAgentOperations",
@@ -76867,7 +77642,7 @@
     },
     {
       "id": "slice-aa47e014",
-      "index": 118,
+      "index": 120,
       "name": "RevalidateAgentDatasetAccess",
       "title": "Revalidate Agent Dataset Access",
       "chapter": "RuntimeAgentOperations",
@@ -77795,7 +78570,7 @@
     },
     {
       "id": "slice-ba3dc29b",
-      "index": 119,
+      "index": 121,
       "name": "AgentDatasetAccessValidationCatalog",
       "title": "Agent Dataset Access Validation Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -78097,7 +78872,7 @@
     },
     {
       "id": "slice-f44b66bc",
-      "index": 120,
+      "index": 122,
       "name": "ProfileAgentDataset",
       "title": "Profile Agent Dataset",
       "chapter": "RuntimeAgentOperations",
@@ -79065,7 +79840,7 @@
     },
     {
       "id": "slice-3c637400",
-      "index": 121,
+      "index": 123,
       "name": "RecordAgentDatasetProfilingFailure",
       "title": "Record Agent Dataset Profiling Failure",
       "chapter": "RuntimeAgentOperations",
@@ -79355,7 +80130,7 @@
     },
     {
       "id": "slice-d6f2a3cf",
-      "index": 122,
+      "index": 124,
       "name": "ReprofileAgentDataset",
       "title": "Reprofile Agent Dataset",
       "chapter": "RuntimeAgentOperations",
@@ -80389,7 +81164,7 @@
     },
     {
       "id": "slice-2529cf36",
-      "index": 123,
+      "index": 125,
       "name": "ValidateDatasetContract",
       "title": "Validate Dataset Contract",
       "chapter": "RuntimeAgentOperations",
@@ -80845,7 +81620,7 @@
     },
     {
       "id": "slice-0564d6a6",
-      "index": 124,
+      "index": 126,
       "name": "RecordDatasetContractValidationFailure",
       "title": "Record Dataset Contract Validation Failure",
       "chapter": "RuntimeAgentOperations",
@@ -81019,7 +81794,7 @@
     },
     {
       "id": "slice-2e18bcb1",
-      "index": 125,
+      "index": 127,
       "name": "RetryDatasetContractValidation",
       "title": "Retry Dataset Contract Validation",
       "chapter": "RuntimeAgentOperations",
@@ -81610,7 +82385,7 @@
     },
     {
       "id": "slice-d28aff88",
-      "index": 126,
+      "index": 128,
       "name": "RejectDatasetForTraining",
       "title": "Reject Dataset For Training",
       "chapter": "RuntimeAgentOperations",
@@ -81777,7 +82552,7 @@
     },
     {
       "id": "slice-284a72da",
-      "index": 127,
+      "index": 129,
       "name": "ApproveDatasetForTraining",
       "title": "Approve Dataset For Training",
       "chapter": "RuntimeAgentOperations",
@@ -81878,12 +82653,6 @@
             }
           ],
           "dependencies": [
-            {
-              "id": "readmodel-bfa22344",
-              "direction": "OUTBOUND",
-              "title": "Organization Directory",
-              "elementType": "READMODEL"
-            },
             {
               "id": "command-229f58df",
               "direction": "INBOUND",
@@ -82053,7 +82822,7 @@
     },
     {
       "id": "slice-847c2855",
-      "index": 128,
+      "index": 130,
       "name": "RevokeDatasetTrainingApproval",
       "title": "Revoke Dataset Training Approval",
       "chapter": "RuntimeAgentOperations",
@@ -82220,7 +82989,7 @@
     },
     {
       "id": "slice-30869f70",
-      "index": 129,
+      "index": 131,
       "name": "DatasetCapability",
       "title": "Dataset Capability",
       "chapter": "RuntimeAgentOperations",
@@ -82660,7 +83429,7 @@
     },
     {
       "id": "slice-ff9e2f26",
-      "index": 130,
+      "index": 132,
       "name": "DatasetReadiness",
       "title": "Dataset Readiness",
       "chapter": "RuntimeAgentOperations",
@@ -83338,7 +84107,7 @@
     },
     {
       "id": "slice-5bf739cd",
-      "index": 131,
+      "index": 133,
       "name": "ReceiveParticipantExecutionPlan",
       "title": "Receive Participant Execution Plan",
       "chapter": "RuntimeAgentOperations",
@@ -84885,7 +85654,7 @@
     },
     {
       "id": "slice-64faaa9b",
-      "index": 132,
+      "index": 134,
       "name": "AcceptExecutionPlan",
       "title": "Accept Execution Plan",
       "chapter": "RuntimeAgentOperations",
@@ -88185,7 +88954,7 @@
     },
     {
       "id": "slice-4d4016d0",
-      "index": 133,
+      "index": 135,
       "name": "StartRoundExecution",
       "title": "Start Round Execution",
       "chapter": "RuntimeAgentOperations",
@@ -89690,12 +90459,6 @@
           ],
           "dependencies": [
             {
-              "id": "readmodel-b866abe9",
-              "direction": "OUTBOUND",
-              "title": "Training Round Progress",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-abce9c5b",
               "direction": "INBOUND",
               "title": "Start Round Execution",
@@ -90653,7 +91416,7 @@
     },
     {
       "id": "slice-5fadb4df",
-      "index": 134,
+      "index": 136,
       "name": "RecordRoundExecutionStartFailure",
       "title": "Record Round Execution Start Failure",
       "chapter": "RuntimeAgentOperations",
@@ -91299,18 +92062,6 @@
           ],
           "dependencies": [
             {
-              "id": "automation-d4e03e4a",
-              "direction": "OUTBOUND",
-              "title": "Fail Round When Runtime Execution Start Failure Breaks Quorum",
-              "elementType": "PROCESSOR"
-            },
-            {
-              "id": "readmodel-b866abe9",
-              "direction": "OUTBOUND",
-              "title": "Training Round Progress",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-428dcbcd",
               "direction": "OUTBOUND",
               "title": "Retry Round Execution After Start Failure",
@@ -91351,7 +92102,7 @@
     },
     {
       "id": "slice-0cecfd3f",
-      "index": 135,
+      "index": 137,
       "name": "ObserveRuntimeEngineJob",
       "title": "Observe Runtime Engine Job",
       "chapter": "RuntimeAgentOperations",
@@ -93686,7 +94437,7 @@
     },
     {
       "id": "slice-b1a48287",
-      "index": 136,
+      "index": 138,
       "name": "CompleteRoundExecution",
       "title": "Complete Round Execution",
       "chapter": "RuntimeAgentOperations",
@@ -95066,12 +95817,6 @@
           ],
           "dependencies": [
             {
-              "id": "readmodel-b866abe9",
-              "direction": "OUTBOUND",
-              "title": "Training Round Progress",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-3ca73937",
               "direction": "INBOUND",
               "title": "Complete Round Execution",
@@ -95136,7 +95881,7 @@
     },
     {
       "id": "slice-45c663e8",
-      "index": 137,
+      "index": 139,
       "name": "FailRoundExecution",
       "title": "Fail Round Execution",
       "chapter": "RuntimeAgentOperations",
@@ -95591,18 +96336,6 @@
           ],
           "dependencies": [
             {
-              "id": "automation-22683354",
-              "direction": "OUTBOUND",
-              "title": "Fail Round When Runtime Execution Failure Breaks Quorum",
-              "elementType": "PROCESSOR"
-            },
-            {
-              "id": "readmodel-b866abe9",
-              "direction": "OUTBOUND",
-              "title": "Training Round Progress",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-28851651",
               "direction": "INBOUND",
               "title": "Fail Round Execution",
@@ -95673,7 +96406,7 @@
     },
     {
       "id": "slice-ff352882",
-      "index": 138,
+      "index": 140,
       "name": "RetryRoundExecutionAfterStartFailure",
       "title": "Retry Round Execution After Start Failure",
       "chapter": "RuntimeAgentOperations",
@@ -96438,12 +97171,6 @@
           ],
           "dependencies": [
             {
-              "id": "readmodel-b866abe9",
-              "direction": "OUTBOUND",
-              "title": "Training Round Progress",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "automation-34916d28",
               "direction": "OUTBOUND",
               "title": "Observe Runtime Engine Job When Start Retry Started",
@@ -96758,7 +97485,7 @@
     },
     {
       "id": "slice-c039e21f",
-      "index": 139,
+      "index": 141,
       "name": "RecordRoundExecutionStartRetryFailure",
       "title": "Record Round Execution Start Retry Failure",
       "chapter": "RuntimeAgentOperations",
@@ -96990,18 +97717,6 @@
           ],
           "dependencies": [
             {
-              "id": "automation-f5f73362",
-              "direction": "OUTBOUND",
-              "title": "Fail Round When Runtime Execution Start Retry Failure Breaks Quorum",
-              "elementType": "PROCESSOR"
-            },
-            {
-              "id": "readmodel-b866abe9",
-              "direction": "OUTBOUND",
-              "title": "Training Round Progress",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "automation-1287947e",
               "direction": "OUTBOUND",
               "title": "Release Runtime Engine Job When Start Retry Failed",
@@ -97036,7 +97751,7 @@
     },
     {
       "id": "slice-2cb34062",
-      "index": 140,
+      "index": 142,
       "name": "RetryRoundExecutionAfterRuntimeFailure",
       "title": "Retry Round Execution After Runtime Failure",
       "chapter": "RuntimeAgentOperations",
@@ -97836,12 +98551,6 @@
           ],
           "dependencies": [
             {
-              "id": "readmodel-b866abe9",
-              "direction": "OUTBOUND",
-              "title": "Training Round Progress",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "automation-af251b6c",
               "direction": "OUTBOUND",
               "title": "Observe Runtime Engine Job When Runtime Retry Started",
@@ -98060,7 +98769,7 @@
     },
     {
       "id": "slice-c062297b",
-      "index": 141,
+      "index": 143,
       "name": "RecordRoundExecutionRuntimeRetryFailure",
       "title": "Record Round Execution Runtime Retry Failure",
       "chapter": "RuntimeAgentOperations",
@@ -98292,18 +99001,6 @@
           ],
           "dependencies": [
             {
-              "id": "automation-edc80780",
-              "direction": "OUTBOUND",
-              "title": "Fail Round When Runtime Execution Retry Failure Breaks Quorum",
-              "elementType": "PROCESSOR"
-            },
-            {
-              "id": "readmodel-b866abe9",
-              "direction": "OUTBOUND",
-              "title": "Training Round Progress",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "automation-2d3fdbc6",
               "direction": "OUTBOUND",
               "title": "Release Runtime Engine Job When Runtime Retry Failed",
@@ -98338,7 +99035,7 @@
     },
     {
       "id": "slice-d54dcc12",
-      "index": 142,
+      "index": 144,
       "name": "SubmitAgentLocalModelUpdate",
       "title": "Submit Agent Local Model Update",
       "chapter": "RuntimeAgentOperations",
@@ -99687,7 +100384,7 @@
     },
     {
       "id": "slice-6485fdce",
-      "index": 143,
+      "index": 145,
       "name": "ReleaseRuntimeEngineJobAfterCompletion",
       "title": "Release Runtime Engine Job After Completion",
       "chapter": "RuntimeAgentOperations",
@@ -99861,7 +100558,7 @@
     },
     {
       "id": "slice-ef8420f2",
-      "index": 144,
+      "index": 146,
       "name": "ReleaseRuntimeEngineJobAfterFailure",
       "title": "Release Runtime Engine Job After Failure",
       "chapter": "RuntimeAgentOperations",
@@ -100044,7 +100741,7 @@
     },
     {
       "id": "slice-30156076",
-      "index": 145,
+      "index": 147,
       "name": "ReleaseRuntimeEngineJobAfterStartFailure",
       "title": "Release Runtime Engine Job After Start Failure",
       "chapter": "RuntimeAgentOperations",
@@ -100227,7 +100924,7 @@
     },
     {
       "id": "slice-5d7a0380",
-      "index": 146,
+      "index": 148,
       "name": "ReleaseRuntimeEngineJobAfterRetryFailure",
       "title": "Release Runtime Engine Job After Retry Failure",
       "chapter": "RuntimeAgentOperations",
@@ -100410,7 +101107,7 @@
     },
     {
       "id": "slice-bc1eac14",
-      "index": 147,
+      "index": 149,
       "name": "ReleaseRuntimeEngineJobAfterRuntimeRetryFailure",
       "title": "Release Runtime Engine Job After Runtime Retry Failure",
       "chapter": "RuntimeAgentOperations",
@@ -100593,7 +101290,7 @@
     },
     {
       "id": "slice-eb00f5f7",
-      "index": 148,
+      "index": 150,
       "name": "RoundExecutionCatalog",
       "title": "Round Execution Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -101400,7 +102097,7 @@
     },
     {
       "id": "slice-d248addb",
-      "index": 149,
+      "index": 151,
       "name": "LoadRuntimeAgentBootstrapConfiguration",
       "title": "Load Runtime Agent Bootstrap Configuration",
       "chapter": "RuntimeAgentOperations",
@@ -101777,7 +102474,7 @@
     },
     {
       "id": "slice-c7d2df46",
-      "index": 150,
+      "index": 152,
       "name": "ReportRuntimeAgentStarted",
       "title": "Report Runtime Agent Started",
       "chapter": "RuntimeAgentOperations",
@@ -102065,7 +102762,7 @@
     },
     {
       "id": "slice-75635ed7",
-      "index": 151,
+      "index": 153,
       "name": "ReportRuntimeInstanceSelfCheckPassed",
       "title": "Report Runtime Instance Self Check Passed",
       "chapter": "RuntimeAgentOperations",
@@ -102572,7 +103269,7 @@
     },
     {
       "id": "slice-574f1d44",
-      "index": 152,
+      "index": 154,
       "name": "RuntimeAgentLifecycleCatalog",
       "title": "Runtime Agent Lifecycle Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -102897,7 +103594,7 @@
     },
     {
       "id": "slice-e5b0caa2",
-      "index": 153,
+      "index": 155,
       "name": "ReportRuntimeInstanceConnected",
       "title": "Report Runtime Instance Connected",
       "chapter": "RuntimeAgentOperations",
@@ -103737,7 +104434,7 @@
     },
     {
       "id": "slice-8d5d066d",
-      "index": 154,
+      "index": 156,
       "name": "AgentRuntimeInfrastructureConnectionCatalog",
       "title": "Agent Runtime Infrastructure Connection Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -103937,7 +104634,7 @@
     },
     {
       "id": "slice-ff0c55e7",
-      "index": 155,
+      "index": 157,
       "name": "AgentRuntimeTelemetryLatest",
       "title": "Agent Runtime Telemetry Latest",
       "chapter": "RuntimeAgentOperations",
@@ -104117,7 +104814,7 @@
     },
     {
       "id": "slice-ae0c7e4a",
-      "index": 156,
+      "index": 158,
       "name": "ReportAgentRuntimeTelemetry",
       "title": "Report Agent Runtime Telemetry",
       "chapter": "RuntimeAgentOperations",
@@ -104467,7 +105164,7 @@
     },
     {
       "id": "slice-d8eaacb9",
-      "index": 157,
+      "index": 159,
       "name": "ReportAgentRuntimeNodeInventory",
       "title": "Report Agent Runtime Node Inventory",
       "chapter": "RuntimeAgentOperations",
@@ -105019,7 +105716,7 @@
     },
     {
       "id": "slice-6a815e36",
-      "index": 158,
+      "index": 160,
       "name": "AgentRuntimeNodeInventoryCatalog",
       "title": "Agent Runtime Node Inventory Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -105289,7 +105986,7 @@
     },
     {
       "id": "slice-a56419ba",
-      "index": 159,
+      "index": 161,
       "name": "AgentRuntimeNodeResourceLatest",
       "title": "Agent Runtime Node Resource Latest",
       "chapter": "RuntimeAgentOperations",
@@ -105581,7 +106278,7 @@
     },
     {
       "id": "slice-973cdae6",
-      "index": 160,
+      "index": 162,
       "name": "ReportAgentRuntimeNodeResourceTelemetry",
       "title": "Report Agent Runtime Node Resource Telemetry",
       "chapter": "RuntimeAgentOperations",
@@ -106155,7 +106852,7 @@
     },
     {
       "id": "slice-314f81ac",
-      "index": 161,
+      "index": 163,
       "name": "PublishSystemNotification",
       "title": "Publish System Notification",
       "chapter": "SystemNotification",
@@ -106733,7 +107430,7 @@
     },
     {
       "id": "slice-2fbf1194",
-      "index": 162,
+      "index": 164,
       "name": "MarkSystemNotificationRead",
       "title": "Mark System Notification Read",
       "chapter": "SystemNotification",
@@ -106898,7 +107595,7 @@
     },
     {
       "id": "slice-2d5b5cec",
-      "index": 163,
+      "index": 165,
       "name": "MarkAllSystemNotificationsRead",
       "title": "Mark All System Notifications Read",
       "chapter": "SystemNotification",
@@ -107024,7 +107721,7 @@
     },
     {
       "id": "slice-e7e1379c",
-      "index": 164,
+      "index": 166,
       "name": "SystemNotificationCatalog",
       "title": "System Notification Catalog",
       "chapter": "SystemNotification",
@@ -107485,7 +108182,7 @@
     },
     {
       "id": "slice-44017ae3",
-      "index": 165,
+      "index": 167,
       "name": "DataImportJob",
       "title": "Data Import Job",
       "chapter": "DataExchange",
@@ -108177,7 +108874,7 @@
     },
     {
       "id": "slice-b502b08a",
-      "index": 166,
+      "index": 168,
       "name": "MarkDataImportProcessing",
       "title": "Mark Data Import Processing",
       "chapter": "DataExchange",
@@ -108394,7 +109091,7 @@
     },
     {
       "id": "slice-796e7b6b",
-      "index": 167,
+      "index": 169,
       "name": "CompleteDataImport",
       "title": "Complete Data Import",
       "chapter": "DataExchange",
@@ -108693,7 +109390,7 @@
     },
     {
       "id": "slice-38c04448",
-      "index": 168,
+      "index": 170,
       "name": "FailDataImport",
       "title": "Fail Data Import",
       "chapter": "DataExchange",
@@ -108905,7 +109602,7 @@
     },
     {
       "id": "slice-c6e982a6",
-      "index": 169,
+      "index": 171,
       "name": "DataExportJob",
       "title": "Data Export Job",
       "chapter": "DataExchange",
@@ -109689,7 +110386,7 @@
     },
     {
       "id": "slice-2bd143c9",
-      "index": 170,
+      "index": 172,
       "name": "MarkDataExportProcessing",
       "title": "Mark Data Export Processing",
       "chapter": "DataExchange",
@@ -109875,7 +110572,7 @@
     },
     {
       "id": "slice-223b52ec",
-      "index": 171,
+      "index": 173,
       "name": "CompleteDataExport",
       "title": "Complete Data Export",
       "chapter": "DataExchange",
@@ -110180,7 +110877,7 @@
     },
     {
       "id": "slice-5d5eeba7",
-      "index": 172,
+      "index": 174,
       "name": "FailDataExport",
       "title": "Fail Data Export",
       "chapter": "DataExchange",
@@ -110392,7 +111089,7 @@
     },
     {
       "id": "slice-9af02ded",
-      "index": 173,
+      "index": 175,
       "name": "DownloadDataExportFile",
       "title": "Download Data Export File",
       "chapter": "DataExchange",
@@ -110583,7 +111280,7 @@
     },
     {
       "id": "slice-16b3a1ce",
-      "index": 174,
+      "index": 176,
       "name": "UploadFile",
       "title": "Upload File",
       "chapter": "FileUpload",
@@ -111043,7 +111740,7 @@
     },
     {
       "id": "slice-06708c39",
-      "index": 175,
+      "index": 177,
       "name": "MarkFileReferenced",
       "title": "Mark File Referenced",
       "chapter": "FileUpload",
@@ -111335,7 +112032,7 @@
     },
     {
       "id": "slice-3075787b",
-      "index": 176,
+      "index": 178,
       "name": "DownloadFile",
       "title": "Download File",
       "chapter": "FileUpload",
@@ -111670,7 +112367,7 @@
     },
     {
       "id": "slice-d252b143",
-      "index": 177,
+      "index": 179,
       "name": "DiscardFile",
       "title": "Discard File",
       "chapter": "FileUpload",
@@ -111964,7 +112661,7 @@
     },
     {
       "id": "slice-3c9cf498",
-      "index": 178,
+      "index": 180,
       "name": "ExpireFile",
       "title": "Expire File",
       "chapter": "FileUpload",
@@ -112297,7 +112994,7 @@
     },
     {
       "id": "slice-f1733462",
-      "index": 179,
+      "index": 181,
       "name": "UploadedFileCatalog",
       "title": "Uploaded File Catalog",
       "chapter": "FileUpload",
@@ -112643,7 +113340,7 @@
     },
     {
       "id": "slice-b0b0ac18",
-      "index": 180,
+      "index": 182,
       "name": "RegisterDictionary",
       "title": "Register Dictionary",
       "chapter": "DictionaryMaintenance",
@@ -112942,7 +113639,7 @@
     },
     {
       "id": "slice-76eb436c",
-      "index": 181,
+      "index": 183,
       "name": "UpdateDictionary",
       "title": "Update Dictionary",
       "chapter": "DictionaryMaintenance",
@@ -113126,7 +113823,7 @@
     },
     {
       "id": "slice-03e241b1",
-      "index": 182,
+      "index": 184,
       "name": "ArchiveDictionary",
       "title": "Archive Dictionary",
       "chapter": "DictionaryMaintenance",
@@ -113293,7 +113990,7 @@
     },
     {
       "id": "slice-6907b784",
-      "index": 183,
+      "index": 185,
       "name": "DictionaryCatalog",
       "title": "Dictionary Catalog",
       "chapter": "DictionaryMaintenance",
@@ -113489,7 +114186,7 @@
     },
     {
       "id": "slice-70522cbd",
-      "index": 184,
+      "index": 186,
       "name": "AddDictionaryValue",
       "title": "Add Dictionary Value",
       "chapter": "DictionaryMaintenance",
@@ -113999,7 +114696,7 @@
     },
     {
       "id": "slice-bd12ce54",
-      "index": 185,
+      "index": 187,
       "name": "DisableDictionaryValue",
       "title": "Disable Dictionary Value",
       "chapter": "DictionaryMaintenance",
@@ -114172,7 +114869,7 @@
     },
     {
       "id": "slice-15905637",
-      "index": 186,
+      "index": 188,
       "name": "EnableDictionaryValue",
       "title": "Enable Dictionary Value",
       "chapter": "DictionaryMaintenance",
@@ -114333,7 +115030,7 @@
     },
     {
       "id": "slice-ef299d7d",
-      "index": 187,
+      "index": 189,
       "name": "DictionaryValueCatalog",
       "title": "Dictionary Value Catalog",
       "chapter": "DictionaryMaintenance",
@@ -114614,7 +115311,7 @@
     },
     {
       "id": "slice-23aa6f37",
-      "index": 188,
+      "index": 190,
       "name": "SetDictionaryValueTranslation",
       "title": "Set Dictionary Value Translation",
       "chapter": "DictionaryMaintenance",
@@ -115019,7 +115716,7 @@
     },
     {
       "id": "slice-1e01826c",
-      "index": 189,
+      "index": 191,
       "name": "UpdateDictionaryValueTranslation",
       "title": "Update Dictionary Value Translation",
       "chapter": "DictionaryMaintenance",
@@ -115315,7 +116012,7 @@
     },
     {
       "id": "slice-de89db54",
-      "index": 190,
+      "index": 192,
       "name": "DictionaryValueTranslationCatalog",
       "title": "Dictionary Value Translation Catalog",
       "chapter": "DictionaryMaintenance",
@@ -115490,7 +116187,7 @@
     },
     {
       "id": "slice-4fcce762",
-      "index": 191,
+      "index": 193,
       "name": "RegisterUserAccount",
       "title": "Register User Account",
       "chapter": "IdentityAccessManagement",
@@ -115801,7 +116498,7 @@
     },
     {
       "id": "slice-2f4abaeb",
-      "index": 192,
+      "index": 194,
       "name": "DeactivateUserAccount",
       "title": "Deactivate User Account",
       "chapter": "IdentityAccessManagement",
@@ -115950,7 +116647,7 @@
     },
     {
       "id": "slice-49157835",
-      "index": 193,
+      "index": 195,
       "name": "ReactivateUserAccount",
       "title": "Reactivate User Account",
       "chapter": "IdentityAccessManagement",
@@ -116099,7 +116796,7 @@
     },
     {
       "id": "slice-5da5f728",
-      "index": 194,
+      "index": 196,
       "name": "GenerateUserAccountLoginPassword",
       "title": "Generate User Account Login Password",
       "chapter": "IdentityAccessManagement",
@@ -116263,7 +116960,7 @@
     },
     {
       "id": "slice-5a21ceb7",
-      "index": 195,
+      "index": 197,
       "name": "MaintainOwnAccount",
       "title": "Maintain Own Account",
       "chapter": "IdentityAccessManagement",
@@ -116404,7 +117101,7 @@
     },
     {
       "id": "slice-7b54b84c",
-      "index": 196,
+      "index": 198,
       "name": "RegisterRole",
       "title": "Register Role",
       "chapter": "IdentityAccessManagement",
@@ -116633,7 +117330,7 @@
     },
     {
       "id": "slice-1bda8ebb",
-      "index": 197,
+      "index": 199,
       "name": "RegisterPermission",
       "title": "Register Permission",
       "chapter": "IdentityAccessManagement",
@@ -116890,7 +117587,7 @@
     },
     {
       "id": "slice-1d773a87",
-      "index": 198,
+      "index": 200,
       "name": "GrantPermissionToRole",
       "title": "Grant Permission To Role",
       "chapter": "IdentityAccessManagement",
@@ -117126,7 +117823,7 @@
     },
     {
       "id": "slice-0766b926",
-      "index": 199,
+      "index": 201,
       "name": "AssignRoleToUser",
       "title": "Assign Role To User",
       "chapter": "IdentityAccessManagement",
@@ -117315,7 +118012,7 @@
     },
     {
       "id": "slice-b263007b",
-      "index": 200,
+      "index": 202,
       "name": "IssueServiceAccountApiToken",
       "title": "Issue Service Account Api Token",
       "chapter": "IdentityAccessManagement",
@@ -117849,7 +118546,7 @@
     },
     {
       "id": "slice-425842d5",
-      "index": 201,
+      "index": 203,
       "name": "UserAccountCatalogs",
       "title": "User Account Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -118069,7 +118766,7 @@
     },
     {
       "id": "slice-10714181",
-      "index": 202,
+      "index": 204,
       "name": "RoleCatalogs",
       "title": "Role Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -118160,7 +118857,7 @@
     },
     {
       "id": "slice-9f1bec7a",
-      "index": 203,
+      "index": 205,
       "name": "PermissionCatalogs",
       "title": "Permission Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -118265,7 +118962,7 @@
     },
     {
       "id": "slice-33855446",
-      "index": 204,
+      "index": 206,
       "name": "UserRoleAssignmentCatalog",
       "title": "User Role Assignment Catalog",
       "chapter": "IdentityAccessManagement",
@@ -118396,7 +119093,7 @@
     },
     {
       "id": "slice-4d6e3a7f",
-      "index": 205,
+      "index": 207,
       "name": "RolePermissionGrantCatalog",
       "title": "Role Permission Grant Catalog",
       "chapter": "IdentityAccessManagement",
@@ -118554,7 +119251,7 @@
     },
     {
       "id": "slice-6047e82e",
-      "index": 206,
+      "index": 208,
       "name": "ServiceAccountApiTokenCatalogs",
       "title": "Service Account Api Token Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -118806,7 +119503,7 @@
     "schemaVersion": 1,
     "medolVersion": "0.1.0",
     "source": {
-      "sha256": "ee3951275ba8ae1376384d0efd10c285fffb71d7cdbacf9c5788a400cf819447",
+      "sha256": "8fe54876606158e96a4de39f44246067fce22af78d8f0363f26a3774b2cbcc50",
       "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
     }
   }
