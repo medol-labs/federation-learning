@@ -44,7 +44,7 @@ class TrainingRoundParticipantQuery(private val jdbc: NamedParameterJdbcTemplate
                 select distinct organization_id
                 from federation_membership_directory
                 where federation_id = :federationId and organization_id is not null
-                  and (membership_status is null or lower(membership_status) in ('joined', 'approved', 'active'))
+                  and lower(membership_status) in ('joined', 'approved', 'active')
             ), compatible_metadata as (
                 select metadata.organization_id, metadata.runtime_id, metadata.dataset_id,
                        metadata.runtime_dataset_binding_id,
@@ -57,7 +57,7 @@ class TrainingRoundParticipantQuery(private val jdbc: NamedParameterJdbcTemplate
             ), active_runtimes as (
                 select runtime.runtime_id, runtime.organization_id
                 from runtime_identity_catalog runtime
-                where (runtime.identity_status is null or lower(runtime.identity_status) = 'active')
+                where lower(runtime.identity_status) = 'active'
                   and exists (
                       select 1 from compatible_metadata metadata
                       where metadata.organization_id = runtime.organization_id
@@ -81,6 +81,7 @@ class TrainingRoundParticipantQuery(private val jdbc: NamedParameterJdbcTemplate
                     (select count(distinct metadata.runtime_id) from compatible_metadata metadata
                      where not exists (
                          select 1 from active_runtimes runtime where runtime.runtime_id = metadata.runtime_id
+                           and runtime.organization_id = metadata.organization_id
                      )) as unmatched_count,
                     (select count(distinct organization_id) from selected_candidates) as selected_organization_count,
                     (select count(*) from selected_candidates) as selected_runtime_count

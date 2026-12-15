@@ -6,7 +6,7 @@ import tech.medo.infrastructure.secondary.runtimeagentoperations.roundexecution.
 import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelRepository
 import tech.medo.runtimeagentoperations.startroundexecution.StartRoundExecutionInput
 import tech.medo.runtimeagentoperations.startroundexecution.StartRoundExecutionResult
-import tech.medo.runtimeagentoperations.startroundexecution.StartRoundExecutionService
+
 import java.nio.file.Path
 import java.time.Duration
 import java.time.Instant
@@ -18,10 +18,10 @@ class KubernetesStartRoundExecutionAdapter(
     private val runtimeEngineClient: RuntimeEngineClient,
     private val bindingRepository: RuntimeDatasetBindingCatalogReadModelRepository,
     private val trainingParameters: PlatformTrainingParametersClient
-) : StartRoundExecutionService {
+) : RoundStarter {
     override fun supports(input: StartRoundExecutionInput): Boolean = properties.enabled && properties.usesKubernetes()
 
-    override fun execute(input: StartRoundExecutionInput): StartRoundExecutionResult {
+    override fun start(input: StartRoundExecutionInput, jobId: String): StartRoundExecutionResult {
         val binding = bindingRepository.forExecutionPlan(input.runtimeId, input.organizationId, input.featureSchemaId, input.datasetId)
             ?: return StartRoundExecutionResult.Rejected(null, "No unique binding for planned dataset ${input.datasetId} on runtime ${input.runtimeId}.")
         val datasetPath = binding.filePath?.takeIf(String::isNotBlank)
@@ -34,7 +34,7 @@ class KubernetesStartRoundExecutionAdapter(
                 null,
                 "Execution plan ${input.executionPlanId} does not provide a runtime engine model plugin."
             )
-        val jobId = "round-${input.roundNumber}-${input.executionPlanId}"
+
         return try {
             input.personalizationParameters()
             val parameters = trainingParameters.get(input.trainingRunConfigurationId)

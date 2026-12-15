@@ -61,6 +61,19 @@ class ReportAgentDatasetMetadataToPlatformProcessorTest {
         assertTrue(client.requests.isEmpty())
     }
 
+    @Test
+    fun reportsReprofiledDatasetThroughTheRetryEndpoint() {
+        val client = CapturingPlatformClient()
+        val processor = ReportAgentDatasetMetadataToPlatformProcessor(client, RuntimeDatasetMetadataReportingProperties(enabled = true))
+        val retry = com.fasterxml.jackson.module.kotlin.jacksonObjectMapper().convertValue(
+            event(), tech.medo.runtimeagentoperations.events.AgentDatasetReprofiledEvent::class.java,
+        )
+        processor.on(retry)
+        assertTrue(client.requests.isEmpty())
+        assertEquals(retry.metadataReportId, client.retries.single().metadataReportId)
+        assertEquals(retry.qualityScore, client.retries.single().qualityScore)
+    }
+
     private fun event(): AgentDatasetMetadataReportedEvent =
         AgentDatasetMetadataReportedEvent(
             metadataReportId = metadataReportId,
@@ -87,6 +100,14 @@ class ReportAgentDatasetMetadataToPlatformProcessorTest {
 
     private class CapturingPlatformClient : PlatformRuntimeDatasetMetadataReportingClient {
         val requests = mutableListOf<RecordRuntimeDatasetMetadataRequest>()
+        val retries = mutableListOf<RecordRuntimeDatasetMetadataRequest>()
+
+        override fun recordRuntimeDatasetReprofiledMetadata(
+            request: RecordRuntimeDatasetMetadataRequest
+        ): RecordRuntimeDatasetMetadataResponse {
+            retries += request
+            return RecordRuntimeDatasetMetadataResponse(request.metadataReportId)
+        }
 
         override fun recordRuntimeDatasetMetadata(
             request: RecordRuntimeDatasetMetadataRequest

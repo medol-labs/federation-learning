@@ -26,6 +26,14 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       slots: ["header.before", "header.after", "content.before", "content.after", "footer"],
     },
     {
+      id: "page:agent-dataset-access-validation-catalog:revalidateAgentDatasetAccess",
+      kind: "page",
+      resource: "agent-dataset-access-validation-catalog",
+      view: "revalidateAgentDatasetAccess",
+      fallback: "src/contexts/runtimeagentoperations/slices/revalidate-agent-dataset-access/revalidate-agent-dataset-access.tsx",
+      slots: ["header.before", "header.after", "content.before", "content.after", "footer"],
+    },
+    {
       id: "toolbar:agent-dataset-access-validation-catalog:list",
       kind: "action",
       resource: "agent-dataset-access-validation-catalog",
@@ -157,6 +165,13 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       resource: "agent-dataset-access-validation-catalog",
       field: "validatedAt",
       slots: ["field.before", "field.after", "field.renderer"],
+    },
+    {
+      id: "behavior:agent-dataset-access-validation-catalog:revalidateAgentDatasetAccess",
+      kind: "behavior",
+      resource: "agent-dataset-access-validation-catalog",
+      view: "revalidateAgentDatasetAccess",
+      slots: ["form.beforeSubmit", "form.afterSubmit", "form.validate", "form.mapCommandPayload"],
     },
     {
       id: "resource:agent-dictionary-value-catalog",

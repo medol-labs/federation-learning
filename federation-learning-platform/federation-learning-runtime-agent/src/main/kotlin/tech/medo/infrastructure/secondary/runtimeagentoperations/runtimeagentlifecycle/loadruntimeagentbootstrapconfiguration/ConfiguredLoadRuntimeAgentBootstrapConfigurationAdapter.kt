@@ -14,6 +14,7 @@ class ConfiguredLoadRuntimeAgentBootstrapConfigurationAdapter(
         val missingFields = missingFields()
         if (missingFields.isNotEmpty()) {
             return LoadRuntimeAgentBootstrapConfigurationResult.Rejected(
+                failedRuntimeAgentId = configuredUuid(properties.runtimeAgentId),
                 failureReason = "Runtime agent bootstrap configuration is incomplete: ${missingFields.joinToString(", ")}."
             )
         }

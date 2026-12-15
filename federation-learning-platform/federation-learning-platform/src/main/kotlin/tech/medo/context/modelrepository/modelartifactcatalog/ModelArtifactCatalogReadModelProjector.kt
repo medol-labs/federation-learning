@@ -14,8 +14,6 @@ import tech.medo.shared.application.metadata.ProjectionMetadata
 import tech.medo.modelrepository.events.ModelArtifactRegisteredEvent
 import tech.medo.modelrepository.events.FederatedModelArtifactRegisteredEvent
 import tech.medo.modelrepository.events.PersonalizedModelArtifactRegisteredEvent
-import tech.medo.trainingorchestration.events.TrainingJobCreatedEvent
-import tech.medo.trainingorchestration.events.GlobalModelUpdatedEvent
 import tech.medo.modelrepository.domain.states.ModelArtifactStateEnum
 import java.time.LocalDateTime
 import java.time.ZoneOffset
@@ -34,16 +32,6 @@ interface ModelArtifactCatalogReadModelProjectionUpdater {
 
     fun update(
         event: PersonalizedModelArtifactRegisteredEvent,
-        message: EventMessage
-    )
-
-    fun update(
-        event: TrainingJobCreatedEvent,
-        message: EventMessage
-    )
-
-    fun update(
-        event: GlobalModelUpdatedEvent,
         message: EventMessage
     )
 }
@@ -152,20 +140,6 @@ open class DefaultModelArtifactCatalogReadModelProjectionUpdater(
 
     }
 
-    open override fun update(
-        event: TrainingJobCreatedEvent,
-        message: EventMessage
-    ) {
-        // Skipped: TrainingJobCreatedEvent does not provide enough key fields to locate ModelArtifactCatalogReadModelProjection.
-    }
-
-    open override fun update(
-        event: GlobalModelUpdatedEvent,
-        message: EventMessage
-    ) {
-        // Skipped: GlobalModelUpdatedEvent does not provide enough key fields to locate ModelArtifactCatalogReadModelProjection.
-    }
-
     private fun eventTime(message: EventMessage): LocalDateTime =
         LocalDateTime.ofInstant(message.timestamp(), ZoneOffset.UTC)
 
@@ -205,22 +179,6 @@ class ModelArtifactCatalogReadModelProjector(
     @EventHandler
     fun on(
         event: PersonalizedModelArtifactRegisteredEvent,
-        message: EventMessage
-    ) {
-        updater.update(event, message)
-    }
-
-    @EventHandler
-    fun on(
-        event: TrainingJobCreatedEvent,
-        message: EventMessage
-    ) {
-        updater.update(event, message)
-    }
-
-    @EventHandler
-    fun on(
-        event: GlobalModelUpdatedEvent,
         message: EventMessage
     ) {
         updater.update(event, message)

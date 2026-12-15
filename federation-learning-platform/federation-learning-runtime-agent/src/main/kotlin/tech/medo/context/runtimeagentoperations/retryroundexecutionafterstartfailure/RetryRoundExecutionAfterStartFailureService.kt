@@ -20,15 +20,17 @@ data class RetryRoundExecutionAfterStartFailureInput(
     val organizationId: UUID,
     val featureSchemaId: UUID,
     val baseModelId: UUID,
-    val runtimeEngineJobId: String,
     val retryReason: String
 )
 
 sealed interface RetryRoundExecutionAfterStartFailureResult {
-    class Succeeded : RetryRoundExecutionAfterStartFailureResult
+    data class Succeeded(
+        val runtimeEngineJobId: String
+    ) : RetryRoundExecutionAfterStartFailureResult
 
 
     data class Rejected(
+        val runtimeEngineJobId: String?,
         val failureReason: String
     ) : RetryRoundExecutionAfterStartFailureResult
 

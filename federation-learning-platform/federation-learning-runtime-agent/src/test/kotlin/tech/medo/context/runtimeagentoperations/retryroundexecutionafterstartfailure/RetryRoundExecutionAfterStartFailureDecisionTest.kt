@@ -78,7 +78,6 @@ class RetryRoundExecutionAfterStartFailureDecisionTest {
             organizationId = java.util.UUID.randomUUID(),
             featureSchemaId = java.util.UUID.randomUUID(),
             baseModelId = java.util.UUID.randomUUID(),
-            runtimeEngineJobId = "",
             retryReason = ""
         )
 
@@ -86,6 +85,7 @@ class RetryRoundExecutionAfterStartFailureDecisionTest {
             command,
             state = state,
             portResult = RetryRoundExecutionAfterStartFailureResult.Rejected(
+                runtimeEngineJobId = null,
                 failureReason = ""
             ),
             now = LocalDateTime.parse("2026-01-01T00:00:00")
@@ -104,7 +104,6 @@ class RetryRoundExecutionAfterStartFailureDecisionTest {
         assertEquals(command.organizationId, event.organizationId)
         assertEquals(command.featureSchemaId, event.featureSchemaId)
         assertEquals(command.baseModelId, event.baseModelId)
-        assertEquals(command.runtimeEngineJobId, event.runtimeEngineJobId)
         assertEquals(command.retryReason, event.retryReason)
     }
 }

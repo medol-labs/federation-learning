@@ -21,6 +21,7 @@ class TrainingParticipantEligibilityReadModelQueryService(
     fun createSpecification(criteria: TrainingParticipantEligibilityReadModelCriteria?): Specification<TrainingParticipantEligibilityReadModelEntity> {
         var specification = Specification.where<TrainingParticipantEligibilityReadModelEntity>(null)
         if (criteria != null) {
+            criteria.eligibilityId?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingParticipantEligibilityReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("eligibilityId") as JpaExpression<UUID>).cast(String::class.java) })) }
             criteria.trainingJobId?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingParticipantEligibilityReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("trainingJobId") as JpaExpression<UUID>).cast(String::class.java) })) }
             criteria.federationId?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingParticipantEligibilityReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("federationId") as JpaExpression<UUID>).cast(String::class.java) })) }
             criteria.organizationId?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingParticipantEligibilityReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("organizationId") as JpaExpression<UUID>).cast(String::class.java) })) }
@@ -113,6 +114,7 @@ class TrainingParticipantEligibilityReadModelQueryService(
 
     private fun TrainingParticipantEligibilityReadModelEntity.toProjection(): TrainingParticipantEligibilityReadModelProjection =
         TrainingParticipantEligibilityReadModelProjection().also {
+            it.eligibilityId = this@toProjection.eligibilityId
             it.trainingJobId = this@toProjection.trainingJobId
             it.federationId = this@toProjection.federationId
             it.organizationId = this@toProjection.organizationId

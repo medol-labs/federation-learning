@@ -26,6 +26,7 @@ class RuntimeAgentLifecycleState @EntityCreator constructor() {
     var endpointScope: String? = null
     var bootstrapConfigurationLoaded: Boolean? = null
     var bootstrapRequestId: UUID? = null
+    var failedRuntimeAgentId: UUID? = null
     var failureReason: String? = null
     var runtimeAgentSelfCheckPassed: Boolean? = null
     var configurationLoaded: Boolean? = null
@@ -49,6 +50,7 @@ class RuntimeAgentLifecycleState @EntityCreator constructor() {
     @EventSourcingHandler
     fun evolve(event: RuntimeAgentBootstrapConfigurationLoadFailedEvent): RuntimeAgentLifecycleState = apply {
         bootstrapRequestId = event.bootstrapRequestId
+        failedRuntimeAgentId = event.failedRuntimeAgentId
         failureReason = event.failureReason
     }
 

@@ -5734,14 +5734,6 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       slots: ["header.before", "header.after", "content.before", "content.after", "footer"],
     },
     {
-      id: "page:training-participant-eligibility:submitTrainingJob",
-      kind: "page",
-      resource: "training-participant-eligibility",
-      view: "submitTrainingJob",
-      fallback: "src/contexts/trainingorchestration/slices/submit-training-job/submit-training-job-training-participant-eligibility.tsx",
-      slots: ["header.before", "header.after", "content.before", "content.after", "footer"],
-    },
-    {
       id: "toolbar:training-participant-eligibility:list",
       kind: "action",
       resource: "training-participant-eligibility",
@@ -5754,6 +5746,13 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       resource: "training-participant-eligibility",
       view: "list",
       slots: ["rowActions.before", "rowActions.after"],
+    },
+    {
+      id: "field:training-participant-eligibility:display:eligibilityId",
+      kind: "field",
+      resource: "training-participant-eligibility",
+      field: "eligibilityId",
+      slots: ["field.before", "field.after", "field.renderer"],
     },
     {
       id: "field:training-participant-eligibility:display:trainingJobId",
@@ -6008,13 +6007,6 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       slots: ["field.before", "field.after", "field.renderer"],
     },
     {
-      id: "behavior:training-participant-eligibility:submitTrainingJob",
-      kind: "behavior",
-      resource: "training-participant-eligibility",
-      view: "submitTrainingJob",
-      slots: ["form.beforeSubmit", "form.afterSubmit", "form.validate", "form.mapCommandPayload"],
-    },
-    {
       id: "resource:training-round-progress",
       kind: "resource",
       resource: "training-round-progress",
@@ -6058,14 +6050,6 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       resource: "training-round-progress",
       view: "retryTrainingRoundParticipantSelection",
       fallback: "src/contexts/trainingorchestration/slices/retry-training-round-participant-selection/retry-training-round-participant-selection.tsx",
-      slots: ["header.before", "header.after", "content.before", "content.after", "footer"],
-    },
-    {
-      id: "page:training-round-progress:recoverHistoricalTrainingRound",
-      kind: "page",
-      resource: "training-round-progress",
-      view: "recoverHistoricalTrainingRound",
-      fallback: "src/contexts/trainingorchestration/slices/recover-historical-training-round/recover-historical-training-round.tsx",
       slots: ["header.before", "header.after", "content.before", "content.after", "footer"],
     },
     {
@@ -6516,13 +6500,6 @@ export const frontendCompositionGenerated: FrontendCompositionGenerated = {
       kind: "behavior",
       resource: "training-round-progress",
       view: "retryTrainingRoundParticipantSelection",
-      slots: ["form.beforeSubmit", "form.afterSubmit", "form.validate", "form.mapCommandPayload"],
-    },
-    {
-      id: "behavior:training-round-progress:recoverHistoricalTrainingRound",
-      kind: "behavior",
-      resource: "training-round-progress",
-      view: "recoverHistoricalTrainingRound",
       slots: ["form.beforeSubmit", "form.afterSubmit", "form.validate", "form.mapCommandPayload"],
     },
     {

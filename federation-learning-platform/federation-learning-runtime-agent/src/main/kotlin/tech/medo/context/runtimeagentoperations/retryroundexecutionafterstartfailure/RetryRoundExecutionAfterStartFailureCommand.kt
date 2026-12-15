@@ -20,7 +20,6 @@ data class RetryRoundExecutionAfterStartFailureCommand(
     val organizationId: UUID,
     val featureSchemaId: UUID,
     val baseModelId: UUID,
-    val runtimeEngineJobId: String,
     val retryReason: String
 ) {
 

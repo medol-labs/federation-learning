@@ -1,0 +1,188 @@
+package tech.medo.infrastructure.secondary.trainingorchestration
+
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+import java.util.UUID
+import org.axonframework.messaging.eventhandling.EventMessage
+import org.springframework.context.annotation.Primary
+import org.springframework.stereotype.Component
+import org.springframework.transaction.annotation.Transactional
+import jakarta.persistence.Entity
+import jakarta.persistence.Id
+import jakarta.persistence.Index
+import jakarta.persistence.Table
+import org.springframework.data.jpa.repository.JpaRepository
+import tech.medo.trainingorchestration.events.*
+import tech.medo.trainingorchestration.trainingroundprogress.*
+
+// One fact per business ID, not per delivery. Replaying a delivery cannot inflate a counter.
+@Entity
+@Table(name = "round_progress_fact", indexes = [Index(columnList = "round_id")])
+class RoundProgressFact(
+    @Id val id: UUID,
+    val roundId: UUID,
+    val outcome: String,
+    val reason: String? = null,
+)
+
+interface RoundProgressFacts : JpaRepository<RoundProgressFact, UUID> {
+    fun findAllByRoundIdOrderById(roundId: UUID): List<RoundProgressFact>
+}
+
+@Component
+@Primary
+@Transactional
+class RoundProgressUpdater(
+    private val refs: tech.medo.infrastructure.secondary.references.ProjectionReferences,
+    private val rows: TrainingRoundProgressReadModelRepository,
+    private val facts: RoundProgressFacts,
+) : DefaultTrainingRoundProgressReadModelProjectionUpdater(rows) {
+    override fun update(event: tech.medo.datasetgovernance.events.FeatureSchemaDefinedEvent, message: EventMessage) {
+        refs.fill("training_round_progress", "feature_schema_id", event.featureSchemaId, "feature_domain", event.featureDomain)
+        refs.fill("training_round_progress", "feature_schema_id", event.featureSchemaId, "feature_schema_version", event.version)
+    }
+
+    override fun update(event: TrainingRoundParticipantsSelectedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId)
+    }
+
+    override fun update(event: TrainingRoundParticipantSelectionFailedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId) {
+            val time = LocalDateTime.ofInstant(message.timestamp(), ZoneOffset.UTC)
+            failedAt = time
+        }
+    }
+
+    override fun update(event: TrainingRoundStartedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId) {
+            val time = LocalDateTime.ofInstant(message.timestamp(), ZoneOffset.UTC)
+            roundStartedAt = time
+        }
+    }
+
+    override fun update(event: TrainingRoundStartFailedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId) {
+            val time = LocalDateTime.ofInstant(message.timestamp(), ZoneOffset.UTC)
+            failedAt = time
+        }
+    }
+
+    override fun update(event: ParticipantExecutionPlanDispatchedEvent, message: EventMessage) {
+        super.update(event, message)
+        record(event.roundId, event.executionPlanId, "Dispatched")
+        refresh(event.trainingJobId, event.roundId)
+    }
+
+    override fun update(event: ModelUpdateSubmissionReceivedEvent, message: EventMessage) {
+        super.update(event, message)
+        record(event.roundId, event.modelUpdateSubmissionId, "Submitted")
+        refresh(event.trainingJobId, event.roundId)
+    }
+
+    override fun update(event: ModelUpdateSubmissionAcceptedEvent, message: EventMessage) {
+        super.update(event, message)
+        record(event.roundId, event.modelUpdateSubmissionId, "Accepted")
+        refresh(event.trainingJobId, event.roundId) {
+            aggregationReady = event.plainAggregationReady
+        }
+    }
+
+    override fun update(event: ModelUpdateSubmissionRejectedEvent, message: EventMessage) {
+        super.update(event, message)
+        record(event.roundId, event.modelUpdateSubmissionId, "Rejected", event.rejectionReason)
+        refresh(event.trainingJobId, event.roundId)
+    }
+
+    override fun update(event: PlainModelAggregationFailedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId) {
+            val time = LocalDateTime.ofInstant(message.timestamp(), ZoneOffset.UTC)
+            failedAt = time
+        }
+    }
+
+    override fun update(event: SecureAggregationRequestedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId) {
+            secureAggregationStatus = "Requested"
+        }
+    }
+
+    override fun update(event: GlobalModelUpdatedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId)
+    }
+
+    override fun update(event: GlobalModelEvaluationSubmittedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId) {
+            val time = LocalDateTime.ofInstant(message.timestamp(), ZoneOffset.UTC)
+            evaluationSubmittedAt = time
+            evaluationComplete = true
+        }
+    }
+
+    override fun update(event: TrainingRoundCompletedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId) {
+            evaluationComplete = true
+        }
+    }
+
+    override fun update(event: TrainingRoundFailedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId)
+    }
+
+    private fun record(roundId: UUID, source: UUID, outcome: String, reason: String? = null) {
+        val kind = if (outcome == "Dispatched") "plan" else "submission"
+        val id = UUID.nameUUIDFromBytes("$roundId:$kind:$source".toByteArray())
+        if (outcome == "Submitted" && facts.existsById(id)) return
+        facts.save(RoundProgressFact(id, roundId, outcome, reason))
+    }
+
+    private fun refresh(job: UUID, round: UUID, change: TrainingRoundProgressReadModelProjection.() -> Unit = {}) {
+        val row = checkNotNull(rows.findProjectionById(TrainingRoundProgressReadModelKey(trainingJobId = job, roundId = round)))
+        row.change()
+        if (row.featureDomain.isNullOrBlank() || row.featureSchemaVersion.isNullOrBlank()) {
+            refs.schema(row.featureSchemaId)?.let {
+                if (row.featureDomain.isNullOrBlank()) row.featureDomain = it["feature_domain"] as? String
+                if (row.featureSchemaVersion.isNullOrBlank()) row.featureSchemaVersion = it["version"] as? String
+            }
+        }
+        row.summarize(facts.findAllByRoundIdOrderById(round))
+        rows.save(row)
+    }
+}
+
+internal fun TrainingRoundProgressReadModelProjection.summarize(facts: List<RoundProgressFact>) {
+    executionPlanDispatchedCount = facts.count { it.outcome == "Dispatched" }
+    val submissions = facts.filter { it.outcome != "Dispatched" }
+    val accepted = maxOf(acceptedModelUpdateCount ?: 0, submissions.count { it.outcome == "Accepted" })
+    submittedModelUpdateCount = maxOf(submissions.size, accepted)
+    acceptedUpdateCount = accepted
+    rejectedUpdateCount = submissions.count { it.outcome == "Rejected" }
+    pendingUpdateCount = submissions.count { it.outcome == "Submitted" }
+    rejectedUpdateReasons = submissions.mapNotNull { it.reason }
+    targetRuntimeCount = selectedRuntimeCount
+    quorumMet = minimumNodesPerRound?.takeIf { it > 0 }?.let { accepted >= it }
+    quorumStatus = quorumMet?.let { if (it) "Met" else "Pending" }
+    val target = selectedRuntimeCount ?: 0
+    currentPhase = state?.name
+    blockedReason = if (currentPhase == "Failed") failureReason else null
+    nextAction = when (currentPhase) {
+        "ParticipantsSelected" -> "StartTrainingRound"
+        "Running" -> if (aggregationReady == true) "AggregateUpdates" else "CollectUpdates"
+        "EvaluatingGlobalModel" -> "EvaluateGlobalModel"
+        else -> null
+    }
+    progressPercent = when {
+        currentPhase == "Completed" -> 100
+        target > 0 -> (100L * accepted / target).toInt().coerceIn(0, 99)
+        else -> 0
+    }
+}

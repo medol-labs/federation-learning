@@ -23,6 +23,7 @@ sealed interface LoadRuntimeAgentBootstrapConfigurationResult {
 
 
     data class Rejected(
+        val failedRuntimeAgentId: UUID?,
         val failureReason: String
     ) : LoadRuntimeAgentBootstrapConfigurationResult
 

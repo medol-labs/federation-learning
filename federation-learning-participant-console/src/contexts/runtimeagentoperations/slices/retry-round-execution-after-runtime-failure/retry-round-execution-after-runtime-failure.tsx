@@ -44,7 +44,6 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
     trainingRunConfigurationId: searchParams.get("trainingRunConfigurationId") ?? undefined,
     roundId: searchParams.get("roundId") ?? undefined,
     runtimeId: searchParams.get("runtimeId") ?? undefined,
-    runtimeEngineJobId: searchParams.get("runtimeEngineJobId") ?? undefined,
     retryReason: searchParams.get("retryReason") ?? undefined,
     roundExecutionId: searchParams.get("roundExecutionId") ?? undefined,
     roundNumber: (() => { const value = searchParams.get("roundNumber"); return value === null ? undefined : Number(value); })(),
@@ -65,7 +64,7 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
       tableName: "round_execution_catalog_read_model_entity",
       idField: "roundExecutionId",
       label: t("resources.round_execution_catalog.label", "Round Execution Catalog"),
-      aggregateRoute: "roundexecution",
+      aggregateRoute: "retryroundexecutionafterruntimefailure",
       queryRoute: "roundexecutioncatalog",
       dataProviderName: "federation-learning-runtime-agent",
     },
@@ -235,24 +234,6 @@ export const RoundExecutionCatalogRetryRoundExecutionAfterRuntimeFailure = () =>
                     queryRoute: "agentruntimeidentitycatalog",
                   }}
                 />
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="runtimeEngineJobId"
-            rules={{ required: "Runtime Engine Job Id is required" }}
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel required>{t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.runtimeEngineJobId.label", "Runtime Engine Job Id")}</FormLabel>
-                <FormControl>
-                  <Input
-                    {...field}
-                    value={field.value || ""}
-                    placeholder={t("resources.round_execution_catalog.commands.retryRoundExecutionAfterRuntimeFailure.fields.runtimeEngineJobId.placeholder", "")}
-                  />
-                </FormControl>
                 <FormMessage />
               </FormItem>
             )}

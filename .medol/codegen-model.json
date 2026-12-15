@@ -7906,7 +7906,7 @@
         "title": "Round Execution Start Failed"
       },
       "from": "StartFailed",
-      "to": "Retried",
+      "to": "Running",
       "startsLifecycle": false
     },
     {
@@ -7961,7 +7961,7 @@
         "title": "Round Execution Failed"
       },
       "from": "Failed",
-      "to": "Retried",
+      "to": "Running",
       "startsLifecycle": false
     },
     {
@@ -8044,138 +8044,6 @@
       },
       "from": "UpdateSubmitted",
       "to": "RuntimeEngineReleased",
-      "startsLifecycle": false
-    },
-    {
-      "id": "transition-33d4e69f",
-      "context": "RuntimeAgentOperations",
-      "owner": {
-        "id": "concept-14e04b52",
-        "type": "concept",
-        "name": "RoundExecution",
-        "title": "Round Execution"
-      },
-      "slice": {
-        "id": "slice-ef8420f2",
-        "name": "ReleaseRuntimeEngineJobAfterFailure",
-        "title": "Release Runtime Engine Job After Failure"
-      },
-      "command": {
-        "id": "command-d5555b9b",
-        "name": "ReleaseRuntimeEngineJobAfterFailure",
-        "title": "Release Runtime Engine Job After Failure"
-      },
-      "event": {
-        "id": "event-29d11e64",
-        "name": "RuntimeEngineJobReleaseFailedOrSkipped",
-        "title": "Runtime Engine Job Release Failed Or Skipped"
-      },
-      "trigger": {
-        "id": "event-2475ddcf",
-        "name": "RoundExecutionFailed",
-        "title": "Round Execution Failed"
-      },
-      "from": "Failed",
-      "to": "RuntimeEngineReleaseHandled",
-      "startsLifecycle": false
-    },
-    {
-      "id": "transition-5dc4ca49",
-      "context": "RuntimeAgentOperations",
-      "owner": {
-        "id": "concept-14e04b52",
-        "type": "concept",
-        "name": "RoundExecution",
-        "title": "Round Execution"
-      },
-      "slice": {
-        "id": "slice-30156076",
-        "name": "ReleaseRuntimeEngineJobAfterStartFailure",
-        "title": "Release Runtime Engine Job After Start Failure"
-      },
-      "command": {
-        "id": "command-60ec4971",
-        "name": "ReleaseRuntimeEngineJobAfterStartFailure",
-        "title": "Release Runtime Engine Job After Start Failure"
-      },
-      "event": {
-        "id": "event-7eed4e18",
-        "name": "RuntimeEngineJobReleaseFailedOrSkippedAfterStartFailure",
-        "title": "Runtime Engine Job Release Failed Or Skipped After Start Failure"
-      },
-      "trigger": {
-        "id": "event-8a1d24b8",
-        "name": "RoundExecutionStartFailed",
-        "title": "Round Execution Start Failed"
-      },
-      "from": "StartFailed",
-      "to": "RuntimeEngineReleaseHandled",
-      "startsLifecycle": false
-    },
-    {
-      "id": "transition-10b280df",
-      "context": "RuntimeAgentOperations",
-      "owner": {
-        "id": "concept-14e04b52",
-        "type": "concept",
-        "name": "RoundExecution",
-        "title": "Round Execution"
-      },
-      "slice": {
-        "id": "slice-5d7a0380",
-        "name": "ReleaseRuntimeEngineJobAfterRetryFailure",
-        "title": "Release Runtime Engine Job After Retry Failure"
-      },
-      "command": {
-        "id": "command-c28bdd99",
-        "name": "ReleaseRuntimeEngineJobAfterRetryFailure",
-        "title": "Release Runtime Engine Job After Retry Failure"
-      },
-      "event": {
-        "id": "event-fbc1c6ba",
-        "name": "RuntimeEngineJobReleaseFailedOrSkippedAfterRetry",
-        "title": "Runtime Engine Job Release Failed Or Skipped After Retry"
-      },
-      "trigger": {
-        "id": "event-b9a820d4",
-        "name": "RoundExecutionStartRetryFailed",
-        "title": "Round Execution Start Retry Failed"
-      },
-      "from": "StartFailed",
-      "to": "RuntimeEngineReleaseHandled",
-      "startsLifecycle": false
-    },
-    {
-      "id": "transition-4b2de671",
-      "context": "RuntimeAgentOperations",
-      "owner": {
-        "id": "concept-14e04b52",
-        "type": "concept",
-        "name": "RoundExecution",
-        "title": "Round Execution"
-      },
-      "slice": {
-        "id": "slice-bc1eac14",
-        "name": "ReleaseRuntimeEngineJobAfterRuntimeRetryFailure",
-        "title": "Release Runtime Engine Job After Runtime Retry Failure"
-      },
-      "command": {
-        "id": "command-5a83c5c3",
-        "name": "ReleaseRuntimeEngineJobAfterRuntimeRetryFailure",
-        "title": "Release Runtime Engine Job After Runtime Retry Failure"
-      },
-      "event": {
-        "id": "event-9e839a82",
-        "name": "RuntimeEngineJobReleaseFailedOrSkippedAfterRuntimeRetry",
-        "title": "Runtime Engine Job Release Failed Or Skipped After Runtime Retry"
-      },
-      "trigger": {
-        "id": "event-f5faed74",
-        "name": "RoundExecutionRuntimeRetryFailed",
-        "title": "Round Execution Runtime Retry Failed"
-      },
-      "from": "Failed",
-      "to": "RuntimeEngineReleaseHandled",
       "startsLifecycle": false
     },
     {
@@ -9825,12 +9693,6 @@
               "id": "readmodel-8dff3f72",
               "direction": "OUTBOUND",
               "title": "Runtime Dataset Metadata Catalog",
-              "elementType": "READMODEL"
-            },
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
               "elementType": "READMODEL"
             },
             {
@@ -11531,12 +11393,6 @@
               "direction": "OUTBOUND",
               "title": "Training Job Dashboard",
               "elementType": "READMODEL"
-            },
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
             }
           ]
         }
@@ -13219,12 +13075,6 @@
               "direction": "OUTBOUND",
               "title": "Suspend Participant",
               "elementType": "COMMAND"
-            },
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
             }
           ]
         }
@@ -14170,12 +14020,6 @@
               "direction": "OUTBOUND",
               "title": "Remove Participant",
               "elementType": "COMMAND"
-            },
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
             }
           ]
         }
@@ -14445,12 +14289,6 @@
               "direction": "INBOUND",
               "title": "Remove Participant",
               "elementType": "COMMAND"
-            },
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
             }
           ]
         }
@@ -23559,12 +23397,6 @@
               "elementType": "READMODEL"
             },
             {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "automation-26d90257",
               "direction": "OUTBOUND",
               "title": "Activate Runtime Identity When Manual Runtime Connected",
@@ -24553,12 +24385,6 @@
               "id": "readmodel-37cc6ebd",
               "direction": "OUTBOUND",
               "title": "Training Job Dashboard",
-              "elementType": "READMODEL"
-            },
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
               "elementType": "READMODEL"
             },
             {
@@ -27025,12 +26851,6 @@
               "direction": "OUTBOUND",
               "title": "Runtime Dataset Metadata Catalog",
               "elementType": "READMODEL"
-            },
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
             }
           ]
         }
@@ -29138,12 +28958,6 @@
           ],
           "dependencies": [
             {
-              "id": "event-1c585df0",
-              "direction": "INBOUND",
-              "title": "Training Job Created",
-              "elementType": "EVENT"
-            },
-            {
               "id": "event-41a35505",
               "direction": "INBOUND",
               "title": "Model Artifact Registered",
@@ -29159,12 +28973,6 @@
               "id": "event-8c827c51",
               "direction": "INBOUND",
               "title": "Personalized Model Artifact Registered",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-45b8c5f5",
-              "direction": "INBOUND",
-              "title": "Global Model Updated",
               "elementType": "EVENT"
             }
           ],
@@ -37769,12 +37577,6 @@
           ],
           "dependencies": [
             {
-              "id": "readmodel-a5834dad",
-              "direction": "OUTBOUND",
-              "title": "Model Artifact Catalog",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-a3478fed",
               "direction": "INBOUND",
               "title": "Create Training Job",
@@ -37790,12 +37592,6 @@
               "id": "readmodel-37cc6ebd",
               "direction": "OUTBOUND",
               "title": "Training Job Dashboard",
-              "elementType": "READMODEL"
-            },
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
               "elementType": "READMODEL"
             },
             {
@@ -39313,11 +39109,25 @@
           "slice": "Training Participant Eligibility",
           "fields": [
             {
-              "name": "trainingJobId",
+              "name": "eligibilityId",
               "type": "UUID",
               "cardinality": "Single",
               "optional": false,
               "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingJobId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
               "query": false,
@@ -39344,7 +39154,7 @@
               "name": "organizationId",
               "type": "UUID",
               "cardinality": "Single",
-              "optional": false,
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -39819,123 +39629,21 @@
           ],
           "dependencies": [
             {
-              "id": "event-034b788f",
-              "direction": "INBOUND",
-              "title": "Federation Created",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-6a7fde18",
-              "direction": "INBOUND",
-              "title": "Organization Registered",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-c8c97883",
-              "direction": "INBOUND",
-              "title": "Feature Schema Defined",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-1c585df0",
-              "direction": "INBOUND",
-              "title": "Training Job Created",
-              "elementType": "EVENT"
-            },
-            {
               "id": "event-63af1a91",
               "direction": "INBOUND",
               "title": "Training Job Submitted",
               "elementType": "EVENT"
             },
             {
-              "id": "event-afa502cb",
+              "id": "event-f36ff121",
               "direction": "INBOUND",
-              "title": "Participant Joined",
+              "title": "Training Round Participants Selected",
               "elementType": "EVENT"
             },
             {
-              "id": "event-bcf50a7e",
+              "id": "event-4ace584a",
               "direction": "INBOUND",
-              "title": "Participant Suspended",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-09b95f8d",
-              "direction": "INBOUND",
-              "title": "Participant Removed",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-a32e35e7",
-              "direction": "INBOUND",
-              "title": "Runtime Identity Activated",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-7dd31549",
-              "direction": "INBOUND",
-              "title": "Runtime Identity Revoked",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-3addd848",
-              "direction": "INBOUND",
-              "title": "Runtime Capabilities Detected",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-cb350a25",
-              "direction": "INBOUND",
-              "title": "Runtime Connection Established",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-a71ea0ce",
-              "direction": "INBOUND",
-              "title": "Runtime Agent Offline Detected",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-b2161e0e",
-              "direction": "INBOUND",
-              "title": "Runtime Agent Recovered",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-b85fc68a",
-              "direction": "INBOUND",
-              "title": "Dataset Declared",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-62d7fe8f",
-              "direction": "INBOUND",
-              "title": "Dataset Metadata Reported",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-24cfe996",
-              "direction": "INBOUND",
-              "title": "Dataset Contract Validated",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-e7487a2a",
-              "direction": "INBOUND",
-              "title": "Dataset Approved For Training",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-ea939622",
-              "direction": "INBOUND",
-              "title": "Dataset Training Approval Revoked",
-              "elementType": "EVENT"
-            },
-            {
-              "id": "event-3304eec8",
-              "direction": "INBOUND",
-              "title": "Agent Dataset Access Validated",
+              "title": "Training Round Participant Selection Failed",
               "elementType": "EVENT"
             }
           ],
@@ -41537,6 +41245,12 @@
           ],
           "dependencies": [
             {
+              "id": "readmodel-9aa4f7c7",
+              "direction": "OUTBOUND",
+              "title": "Training Participant Eligibility",
+              "elementType": "READMODEL"
+            },
+            {
               "id": "command-5362dd01",
               "direction": "INBOUND",
               "title": "Select Training Round Participants",
@@ -41975,6 +41689,12 @@
             }
           ],
           "dependencies": [
+            {
+              "id": "readmodel-9aa4f7c7",
+              "direction": "OUTBOUND",
+              "title": "Training Participant Eligibility",
+              "elementType": "READMODEL"
+            },
             {
               "id": "command-cd31996d",
               "direction": "OUTBOUND",
@@ -57598,12 +57318,6 @@
           ],
           "dependencies": [
             {
-              "id": "readmodel-a5834dad",
-              "direction": "OUTBOUND",
-              "title": "Model Artifact Catalog",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "automation-a789cfec",
               "direction": "OUTBOUND",
               "title": "Register Federated Model When Global Model Updated",
@@ -62945,12 +62659,6 @@
               "elementType": "READMODEL"
             },
             {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-e9b97c70",
               "direction": "INBOUND",
               "title": "Detect Runtime Agent Offline",
@@ -63383,12 +63091,6 @@
               "id": "readmodel-53e07d83",
               "direction": "OUTBOUND",
               "title": "Runtime Agent Endpoint Catalog",
-              "elementType": "READMODEL"
-            },
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
               "elementType": "READMODEL"
             },
             {
@@ -67405,12 +67107,6 @@
               "elementType": "READMODEL"
             },
             {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-cc19e236",
               "direction": "INBOUND",
               "title": "Activate Runtime Identity",
@@ -67657,12 +67353,6 @@
               "elementType": "READMODEL"
             },
             {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-78d183e2",
               "direction": "INBOUND",
               "title": "Revoke Runtime Identity",
@@ -67831,12 +67521,6 @@
             }
           ],
           "dependencies": [
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
-            },
             {
               "id": "command-d921d19e",
               "direction": "INBOUND",
@@ -74892,12 +74576,6 @@
           ],
           "dependencies": [
             {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-aa7dfd8d",
               "direction": "INBOUND",
               "title": "Declare Dataset",
@@ -76587,12 +76265,6 @@
           ],
           "dependencies": [
             {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-71a67e13",
               "direction": "INBOUND",
               "title": "Validate Agent Dataset Access",
@@ -77220,13 +76892,19 @@
               "cardinality": "Single",
               "optional": false,
               "idAttribute": true,
-              "generated": true,
+              "generated": false,
               "technicalAttribute": true,
               "query": false,
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "AgentDatasetAccessValidationFailed.datasetAccessValidationId"
+                ]
+              }
             },
             {
               "name": "runtimeDatasetBindingId",
@@ -77849,7 +77527,59 @@
           "rule": "Node operators can manually retry dataset access validation after correcting local credentials or data source configuration.",
           "expressions": [],
           "validates": [],
-          "given": [],
+          "given": [
+            {
+              "title": "Agent Dataset Access Validation Failed",
+              "id": "event-b4db2a88",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "datasetAccessValidationId",
+                  "example": "55555555-5555-4555-8555-555555555555"
+                },
+                {
+                  "name": "runtimeDatasetBindingId",
+                  "example": "22222222-2222-4222-8222-222222222222"
+                },
+                {
+                  "name": "datasetId",
+                  "example": "33333333-3333-4333-8333-333333333333"
+                },
+                {
+                  "name": "organizationId",
+                  "example": "77777777-7777-4777-8777-777777777777"
+                },
+                {
+                  "name": "organizationName"
+                },
+                {
+                  "name": "featureSchemaId",
+                  "example": "99999999-9999-4999-8999-999999999999"
+                },
+                {
+                  "name": "featureDomain"
+                },
+                {
+                  "name": "featureSchemaVersion"
+                },
+                {
+                  "name": "datasetName",
+                  "example": "Test dataset"
+                },
+                {
+                  "name": "runtimeId",
+                  "example": "11111111-1111-4111-8111-111111111111"
+                },
+                {
+                  "name": "runtimeName"
+                },
+                {
+                  "name": "failureReason",
+                  "example": "File not readable"
+                }
+              ]
+            }
+          ],
           "when": [
             {
               "title": "Revalidate Agent Dataset Access",
@@ -77930,7 +77660,59 @@
           "rule": "Node operators can manually retry dataset access validation after correcting local credentials or data source configuration.",
           "expressions": [],
           "validates": [],
-          "given": [],
+          "given": [
+            {
+              "title": "Agent Dataset Access Validation Failed",
+              "id": "event-b4db2a88",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "datasetAccessValidationId",
+                  "example": "66666666-6666-4666-8666-666666666666"
+                },
+                {
+                  "name": "runtimeDatasetBindingId",
+                  "example": "44444444-4444-4444-8444-444444444444"
+                },
+                {
+                  "name": "datasetId",
+                  "example": "33333333-3333-4333-8333-333333333333"
+                },
+                {
+                  "name": "organizationId",
+                  "example": "77777777-7777-4777-8777-777777777777"
+                },
+                {
+                  "name": "organizationName"
+                },
+                {
+                  "name": "featureSchemaId",
+                  "example": "99999999-9999-4999-8999-999999999999"
+                },
+                {
+                  "name": "featureDomain"
+                },
+                {
+                  "name": "featureSchemaVersion"
+                },
+                {
+                  "name": "datasetName",
+                  "example": "Test dataset"
+                },
+                {
+                  "name": "runtimeId",
+                  "example": "11111111-1111-4111-8111-111111111111"
+                },
+                {
+                  "name": "runtimeName"
+                },
+                {
+                  "name": "failureReason",
+                  "example": "File not readable"
+                }
+              ]
+            }
+          ],
           "when": [
             {
               "title": "Revalidate Agent Dataset Access",
@@ -80014,6 +79796,12 @@
               "elementType": "COMMAND"
             },
             {
+              "id": "automation-82e4f15d",
+              "direction": "OUTBOUND",
+              "title": "Validate Dataset Contract When Reprofiled",
+              "elementType": "PROCESSOR"
+            },
+            {
               "id": "readmodel-b0bcb7c7",
               "direction": "OUTBOUND",
               "title": "Dataset Capability",
@@ -80689,6 +80477,12 @@
               "elementType": "PROCESSOR"
             },
             {
+              "id": "automation-82e4f15d",
+              "direction": "INBOUND",
+              "title": "Validate Dataset Contract When Reprofiled",
+              "elementType": "PROCESSOR"
+            },
+            {
               "id": "event-24cfe996",
               "direction": "OUTBOUND",
               "title": "Dataset Contract Validated",
@@ -80814,12 +80608,6 @@
           ],
           "dependencies": [
             {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-7cf7ad3f",
               "direction": "INBOUND",
               "title": "Validate Dataset Contract",
@@ -80879,6 +80667,34 @@
           ],
           "metadata": {
             "on": "AgentDatasetMetadataReported",
+            "onKind": "event",
+            "emits": "ValidateDatasetContract"
+          }
+        },
+        {
+          "id": "automation-82e4f15d",
+          "name": "ValidateDatasetContractWhenReprofiled",
+          "title": "Validate Dataset Contract When Reprofiled",
+          "type": "PROCESSOR",
+          "modelContext": "RuntimeAgentOperations",
+          "slice": "Validate Dataset Contract",
+          "fields": [],
+          "dependencies": [
+            {
+              "id": "event-ac7edd88",
+              "direction": "INBOUND",
+              "title": "Agent Dataset Reprofiled",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "command-7cf7ad3f",
+              "direction": "OUTBOUND",
+              "title": "Validate Dataset Contract",
+              "elementType": "COMMAND"
+            }
+          ],
+          "metadata": {
+            "on": "AgentDatasetReprofiled",
             "onKind": "event",
             "emits": "ValidateDatasetContract"
           }
@@ -81341,13 +81157,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false,
-              "source": {
-                "kind": "direct",
-                "from": [
-                  "DatasetContractValidationFailed.schemaCompatible"
-                ]
-              }
+              "portOutput": true
             },
             {
               "name": "labelCompatible",
@@ -81361,13 +81171,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false,
-              "source": {
-                "kind": "direct",
-                "from": [
-                  "DatasetContractValidationFailed.labelCompatible"
-                ]
-              }
+              "portOutput": true
             },
             {
               "name": "qualityScore",
@@ -81381,13 +81185,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false,
-              "source": {
-                "kind": "direct",
-                "from": [
-                  "DatasetContractValidationFailed.qualityScore"
-                ]
-              }
+              "portOutput": true
             },
             {
               "name": "nonIidScore",
@@ -81401,13 +81199,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false,
-              "source": {
-                "kind": "direct",
-                "from": [
-                  "DatasetContractValidationFailed.nonIidScore"
-                ]
-              }
+              "portOutput": true
             }
           ],
           "dependencies": [
@@ -81505,13 +81297,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false,
-              "source": {
-                "kind": "direct",
-                "from": [
-                  "DatasetContractValidationFailed.schemaCompatible"
-                ]
-              }
+              "portOutput": true
             },
             {
               "name": "labelCompatible",
@@ -81525,13 +81311,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false,
-              "source": {
-                "kind": "direct",
-                "from": [
-                  "DatasetContractValidationFailed.labelCompatible"
-                ]
-              }
+              "portOutput": true
             },
             {
               "name": "qualityScore",
@@ -81545,13 +81325,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false,
-              "source": {
-                "kind": "direct",
-                "from": [
-                  "DatasetContractValidationFailed.qualityScore"
-                ]
-              }
+              "portOutput": true
             },
             {
               "name": "nonIidScore",
@@ -81565,13 +81339,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false,
-              "source": {
-                "kind": "direct",
-                "from": [
-                  "DatasetContractValidationFailed.nonIidScore"
-                ]
-              }
+              "portOutput": true
             },
             {
               "name": "failureReason",
@@ -82117,12 +81885,6 @@
               "elementType": "READMODEL"
             },
             {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
-            },
-            {
               "id": "command-229f58df",
               "direction": "INBOUND",
               "title": "Approve Dataset For Training",
@@ -82399,12 +82161,6 @@
             }
           ],
           "dependencies": [
-            {
-              "id": "readmodel-9aa4f7c7",
-              "direction": "OUTBOUND",
-              "title": "Training Participant Eligibility",
-              "elementType": "READMODEL"
-            },
             {
               "id": "command-8352654f",
               "direction": "INBOUND",
@@ -92103,6 +91859,18 @@
               "elementType": "PROCESSOR"
             },
             {
+              "id": "automation-34916d28",
+              "direction": "INBOUND",
+              "title": "Observe Runtime Engine Job When Start Retry Started",
+              "elementType": "PROCESSOR"
+            },
+            {
+              "id": "automation-af251b6c",
+              "direction": "INBOUND",
+              "title": "Observe Runtime Engine Job When Runtime Retry Started",
+              "elementType": "PROCESSOR"
+            },
+            {
               "id": "event-bf91246c",
               "direction": "OUTBOUND",
               "title": "Runtime Engine Job Observed",
@@ -92758,6 +92526,62 @@
           ],
           "metadata": {
             "on": "RoundExecutionStarted",
+            "onKind": "event",
+            "emits": "ObserveRuntimeEngineJob"
+          }
+        },
+        {
+          "id": "automation-34916d28",
+          "name": "ObserveRuntimeEngineJobWhenStartRetryStarted",
+          "title": "Observe Runtime Engine Job When Start Retry Started",
+          "type": "PROCESSOR",
+          "modelContext": "RuntimeAgentOperations",
+          "slice": "Observe Runtime Engine Job",
+          "fields": [],
+          "dependencies": [
+            {
+              "id": "event-806e765b",
+              "direction": "INBOUND",
+              "title": "Round Execution Start Retry Started",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "command-4cdf6d17",
+              "direction": "OUTBOUND",
+              "title": "Observe Runtime Engine Job",
+              "elementType": "COMMAND"
+            }
+          ],
+          "metadata": {
+            "on": "RoundExecutionStartRetryStarted",
+            "onKind": "event",
+            "emits": "ObserveRuntimeEngineJob"
+          }
+        },
+        {
+          "id": "automation-af251b6c",
+          "name": "ObserveRuntimeEngineJobWhenRuntimeRetryStarted",
+          "title": "Observe Runtime Engine Job When Runtime Retry Started",
+          "type": "PROCESSOR",
+          "modelContext": "RuntimeAgentOperations",
+          "slice": "Observe Runtime Engine Job",
+          "fields": [],
+          "dependencies": [
+            {
+              "id": "event-0af4631b",
+              "direction": "INBOUND",
+              "title": "Round Execution Runtime Retry Started",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "command-4cdf6d17",
+              "direction": "OUTBOUND",
+              "title": "Observe Runtime Engine Job",
+              "elementType": "COMMAND"
+            }
+          ],
+          "metadata": {
+            "on": "RoundExecutionRuntimeRetryStarted",
             "onKind": "event",
             "emits": "ObserveRuntimeEngineJob"
           }
@@ -96103,20 +95927,6 @@
               }
             },
             {
-              "name": "runtimeEngineJobId",
-              "type": "String",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
               "name": "retryReason",
               "type": "String",
               "cardinality": "Single",
@@ -96349,7 +96159,267 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": true
+            },
+            {
+              "name": "personalizationMode",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationMode"
+                ]
+              }
+            },
+            {
+              "name": "personalizationScope",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationScope"
+                ]
+              }
+            },
+            {
+              "name": "personalizedArtifactPolicy",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizedArtifactPolicy"
+                ]
+              }
+            },
+            {
+              "name": "personalizationMetric",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationMetric"
+                ]
+              }
+            },
+            {
+              "name": "minimumPersonalizationLift",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.minimumPersonalizationLift"
+                ]
+              }
+            },
+            {
+              "name": "personalizationTargetType",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationTargetType"
+                ]
+              }
+            },
+            {
+              "name": "personalizationTargetId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationTargetId"
+                ]
+              }
+            },
+            {
+              "name": "personalizationCohortId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationCohortId"
+                ]
+              }
+            },
+            {
+              "name": "personalizationProfileId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationProfileId"
+                ]
+              }
+            },
+            {
+              "name": "secureAggregationRequired",
+              "type": "Boolean",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.secureAggregationRequired"
+                ]
+              }
+            },
+            {
+              "name": "secureAggregationSessionId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.secureAggregationSessionId"
+                ]
+              }
+            },
+            {
+              "name": "encryptionScheme",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.encryptionScheme"
+                ]
+              }
+            },
+            {
+              "name": "publicKeyVersion",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.publicKeyVersion"
+                ]
+              }
             },
             {
               "name": "retryReason",
@@ -96372,6 +96442,12 @@
               "direction": "OUTBOUND",
               "title": "Training Round Progress",
               "elementType": "READMODEL"
+            },
+            {
+              "id": "automation-34916d28",
+              "direction": "OUTBOUND",
+              "title": "Observe Runtime Engine Job When Start Retry Started",
+              "elementType": "PROCESSOR"
             },
             {
               "id": "command-428dcbcd",
@@ -96604,9 +96680,6 @@
                   "name": "baseModelId"
                 },
                 {
-                  "name": "runtimeEngineJobId"
-                },
-                {
                   "name": "retryReason"
                 }
               ]
@@ -96680,7 +96753,7 @@
       "stateChange": {
         "event": "RoundExecutionStartRetryStarted",
         "eventId": "event-806e765b",
-        "to": "Retried"
+        "to": "Running"
       }
     },
     {
@@ -97252,20 +97325,6 @@
               }
             },
             {
-              "name": "runtimeEngineJobId",
-              "type": "String",
-              "cardinality": "Single",
-              "optional": false,
-              "idAttribute": false,
-              "generated": false,
-              "technicalAttribute": false,
-              "query": false,
-              "display": false,
-              "uploadFile": false,
-              "file": false,
-              "portOutput": false
-            },
-            {
               "name": "retryReason",
               "type": "String",
               "cardinality": "Single",
@@ -97498,7 +97557,267 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": true
+            },
+            {
+              "name": "personalizationMode",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationMode"
+                ]
+              }
+            },
+            {
+              "name": "personalizationScope",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationScope"
+                ]
+              }
+            },
+            {
+              "name": "personalizedArtifactPolicy",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizedArtifactPolicy"
+                ]
+              }
+            },
+            {
+              "name": "personalizationMetric",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationMetric"
+                ]
+              }
+            },
+            {
+              "name": "minimumPersonalizationLift",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.minimumPersonalizationLift"
+                ]
+              }
+            },
+            {
+              "name": "personalizationTargetType",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationTargetType"
+                ]
+              }
+            },
+            {
+              "name": "personalizationTargetId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationTargetId"
+                ]
+              }
+            },
+            {
+              "name": "personalizationCohortId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationCohortId"
+                ]
+              }
+            },
+            {
+              "name": "personalizationProfileId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.personalizationProfileId"
+                ]
+              }
+            },
+            {
+              "name": "secureAggregationRequired",
+              "type": "Boolean",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.secureAggregationRequired"
+                ]
+              }
+            },
+            {
+              "name": "secureAggregationSessionId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.secureAggregationSessionId"
+                ]
+              }
+            },
+            {
+              "name": "encryptionScheme",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.encryptionScheme"
+                ]
+              }
+            },
+            {
+              "name": "publicKeyVersion",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "ExecutionPlanAccepted.publicKeyVersion"
+                ]
+              }
             },
             {
               "name": "retryReason",
@@ -97521,6 +97840,12 @@
               "direction": "OUTBOUND",
               "title": "Training Round Progress",
               "elementType": "READMODEL"
+            },
+            {
+              "id": "automation-af251b6c",
+              "direction": "OUTBOUND",
+              "title": "Observe Runtime Engine Job When Runtime Retry Started",
+              "elementType": "PROCESSOR"
             },
             {
               "id": "command-c3afc769",
@@ -97657,9 +97982,6 @@
                   "name": "baseModelId"
                 },
                 {
-                  "name": "runtimeEngineJobId"
-                },
-                {
                   "name": "retryReason"
                 }
               ]
@@ -97733,7 +98055,7 @@
       "stateChange": {
         "event": "RoundExecutionRuntimeRetryStarted",
         "eventId": "event-0af4631b",
-        "to": "Retried"
+        "to": "Running"
       }
     },
     {
@@ -99718,12 +100040,7 @@
       ],
       "specifications": [],
       "actors": [],
-      "hotspots": [],
-      "stateChange": {
-        "event": "RuntimeEngineJobReleaseFailedOrSkipped",
-        "eventId": "event-29d11e64",
-        "to": "RuntimeEngineReleaseHandled"
-      }
+      "hotspots": []
     },
     {
       "id": "slice-30156076",
@@ -99906,12 +100223,7 @@
       ],
       "specifications": [],
       "actors": [],
-      "hotspots": [],
-      "stateChange": {
-        "event": "RuntimeEngineJobReleaseFailedOrSkippedAfterStartFailure",
-        "eventId": "event-7eed4e18",
-        "to": "RuntimeEngineReleaseHandled"
-      }
+      "hotspots": []
     },
     {
       "id": "slice-5d7a0380",
@@ -100094,12 +100406,7 @@
       ],
       "specifications": [],
       "actors": [],
-      "hotspots": [],
-      "stateChange": {
-        "event": "RuntimeEngineJobReleaseFailedOrSkippedAfterRetry",
-        "eventId": "event-fbc1c6ba",
-        "to": "RuntimeEngineReleaseHandled"
-      }
+      "hotspots": []
     },
     {
       "id": "slice-bc1eac14",
@@ -100282,12 +100589,7 @@
       ],
       "specifications": [],
       "actors": [],
-      "hotspots": [],
-      "stateChange": {
-        "event": "RuntimeEngineJobReleaseFailedOrSkippedAfterRuntimeRetry",
-        "eventId": "event-9e839a82",
-        "to": "RuntimeEngineReleaseHandled"
-      }
+      "hotspots": []
     },
     {
       "id": "slice-eb00f5f7",
@@ -101298,6 +101600,20 @@
               "portOutput": false
             },
             {
+              "name": "failedRuntimeAgentId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": true
+            },
+            {
               "name": "failureReason",
               "type": "String",
               "cardinality": "Single",
@@ -101433,6 +101749,9 @@
               "fields": [
                 {
                   "name": "bootstrapRequestId"
+                },
+                {
+                  "name": "failedRuntimeAgentId"
                 },
                 {
                   "name": "failureReason"
@@ -118487,7 +118806,7 @@
     "schemaVersion": 1,
     "medolVersion": "0.1.0",
     "source": {
-      "sha256": "066710afc773efba139b938af7651d6bb8e93dcda586e9dc480f1f9cf96ae7b9",
+      "sha256": "ee3951275ba8ae1376384d0efd10c285fffb71d7cdbacf9c5788a400cf819447",
       "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
     }
   }

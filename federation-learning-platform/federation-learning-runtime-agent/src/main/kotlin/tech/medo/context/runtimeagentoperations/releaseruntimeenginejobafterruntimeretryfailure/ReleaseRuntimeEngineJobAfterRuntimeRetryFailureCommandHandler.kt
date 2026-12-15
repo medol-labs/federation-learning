@@ -10,7 +10,7 @@ import tech.medo.runtimeagentoperations.releaseruntimeenginejobafterruntimeretry
 
 
 import tech.medo.runtimeagentoperations.roundexecution.RoundExecutionState
-import tech.medo.runtimeagentoperations.domain.states.RoundExecutionStateEnum
+
 
 
 @Component
@@ -25,19 +25,6 @@ class ReleaseRuntimeEngineJobAfterRuntimeRetryFailureCommandHandler(
         eventAppender: EventAppender
     ) {
 
-        if (state.currentState != RoundExecutionStateEnum.Failed) {
-            throw tech.medo.shared.domain.CommandRejectedException(
-                code = "COMMAND_REQUIRES_STATE",
-                i18nKey = "errors.runtimeagentoperations.releaseRuntimeEngineJobAfterRuntimeRetryFailure.requiresState",
-                args = mapOf(
-                    "command" to "ReleaseRuntimeEngineJobAfterRuntimeRetryFailure",
-                    "aggregate" to "RoundExecution",
-                    "expectedState" to "Failed",
-                    "actualState" to state.currentState.toString()
-                ),
-                message = "ReleaseRuntimeEngineJobAfterRuntimeRetryFailure requires RoundExecution to be Failed."
-            )
-        }
         val input = ReleaseRuntimeEngineJobAfterRuntimeRetryFailureInput(roundExecutionId = command.roundExecutionId, runtimeEngineJobId = command.runtimeEngineJobId)
         val portResult = releaseRuntimeEngineJobAfterRuntimeRetryFailureService.execute(input)
 

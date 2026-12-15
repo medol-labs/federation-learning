@@ -3,6 +3,7 @@ package tech.medo.infrastructure.secondary.runtimeprovisioning.runtimeagentendpo
 import org.axonframework.messaging.eventhandling.EventMessage
 import org.axonframework.messaging.eventhandling.annotation.EventHandler
 import org.springframework.stereotype.Component
+import org.springframework.transaction.annotation.Transactional
 import tech.medo.runtimemonitoring.events.RuntimeAgentOfflineDetectedEvent
 import tech.medo.runtimemonitoring.events.RuntimeAgentRecoveredEvent
 import tech.medo.runtimegovernance.events.RuntimeIdentityActivatedEvent
@@ -12,6 +13,7 @@ import java.time.LocalDateTime
 import java.time.ZoneOffset
 
 @Component
+@Transactional
 class RuntimeAgentEndpointCatalogEventHandler(
     private val repository: RuntimeAgentEndpointCatalogRepository
 ) {
@@ -31,7 +33,7 @@ class RuntimeAgentEndpointCatalogEventHandler(
         entity.runtimeName = event.runtimeName
         entity.runtimeAgentEndpoint = event.runtimeAgentEndpoint
         entity.endpointScope = event.endpointScope
-        entity.connectionStatus = STATUS_CONNECTED
+        if (entity.connectionStatus != STATUS_REVOKED) entity.connectionStatus = STATUS_CONNECTED
         entity.connectedAt = eventTime(message)
         repository.save(entity)
     }
@@ -47,6 +49,9 @@ class RuntimeAgentEndpointCatalogEventHandler(
                 runtimeAgentId = event.runtimeAgentId
                 runtimeInfrastructureId = event.runtimeInfrastructureId
             }
+        if (entity.runtimeId != event.runtimeId && entity.connectionStatus == STATUS_REVOKED) {
+            entity.connectionStatus = STATUS_CONNECTED
+        }
         entity.runtimeId = event.runtimeId
         entity.runtimeAgentId = event.runtimeAgentId
         entity.runtimeInfrastructureId = event.runtimeInfrastructureId
@@ -59,17 +64,16 @@ class RuntimeAgentEndpointCatalogEventHandler(
 
     @EventHandler
     fun on(event: RuntimeIdentityRevokedEvent) {
-        val entity = repository.findFirstByRuntimeIdAndConnectionStatusOrderByConnectedAtDesc(
-            runtimeId = event.runtimeId,
-            connectionStatus = STATUS_CONNECTED
-        ) ?: return
-        entity.connectionStatus = STATUS_REVOKED
-        repository.save(entity)
+        repository.findAllByRuntimeId(event.runtimeId).forEach { entity ->
+            entity.connectionStatus = STATUS_REVOKED
+            repository.save(entity)
+        }
     }
 
     @EventHandler
     fun on(event: RuntimeAgentOfflineDetectedEvent) {
         val entity = repository.findByRuntimeAgentId(event.runtimeAgentId) ?: return
+        if (entity.connectionStatus == STATUS_REVOKED) return
         entity.connectionStatus = STATUS_OFFLINE
         repository.save(entity)
     }
@@ -77,6 +81,7 @@ class RuntimeAgentEndpointCatalogEventHandler(
     @EventHandler
     fun on(event: RuntimeAgentRecoveredEvent) {
         val entity = repository.findByRuntimeAgentId(event.runtimeAgentId) ?: return
+        if (entity.connectionStatus == STATUS_REVOKED) return
         entity.connectionStatus = STATUS_CONNECTED
         repository.save(entity)
     }

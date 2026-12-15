@@ -1,5 +1,9 @@
 package tech.medo.infrastructure.secondary.runtimeagentoperations.roundexecution.startroundexecution
 
+import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
+import org.mockito.Mockito
+import tech.medo.runtimeagentoperations.retryroundexecutionafterstartfailure.*
+import tech.medo.runtimeagentoperations.retryroundexecutionafterruntimefailure.*
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assertions.assertThrows
@@ -167,6 +171,35 @@ class LocalDockerComposeStartRoundExecutionAdapterTest {
         assertTrue(result is StartRoundExecutionResult.Unavailable)
         result as StartRoundExecutionResult.Unavailable
         assertTrue(result.failureReason.contains("job submission failed"))
+    }
+
+    @Test
+    fun retriesRestoreThePlanAndUseSeparateJobIds() {
+        val plan = input()
+        val mapper = jacksonObjectMapper()
+        val plans = Mockito.mock(AcceptedRoundPlans::class.java)
+        Mockito.`when`(plans.findById(plan.executionPlanId)).thenReturn(
+            java.util.Optional.of(AcceptedRoundPlan(plan.executionPlanId, mapper.writeValueAsString(plan))),
+        )
+        val client = RecordingClient()
+        val starter = adapter(client = client, bindings = listOf(binding("../volumes/datasets/alice.csv")))
+        val retry = RoundRetryAdapter(plans, listOf(starter), mapper)
+        with(plan) {
+            val first = RetryRoundExecutionAfterStartFailureInput(
+                roundExecutionId, executionSessionId, executionPlanId, trainingJobId, trainingRunConfigurationId,
+                roundId, roundNumber, runtimeId, datasetId, organizationId, featureSchemaId, baseModelId, "restart",
+            )
+            assertTrue(retry.execute(first.copy(runtimeId = UUID.randomUUID())) is RetryRoundExecutionAfterStartFailureResult.Rejected)
+            assertTrue(retry.execute(first) is RetryRoundExecutionAfterStartFailureResult.Succeeded)
+            val second = RetryRoundExecutionAfterRuntimeFailureInput(
+                roundExecutionId, executionSessionId, executionPlanId, trainingJobId, trainingRunConfigurationId,
+                roundId, roundNumber, runtimeId, datasetId, organizationId, featureSchemaId, baseModelId, "retry",
+            )
+            assertTrue(retry.execute(second) is RetryRoundExecutionAfterRuntimeFailureResult.Succeeded)
+            assertEquals(2, client.jobs.size)
+            assertEquals(2, client.jobs.map { it.jobId }.distinct().size)
+            assertTrue(client.jobs.all { it.jobParameter["sessionId"] == secureAggregationSessionId })
+        }
     }
 
     private fun adapter(

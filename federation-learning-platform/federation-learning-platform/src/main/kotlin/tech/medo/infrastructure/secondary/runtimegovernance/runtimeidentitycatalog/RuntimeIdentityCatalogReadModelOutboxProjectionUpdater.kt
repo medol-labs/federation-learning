@@ -3,6 +3,7 @@ package tech.medo.infrastructure.secondary.runtimegovernance.runtimeidentitycata
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 import org.axonframework.messaging.eventhandling.EventMessage
+import tech.medo.infrastructure.secondary.federationmanagement.FederationCounts
 import org.springframework.stereotype.Component
 import org.springframework.transaction.annotation.Transactional
 import tech.medo.organizationmanagement.events.OrganizationRegisteredEvent
@@ -17,14 +18,28 @@ import tech.medo.shared.application.outbox.MedolOutboxAppender
 
 @Component
 class RuntimeIdentityCatalogReadModelOutboxProjectionUpdater(
+    private val refs: tech.medo.infrastructure.secondary.references.ProjectionReferences,
+    private val jdbc: org.springframework.jdbc.core.JdbcTemplate,
+    private val counts: FederationCounts,
     private val repository: RuntimeIdentityCatalogReadModelRepository,
     private val outbox: MedolOutboxAppender
 ) : RuntimeIdentityCatalogReadModelProjectionUpdater {
+    @Transactional
     override fun update(
         event: OrganizationRegisteredEvent,
         message: EventMessage
     ) {
-        // RuntimeIdentityCatalog cannot be located from OrganizationRegisteredEvent alone.
+        jdbc.queryForList(
+            """select runtime_id from runtime_identity_catalog
+               where organization_id = ? and (organization_name is null or trim(organization_name) = '')""",
+            java.util.UUID::class.java, event.organizationId,
+        ).forEach { id ->
+            val row = repository.findProjectionById(id) ?: return@forEach
+            if (!row.organizationName.isNullOrBlank()) return@forEach
+            row.organizationName = event.organizationName
+            ProjectionMetadata.assign(row, message)
+            saveAndPublish(row, id.toString(), message)
+        }
     }
 
     @Transactional
@@ -39,7 +54,9 @@ class RuntimeIdentityCatalogReadModelOutboxProjectionUpdater(
         entity.runtimeInfrastructureId = event.runtimeInfrastructureId
         entity.runtimeAgentId = event.runtimeAgentId
         entity.organizationId = event.organizationId
-        entity.organizationName = event.organizationName
+        entity.organizationName = event.organizationName?.takeIf { it.isNotBlank() }
+            ?: entity.organizationName?.takeIf { it.isNotBlank() }
+            ?: (refs.organization(event.organizationId)?.get("organization_name") as? String)
         entity.runtimeName = event.runtimeName
         entity.identityStatus = "Active"
         ProjectionMetadata.assign(entity, message)
@@ -67,6 +84,7 @@ class RuntimeIdentityCatalogReadModelOutboxProjectionUpdater(
         message: EventMessage
     ) {
         repository.save(entity)
+        entity.organizationId?.let(counts::refreshOrganization)
         outbox.appendReadModel(
             sourceContext = "RuntimeProvisioning",
             sourceReadModel = "RuntimeIdentityCatalog",

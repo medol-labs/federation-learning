@@ -421,7 +421,7 @@ open class DefaultRoundExecutionCatalogReadModelProjectionUpdater(
             entity.baseModelId = event.baseModelId
             entity.runtimeEngineJobId = event.runtimeEngineJobId
             entity.retryReason = event.retryReason
-            entity.state = RoundExecutionStateEnum.Retried
+            entity.state = RoundExecutionStateEnum.Running
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -481,7 +481,7 @@ open class DefaultRoundExecutionCatalogReadModelProjectionUpdater(
             entity.baseModelId = event.baseModelId
             entity.runtimeEngineJobId = event.runtimeEngineJobId
             entity.retryReason = event.retryReason
-            entity.state = RoundExecutionStateEnum.Retried
+            entity.state = RoundExecutionStateEnum.Running
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -579,8 +579,8 @@ open class DefaultRoundExecutionCatalogReadModelProjectionUpdater(
             entity.roundExecutionId = event.roundExecutionId
             event.runtimeEngineJobId?.let { entity.runtimeEngineJobId = it }
             event.runtimeEngineReleaseFailureReason?.let { entity.runtimeEngineReleaseFailureReason = it }
-            entity.state = RoundExecutionStateEnum.RuntimeEngineReleaseHandled
-            entity.runtimeEngineObservedStatus = "RuntimeEngineReleaseHandled"
+            entity.runtimeEngineObservedStatus = "Failed"
+            entity.state = RoundExecutionStateEnum.Failed
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -598,8 +598,8 @@ open class DefaultRoundExecutionCatalogReadModelProjectionUpdater(
             entity.roundExecutionId = event.roundExecutionId
             event.runtimeEngineJobId?.let { entity.runtimeEngineJobId = it }
             event.runtimeEngineReleaseFailureReason?.let { entity.runtimeEngineReleaseFailureReason = it }
-            entity.state = RoundExecutionStateEnum.RuntimeEngineReleaseHandled
-            entity.runtimeEngineObservedStatus = "RuntimeEngineReleaseHandled"
+            entity.runtimeEngineObservedStatus = "Failed"
+            entity.state = RoundExecutionStateEnum.StartFailed
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -617,8 +617,8 @@ open class DefaultRoundExecutionCatalogReadModelProjectionUpdater(
             entity.roundExecutionId = event.roundExecutionId
             event.runtimeEngineJobId?.let { entity.runtimeEngineJobId = it }
             event.runtimeEngineReleaseFailureReason?.let { entity.runtimeEngineReleaseFailureReason = it }
-            entity.state = RoundExecutionStateEnum.RuntimeEngineReleaseHandled
-            entity.runtimeEngineObservedStatus = "RuntimeEngineReleaseHandled"
+            entity.runtimeEngineObservedStatus = "Failed"
+            entity.state = RoundExecutionStateEnum.Failed
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -636,8 +636,8 @@ open class DefaultRoundExecutionCatalogReadModelProjectionUpdater(
             entity.roundExecutionId = event.roundExecutionId
             event.runtimeEngineJobId?.let { entity.runtimeEngineJobId = it }
             event.runtimeEngineReleaseFailureReason?.let { entity.runtimeEngineReleaseFailureReason = it }
-            entity.state = RoundExecutionStateEnum.RuntimeEngineReleaseHandled
-            entity.runtimeEngineObservedStatus = "RuntimeEngineReleaseHandled"
+            entity.runtimeEngineObservedStatus = "Failed"
+            entity.state = RoundExecutionStateEnum.Failed
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

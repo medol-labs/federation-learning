@@ -20,9 +20,10 @@ import { useDictionaryTranslation } from "@/lib/dictionary-i18n";
 import { renderFieldOverride, renderSlotExtensions } from "@/platform/composition";
 
 type TrainingParticipantEligibilityRecord = {
+  eligibilityId: string;
   trainingJobId: string;
   federationId: string;
-  organizationId: string;
+  organizationId?: string;
   runtimeId?: string;
   featureSchemaId: string;
   federationName?: string;
@@ -119,6 +120,31 @@ export const TrainingParticipantEligibilityList = () => {
         size: 32,
         enableSorting: false,
         enableHiding: false,
+      }),
+      columnHelper.accessor("eligibilityId", {
+        id: "eligibilityId",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_participant_eligibility.fields.eligibilityId.label", "Eligibility Id")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_participant_eligibility.fields.eligibilityId.label", "Eligibility Id"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingParticipantEligibilityRecord>(
+            frontendComposition,
+            "field:training-participant-eligibility:display:eligibilityId",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-participant-eligibility",
+              field: "eligibilityId",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
       }),
       columnHelper.accessor("trainingJobId", {
         id: "trainingJobId",
@@ -1049,15 +1075,7 @@ export const TrainingParticipantEligibilityList = () => {
                 "rowActions.before",
                 { resource: "training-participant-eligibility", record: row.original },
               )}
-                {isCommandVisible(row.original, "", "participantStatus", ["Draft"]) && (
-                  <CommandButton
-                    variant="ghost"
-                    command="submitTrainingJob"
-                    recordItemId={row.original.trainingJobId}
-                    size="sm"
-                  />
-                )}
-              <ShowButton variant="ghost" recordItemId={row.original.trainingJobId} size="sm" />
+              <ShowButton variant="ghost" recordItemId={row.original.eligibilityId} size="sm" />
               {renderSlotExtensions<TrainingParticipantEligibilityRecord>(
                 frontendComposition,
                 "row-actions:training-participant-eligibility:list",
@@ -1078,15 +1096,15 @@ export const TrainingParticipantEligibilityList = () => {
     initialState: {
       columnPinning: { right: ["actions"], left: ["select"] },
     },
-    getRowId: (row) => String(row.trainingJobId),
+    getRowId: (row) => String(row.eligibilityId),
     refineCoreProps: {
       dataProviderName: "federation-learning-platform",
       syncWithLocation: false,
       meta: {
         tableName: "training_participant_eligibility_read_model_entity",
-        idField: "trainingJobId",
-        idFields: ["trainingJobId"],
-        queryFields: ["trainingJobId","federationId","organizationId","runtimeId","featureSchemaId","federationName","organizationName","featureDomain","featureSchemaVersion","participantStatus","readinessStatus","readinessStage","eligibilityScore","runtimeIdentityActive","runtimeCapabilitySatisfied","runtimeConnectionEstablished","runtimeHealthy","datasetId","datasetName","datasetReady","datasetReadinessStatus","matchedDatasetMetadataReady","datasetAccessValidated","datasetApprovedForTraining","schemaCompatible","labelCompatible","qualityScore","securityReady","eligible","eligibleRuntimeCount","minimumNodesPerRound","selectionReady","eligibilityReason","nextRequiredAction"],
+        idField: "eligibilityId",
+        idFields: ["eligibilityId"],
+        queryFields: ["eligibilityId","trainingJobId","federationId","organizationId","runtimeId","featureSchemaId","federationName","organizationName","featureDomain","featureSchemaVersion","participantStatus","readinessStatus","readinessStage","eligibilityScore","runtimeIdentityActive","runtimeCapabilitySatisfied","runtimeConnectionEstablished","runtimeHealthy","datasetId","datasetName","datasetReady","datasetReadinessStatus","matchedDatasetMetadataReady","datasetAccessValidated","datasetApprovedForTraining","schemaCompatible","labelCompatible","qualityScore","securityReady","eligible","eligibleRuntimeCount","minimumNodesPerRound","selectionReady","eligibilityReason","nextRequiredAction"],
         label: t("resources.training_participant_eligibility.label", "Training Participant Eligibility"),
         aggregateRoute: "trainingjob",
         queryRoute: "trainingparticipanteligibility",

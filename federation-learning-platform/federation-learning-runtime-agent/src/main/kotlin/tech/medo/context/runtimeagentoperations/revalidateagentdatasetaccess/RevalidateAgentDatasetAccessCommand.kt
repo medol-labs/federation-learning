@@ -8,7 +8,7 @@ import java.util.UUID;
 
 @Command
 data class RevalidateAgentDatasetAccessCommand(
-    val datasetAccessValidationId: UUID = java.util.UUID.randomUUID(),
+    val datasetAccessValidationId: UUID,
     val runtimeDatasetBindingId: UUID
 ) {
 

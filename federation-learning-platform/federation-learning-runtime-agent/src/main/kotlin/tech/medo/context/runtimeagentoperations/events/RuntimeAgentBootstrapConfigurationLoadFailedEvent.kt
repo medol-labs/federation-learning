@@ -10,5 +10,6 @@ import java.util.UUID;
 data class RuntimeAgentBootstrapConfigurationLoadFailedEvent(
     @EventTag(key = "bootstrapRequestId")
     val bootstrapRequestId: UUID,
+    val failedRuntimeAgentId: UUID?,
     val failureReason: String
 )

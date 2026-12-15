@@ -17,8 +17,8 @@ interface LoadRuntimeAgentBootstrapConfigurationDecision {
                     is LoadRuntimeAgentBootstrapConfigurationResult.Succeeded -> listOf(
             RuntimeAgentBootstrapConfigurationLoadedEvent(runtimeAgentId = portResult.runtimeAgentId, runtimeInfrastructureId = portResult.runtimeInfrastructureId, agentVersion = portResult.agentVersion, runtimeAgentEndpoint = portResult.runtimeAgentEndpoint, endpointScope = portResult.endpointScope, bootstrapConfigurationLoaded = portResult.bootstrapConfigurationLoaded, bootstrapRequestId = command.bootstrapRequestId)
             )
-                    is LoadRuntimeAgentBootstrapConfigurationResult.Rejected -> listOf(RuntimeAgentBootstrapConfigurationLoadFailedEvent(bootstrapRequestId = command.bootstrapRequestId, failureReason = portResult.failureReason))
-                    is LoadRuntimeAgentBootstrapConfigurationResult.Unavailable -> listOf(RuntimeAgentBootstrapConfigurationLoadFailedEvent(bootstrapRequestId = command.bootstrapRequestId, failureReason = portResult.failureReason))
+                    is LoadRuntimeAgentBootstrapConfigurationResult.Rejected -> listOf(RuntimeAgentBootstrapConfigurationLoadFailedEvent(bootstrapRequestId = command.bootstrapRequestId, failedRuntimeAgentId = portResult.failedRuntimeAgentId, failureReason = portResult.failureReason))
+                    is LoadRuntimeAgentBootstrapConfigurationResult.Unavailable -> listOf(RuntimeAgentBootstrapConfigurationLoadFailedEvent(bootstrapRequestId = command.bootstrapRequestId, failedRuntimeAgentId = null, failureReason = portResult.failureReason))
                 }
     }
 }

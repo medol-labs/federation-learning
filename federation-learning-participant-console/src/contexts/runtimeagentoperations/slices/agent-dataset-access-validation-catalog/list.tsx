@@ -542,6 +542,18 @@ export const AgentDatasetAccessValidationCatalogList = () => {
                 "rowActions.before",
                 { resource: "agent-dataset-access-validation-catalog", record: row.original },
               )}
+                {isCommandVisible(row.original, "", "validationStatus", ["Failed"]) && (
+                  <CommandButton
+                    variant="ghost"
+                    command="revalidateAgentDatasetAccess"
+                    recordItemId={row.original.datasetAccessValidationId}
+                    size="sm"
+                    query={{
+                      runtimeDatasetBindingId: row.original.runtimeDatasetBindingId,
+                      datasetAccessValidationId: row.original.datasetAccessValidationId,
+                    }}
+                  />
+                )}
               <ShowButton variant="ghost" recordItemId={row.original.datasetAccessValidationId} size="sm" />
               {renderSlotExtensions<AgentDatasetAccessValidationCatalogRecord>(
                 frontendComposition,

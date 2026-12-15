@@ -16,6 +16,7 @@ import tech.jhipster.service.filter.StringFilter
 class TrainingParticipantEligibilityReadModelQuery
 
 class TrainingParticipantEligibilityReadModelCriteria {
+    var eligibilityId: StringFilter? = null
     var trainingJobId: StringFilter? = null
     var federationId: StringFilter? = null
     var organizationId: StringFilter? = null
@@ -55,6 +56,7 @@ class TrainingParticipantEligibilityReadModelCriteria {
 
 
 class TrainingParticipantEligibilityReadModelProjection : MetadataProjection {
+    var eligibilityId: UUID? = null
     var trainingJobId: UUID? = null
     var federationId: UUID? = null
     var organizationId: UUID? = null
@@ -112,6 +114,7 @@ class TrainingParticipantEligibilityReadModelProjection : MetadataProjection {
 
 fun TrainingParticipantEligibilityReadModelProjection.toReadModel(): TrainingParticipantEligibilityReadModel =
     TrainingParticipantEligibilityReadModel(
+    eligibilityId = eligibilityId,
     trainingJobId = trainingJobId,
     federationId = federationId,
     organizationId = organizationId,
@@ -167,6 +170,7 @@ interface TrainingParticipantEligibilityReadModelRepository {
 }
 
 data class TrainingParticipantEligibilityReadModel(
+    val eligibilityId: UUID?,
     val trainingJobId: UUID?,
     val federationId: UUID?,
     val organizationId: UUID?,

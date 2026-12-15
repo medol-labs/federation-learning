@@ -91,6 +91,7 @@ export const ConfigureRuntimeDatasetBindingCommandSchema = z.object({
 export type ConfigureRuntimeDatasetBindingCommandInput = z.infer<typeof ConfigureRuntimeDatasetBindingCommandSchema>;
 
 export const RevalidateAgentDatasetAccessCommandSchema = z.object({
+  datasetAccessValidationId: z.string().uuid(),
   runtimeDatasetBindingId: z.string().uuid(),
 });
 export type RevalidateAgentDatasetAccessCommandInput = z.infer<typeof RevalidateAgentDatasetAccessCommandSchema>;
@@ -147,7 +148,6 @@ export const RetryRoundExecutionAfterStartFailureCommandSchema = z.object({
   organizationId: z.string().uuid(),
   featureSchemaId: z.string().uuid(),
   baseModelId: z.string().uuid(),
-  runtimeEngineJobId: z.string(),
   retryReason: z.string(),
 });
 export type RetryRoundExecutionAfterStartFailureCommandInput = z.infer<typeof RetryRoundExecutionAfterStartFailureCommandSchema>;
@@ -165,7 +165,6 @@ export const RetryRoundExecutionAfterRuntimeFailureCommandSchema = z.object({
   organizationId: z.string().uuid(),
   featureSchemaId: z.string().uuid(),
   baseModelId: z.string().uuid(),
-  runtimeEngineJobId: z.string(),
   retryReason: z.string(),
 });
 export type RetryRoundExecutionAfterRuntimeFailureCommandInput = z.infer<typeof RetryRoundExecutionAfterRuntimeFailureCommandSchema>;

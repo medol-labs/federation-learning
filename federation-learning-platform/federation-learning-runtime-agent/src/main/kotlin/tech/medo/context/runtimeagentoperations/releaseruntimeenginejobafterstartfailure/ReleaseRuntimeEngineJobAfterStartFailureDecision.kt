@@ -7,24 +7,12 @@ import tech.medo.runtimeagentoperations.events.RuntimeEngineJobReleaseFailedOrSk
 import tech.medo.runtimeagentoperations.roundexecution.RoundExecutionState
 
 
-import tech.medo.runtimeagentoperations.domain.states.RoundExecutionStateEnum
+
 
 
 interface ReleaseRuntimeEngineJobAfterStartFailureDecision {
     fun decide(command: ReleaseRuntimeEngineJobAfterStartFailureCommand, state: RoundExecutionState, portResult: ReleaseRuntimeEngineJobAfterStartFailureResult): List<Any> {
-        if (state.currentState != RoundExecutionStateEnum.StartFailed) {
-            throw tech.medo.shared.domain.CommandRejectedException(
-                code = "COMMAND_REQUIRES_STATE",
-                i18nKey = "errors.runtimeagentoperations.releaseRuntimeEngineJobAfterStartFailure.requiresState",
-                args = mapOf(
-                    "command" to "ReleaseRuntimeEngineJobAfterStartFailure",
-                    "aggregate" to "RoundExecution",
-                    "expectedState" to "StartFailed",
-                    "actualState" to state.currentState.toString()
-                ),
-                message = "ReleaseRuntimeEngineJobAfterStartFailure requires RoundExecution to be StartFailed."
-            )
-        }
+        // TODO: validate domain rules against state before appending events.
         return when (portResult) {
                     is ReleaseRuntimeEngineJobAfterStartFailureResult.Succeeded -> listOf(
             RuntimeEngineJobReleaseFailedOrSkippedAfterStartFailureEvent(roundExecutionId = command.roundExecutionId, runtimeEngineJobId = command.runtimeEngineJobId, runtimeEngineReleaseFailureReason = portResult.runtimeEngineReleaseFailureReason, executionPlanId = command.executionPlanId)

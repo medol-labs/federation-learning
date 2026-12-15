@@ -2060,11 +2060,9 @@ context ModelRepository {
       baseGlobalModelId: UUID?
       state: ModelArtifact.State
       registeredAt: DateTime?
-      subscribe TrainingJobCreated
       subscribe ModelArtifactRegistered
       subscribe FederatedModelArtifactRegistered
       subscribe PersonalizedModelArtifactRegistered
-      subscribe GlobalModelUpdated
       eligible for DefineTrainingRunConfiguration when {
         ModelArtifact.state == Registered
       }
@@ -3089,10 +3087,13 @@ context TrainingOrchestration {
   slice TrainingParticipantEligibility {
     reactsTo TrainingJobSubmitted
 
+    // One snapshot per job, organization and runtime; keep a blocked row for members without a runtime.
+    // Recompute at submission and each selection attempt, not on unrelated directory events.
     readmodel TrainingParticipantEligibility[] {
-      trainingJobId: UUID id
+      eligibilityId: UUID id
+      trainingJobId: UUID
       federationId: UUID
-      organizationId: UUID
+      organizationId: UUID?
       runtimeId: UUID?
       featureSchemaId: UUID
       federationName: String?
@@ -3126,26 +3127,9 @@ context TrainingOrchestration {
       ineligibleReasons: String[]
       warningReasons: String[]
       nextRequiredAction: String?
-      subscribe FederationCreated
-      subscribe OrganizationRegistered
-      subscribe FeatureSchemaDefined
-      subscribe TrainingJobCreated
       subscribe TrainingJobSubmitted
-      subscribe ParticipantJoined
-      subscribe ParticipantSuspended
-      subscribe ParticipantRemoved
-      subscribe RuntimeIdentityActivated
-      subscribe RuntimeIdentityRevoked
-      subscribe RuntimeCapabilitiesDetected
-      subscribe RuntimeConnectionEstablished
-      subscribe RuntimeAgentOfflineDetected
-      subscribe RuntimeAgentRecovered
-      subscribe DatasetDeclared
-      subscribe DatasetMetadataReported
-      subscribe DatasetContractValidated
-      subscribe DatasetApprovedForTraining
-      subscribe DatasetTrainingApprovalRevoked
-      subscribe AgentDatasetAccessValidated
+      subscribe TrainingRoundParticipantsSelected
+      subscribe TrainingRoundParticipantSelectionFailed
     }
   }
 
@@ -6582,7 +6566,7 @@ context RuntimeAgentOperations {
     port
 
     command RevalidateAgentDatasetAccess {
-      datasetAccessValidationId: UUID id generated technical
+      datasetAccessValidationId: UUID id technical from AgentDatasetAccessValidationFailed.datasetAccessValidationId
       runtimeDatasetBindingId: UUID from AgentDatasetAccessValidationFailed.runtimeDatasetBindingId
     }
 
@@ -6624,6 +6608,16 @@ context RuntimeAgentOperations {
       """
 
       scenario "Agent Dataset Access Revalidated" {
+        given AgentDatasetAccessValidationFailed {
+          datasetAccessValidationId = "55555555-5555-4555-8555-555555555555"
+          runtimeDatasetBindingId = "22222222-2222-4222-8222-222222222222"
+          datasetId = "33333333-3333-4333-8333-333333333333"
+          organizationId = "77777777-7777-4777-8777-777777777777"
+          featureSchemaId = "99999999-9999-4999-8999-999999999999"
+          runtimeId = "11111111-1111-4111-8111-111111111111"
+          datasetName = "Test dataset"
+          failureReason = "File not readable"
+        }
         when RevalidateAgentDatasetAccess {
           datasetAccessValidationId = "55555555-5555-4555-8555-555555555555"
           runtimeDatasetBindingId = "22222222-2222-4222-8222-222222222222"
@@ -6632,6 +6626,16 @@ context RuntimeAgentOperations {
       }
 
       scenario "Agent Dataset Access Revalidation Failed" {
+        given AgentDatasetAccessValidationFailed {
+          datasetAccessValidationId = "66666666-6666-4666-8666-666666666666"
+          runtimeDatasetBindingId = "44444444-4444-4444-8444-444444444444"
+          datasetId = "33333333-3333-4333-8333-333333333333"
+          organizationId = "77777777-7777-4777-8777-777777777777"
+          featureSchemaId = "99999999-9999-4999-8999-999999999999"
+          runtimeId = "11111111-1111-4111-8111-111111111111"
+          datasetName = "Test dataset"
+          failureReason = "File not readable"
+        }
         when RevalidateAgentDatasetAccess {
           datasetAccessValidationId = "66666666-6666-4666-8666-666666666666"
           runtimeDatasetBindingId = "44444444-4444-4444-8444-444444444444"
@@ -6901,6 +6905,11 @@ context RuntimeAgentOperations {
       emits ValidateDatasetContract
     }
 
+    automation ValidateDatasetContractWhenReprofiled {
+      on AgentDatasetReprofiled
+      emits ValidateDatasetContract
+    }
+
     command ValidateDatasetContract {
       datasetId: UUID id technical from AgentDatasetMetadataReported.datasetId
       metadataReportId: UUID from AgentDatasetMetadataReported.metadataReportId
@@ -6974,20 +6983,20 @@ context RuntimeAgentOperations {
       datasetId: UUID id technical
       featureSchemaId: UUID from DatasetContractValidationFailed.featureSchemaId
       metadataReportId: UUID from DatasetContractValidationFailed.metadataReportId
-      schemaCompatible: Boolean from DatasetContractValidationFailed.schemaCompatible
-      labelCompatible: Boolean from DatasetContractValidationFailed.labelCompatible
-      qualityScore: Decimal from DatasetContractValidationFailed.qualityScore
-      nonIidScore: Decimal from DatasetContractValidationFailed.nonIidScore
+      schemaCompatible: Boolean portOutput
+      labelCompatible: Boolean portOutput
+      qualityScore: Decimal portOutput
+      nonIidScore: Decimal portOutput
     }
 
     event DatasetContractRevalidationFailed {
       datasetId: UUID id technical
       featureSchemaId: UUID from DatasetContractValidationFailed.featureSchemaId
       metadataReportId: UUID from DatasetContractValidationFailed.metadataReportId
-      schemaCompatible: Boolean from DatasetContractValidationFailed.schemaCompatible
-      labelCompatible: Boolean from DatasetContractValidationFailed.labelCompatible
-      qualityScore: Decimal from DatasetContractValidationFailed.qualityScore
-      nonIidScore: Decimal from DatasetContractValidationFailed.nonIidScore
+      schemaCompatible: Boolean portOutput
+      labelCompatible: Boolean portOutput
+      qualityScore: Decimal portOutput
+      nonIidScore: Decimal portOutput
       failureReason: String generated technical
     }
 
@@ -7707,6 +7716,16 @@ context RuntimeAgentOperations {
       emits ObserveRuntimeEngineJob
     }
 
+    automation ObserveRuntimeEngineJobWhenStartRetryStarted {
+      on RoundExecutionStartRetryStarted
+      emits ObserveRuntimeEngineJob
+    }
+
+    automation ObserveRuntimeEngineJobWhenRuntimeRetryStarted {
+      on RoundExecutionRuntimeRetryStarted
+      emits ObserveRuntimeEngineJob
+    }
+
     command ObserveRuntimeEngineJob {
       roundExecutionId: UUID id technical from RoundExecutionStarted.roundExecutionId
       executionSessionId: UUID from RoundExecutionStarted.executionSessionId
@@ -7973,7 +7992,6 @@ context RuntimeAgentOperations {
       organizationId: UUID from RoundExecutionStartFailed.organizationId
       featureSchemaId: UUID from RoundExecutionStartFailed.featureSchemaId
       baseModelId: UUID from RoundExecutionStartFailed.baseModelId
-      runtimeEngineJobId: String
       retryReason: String
     }
 
@@ -7990,7 +8008,20 @@ context RuntimeAgentOperations {
       organizationId: UUID
       featureSchemaId: UUID
       baseModelId: UUID
-      runtimeEngineJobId: String
+      runtimeEngineJobId: String portOutput
+      personalizationMode: String? from ExecutionPlanAccepted.personalizationMode
+      personalizationScope: String? from ExecutionPlanAccepted.personalizationScope
+      personalizedArtifactPolicy: String? from ExecutionPlanAccepted.personalizedArtifactPolicy
+      personalizationMetric: String? from ExecutionPlanAccepted.personalizationMetric
+      minimumPersonalizationLift: Decimal? from ExecutionPlanAccepted.minimumPersonalizationLift
+      personalizationTargetType: String? from ExecutionPlanAccepted.personalizationTargetType
+      personalizationTargetId: UUID? from ExecutionPlanAccepted.personalizationTargetId
+      personalizationCohortId: UUID? from ExecutionPlanAccepted.personalizationCohortId
+      personalizationProfileId: UUID? from ExecutionPlanAccepted.personalizationProfileId
+      secureAggregationRequired: Boolean from ExecutionPlanAccepted.secureAggregationRequired
+      secureAggregationSessionId: UUID? from ExecutionPlanAccepted.secureAggregationSessionId
+      encryptionScheme: String? from ExecutionPlanAccepted.encryptionScheme
+      publicKeyVersion: String? from ExecutionPlanAccepted.publicKeyVersion
       retryReason: String
     }
 
@@ -8002,7 +8033,7 @@ context RuntimeAgentOperations {
       }
     }
 
-    state Retried
+    state Running
   }
 
   slice RecordRoundExecutionStartRetryFailure {
@@ -8046,7 +8077,6 @@ context RuntimeAgentOperations {
       organizationId: UUID derived from RoundExecutionStarted.organizationId by roundExecutionId
       featureSchemaId: UUID derived from RoundExecutionStarted.featureSchemaId by roundExecutionId
       baseModelId: UUID derived from RoundExecutionStarted.baseModelId by roundExecutionId
-      runtimeEngineJobId: String
       retryReason: String
     }
 
@@ -8063,7 +8093,20 @@ context RuntimeAgentOperations {
       organizationId: UUID
       featureSchemaId: UUID
       baseModelId: UUID
-      runtimeEngineJobId: String
+      runtimeEngineJobId: String portOutput
+      personalizationMode: String? from ExecutionPlanAccepted.personalizationMode
+      personalizationScope: String? from ExecutionPlanAccepted.personalizationScope
+      personalizedArtifactPolicy: String? from ExecutionPlanAccepted.personalizedArtifactPolicy
+      personalizationMetric: String? from ExecutionPlanAccepted.personalizationMetric
+      minimumPersonalizationLift: Decimal? from ExecutionPlanAccepted.minimumPersonalizationLift
+      personalizationTargetType: String? from ExecutionPlanAccepted.personalizationTargetType
+      personalizationTargetId: UUID? from ExecutionPlanAccepted.personalizationTargetId
+      personalizationCohortId: UUID? from ExecutionPlanAccepted.personalizationCohortId
+      personalizationProfileId: UUID? from ExecutionPlanAccepted.personalizationProfileId
+      secureAggregationRequired: Boolean from ExecutionPlanAccepted.secureAggregationRequired
+      secureAggregationSessionId: UUID? from ExecutionPlanAccepted.secureAggregationSessionId
+      encryptionScheme: String? from ExecutionPlanAccepted.encryptionScheme
+      publicKeyVersion: String? from ExecutionPlanAccepted.publicKeyVersion
       retryReason: String
     }
 
@@ -8075,7 +8118,7 @@ context RuntimeAgentOperations {
       }
     }
 
-    state Retried
+    state Running
   }
 
   slice RecordRoundExecutionRuntimeRetryFailure {
@@ -8230,8 +8273,6 @@ context RuntimeAgentOperations {
       runtimeEngineJobId: String?
       runtimeEngineReleaseFailureReason: String?
     }
-
-    state RuntimeEngineReleaseHandled
   }
 
   slice ReleaseRuntimeEngineJobAfterStartFailure {
@@ -8253,8 +8294,6 @@ context RuntimeAgentOperations {
       runtimeEngineJobId: String?
       runtimeEngineReleaseFailureReason: String?
     }
-
-    state RuntimeEngineReleaseHandled
   }
 
   slice ReleaseRuntimeEngineJobAfterRetryFailure {
@@ -8276,8 +8315,6 @@ context RuntimeAgentOperations {
       runtimeEngineJobId: String?
       runtimeEngineReleaseFailureReason: String?
     }
-
-    state RuntimeEngineReleaseHandled
   }
 
   slice ReleaseRuntimeEngineJobAfterRuntimeRetryFailure {
@@ -8299,8 +8336,6 @@ context RuntimeAgentOperations {
       runtimeEngineJobId: String?
       runtimeEngineReleaseFailureReason: String?
     }
-
-    state RuntimeEngineReleaseHandled
   }
 
   slice RoundExecutionCatalog {
@@ -8428,6 +8463,7 @@ context RuntimeAgentOperations {
 
     event RuntimeAgentBootstrapConfigurationLoadFailed {
       bootstrapRequestId: UUID id technical
+      failedRuntimeAgentId: UUID? portOutput
       failureReason: String
     }
 

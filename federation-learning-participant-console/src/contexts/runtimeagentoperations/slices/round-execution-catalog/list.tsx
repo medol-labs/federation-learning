@@ -1382,7 +1382,6 @@ export const RoundExecutionCatalogList = () => {
                       organizationId: row.original.organizationId,
                       featureSchemaId: row.original.featureSchemaId,
                       baseModelId: row.original.baseModelId,
-                      runtimeEngineJobId: row.original.runtimeEngineJobId,
                       retryReason: row.original.retryReason,
                     }}
                   />
@@ -1400,7 +1399,6 @@ export const RoundExecutionCatalogList = () => {
                       trainingRunConfigurationId: row.original.trainingRunConfigurationId,
                       roundId: row.original.roundId,
                       runtimeId: row.original.runtimeId,
-                      runtimeEngineJobId: row.original.runtimeEngineJobId,
                       retryReason: row.original.retryReason,
                     }}
                   />

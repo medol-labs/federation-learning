@@ -7,7 +7,7 @@ import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeData
 import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelRepository
 import tech.medo.runtimeagentoperations.startroundexecution.StartRoundExecutionInput
 import tech.medo.runtimeagentoperations.startroundexecution.StartRoundExecutionResult
-import tech.medo.runtimeagentoperations.startroundexecution.StartRoundExecutionService
+
 import java.nio.file.Path
 import java.time.Duration
 import java.time.Instant
@@ -19,13 +19,13 @@ class LocalDockerComposeStartRoundExecutionAdapter(
     private val runtimeEngineClient: RuntimeEngineClient,
     private val bindingRepository: RuntimeDatasetBindingCatalogReadModelRepository,
     private val trainingParameters: PlatformTrainingParametersClient
-) : StartRoundExecutionService {
+) : RoundStarter {
     private val log = LoggerFactory.getLogger(javaClass)
 
     override fun supports(input: StartRoundExecutionInput): Boolean =
         properties.enabled && (properties.usesDockerCompose() || properties.usesPrestartedEngine())
 
-    override fun execute(input: StartRoundExecutionInput): StartRoundExecutionResult {
+    override fun start(input: StartRoundExecutionInput, jobId: String): StartRoundExecutionResult {
         input.personalizationParameters()
         val binding = findBinding(input)
             ?: return StartRoundExecutionResult.Rejected(
@@ -37,7 +37,7 @@ class LocalDockerComposeStartRoundExecutionAdapter(
                 runtimeEngineJobId = null,
                 failureReason = "Runtime dataset binding ${binding.runtimeDatasetBindingId} does not provide a filePath."
             )
-        val runtimeEngineJobId = defaultRuntimeEngineJobId(input)
+        val runtimeEngineJobId = jobId
         val modelPlugin = input.baseModelPlugin.takeIf { it.isNotBlank() }
             ?: return StartRoundExecutionResult.Rejected(
                 runtimeEngineJobId = runtimeEngineJobId,
@@ -209,6 +209,5 @@ class LocalDockerComposeStartRoundExecutionAdapter(
         }
     }
 
-    private fun defaultRuntimeEngineJobId(input: StartRoundExecutionInput): String =
-        "round-${input.roundNumber}-${input.executionPlanId}"
+
 }

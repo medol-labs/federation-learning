@@ -17,6 +17,7 @@ import java.time.LocalDateTime
 @Table(name = "training_participant_eligibility")
 class TrainingParticipantEligibilityReadModelEntity : MetadataProjection {
     @Id
+    var eligibilityId: UUID? = null
     var trainingJobId: UUID? = null
     var federationId: UUID? = null
     var organizationId: UUID? = null

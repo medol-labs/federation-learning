@@ -39,7 +39,7 @@ export const TrainingParticipantEligibilityShow = () => {
     dataProviderName: "federation-learning-platform",
     meta: {
       tableName: "training_participant_eligibility_read_model_entity",
-      idField: "trainingJobId",
+      idField: "eligibilityId",
       label: t("resources.training_participant_eligibility.label", "Training Participant Eligibility"),
       aggregateRoute: "trainingjob",
       queryRoute: "trainingparticipanteligibility",
@@ -53,9 +53,14 @@ export const TrainingParticipantEligibilityShow = () => {
       <div className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>{record?.trainingJobId ?? t("resources.training_participant_eligibility.label", "Training Participant Eligibility")}</CardTitle>
+            <CardTitle>{record?.eligibilityId ?? t("resources.training_participant_eligibility.label", "Training Participant Eligibility")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_participant_eligibility.fields.eligibilityId.label", "Eligibility Id")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-participant-eligibility:display:eligibilityId", { value: record?.eligibilityId, record, resource: "training-participant-eligibility", field: "eligibilityId", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.eligibilityId, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
             <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.training_participant_eligibility.fields.trainingJobId.label", "Training Job Id")}</h4>
               {renderFieldOverride(frontendComposition, "field:training-participant-eligibility:display:trainingJobId", { value: record?.trainingJobId, record, resource: "training-participant-eligibility", field: "trainingJobId", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.trainingJobId, t, dictionaryLabel, undefined)}</p>}

@@ -47,7 +47,7 @@ class JpaTrainingParticipantEligibilityReadModelRepository(
 
     private fun idSpecification(id: UUID): Specification<TrainingParticipantEligibilityReadModelEntity> =
         Specification { root, _, criteriaBuilder ->
-            criteriaBuilder.equal(root.get<UUID>("trainingJobId"), id)
+            criteriaBuilder.equal(root.get<UUID>("eligibilityId"), id)
         }
 
     private fun accessSpecification(): Specification<TrainingParticipantEligibilityReadModelEntity> =
@@ -59,6 +59,7 @@ class JpaTrainingParticipantEligibilityReadModelRepository(
 
     private fun TrainingParticipantEligibilityReadModelEntity.toProjection(): TrainingParticipantEligibilityReadModelProjection =
         TrainingParticipantEligibilityReadModelProjection().also {
+            it.eligibilityId = this@toProjection.eligibilityId
             it.trainingJobId = this@toProjection.trainingJobId
             it.federationId = this@toProjection.federationId
             it.organizationId = this@toProjection.organizationId
@@ -106,6 +107,7 @@ class JpaTrainingParticipantEligibilityReadModelRepository(
 
     private fun TrainingParticipantEligibilityReadModelProjection.toEntity(): TrainingParticipantEligibilityReadModelEntity =
         TrainingParticipantEligibilityReadModelEntity().also {
+            it.eligibilityId = this@toEntity.eligibilityId
             it.trainingJobId = this@toEntity.trainingJobId
             it.federationId = this@toEntity.federationId
             it.organizationId = this@toEntity.organizationId

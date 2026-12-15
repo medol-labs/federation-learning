@@ -47,6 +47,7 @@ class LoadRuntimeAgentBootstrapConfigurationDecisionTest {
         val events = (object : LoadRuntimeAgentBootstrapConfigurationDecision {}).decide(
             command,
             portResult = LoadRuntimeAgentBootstrapConfigurationResult.Rejected(
+                failedRuntimeAgentId = null,
                 failureReason = ""
             ),
             now = LocalDateTime.parse("2026-01-01T00:00:00")

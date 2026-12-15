@@ -1,6 +1,7 @@
 package tech.medo.runtimeagentoperations.retrydatasetcontractvalidation
 
 import java.util.UUID;
+import java.math.BigDecimal;
 
 interface RetryDatasetContractValidationService {
     fun supports(input: RetryDatasetContractValidationInput): Boolean = true
@@ -12,10 +13,19 @@ data class RetryDatasetContractValidationInput(
 )
 
 sealed interface RetryDatasetContractValidationResult {
-    class Succeeded : RetryDatasetContractValidationResult
+    data class Succeeded(
+        val schemaCompatible: Boolean,
+        val labelCompatible: Boolean,
+        val qualityScore: BigDecimal,
+        val nonIidScore: BigDecimal
+    ) : RetryDatasetContractValidationResult
 
 
     data class Rejected(
+        val schemaCompatible: Boolean,
+        val labelCompatible: Boolean,
+        val qualityScore: BigDecimal,
+        val nonIidScore: BigDecimal,
         val failureReason: String
     ) : RetryDatasetContractValidationResult
 

@@ -9,6 +9,7 @@ import tech.medo.runtimeagentoperations.events.RoundExecutionRuntimeRetryFailedE
 import tech.medo.runtimeagentoperations.roundexecution.RoundExecutionState
 import tech.medo.runtimeagentoperations.retryroundexecutionafterruntimefailure.RetryRoundExecutionAfterRuntimeFailureResult
 import java.util.UUID
+import java.math.BigDecimal
 import java.time.LocalDateTime
 
 class RetryRoundExecutionAfterRuntimeFailureDecisionTest {
@@ -45,7 +46,6 @@ class RetryRoundExecutionAfterRuntimeFailureDecisionTest {
             organizationId = java.util.UUID.randomUUID(),
             featureSchemaId = java.util.UUID.randomUUID(),
             baseModelId = java.util.UUID.randomUUID(),
-            runtimeEngineJobId = "",
             retryReason = ""
         )
 
@@ -53,6 +53,7 @@ class RetryRoundExecutionAfterRuntimeFailureDecisionTest {
             command,
             state = state,
             portResult = RetryRoundExecutionAfterRuntimeFailureResult.Rejected(
+                runtimeEngineJobId = null,
                 failureReason = ""
             ),
             now = LocalDateTime.parse("2026-01-01T00:00:00")
@@ -71,7 +72,6 @@ class RetryRoundExecutionAfterRuntimeFailureDecisionTest {
         assertEquals(command.organizationId, event.organizationId)
         assertEquals(command.featureSchemaId, event.featureSchemaId)
         assertEquals(command.baseModelId, event.baseModelId)
-        assertEquals(command.runtimeEngineJobId, event.runtimeEngineJobId)
         assertEquals(command.retryReason, event.retryReason)
     }
 }

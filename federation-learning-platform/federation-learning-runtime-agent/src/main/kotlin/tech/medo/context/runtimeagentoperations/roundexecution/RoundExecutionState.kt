@@ -473,7 +473,7 @@ class RoundExecutionState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: RoundExecutionStartRetryStartedEvent): RoundExecutionState = apply {
-        currentState = RoundExecutionStateEnum.Retried
+        currentState = RoundExecutionStateEnum.Running
         roundExecutionId = event.roundExecutionId
         executionSessionId = event.executionSessionId
         executionPlanId = event.executionPlanId
@@ -487,6 +487,19 @@ class RoundExecutionState @EntityCreator constructor() {
         featureSchemaId = event.featureSchemaId
         baseModelId = event.baseModelId
         runtimeEngineJobId = event.runtimeEngineJobId
+        personalizationMode = event.personalizationMode
+        personalizationScope = event.personalizationScope
+        personalizedArtifactPolicy = event.personalizedArtifactPolicy
+        personalizationMetric = event.personalizationMetric
+        minimumPersonalizationLift = event.minimumPersonalizationLift
+        personalizationTargetType = event.personalizationTargetType
+        personalizationTargetId = event.personalizationTargetId
+        personalizationCohortId = event.personalizationCohortId
+        personalizationProfileId = event.personalizationProfileId
+        secureAggregationRequired = event.secureAggregationRequired
+        secureAggregationSessionId = event.secureAggregationSessionId
+        encryptionScheme = event.encryptionScheme
+        publicKeyVersion = event.publicKeyVersion
         retryReason = event.retryReason
     }
 
@@ -512,7 +525,7 @@ class RoundExecutionState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: RoundExecutionRuntimeRetryStartedEvent): RoundExecutionState = apply {
-        currentState = RoundExecutionStateEnum.Retried
+        currentState = RoundExecutionStateEnum.Running
         roundExecutionId = event.roundExecutionId
         executionSessionId = event.executionSessionId
         executionPlanId = event.executionPlanId
@@ -526,6 +539,19 @@ class RoundExecutionState @EntityCreator constructor() {
         featureSchemaId = event.featureSchemaId
         baseModelId = event.baseModelId
         runtimeEngineJobId = event.runtimeEngineJobId
+        personalizationMode = event.personalizationMode
+        personalizationScope = event.personalizationScope
+        personalizedArtifactPolicy = event.personalizedArtifactPolicy
+        personalizationMetric = event.personalizationMetric
+        minimumPersonalizationLift = event.minimumPersonalizationLift
+        personalizationTargetType = event.personalizationTargetType
+        personalizationTargetId = event.personalizationTargetId
+        personalizationCohortId = event.personalizationCohortId
+        personalizationProfileId = event.personalizationProfileId
+        secureAggregationRequired = event.secureAggregationRequired
+        secureAggregationSessionId = event.secureAggregationSessionId
+        encryptionScheme = event.encryptionScheme
+        publicKeyVersion = event.publicKeyVersion
         retryReason = event.retryReason
     }
 
@@ -599,7 +625,6 @@ class RoundExecutionState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: RuntimeEngineJobReleaseFailedOrSkippedEvent): RoundExecutionState = apply {
-        currentState = RoundExecutionStateEnum.RuntimeEngineReleaseHandled
         roundExecutionId = event.roundExecutionId
         runtimeEngineJobId = event.runtimeEngineJobId
         runtimeEngineReleaseFailureReason = event.runtimeEngineReleaseFailureReason
@@ -607,7 +632,6 @@ class RoundExecutionState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: RuntimeEngineJobReleaseFailedOrSkippedAfterStartFailureEvent): RoundExecutionState = apply {
-        currentState = RoundExecutionStateEnum.RuntimeEngineReleaseHandled
         roundExecutionId = event.roundExecutionId
         runtimeEngineJobId = event.runtimeEngineJobId
         runtimeEngineReleaseFailureReason = event.runtimeEngineReleaseFailureReason
@@ -615,7 +639,6 @@ class RoundExecutionState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: RuntimeEngineJobReleaseFailedOrSkippedAfterRetryEvent): RoundExecutionState = apply {
-        currentState = RoundExecutionStateEnum.RuntimeEngineReleaseHandled
         roundExecutionId = event.roundExecutionId
         runtimeEngineJobId = event.runtimeEngineJobId
         runtimeEngineReleaseFailureReason = event.runtimeEngineReleaseFailureReason
@@ -623,7 +646,6 @@ class RoundExecutionState @EntityCreator constructor() {
 
     @EventSourcingHandler
     fun evolve(event: RuntimeEngineJobReleaseFailedOrSkippedAfterRuntimeRetryEvent): RoundExecutionState = apply {
-        currentState = RoundExecutionStateEnum.RuntimeEngineReleaseHandled
         roundExecutionId = event.roundExecutionId
         runtimeEngineJobId = event.runtimeEngineJobId
         runtimeEngineReleaseFailureReason = event.runtimeEngineReleaseFailureReason

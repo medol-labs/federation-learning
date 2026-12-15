@@ -13,6 +13,11 @@ import java.util.UUID
     configuration = [MedolFeignSecurityConfiguration::class]
 )
 interface PlatformRuntimeDatasetMetadataReportingClient {
+    @PostMapping("/runtimedatasetmetadata/recordruntimedatasetreprofiledmetadata")
+    fun recordRuntimeDatasetReprofiledMetadata(
+        @RequestBody request: RecordRuntimeDatasetMetadataRequest
+    ): RecordRuntimeDatasetMetadataResponse
+
     @PostMapping("/runtimedatasetmetadata/recordruntimedatasetmetadata")
     fun recordRuntimeDatasetMetadata(
         @RequestBody request: RecordRuntimeDatasetMetadataRequest
