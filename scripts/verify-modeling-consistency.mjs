@@ -91,7 +91,7 @@ function medolCli(script, inputPath, options = {}) {
   return run(
     `${script} ${inputPath}`,
     'npm',
-    ['run', '--silent', script, '--', inputPath],
+    ['run', '--silent', script, '--', inputPath, ...(options.workspaceId ? ['--workspace-id', options.workspaceId] : [])],
     { cwd: medolRoot, capture: options.capture },
   );
 }
@@ -111,15 +111,16 @@ step('Example federation-learning MEDOL parses to model', () => {
 });
 
 step('Generated CodegenModel is up to date', () => {
+  const committed = parseJsonFile('.medol/codegen-model.json');
   const output = medolCli('medol:to-codegen-model', resolve(repoRoot, '.medol/source.medol'), {
     capture: true,
+    workspaceId: committed.metadata?.source?.workspaceId,
   });
   const tmp = mkdtempSync(resolve(tmpdir(), 'fl-codegen-model-'));
   try {
     const generatedPath = resolve(tmp, 'codegen-model.json');
     writeFileSync(generatedPath, output);
     const generated = JSON.parse(output);
-    const committed = parseJsonFile('.medol/codegen-model.json');
     // Localization enrichment runs after DSL export and does not change model semantics.
     for (const key of ['locales', 'defaultLocale', 'translations']) {
       if (!(key in generated)) delete committed[key];

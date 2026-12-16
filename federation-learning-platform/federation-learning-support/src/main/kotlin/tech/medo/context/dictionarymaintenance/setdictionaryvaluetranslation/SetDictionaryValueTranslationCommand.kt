@@ -12,7 +12,7 @@ import tech.medo.dictionarymaintenance.dictionaryvaluetranslation.DictionaryValu
 
 @Command
 data class SetDictionaryValueTranslationCommand(
-    val dictionaryValueTranslationId: UUID,
+    val dictionaryValueTranslationId: UUID = java.util.UUID.randomUUID(),
     val dictionaryValueId: UUID,
     val dictionaryCode: DictionaryCode,
     val valueCode: DictionaryValueCode,

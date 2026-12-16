@@ -30,6 +30,7 @@ import { useCommandForm } from "@/hooks/command/useCommandForm";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { EnableDictionaryValueCommandSchema, type EnableDictionaryValueCommandInput } from "@/contexts/domain/schemas";
+import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const DictionaryValueCatalogEnableDictionaryValue = () => {
   const t = useTranslate();
@@ -37,9 +38,9 @@ export const DictionaryValueCatalogEnableDictionaryValue = () => {
   const [searchParams] = useSearchParams();
   const { id } = useParsed();
   const defaultValues = {
+    dictionaryValueId: searchParams.get("dictionaryValueId") ?? undefined,
     dictionaryCode: searchParams.get("dictionaryCode") ?? undefined,
     valueCode: searchParams.get("valueCode") ?? undefined,
-    dictionaryValueId: searchParams.get("dictionaryValueId") ?? undefined,
   } as unknown as Partial<EnableDictionaryValueCommandInput>;
 
   const { refineCore: { onFinish }, ...form } = useCommandForm<EnableDictionaryValueCommandInput, EnableDictionaryValueCommandInput>({
@@ -96,9 +97,41 @@ export const DictionaryValueCatalogEnableDictionaryValue = () => {
           {defaultValues.valueCode !== undefined && defaultValues.valueCode !== null ? (
             <input type="hidden" {...form.register("valueCode" as never)} />
           ) : null}
-          {defaultValues.dictionaryValueId !== undefined && defaultValues.dictionaryValueId !== null ? (
+          {defaultValues.dictionaryValueId !== undefined && defaultValues.dictionaryValueId !== null && defaultValues.dictionaryValueId !== "" ? (
             <input type="hidden" {...form.register("dictionaryValueId" as never)} />
-          ) : null}
+          ) : (
+          <FormField
+            control={form.control}
+            name="dictionaryValueId"
+            rules={{ required: "Dictionary Value Id is required" }}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel required>{t("resources.dictionary_value_catalog.commands.enableDictionaryValue.fields.dictionaryValueId.label", "Dictionary Value Id")}</FormLabel>
+                <ResourceSelect
+                  withFormControl
+                  resource="dictionary_value_catalog"
+                  dataProviderName="federation-learning-support"
+                  optionLabel="defaultDisplayName"
+                  optionValue="dictionaryValueId"
+                  value={field.value || ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                  }}
+                  placeholder={t("resources.dictionary_value_catalog.commands.enableDictionaryValue.fields.dictionaryValueId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Disabled"}]}
+                  meta={{
+                    idField: "dictionaryValueId",
+                    label: t("resources.dictionary_value_catalog.commands.enableDictionaryValue.fields.dictionaryValueId.label", "Dictionary Value Catalog"),
+                    aggregateRoute: "dictionaryvalue",
+                    queryRoute: "dictionaryvaluecatalog",
+                    queryFields: ["dictionaryCode","active","state"],
+                  }}
+                />
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          )}
           <FormField
             control={form.control}
             name="enableReason"

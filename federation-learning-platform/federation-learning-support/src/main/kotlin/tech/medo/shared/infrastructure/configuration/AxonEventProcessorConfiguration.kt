@@ -15,14 +15,6 @@ class AxonEventProcessorConfiguration {
         EventProcessorDefinition.pooledStreamingMatching("automation-federation-learning-support-data-exchange-execute-data-import").notCustomized()
 
     @Bean
-    fun automationFileUploadExpireFileEventProcessorDefinition(): EventProcessorDefinition =
-        EventProcessorDefinition.pooledStreamingMatching("automation-file-upload-expire-file").notCustomized()
-
-    @Bean
-    fun integrationFileUploadExpireFileEventProcessorDefinition(): EventProcessorDefinition =
-        EventProcessorDefinition.pooledStreamingMatching("integration-file-upload-expire-file").notCustomized()
-
-    @Bean
     fun readmodelDataExportJobCatalogEventProcessorDefinition(): EventProcessorDefinition =
         EventProcessorDefinition.pooledStreamingMatching("readmodel-data-export-job-catalog").notCustomized()
 

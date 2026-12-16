@@ -540,10 +540,10 @@ export const DataExportJobCatalogList = () => {
                     size="sm"
                     query={{
                       dataExportJobId: row.original.dataExportJobId,
-                      resourceName: row.original.resourceName,
                       fileName: row.original.fileName,
-                      filePath: row.original.filePath,
                       downloadUri: row.original.downloadUri,
+                      resourceName: row.original.resourceName,
+                      filePath: row.original.filePath,
                     }}
                   />
                 )}

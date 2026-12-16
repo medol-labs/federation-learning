@@ -597,6 +597,7 @@ export const UploadedFileCatalogList = () => {
                       referencedByContext: row.original.referencedByContext,
                       referencedByCommand: row.original.referencedByCommand,
                       referencedByCommandId: row.original.referencedByCommandId,
+                      fileId: row.original.fileId,
                     }}
                   />
                 )}
@@ -607,6 +608,7 @@ export const UploadedFileCatalogList = () => {
                     recordItemId={row.original.fileId}
                     size="sm"
                     query={{
+                      fileId: row.original.fileId,
                       discardReason: row.original.discardReason,
                     }}
                   />

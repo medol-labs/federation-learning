@@ -34,6 +34,7 @@ import { UpdateDictionaryCommandSchema, type UpdateDictionaryCommandInput } from
 const descriptionEditor = import.meta.glob<{ default: ComponentType }>(
   "/src/domain/command-fields/*/*.tsx", { eager: true },
 )["/src/domain/command-fields/updateDictionary/description.tsx"]?.default;
+import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const DictionaryCatalogUpdateDictionary = () => {
   const t = useTranslate();
@@ -41,10 +42,10 @@ export const DictionaryCatalogUpdateDictionary = () => {
   const [searchParams] = useSearchParams();
   const { id } = useParsed();
   const defaultValues = {
+    dictionaryId: searchParams.get("dictionaryId") ?? undefined,
     dictionaryName: searchParams.get("dictionaryName") ?? undefined,
     description: searchParams.get("description") ?? undefined,
     dictionaryCode: searchParams.get("dictionaryCode") ?? undefined,
-    dictionaryId: searchParams.get("dictionaryId") ?? undefined,
   } as unknown as Partial<UpdateDictionaryCommandInput>;
 
   const { refineCore: { onFinish }, ...form } = useCommandForm<UpdateDictionaryCommandInput, UpdateDictionaryCommandInput>({
@@ -98,9 +99,41 @@ export const DictionaryCatalogUpdateDictionary = () => {
           {defaultValues.dictionaryCode !== undefined && defaultValues.dictionaryCode !== null ? (
             <input type="hidden" {...form.register("dictionaryCode" as never)} />
           ) : null}
-          {defaultValues.dictionaryId !== undefined && defaultValues.dictionaryId !== null ? (
+          {defaultValues.dictionaryId !== undefined && defaultValues.dictionaryId !== null && defaultValues.dictionaryId !== "" ? (
             <input type="hidden" {...form.register("dictionaryId" as never)} />
-          ) : null}
+          ) : (
+          <FormField
+            control={form.control}
+            name="dictionaryId"
+            rules={{ required: "Dictionary Id is required" }}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel required>{t("resources.dictionary_catalog.commands.updateDictionary.fields.dictionaryId.label", "Dictionary Id")}</FormLabel>
+                <ResourceSelect
+                  withFormControl
+                  resource="dictionary_catalog"
+                  dataProviderName="federation-learning-support"
+                  optionLabel="dictionaryName"
+                  optionValue="dictionaryId"
+                  value={field.value || ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                  }}
+                  placeholder={t("resources.dictionary_catalog.commands.updateDictionary.fields.dictionaryId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Registered"}]}
+                  meta={{
+                    idField: "dictionaryId",
+                    label: t("resources.dictionary_catalog.commands.updateDictionary.fields.dictionaryId.label", "Dictionary Catalog"),
+                    aggregateRoute: "dictionary",
+                    queryRoute: "dictionarycatalog",
+                    queryFields: ["dictionaryCode","state"],
+                  }}
+                />
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          )}
           <FormField
             control={form.control}
             name="dictionaryName"

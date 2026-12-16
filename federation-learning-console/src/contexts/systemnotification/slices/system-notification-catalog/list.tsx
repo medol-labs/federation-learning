@@ -565,6 +565,7 @@ export const SystemNotificationCatalogList = () => {
                     recordItemId={row.original.notificationId}
                     size="sm"
                     query={{
+                      notificationId: row.original.notificationId,
                       recipientUserId: row.original.recipientUserId,
                       readAt: row.original.readAt,
                     }}

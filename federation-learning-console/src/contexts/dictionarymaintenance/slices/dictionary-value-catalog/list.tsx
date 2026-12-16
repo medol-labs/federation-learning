@@ -489,6 +489,7 @@ export const DictionaryValueCatalogList = () => {
                     recordItemId={row.original.dictionaryValueId}
                     size="sm"
                     query={{
+                      dictionaryValueId: row.original.dictionaryValueId,
                       disabledReason: row.original.disabledReason,
                       dictionaryCode: row.original.dictionaryCode,
                       valueCode: row.original.valueCode,
@@ -502,6 +503,7 @@ export const DictionaryValueCatalogList = () => {
                     recordItemId={row.original.dictionaryValueId}
                     size="sm"
                     query={{
+                      dictionaryValueId: row.original.dictionaryValueId,
                       dictionaryCode: row.original.dictionaryCode,
                       valueCode: row.original.valueCode,
                     }}

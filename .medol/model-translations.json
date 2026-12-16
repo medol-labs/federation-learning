@@ -1,5 +1,5 @@
 {
-  "sourceHash": "066710afc773efba139b938af7651d6bb8e93dcda586e9dc480f1f9cf96ae7b9",
+  "sourceHash": "6a937d5646198d3864da61a85dad9baf8d1ea2f31b62417c99bad4828a0b1366",
   "locales": [
     "zh-CN"
   ],
@@ -1638,11 +1638,6 @@
       "Global Model Evaluation Required": "需要全局模型评估",
       "Reject Round Completion Without Global Evaluation": "无全局评估则拒绝完成轮次",
       "Training Round Completion Requires Global Evaluation": "训练轮次完成需要全局评估",
-      "Fail Round When Rejected Updates Break Quorum": "因被拒绝的更新破坏法定人数而失败的轮次",
-      "Fail Round When Runtime Execution Failure Breaks Quorum": "因运行时执行失败破坏法定人数而失败的轮次",
-      "Fail Round When Runtime Execution Retry Failure Breaks Quorum": "因运行时执行重试失败破坏法定人数而失败的轮次",
-      "Fail Round When Runtime Execution Start Failure Breaks Quorum": "因运行时执行启动失败破坏法定人数而失败的轮次",
-      "Fail Round When Runtime Execution Start Retry Failure Breaks Quorum": "因运行时执行启动重试失败破坏法定人数而失败的轮次",
       "Round Execution Failed": "轮次执行失败",
       "Round Execution Runtime Retry Failed": "轮次执行运行时重试失败",
       "Round Execution Start Failed": "轮次执行启动失败",

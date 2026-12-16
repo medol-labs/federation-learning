@@ -8,6 +8,7 @@ import tech.medo.fileupload.uploadfile.UploadFileUploadedFileStorage
 import tech.medo.infrastructure.secondary.fileupload.uploadedfile.storage.UploadedFileStorage
 import java.io.InputStream
 import java.time.LocalDateTime
+import java.time.ZoneOffset
 import java.util.UUID
 
 @Component
@@ -50,7 +51,7 @@ class LocalUploadFileAdapter(
             contentType = stored.contentType,
             sizeBytes = stored.sizeBytes,
             checksum = stored.checksum,
-            expiresAt = LocalDateTime.now().plusMinutes(expirationMinutes)
+            expiresAt = LocalDateTime.now(ZoneOffset.UTC).plusMinutes(expirationMinutes)
         )
     }
 }

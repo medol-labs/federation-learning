@@ -2,11 +2,8 @@
   "schemaVersion": 1,
   "generator": "axon5",
   "model": {
-    "sha256": "f9d2155c21cf78a03ff579eee85b013dee5d14261516cba79ed716955dc4a9ad",
-    "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc",
-    "versionId": "ac8756a6-f4b9-41c1-a760-54015387a02b",
-    "versionNo": 1,
-    "modelHash": "fnv1a-e059d1b8"
+    "sha256": "6a937d5646198d3864da61a85dad9baf8d1ea2f31b62417c99bad4828a0b1366",
+    "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
   },
   "application": {
     "domain": "FederationLearningSupport",
@@ -1546,70 +1543,6 @@
       }
     },
     {
-      "elementId": "command-b5e111e6",
-      "name": "ExpireFile",
-      "context": "FileUpload",
-      "sliceId": "slice-3c9cf498",
-      "kind": "command",
-      "method": "POST",
-      "path": "/uploadedfile/expirefile",
-      "request": {
-        "encoding": "json",
-        "fields": [
-          {
-            "name": "fileId",
-            "type": "UUID",
-            "wireType": "UUID",
-            "cardinality": "Single",
-            "nullable": false,
-            "required": true
-          },
-          {
-            "name": "expiredAt",
-            "type": "DateTime",
-            "wireType": "LocalDateTime",
-            "cardinality": "Single",
-            "nullable": false,
-            "required": true
-          },
-          {
-            "name": "expirationReason",
-            "type": "String",
-            "wireType": "String",
-            "cardinality": "Single",
-            "nullable": false,
-            "required": true
-          }
-        ]
-      },
-      "response": {
-        "kind": "command-echo",
-        "fields": [
-          {
-            "name": "fileId",
-            "type": "UUID",
-            "wireType": "UUID",
-            "cardinality": "Single",
-            "nullable": false
-          },
-          {
-            "name": "expiredAt",
-            "type": "DateTime",
-            "wireType": "LocalDateTime",
-            "cardinality": "Single",
-            "nullable": false
-          },
-          {
-            "name": "expirationReason",
-            "type": "String",
-            "wireType": "String",
-            "cardinality": "Single",
-            "nullable": false
-          }
-        ]
-      }
-    },
-    {
       "elementId": "command-bcdf1e10",
       "name": "DownloadDataExportFile",
       "context": "DataExchange",
@@ -2254,7 +2187,7 @@
             "wireType": "UUID",
             "cardinality": "Single",
             "nullable": false,
-            "required": true
+            "required": false
           },
           {
             "name": "dictionaryValueId",
@@ -5697,5 +5630,5 @@
       }
     }
   ],
-  "fingerprint": "ebf18fd9ce3b7e3aea1ad4ca76c58525b506e615c0cce21bcaed91becbcf63e1"
+  "fingerprint": "c63dcf9b24681775459a6a9f1227618c76502fe76371b4d863354515c73c4edb"
 }

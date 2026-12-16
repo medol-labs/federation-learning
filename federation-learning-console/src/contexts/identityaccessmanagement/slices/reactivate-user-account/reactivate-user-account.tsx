@@ -30,6 +30,7 @@ import { useCommandForm } from "@/hooks/command/useCommandForm";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ReactivateUserAccountCommandSchema, type ReactivateUserAccountCommandInput } from "@/contexts/domain/schemas";
+import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const UserAccountCatalogReactivateUserAccount = () => {
   const t = useTranslate();
@@ -89,9 +90,41 @@ export const UserAccountCatalogReactivateUserAccount = () => {
       <CreateViewHeader title={t("resources.user_account_catalog.commands.reactivateUserAccount.label", "Reactivate User Account")} />
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit, (errors) => console.error("ReactivateUserAccount validation failed", errors))} className="space-y-8">
-          {defaultValues.userAccountId !== undefined && defaultValues.userAccountId !== null ? (
+          {defaultValues.userAccountId !== undefined && defaultValues.userAccountId !== null && defaultValues.userAccountId !== "" ? (
             <input type="hidden" {...form.register("userAccountId" as never)} />
-          ) : null}
+          ) : (
+          <FormField
+            control={form.control}
+            name="userAccountId"
+            rules={{ required: "User Account Id is required" }}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel required>{t("resources.user_account_catalog.commands.reactivateUserAccount.fields.userAccountId.label", "User Account Id")}</FormLabel>
+                <ResourceSelect
+                  withFormControl
+                  resource="user_account_catalog"
+                  dataProviderName="federation-learning-support"
+                  optionLabel="username"
+                  optionValue="userAccountId"
+                  value={field.value || ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                  }}
+                  placeholder={t("resources.user_account_catalog.commands.reactivateUserAccount.fields.userAccountId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Deactivated"}]}
+                  meta={{
+                    idField: "userAccountId",
+                    label: t("resources.user_account_catalog.commands.reactivateUserAccount.fields.userAccountId.label", "User Account Catalog"),
+                    aggregateRoute: "useraccount",
+                    queryRoute: "useraccountcatalog",
+                    queryFields: ["state"],
+                  }}
+                />
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          )}
           <FormField
             control={form.control}
             name="reason"

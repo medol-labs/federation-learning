@@ -10,6 +10,7 @@ import {
   DataExportJobCatalogList,
   DataExportJobCatalogShow,
   DataExportJobCatalogRequestDataExport,
+  DataExportJobCatalogDownloadDataExportFile,
 } from "./dataexchange/read-models/data-export-job-catalog";
 import {
   DataImportJobCatalogList,
@@ -233,6 +234,7 @@ import {
   UploadedFileCatalogUploadFile,
   UploadedFileCatalogMarkFileReferenced,
   UploadedFileCatalogDiscardFile,
+  UploadedFileCatalogDownloadFile,
 } from "./fileupload/read-models/uploaded-file-catalog";
 import {
   UserAccountCatalogList,
@@ -263,6 +265,7 @@ export const contextRoutes = (
       <Route index element={resolvePageOverride("data-export-job-catalog", "list", <DataExportJobCatalogList />)} />
       <Route path="command/request-data-export" element={resolvePageOverride("data-export-job-catalog", "requestDataExport", <DataExportJobCatalogRequestDataExport />)} />
       <Route path="show/:id" element={resolvePageOverride("data-export-job-catalog", "show", <DataExportJobCatalogShow />)} />
+      <Route path=":id/command/download-data-export-file" element={resolvePageOverride("data-export-job-catalog", "downloadDataExportFile", <DataExportJobCatalogDownloadDataExportFile />)} />
     </Route>
     <Route path="/data-import-job-catalog">
       <Route index element={resolvePageOverride("data-import-job-catalog", "list", <DataImportJobCatalogList />)} />
@@ -486,6 +489,7 @@ export const contextRoutes = (
       <Route path="show/:id" element={resolvePageOverride("uploaded-file-catalog", "show", <UploadedFileCatalogShow />)} />
       <Route path=":id/command/mark-file-referenced" element={resolvePageOverride("uploaded-file-catalog", "markFileReferenced", <UploadedFileCatalogMarkFileReferenced />)} />
       <Route path=":id/command/discard-file" element={resolvePageOverride("uploaded-file-catalog", "discardFile", <UploadedFileCatalogDiscardFile />)} />
+      <Route path=":id/command/download-file" element={resolvePageOverride("uploaded-file-catalog", "downloadFile", <UploadedFileCatalogDownloadFile />)} />
     </Route>
     <Route path="/user-account-catalog">
       <Route index element={resolvePageOverride("user-account-catalog", "list", <UserAccountCatalogList />)} />

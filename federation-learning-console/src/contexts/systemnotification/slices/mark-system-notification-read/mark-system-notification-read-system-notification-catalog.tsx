@@ -38,9 +38,9 @@ export const SystemNotificationCatalogMarkSystemNotificationRead = () => {
   const [searchParams] = useSearchParams();
   const { id } = useParsed();
   const defaultValues = {
+    notificationId: searchParams.get("notificationId") ?? undefined,
     recipientUserId: searchParams.get("recipientUserId") ?? undefined,
     readAt: searchParams.get("readAt") ?? undefined,
-    notificationId: searchParams.get("notificationId") ?? undefined,
   } as unknown as Partial<MarkSystemNotificationReadCommandInput>;
 
   const { refineCore: { onFinish }, ...form } = useCommandForm<MarkSystemNotificationReadCommandInput, MarkSystemNotificationReadCommandInput>({
@@ -91,9 +91,41 @@ export const SystemNotificationCatalogMarkSystemNotificationRead = () => {
       <CreateViewHeader title={t("resources.system_notification_catalog.commands.markSystemNotificationRead.label", "Mark System Notification Read")} />
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit, (errors) => console.error("MarkSystemNotificationRead validation failed", errors))} className="space-y-8">
-          {defaultValues.notificationId !== undefined && defaultValues.notificationId !== null ? (
+          {defaultValues.notificationId !== undefined && defaultValues.notificationId !== null && defaultValues.notificationId !== "" ? (
             <input type="hidden" {...form.register("notificationId" as never)} />
-          ) : null}
+          ) : (
+          <FormField
+            control={form.control}
+            name="notificationId"
+            rules={{ required: "Notification Id is required" }}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel required>{t("resources.system_notification_catalog.commands.markSystemNotificationRead.fields.notificationId.label", "Notification Id")}</FormLabel>
+                <ResourceSelect
+                  withFormControl
+                  resource="system_notification_catalog"
+                  dataProviderName="federation-learning-support"
+                  optionLabel="fallbackTitle"
+                  optionValue="notificationId"
+                  value={field.value || ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                  }}
+                  placeholder={t("resources.system_notification_catalog.commands.markSystemNotificationRead.fields.notificationId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Unread"}]}
+                  meta={{
+                    idField: "notificationId",
+                    label: t("resources.system_notification_catalog.commands.markSystemNotificationRead.fields.notificationId.label", "System Notification Catalog"),
+                    aggregateRoute: "systemnotification",
+                    queryRoute: "systemnotificationcatalog",
+                    queryFields: ["recipientUserId","recipientRole","category","severity","state"],
+                  }}
+                />
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          )}
           <FormField
             control={form.control}
             name="recipientUserId"

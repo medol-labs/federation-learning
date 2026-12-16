@@ -9,6 +9,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.security.MessageDigest
 import java.time.LocalDateTime
+import java.time.ZoneOffset
 import java.util.UUID
 
 class LocalUploadFileAdapterTest {
@@ -38,7 +39,7 @@ class LocalUploadFileAdapterTest {
         assertEquals("application/octet-stream", result.contentType)
         storedContent.inputStream.use { assertEquals(Files.readAllBytes(source).toList(), it.readBytes().toList()) }
         assertEquals(sha256(source), result.checksum)
-        assertTrue(result.expiresAt.isAfter(LocalDateTime.now()))
+        assertTrue(result.expiresAt.isAfter(LocalDateTime.now(ZoneOffset.UTC)))
     }
 
     @Test
@@ -79,7 +80,7 @@ class LocalUploadFileAdapterTest {
         assertTrue(result.location.startsWith("http://support/api/files/"))
         assertEquals("dataset.csv", result.originalFileName)
         assertEquals("text/csv", result.contentType)
-        assertTrue(result.expiresAt.isAfter(LocalDateTime.now()))
+        assertTrue(result.expiresAt.isAfter(LocalDateTime.now(ZoneOffset.UTC)))
     }
 
     private fun sha256(path: Path): String {

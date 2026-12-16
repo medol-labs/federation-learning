@@ -15,6 +15,8 @@ import tech.medo.shared.application.outbox.MedolOutboxAppender
 import tech.medo.dictionarymaintenance.events.DictionaryValueTranslationSetEvent
 import tech.medo.dictionarymaintenance.events.DictionaryValueTranslationUpdatedEvent
 
+import java.time.LocalDateTime
+import java.time.ZoneOffset
 
 
 interface DictionaryValueTranslationCatalogReadModelProjectionUpdater {
@@ -49,6 +51,7 @@ open class DefaultDictionaryValueTranslationCatalogReadModelProjectionUpdater(
             entity.locale = event.locale.value
             entity.displayName = event.displayName
             event.description?.let { entity.description = it }
+            entity.updatedAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -78,6 +81,7 @@ open class DefaultDictionaryValueTranslationCatalogReadModelProjectionUpdater(
             entity.locale = event.locale.value
             entity.displayName = event.displayName
             event.description?.let { entity.description = it }
+            entity.updatedAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -90,6 +94,9 @@ open class DefaultDictionaryValueTranslationCatalogReadModelProjectionUpdater(
             message = message
         )
     }
+
+    private fun eventTime(message: EventMessage): LocalDateTime =
+        LocalDateTime.ofInstant(message.timestamp(), ZoneOffset.UTC)
 
 }
 

@@ -63,6 +63,7 @@ open class DefaultUploadedFileCatalogReadModelProjectionUpdater(
             event.checksum?.let { entity.checksum = it }
             entity.expiresAt = event.expiresAt
             entity.state = UploadedFileStateEnum.Available
+            entity.uploadedAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

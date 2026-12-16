@@ -71,6 +71,7 @@ open class DefaultDictionaryCatalogReadModelProjectionUpdater(
             entity.dictionaryId = event.dictionaryId
             entity.dictionaryName = event.dictionaryName
             event.description?.let { entity.description = it }
+            entity.updatedAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 

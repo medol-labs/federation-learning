@@ -12,14 +12,23 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.server.ResponseStatusException
+import tech.medo.fileupload.domain.states.UploadedFileStateEnum
+import tech.medo.fileupload.uploadedfilecatalog.UploadedFileCatalogReadModelRepository
 import java.util.UUID
 
 @RestController
 @RequestMapping("/api/files")
-class StoredFileContentResource(private val storage: UploadedFileStorage) {
+class StoredFileContentResource(
+    private val storage: UploadedFileStorage,
+    private val catalog: UploadedFileCatalogReadModelRepository,
+) {
     @PreAuthorize("hasAuthority('*:*')")
     @GetMapping("/{fileId}/content")
     fun download(@PathVariable fileId: UUID): ResponseEntity<InputStreamResource> {
+        when (catalog.findProjectionById(fileId)?.state) {
+            UploadedFileStateEnum.Available, UploadedFileStateEnum.Referenced -> Unit
+            else -> throw ResponseStatusException(HttpStatus.NOT_FOUND, "Stored file $fileId was not found.")
+        }
         val content = storage.open(fileId)
             ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "Stored file $fileId was not found.")
         val headers = HttpHeaders().apply {

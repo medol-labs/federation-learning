@@ -30,6 +30,7 @@ import { useCommandForm } from "@/hooks/command/useCommandForm";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArchiveDictionaryCommandSchema, type ArchiveDictionaryCommandInput } from "@/contexts/domain/schemas";
+import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const DictionaryCatalogArchiveDictionary = () => {
   const t = useTranslate();
@@ -37,9 +38,9 @@ export const DictionaryCatalogArchiveDictionary = () => {
   const [searchParams] = useSearchParams();
   const { id } = useParsed();
   const defaultValues = {
+    dictionaryId: searchParams.get("dictionaryId") ?? undefined,
     archiveReason: searchParams.get("archiveReason") ?? undefined,
     dictionaryCode: searchParams.get("dictionaryCode") ?? undefined,
-    dictionaryId: searchParams.get("dictionaryId") ?? undefined,
   } as unknown as Partial<ArchiveDictionaryCommandInput>;
 
   const { refineCore: { onFinish }, ...form } = useCommandForm<ArchiveDictionaryCommandInput, ArchiveDictionaryCommandInput>({
@@ -93,9 +94,41 @@ export const DictionaryCatalogArchiveDictionary = () => {
           {defaultValues.dictionaryCode !== undefined && defaultValues.dictionaryCode !== null ? (
             <input type="hidden" {...form.register("dictionaryCode" as never)} />
           ) : null}
-          {defaultValues.dictionaryId !== undefined && defaultValues.dictionaryId !== null ? (
+          {defaultValues.dictionaryId !== undefined && defaultValues.dictionaryId !== null && defaultValues.dictionaryId !== "" ? (
             <input type="hidden" {...form.register("dictionaryId" as never)} />
-          ) : null}
+          ) : (
+          <FormField
+            control={form.control}
+            name="dictionaryId"
+            rules={{ required: "Dictionary Id is required" }}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel required>{t("resources.dictionary_catalog.commands.archiveDictionary.fields.dictionaryId.label", "Dictionary Id")}</FormLabel>
+                <ResourceSelect
+                  withFormControl
+                  resource="dictionary_catalog"
+                  dataProviderName="federation-learning-support"
+                  optionLabel="dictionaryName"
+                  optionValue="dictionaryId"
+                  value={field.value || ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                  }}
+                  placeholder={t("resources.dictionary_catalog.commands.archiveDictionary.fields.dictionaryId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Registered"}]}
+                  meta={{
+                    idField: "dictionaryId",
+                    label: t("resources.dictionary_catalog.commands.archiveDictionary.fields.dictionaryId.label", "Dictionary Catalog"),
+                    aggregateRoute: "dictionary",
+                    queryRoute: "dictionarycatalog",
+                    queryFields: ["dictionaryCode","state"],
+                  }}
+                />
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          )}
           <FormField
             control={form.control}
             name="archiveReason"

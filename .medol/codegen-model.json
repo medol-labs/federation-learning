@@ -20016,7 +20016,7 @@
           "metadata": {
             "on": "RuntimeInfrastructureVerified",
             "onKind": "event",
-            "condition": "agentInstallMode == PLATFORM_MANAGED",
+            "condition": "agentInstallMode == \"PLATFORM_MANAGED\"",
             "emits": "DeployRuntimeAgent"
           }
         },
@@ -20045,7 +20045,7 @@
           "metadata": {
             "on": "RuntimeInfrastructureVerificationRetrySucceeded",
             "onKind": "event",
-            "condition": "agentInstallMode == PLATFORM_MANAGED",
+            "condition": "agentInstallMode == \"PLATFORM_MANAGED\"",
             "emits": "DeployRuntimeAgent"
           }
         }
@@ -68166,7 +68166,7 @@
           "metadata": {
             "on": "RuntimeConnectionEstablished",
             "onKind": "event",
-            "condition": "agentInstallMode == MANUAL_GUIDED",
+            "condition": "agentInstallMode == \"MANUAL_GUIDED\"",
             "emits": "ActivateRuntimeIdentity"
           }
         }
@@ -72628,7 +72628,7 @@
           "metadata": {
             "on": "ModelUpdateSubmissionAccepted",
             "onKind": "event",
-            "condition": "updateProtectionType == HOMOMORPHIC_ENCRYPTED",
+            "condition": "updateProtectionType == \"HOMOMORPHIC_ENCRYPTED\"",
             "emits": "RecordEncryptedModelUpdate"
           }
         }
@@ -96049,7 +96049,7 @@
           "metadata": {
             "on": "RuntimeEngineJobObserved",
             "onKind": "event",
-            "condition": "observedStatus == COMPLETED",
+            "condition": "observedStatus == \"COMPLETED\"",
             "emits": "CompleteRoundExecution"
           }
         }
@@ -96574,7 +96574,7 @@
           "metadata": {
             "on": "RuntimeEngineJobObserved",
             "onKind": "event",
-            "condition": "observedStatus == FAILED",
+            "condition": "observedStatus == \"FAILED\"",
             "emits": "FailRoundExecution"
           }
         }
@@ -107644,7 +107644,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "SystemNotificationCatalog.notificationId"
+                ]
+              }
             },
             {
               "name": "recipientUserId",
@@ -107937,7 +107943,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "SystemNotificationPublished.notificationId",
+                  "SystemNotificationRead.notificationId"
+                ]
+              }
             },
             {
               "name": "recipientUserId",
@@ -107951,7 +107964,15 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "SystemNotificationPublished.recipientUserId",
+                  "SystemNotificationRead.recipientUserId",
+                  "AllSystemNotificationsRead.recipientUserId"
+                ]
+              }
             },
             {
               "name": "recipientRole",
@@ -108133,7 +108154,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "SystemNotificationRead.readAt",
+                  "AllSystemNotificationsRead.readAt"
+                ]
+              }
             },
             {
               "name": "state",
@@ -108713,7 +108741,16 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataImportRequested.dataImportJobId",
+                  "DataImportProcessingStarted.dataImportJobId",
+                  "DataImportCompleted.dataImportJobId",
+                  "DataImportFailed.dataImportJobId"
+                ]
+              }
             },
             {
               "name": "commandName",
@@ -108825,7 +108862,16 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataImportRequested.status",
+                  "DataImportProcessingStarted.status",
+                  "DataImportCompleted.status",
+                  "DataImportFailed.status"
+                ]
+              }
             },
             {
               "name": "state",
@@ -108853,7 +108899,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataImportProcessingStarted.totalRows",
+                  "DataImportCompleted.totalRows"
+                ]
+              }
             },
             {
               "name": "successRows",
@@ -108867,7 +108920,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataImportCompleted.successRows"
+                ]
+              }
             },
             {
               "name": "failedRows",
@@ -108881,7 +108940,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataImportCompleted.failedRows"
+                ]
+              }
             },
             {
               "name": "failureIndexPath",
@@ -108909,7 +108974,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataImportFailed.errorMessage"
+                ]
+              }
             }
           ],
           "dependencies": [
@@ -109305,7 +109376,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataImportProcessingStarted.dataImportJobId"
+                ]
+              }
             },
             {
               "name": "totalRows",
@@ -109604,7 +109681,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataImportRequested.dataImportJobId",
+                  "DataImportProcessingStarted.dataImportJobId"
+                ]
+              }
             },
             {
               "name": "errorMessage",
@@ -110189,7 +110273,16 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportRequested.dataExportJobId",
+                  "DataExportProcessingStarted.dataExportJobId",
+                  "DataExportCompleted.dataExportJobId",
+                  "DataExportFailed.dataExportJobId"
+                ]
+              }
             },
             {
               "name": "resourceName",
@@ -110315,7 +110408,16 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportRequested.status",
+                  "DataExportProcessingStarted.status",
+                  "DataExportCompleted.status",
+                  "DataExportFailed.status"
+                ]
+              }
             },
             {
               "name": "state",
@@ -110343,7 +110445,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportRequested.fileName",
+                  "DataExportCompleted.fileName"
+                ]
+              }
             },
             {
               "name": "filePath",
@@ -110357,7 +110466,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportCompleted.filePath"
+                ]
+              }
             },
             {
               "name": "downloadUri",
@@ -110371,7 +110486,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportCompleted.downloadUri"
+                ]
+              }
             },
             {
               "name": "rowCount",
@@ -110385,7 +110506,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportCompleted.rowCount"
+                ]
+              }
             },
             {
               "name": "errorMessage",
@@ -110399,7 +110526,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportFailed.errorMessage"
+                ]
+              }
             }
           ],
           "dependencies": [
@@ -110786,7 +110919,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportProcessingStarted.dataExportJobId"
+                ]
+              }
             },
             {
               "name": "fileName",
@@ -111091,7 +111230,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportRequested.dataExportJobId",
+                  "DataExportProcessingStarted.dataExportJobId"
+                ]
+              }
             },
             {
               "name": "errorMessage",
@@ -111303,7 +111449,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportJobCatalog.dataExportJobId"
+                ]
+              }
             },
             {
               "name": "fileName",
@@ -111317,7 +111469,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportJobCatalog.fileName"
+                ]
+              }
             },
             {
               "name": "downloadUri",
@@ -111331,7 +111489,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DataExportJobCatalog.downloadUri"
+                ]
+              }
             }
           ],
           "clientEffect": {
@@ -111774,10 +111938,10 @@
               "elementType": "COMMAND"
             },
             {
-              "id": "automation-c2fdc324",
+              "id": "command-b5e111e6",
               "direction": "OUTBOUND",
-              "title": "Expire File When Retention Elapsed",
-              "elementType": "PROCESSOR"
+              "title": "Expire File",
+              "elementType": "COMMAND"
             },
             {
               "id": "readmodel-5b4e09f6",
@@ -111954,7 +112118,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "FileUploaded.fileId"
+                ]
+              }
             },
             {
               "name": "referencedByContext",
@@ -112247,7 +112417,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "UploadedFileCatalog.fileId"
+                ]
+              }
             }
           ],
           "clientEffect": {
@@ -112325,7 +112501,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": true
             },
             {
               "name": "contentType",
@@ -112339,7 +112515,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": true
             },
             {
               "name": "sizeBytes",
@@ -112353,7 +112529,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": true
             },
             {
               "name": "downloadUri",
@@ -112367,7 +112543,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": true
             }
           ],
           "dependencies": [
@@ -112581,7 +112757,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "UploadedFileCatalog.fileId"
+                ]
+              }
             },
             {
               "name": "discardReason",
@@ -112875,7 +113057,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "UploadedFileCatalog.fileId"
+                ]
+              }
             },
             {
               "name": "expiredAt",
@@ -112889,7 +113077,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "UploadedFileCatalog.expiresAt"
+                ]
+              }
             },
             {
               "name": "expirationReason",
@@ -112912,6 +113106,12 @@
               "direction": "INBOUND",
               "title": "Expire File When Retention Elapsed",
               "elementType": "PROCESSOR"
+            },
+            {
+              "id": "event-320bc294",
+              "direction": "INBOUND",
+              "title": "File Uploaded",
+              "elementType": "EVENT"
             },
             {
               "id": "event-ca871397",
@@ -113003,10 +113203,10 @@
           "fields": [],
           "dependencies": [
             {
-              "id": "event-320bc294",
+              "id": "readmodel-5b4e09f6",
               "direction": "INBOUND",
-              "title": "File Uploaded",
-              "elementType": "EVENT"
+              "title": "Uploaded File Catalog",
+              "elementType": "READMODEL"
             },
             {
               "id": "command-b5e111e6",
@@ -113016,9 +113216,10 @@
             }
           ],
           "metadata": {
-            "on": "FileUploaded",
-            "onKind": "event",
-            "condition": "fileExpired == true",
+            "on": "UploadedFileCatalog",
+            "onKind": "todo",
+            "condition": "expiresAt <= nowUtc",
+            "condition2": "state == \"Available\"",
             "emits": "ExpireFile"
           }
         }
@@ -113078,7 +113279,8 @@
                   "example": "file-1"
                 },
                 {
-                  "name": "expiredAt"
+                  "name": "expiredAt",
+                  "example": "2026-07-25T12:00:00"
                 },
                 {
                   "name": "expirationReason",
@@ -113098,7 +113300,8 @@
                   "example": "file-1"
                 },
                 {
-                  "name": "expiredAt"
+                  "name": "expiredAt",
+                  "example": "2026-07-25T12:00:00"
                 },
                 {
                   "name": "expirationReason",
@@ -113210,7 +113413,16 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "FileUploaded.fileId",
+                  "FileReferenced.fileId",
+                  "FileDiscarded.fileId",
+                  "FileExpired.fileId"
+                ]
+              }
             },
             {
               "name": "originalFileName",
@@ -113322,7 +113534,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "FileUploaded.metadata.timestamp"
+                ]
+              }
             },
             {
               "name": "referencedAt",
@@ -113336,7 +113554,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "FileReferenced.metadata.timestamp"
+                ]
+              }
             },
             {
               "name": "referencedByContext",
@@ -113350,7 +113574,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "FileReferenced.referencedByContext"
+                ]
+              }
             },
             {
               "name": "referencedByCommand",
@@ -113364,7 +113594,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "FileReferenced.referencedByCommand"
+                ]
+              }
             },
             {
               "name": "referencedByCommandId",
@@ -113392,7 +113628,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "FileDiscarded.metadata.timestamp"
+                ]
+              }
             },
             {
               "name": "discardReason",
@@ -113420,7 +113662,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "FileUploaded.expiresAt"
+                ]
+              }
             },
             {
               "name": "expiredAt",
@@ -113434,7 +113682,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "FileExpired.expiredAt"
+                ]
+              }
             },
             {
               "name": "expirationReason",
@@ -113448,10 +113702,22 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "FileExpired.expirationReason"
+                ]
+              }
             }
           ],
           "dependencies": [
+            {
+              "id": "automation-c2fdc324",
+              "direction": "OUTBOUND",
+              "title": "Expire File When Retention Elapsed",
+              "elementType": "PROCESSOR"
+            },
             {
               "id": "event-320bc294",
               "direction": "INBOUND",
@@ -113853,7 +114119,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryCatalog.dictionaryId"
+                ]
+              }
             },
             {
               "name": "dictionaryName",
@@ -114037,7 +114309,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryCatalog.dictionaryId"
+                ]
+              }
             },
             {
               "name": "archiveReason",
@@ -114206,7 +114484,15 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryRegistered.dictionaryId",
+                  "DictionaryUpdated.dictionaryId",
+                  "DictionaryArchived.dictionaryId"
+                ]
+              }
             },
             {
               "name": "dictionaryCode",
@@ -114234,7 +114520,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryRegistered.dictionaryName",
+                  "DictionaryUpdated.dictionaryName"
+                ]
+              }
             },
             {
               "name": "description",
@@ -114248,7 +114541,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryRegistered.description",
+                  "DictionaryUpdated.description"
+                ]
+              }
             },
             {
               "name": "state",
@@ -114276,7 +114576,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryRegistered.metadata.timestamp"
+                ]
+              }
             },
             {
               "name": "updatedAt",
@@ -114290,7 +114596,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryUpdated.metadata.timestamp"
+                ]
+              }
             },
             {
               "name": "archivedAt",
@@ -114304,7 +114616,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryArchived.metadata.timestamp"
+                ]
+              }
             },
             {
               "name": "archiveReason",
@@ -114318,7 +114636,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryArchived.archiveReason"
+                ]
+              }
             }
           ],
           "dependencies": [
@@ -114910,7 +115234,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueCatalog.dictionaryValueId"
+                ]
+              }
             },
             {
               "name": "disabledReason",
@@ -115083,7 +115413,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueCatalog.dictionaryValueId"
+                ]
+              }
             },
             {
               "name": "enableReason",
@@ -115246,7 +115582,15 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueAdded.dictionaryValueId",
+                  "DictionaryValueDisabled.dictionaryValueId",
+                  "DictionaryValueEnabled.dictionaryValueId"
+                ]
+              }
             },
             {
               "name": "dictionaryId",
@@ -115372,7 +115716,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueAdded.metadata.timestamp"
+                ]
+              }
             },
             {
               "name": "updatedAt",
@@ -115386,7 +115736,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueDisabled.metadata.timestamp",
+                  "DictionaryValueEnabled.metadata.timestamp"
+                ]
+              }
             },
             {
               "name": "disabledAt",
@@ -115400,7 +115757,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueDisabled.metadata.timestamp"
+                ]
+              }
             },
             {
               "name": "disabledReason",
@@ -115414,7 +115777,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueDisabled.disabledReason"
+                ]
+              }
             },
             {
               "name": "enabledAt",
@@ -115428,7 +115797,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueEnabled.metadata.timestamp"
+                ]
+              }
             }
           ],
           "dependencies": [
@@ -115464,10 +115839,22 @@
                   "right": "Active"
                 }
               ]
+            },
+            {
+              "profile": "EnableDictionaryValue",
+              "operator": "AND",
+              "conditions": [
+                {
+                  "left": "DictionaryValue.state",
+                  "operator": "==",
+                  "right": "Disabled"
+                }
+              ]
             }
           ],
           "metadata": {
-            "eligibleWhen": "DictionaryValue.state == Active"
+            "eligibleWhen": "DictionaryValue.state == Active",
+            "eligibleFor:EnableDictionaryValue": "DictionaryValue.state == Disabled"
           },
           "exportable": {},
           "capabilityProviders": [
@@ -115529,7 +115916,7 @@
               "cardinality": "Single",
               "optional": false,
               "idAttribute": true,
-              "generated": false,
+              "generated": true,
               "technicalAttribute": true,
               "query": false,
               "display": false,
@@ -115930,7 +116317,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueTranslationCatalog.dictionaryValueTranslationId"
+                ]
+              }
             },
             {
               "name": "dictionaryValueId",
@@ -116228,7 +116621,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueTranslationSet.dictionaryValueTranslationId",
+                  "DictionaryValueTranslationUpdated.dictionaryValueTranslationId"
+                ]
+              }
             },
             {
               "name": "dictionaryValueId",
@@ -116242,7 +116642,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueTranslationSet.dictionaryValueId",
+                  "DictionaryValueTranslationUpdated.dictionaryValueId"
+                ]
+              }
             },
             {
               "name": "dictionaryCode",
@@ -116256,7 +116663,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueTranslationSet.dictionaryCode",
+                  "DictionaryValueTranslationUpdated.dictionaryCode"
+                ]
+              }
             },
             {
               "name": "valueCode",
@@ -116270,7 +116684,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueTranslationSet.valueCode",
+                  "DictionaryValueTranslationUpdated.valueCode"
+                ]
+              }
             },
             {
               "name": "locale",
@@ -116284,7 +116705,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueTranslationSet.locale",
+                  "DictionaryValueTranslationUpdated.locale"
+                ]
+              }
             },
             {
               "name": "displayName",
@@ -116298,7 +116726,14 @@
               "display": true,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueTranslationSet.displayName",
+                  "DictionaryValueTranslationUpdated.displayName"
+                ]
+              }
             },
             {
               "name": "description",
@@ -116312,7 +116747,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueTranslationSet.description",
+                  "DictionaryValueTranslationUpdated.description"
+                ]
+              }
             },
             {
               "name": "updatedAt",
@@ -116326,7 +116768,14 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "DictionaryValueTranslationSet.metadata.timestamp",
+                  "DictionaryValueTranslationUpdated.metadata.timestamp"
+                ]
+              }
             }
           ],
           "dependencies": [
@@ -116712,7 +117161,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "UserAccountCatalog.userAccountId"
+                ]
+              }
             },
             {
               "name": "reason",
@@ -116861,7 +117316,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "UserAccountCatalog.userAccountId"
+                ]
+              }
             },
             {
               "name": "reason",
@@ -117011,7 +117472,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "UserAccountCatalog.userAccountId"
+                ]
+              }
             },
             {
               "name": "passwordResetRequired",
@@ -117041,7 +117508,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": true
             }
           ],
           "dependencies": [
@@ -117915,7 +118382,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GrantPermissionToRole.permissionCodes"
+                ]
+              }
             }
           ],
           "dependencies": [
@@ -117953,7 +118426,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "PermissionGrantedToRole.roleId"
+                ]
+              }
             },
             {
               "name": "roleCode",
@@ -117967,7 +118446,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "PermissionGrantedToRole.roleCode"
+                ]
+              }
             },
             {
               "name": "permissionCode",
@@ -117981,7 +118466,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "PermissionGrantedToRole.permissionCode"
+                ]
+              }
             }
           ],
           "dependencies": []
@@ -118123,7 +118614,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "AssignRoleToUser.roleCodes"
+                ]
+              }
             }
           ],
           "dependencies": [
@@ -118161,7 +118658,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "RoleAssignedToUser.userAccountId"
+                ]
+              }
             },
             {
               "name": "roleCode",
@@ -118175,7 +118678,13 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "RoleAssignedToUser.roleCode"
+                ]
+              }
             }
           ],
           "dependencies": []
@@ -118281,7 +118790,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": true
             }
           ],
           "dependencies": [
@@ -118401,7 +118910,7 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": true
             },
             {
               "name": "roles",
@@ -118762,7 +119271,18 @@
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "UserAccountRegistered.userAccountId",
+                  "UserAccountLoginPasswordGenerated.userAccountId",
+                  "UserAccountProfileUpdated.userAccountId",
+                  "UserAccountPasswordChanged.userAccountId",
+                  "UserAccountReactivated.userAccountId",
+                  "UserAccountDeactivated.userAccountId"
+                ]
+              }
             },
             {
               "name": "username",
@@ -118928,10 +119448,22 @@
                   "right": "Active"
                 }
               ]
+            },
+            {
+              "profile": "ReactivateUserAccount",
+              "operator": "AND",
+              "conditions": [
+                {
+                  "left": "UserAccount.state",
+                  "operator": "==",
+                  "right": "Deactivated"
+                }
+              ]
             }
           ],
           "metadata": {
-            "eligibleWhen": "UserAccount.state == Active"
+            "eligibleWhen": "UserAccount.state == Active",
+            "eligibleFor:ReactivateUserAccount": "UserAccount.state == Deactivated"
           },
           "exportable": {}
         }

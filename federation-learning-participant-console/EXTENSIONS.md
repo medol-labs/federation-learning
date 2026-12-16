@@ -1219,9 +1219,9 @@ export const pageOverrides = {
 | Command | Override key | Generated fallback | Fields |
 | --- | --- | --- | --- |
 | `registerUserAccount` | `user-account-catalog:registerUserAccount` | `src/contexts/identityaccessmanagement/slices/register-user-account/register-user-account.tsx` | `username` |
-| `generateUserAccountLoginPassword` | `user-account-catalog:generateUserAccountLoginPassword` | `src/contexts/identityaccessmanagement/slices/generate-user-account-login-password/generate-user-account-login-password.tsx` | `passwordResetRequired` |
-| `reactivateUserAccount` | `user-account-catalog:reactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/reactivate-user-account/reactivate-user-account.tsx` | `reason` |
-| `deactivateUserAccount` | `user-account-catalog:deactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/deactivate-user-account/deactivate-user-account.tsx` | `reason` |
+| `generateUserAccountLoginPassword` | `user-account-catalog:generateUserAccountLoginPassword` | `src/contexts/identityaccessmanagement/slices/generate-user-account-login-password/generate-user-account-login-password.tsx` | `userAccountId`, `passwordResetRequired` |
+| `reactivateUserAccount` | `user-account-catalog:reactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/reactivate-user-account/reactivate-user-account.tsx` | `userAccountId`, `reason` |
+| `deactivateUserAccount` | `user-account-catalog:deactivateUserAccount` | `src/contexts/identityaccessmanagement/slices/deactivate-user-account/deactivate-user-account.tsx` | `userAccountId`, `reason` |
 | `assignRoleToUser` | `user-account-catalog:assignRoleToUser` | `src/contexts/identityaccessmanagement/slices/assign-role-to-user/assign-role-to-user.tsx` | `userAccountId`, `roleCodes` |
 
 #### Field Renderers

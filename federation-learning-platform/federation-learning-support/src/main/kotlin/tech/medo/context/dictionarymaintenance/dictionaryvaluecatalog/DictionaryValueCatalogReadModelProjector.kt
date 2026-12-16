@@ -59,6 +59,7 @@ open class DefaultDictionaryValueCatalogReadModelProjectionUpdater(
             event.description?.let { entity.description = it }
             entity.active = event.active
             entity.state = DictionaryValueStateEnum.Active
+            entity.addedAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -84,8 +85,9 @@ open class DefaultDictionaryValueCatalogReadModelProjectionUpdater(
             entity.dictionaryValueId = event.dictionaryValueId
             entity.disabledReason = event.disabledReason
             entity.state = DictionaryValueStateEnum.Disabled
-            entity.active = false
+            entity.updatedAt = eventTime(message)
             entity.disabledAt = eventTime(message)
+            entity.active = false
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -110,6 +112,8 @@ open class DefaultDictionaryValueCatalogReadModelProjectionUpdater(
         }
             entity.dictionaryValueId = event.dictionaryValueId
             entity.state = DictionaryValueStateEnum.Active
+            entity.updatedAt = eventTime(message)
+            entity.enabledAt = eventTime(message)
             entity.active = true
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)

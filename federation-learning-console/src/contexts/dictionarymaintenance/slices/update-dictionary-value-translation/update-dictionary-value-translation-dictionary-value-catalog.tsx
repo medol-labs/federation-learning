@@ -99,9 +99,40 @@ export const DictionaryValueCatalogUpdateDictionaryValueTranslation = () => {
       <CreateViewHeader title={t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.label", "Update Dictionary Value Translation")} />
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit, (errors) => console.error("UpdateDictionaryValueTranslation validation failed", errors))} className="space-y-8">
-          {defaultValues.dictionaryValueTranslationId !== undefined && defaultValues.dictionaryValueTranslationId !== null ? (
+          {defaultValues.dictionaryValueTranslationId !== undefined && defaultValues.dictionaryValueTranslationId !== null && defaultValues.dictionaryValueTranslationId !== "" ? (
             <input type="hidden" {...form.register("dictionaryValueTranslationId" as never)} />
-          ) : null}
+          ) : (
+          <FormField
+            control={form.control}
+            name="dictionaryValueTranslationId"
+            rules={{ required: "Dictionary Value Translation Id is required" }}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel required>{t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryValueTranslationId.label", "Dictionary Value Translation Id")}</FormLabel>
+                <ResourceSelect
+                  withFormControl
+                  resource="dictionary_value_translation_catalog"
+                  dataProviderName="federation-learning-support"
+                  optionLabel="displayName"
+                  optionValue="dictionaryValueTranslationId"
+                  value={field.value || ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                  }}
+                  placeholder={t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryValueTranslationId.placeholder", t("form.placeholder.select", "Select"))}
+                  meta={{
+                    idField: "dictionaryValueTranslationId",
+                    label: t("resources.dictionary_value_catalog.commands.updateDictionaryValueTranslation.fields.dictionaryValueTranslationId.label", "Dictionary Value Translation Catalog"),
+                    aggregateRoute: "dictionaryvaluetranslation",
+                    queryRoute: "dictionaryvaluetranslationcatalog",
+                    queryFields: ["dictionaryCode","valueCode","locale"],
+                  }}
+                />
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          )}
           <FormField
             control={form.control}
             name="dictionaryValueId"

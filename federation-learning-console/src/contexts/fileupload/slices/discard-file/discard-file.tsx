@@ -30,6 +30,7 @@ import { useCommandForm } from "@/hooks/command/useCommandForm";
 import { runFormBehavior } from "@/platform/composition";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { DiscardFileCommandSchema, type DiscardFileCommandInput } from "@/contexts/domain/schemas";
+import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const UploadedFileCatalogDiscardFile = () => {
   const t = useTranslate();
@@ -37,8 +38,8 @@ export const UploadedFileCatalogDiscardFile = () => {
   const [searchParams] = useSearchParams();
   const { id } = useParsed();
   const defaultValues = {
-    discardReason: searchParams.get("discardReason") ?? undefined,
     fileId: searchParams.get("fileId") ?? undefined,
+    discardReason: searchParams.get("discardReason") ?? undefined,
   } as unknown as Partial<DiscardFileCommandInput>;
 
   const { refineCore: { onFinish }, ...form } = useCommandForm<DiscardFileCommandInput, DiscardFileCommandInput>({
@@ -89,9 +90,41 @@ export const UploadedFileCatalogDiscardFile = () => {
       <CreateViewHeader title={t("resources.uploaded_file_catalog.commands.discardFile.label", "Discard File")} />
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit, (errors) => console.error("DiscardFile validation failed", errors))} className="space-y-8">
-          {defaultValues.fileId !== undefined && defaultValues.fileId !== null ? (
+          {defaultValues.fileId !== undefined && defaultValues.fileId !== null && defaultValues.fileId !== "" ? (
             <input type="hidden" {...form.register("fileId" as never)} />
-          ) : null}
+          ) : (
+          <FormField
+            control={form.control}
+            name="fileId"
+            rules={{ required: "File Id is required" }}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel required>{t("resources.uploaded_file_catalog.commands.discardFile.fields.fileId.label", "File Id")}</FormLabel>
+                <ResourceSelect
+                  withFormControl
+                  resource="uploaded_file_catalog"
+                  dataProviderName="federation-learning-support"
+                  optionLabel="originalFileName"
+                  optionValue="fileId"
+                  value={field.value || ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                  }}
+                  placeholder={t("resources.uploaded_file_catalog.commands.discardFile.fields.fileId.placeholder", t("form.placeholder.select", "Select"))}
+                  filters={[{"field":"state","operator":"eq","value":"Available"}]}
+                  meta={{
+                    idField: "fileId",
+                    label: t("resources.uploaded_file_catalog.commands.discardFile.fields.fileId.label", "Uploaded File Catalog"),
+                    aggregateRoute: "uploadedfile",
+                    queryRoute: "uploadedfilecatalog",
+                    queryFields: ["purpose","state"],
+                  }}
+                />
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          )}
           <FormField
             control={form.control}
             name="discardReason"

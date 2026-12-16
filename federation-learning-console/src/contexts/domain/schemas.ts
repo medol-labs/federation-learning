@@ -768,7 +768,6 @@ export const EnableDictionaryValueCommandSchema = z.object({
 export type EnableDictionaryValueCommandInput = z.infer<typeof EnableDictionaryValueCommandSchema>;
 
 export const SetDictionaryValueTranslationCommandSchema = z.object({
-  dictionaryValueTranslationId: z.string().uuid(),
   dictionaryValueId: z.string().uuid(),
   dictionaryCode: DictionaryCodeSchema,
   valueCode: DictionaryValueCodeSchema,

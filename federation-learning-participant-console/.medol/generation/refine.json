@@ -1,47 +1,44 @@
 {
   "schemaVersion": 1,
   "target": "refine",
-  "scope": "partial",
+  "scope": "application",
   "selection": {
-    "generatorType": "Skeleton",
-    "frontendApp": "FederationLearningParticipantConsole"
+    "generatorType": "all",
+    "frontendApp": "FederationLearningParticipantConsole",
+    "allCommands": true
   },
-  "generatedAt": "2026-12-13T08:46:27.734Z",
+  "generatedAt": "2026-12-15T14:17:04.144Z",
   "generator": {
     "name": "medol-codegen",
     "version": "1.0.0",
-    "sha256": "ae79ec5adf4dc26c3159b4e6fb4c1fc0d794a12214e554ef75a23941d6137831"
+    "sha256": "5509283156641b532c5df8c3e08ecd9e256d2fd7baaffad9090b0c85b3a11293"
   },
   "model": {
-    "sha256": "47945d9d4e28e6b4a785e438e8e39c1fddc7c9008ea074d921fab103c990de72",
+    "sha256": "2c128ea3e584aa04c1f3fe6dff9eedd17d331bc23dbcd36166de94e80e5fdf4d",
     "metadata": {
       "schemaVersion": 1,
       "medolVersion": "0.1.0",
       "source": {
-        "sha256": "066710afc773efba139b938af7651d6bb8e93dcda586e9dc480f1f9cf96ae7b9",
+        "sha256": "6a937d5646198d3864da61a85dad9baf8d1ea2f31b62417c99bad4828a0b1366",
         "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
       }
     }
   },
   "config": {
-    "sha256": "023310909f7a824066e59c21550edd4badc5a65b7d918952f8f8bc346381a281"
+    "sha256": "1f25c45d90cfcd5cfbfcfffb25328edf1ba845760babd964d6c71027e30a3f87"
   },
   "inputs": [
     {
       "path": "../.medol/codegen-model.json",
-      "sha256": "47945d9d4e28e6b4a785e438e8e39c1fddc7c9008ea074d921fab103c990de72"
+      "sha256": "2c128ea3e584aa04c1f3fe6dff9eedd17d331bc23dbcd36166de94e80e5fdf4d"
     },
     {
       "path": "../.medol/medol.yml",
       "sha256": "2ab1ffb9a57de6621cfc83c7f44698bb199af06df7ba6b54238ec588033e739f"
     },
     {
-      "path": "../.medol/source.medol",
-      "sha256": "066710afc773efba139b938af7651d6bb8e93dcda586e9dc480f1f9cf96ae7b9"
-    },
-    {
       "path": "../.medol/model-translations.json",
-      "sha256": "5cdab6ff17b0aea7e023759c198877072bcd3e90b3623b84b279727547bb531f"
+      "sha256": "31eb30b83153a7c73eb01e44e1b966747d5f1b1504a1c66963593014222bb325"
     },
     {
       "path": "../.medol/translations.json",
@@ -49,7 +46,7 @@
     },
     {
       "path": "../dictionary-init/dictionaries.json",
-      "sha256": "65a6b8ff38c6a54fbf11908b82faf86cfdaa9c91ee4a5ee1f508648baacf1ce6"
+      "sha256": "0cc14d4c24a1ee8682270a72e87deb396dc99db0df207654bcf27a1f87c2c91a"
     }
   ]
 }

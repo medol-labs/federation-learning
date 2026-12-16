@@ -31,7 +31,7 @@ class ExpireFileDecisionTest {
 
         val command = ExpireFileCommand(
             fileId = UUID.nameUUIDFromBytes("file-1".toByteArray()),
-            expiredAt = java.time.LocalDateTime.now(),
+            expiredAt = java.time.LocalDateTime.parse("2026-07-25T12:00:00"),
             expirationReason = "Retention window elapsed."
         )
 
@@ -42,7 +42,7 @@ class ExpireFileDecisionTest {
 
         val event = events.filterIsInstance<FileExpiredEvent>().single()
         assertEquals(UUID.nameUUIDFromBytes("file-1".toByteArray()), event.fileId)
-        assertEquals(command.expiredAt, event.expiredAt)
+        assertEquals(java.time.LocalDateTime.parse("2026-07-25T12:00:00"), event.expiredAt)
         assertEquals("Retention window elapsed.", event.expirationReason)
     }
 }

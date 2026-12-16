@@ -350,6 +350,9 @@ export const UserAccountCatalogList = () => {
                     command="generateUserAccountLoginPassword"
                     recordItemId={row.original.userAccountId}
                     size="sm"
+                    query={{
+                      userAccountId: row.original.userAccountId,
+                    }}
                   />
                 )}
                 {isCommandVisible(row.original, "", "state", ["Deactivated"]) && (
@@ -358,6 +361,9 @@ export const UserAccountCatalogList = () => {
                     command="reactivateUserAccount"
                     recordItemId={row.original.userAccountId}
                     size="sm"
+                    query={{
+                      userAccountId: row.original.userAccountId,
+                    }}
                   />
                 )}
                 {isCommandVisible(row.original, "", "state", ["Active"]) && (
@@ -366,6 +372,9 @@ export const UserAccountCatalogList = () => {
                     command="deactivateUserAccount"
                     recordItemId={row.original.userAccountId}
                     size="sm"
+                    query={{
+                      userAccountId: row.original.userAccountId,
+                    }}
                   />
                 )}
                 {isCommandVisible(row.original, "", "state", ["Active"]) && (
