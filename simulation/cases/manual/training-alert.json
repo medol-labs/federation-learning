@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "cases": [{
+    "id": "training-alert-resource-pressure",
+    "title": "Simulated CPU pressure raises one training alert that can be acknowledged and resolved",
+    "origin": "manual",
+    "status": "draft",
+    "tags": ["training-alert", "monitoring"],
+    "suites": ["monitoring"],
+    "prerequisites": ["FL_ALERT_TRAINING_JOB_ID identifies the test job", "Synthetic monitoring records allowed"],
+    "environmentRequirements": [{"path":"endpoints.platform"}],
+    "dataRequirements": [],
+    "variables": {"nodeId":{"$uuid":true}},
+    "steps": [
+      {
+        "id":"telemetry", "type":"command", "command":"RecordRuntimeTelemetry",
+        "request":{
+          "endpoint":"platform", "path":"/noderuntimehealth/recordruntimetelemetry",
+          "bodyEnv":{"trainingJobId":"FL_ALERT_TRAINING_JOB_ID"},
+          "body":{
+            "nodeId":{"$ref":"variables.nodeId"}, "runtimeAgentId":{"$uuid":true},
+            "runtimeNodeName":"simulation-alert-test", "lastHeartbeatAt":{"$now":"localDateTime"},
+            "offlineDetectionPending":false, "recoveryDetectionPending":false,
+            "resourcePressureDetectionPending":true, "pressureType":"CPU",
+            "observedValue":0.95, "thresholdValue":0.90, "cpuLoad":0.95,
+            "alertSeverity":"WARNING", "alertMessage":"[Simulation] CPU 95% exceeds 90%",
+            "healthStatus":"WARNING", "telemetryRetentionPolicy":"LATEST_ONLY"
+          }
+        }
+      },
+      {
+        "id":"raised", "type":"query", "query":"TrainingAlertCatalog",
+        "request":{"endpoint":"platform","path":"/trainingalert/trainingalertcatalog",
+          "query":{"nodeId.equals":{"$ref":"variables.nodeId"}},
+          "expect":{"page.totalElements":1,"content.0.state":"Raised","content.0.severity":"WARNING","content.0.message":"[Simulation] CPU 95% exceeds 90%"}},
+        "assertions":[
+          {"type":"query","path":"content.0.nodeId","operator":"equals","expected":{"$ref":"variables.nodeId"}},
+          {"type":"query","path":"content.0.trainingJobId","operator":"exists"}
+        ]
+      },
+      {
+        "id":"ack", "type":"command", "command":"AcknowledgeTrainingAlert",
+        "request":{"endpoint":"platform","path":"/trainingalert/acknowledgetrainingalert",
+          "body":{"alertId":{"$ref":"steps.raised.body.content.0.alertId"},"acknowledgementNote":"Simulation acknowledged"}}
+      },
+      {
+        "id":"acknowledged", "type":"query","query":"TrainingAlertCatalog",
+        "request":{"endpoint":"platform","path":"/trainingalert/trainingalertcatalog",
+          "query":{"alertId.equals":{"$ref":"steps.raised.body.content.0.alertId"}},
+          "expect":{"content.0.state":"Acknowledged"}},
+        "assertions":[{"type":"query","path":"content.0.acknowledgedAt","operator":"exists"}]
+      },
+      {
+        "id":"resolve","type":"command","command":"ResolveTrainingAlert",
+        "request":{"endpoint":"platform","path":"/trainingalert/resolvetrainingalert",
+          "body":{"alertId":{"$ref":"steps.raised.body.content.0.alertId"},"resolutionSummary":"Simulation finished"}}
+      },
+      {
+        "id":"resolved","type":"query","query":"TrainingAlertCatalog",
+        "request":{"endpoint":"platform","path":"/trainingalert/trainingalertcatalog",
+          "query":{"nodeId.equals":{"$ref":"variables.nodeId"}},
+          "expect":{"page.totalElements":1,"content.0.state":"Resolved","content.0.resolutionSummary":"Simulation finished"}},
+        "assertions":[{"type":"query","path":"content.0.resolvedAt","operator":"exists"}]
+      }
+    ],
+    "assertions": [], "reviewIssues": [], "timeoutMs":150000, "cleanupPolicy":"retain"
+  }]
+}
