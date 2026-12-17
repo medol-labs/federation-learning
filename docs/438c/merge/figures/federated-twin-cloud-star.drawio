@@ -1,0 +1,1670 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="云端协同" id="star">
+    <mxGraphModel
+      pageWidth="1920"
+      pageHeight="1080"
+      grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell
+          id="paper"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=#F3F8FC;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;rounded=0;">
+          <mxGeometry
+            x="0"
+            y="0"
+            width="1920"
+            height="1080"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="title"
+          value="人体健康医疗多维度感知与孪生网络体系"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=46;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="0"
+            y="25"
+            width="1920"
+            height="60"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="subtitle"
+          value="“感—通—算—智”一体化智能体域网络与多中心云端协同"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=28;fontColor=#415F79;fontStyle=0;">
+          <mxGeometry
+            x="0"
+            y="84"
+            width="1920"
+            height="42"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="orbit660"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=#C7DAEB;strokeWidth=2;rounded=1;arcSize=10;ellipse;">
+          <mxGeometry
+            x="630.0"
+            y="208.0"
+            width="660"
+            height="660"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="orbit572"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=#C7DAEB;strokeWidth=2;rounded=1;arcSize=10;ellipse;dashed=1;">
+          <mxGeometry
+            x="674.0"
+            y="252.0"
+            width="572"
+            height="572"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="orbit512"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=#C7DAEB;strokeWidth=2;rounded=1;arcSize=10;ellipse;">
+          <mxGeometry
+            x="704.0"
+            y="282.0"
+            width="512"
+            height="512"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="hub"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=#10365A;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;ellipse;gradientColor=#12586C;">
+          <mxGeometry
+            x="720"
+            y="298"
+            width="480"
+            height="480"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="cloud"
+          value=""
+          vertex="1"
+          parent="hub"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTAgMzM2YzAgNzkuNSA2NC41IDE0NCAxNDQgMTQ0bDMwNCAwYzcwLjcgMCAxMjgtNTcuMyAxMjgtMTI4IDAtNTEuNi0zMC41LTk2LjEtNzQuNS0xMTYuMyA2LjctMTMuMSAxMC41LTI4IDEwLjUtNDMuNyAwLTUzLTQzLTk2LTk2LTk2LTE3LjcgMC0zNC4yIDQuOC00OC40IDEzLjEtMjQuMS00NS44LTcyLjItNzcuMS0xMjcuNi03Ny4xLTc5LjUgMC0xNDQgNjQuNS0xNDQgMTQ0IDAgOCAuNyAxNS45IDEuOSAyMy41LTU2LjkgMTkuMi05Ny45IDczLjEtOTcuOSAxMzYuNXoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="180"
+            y="29"
+            width="120"
+            height="120"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="hub-title"
+          value="云端智能计算与协同中心"
+          vertex="1"
+          parent="hub"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=32;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry
+            x="0"
+            y="145"
+            width="480"
+            height="46"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="bar0"
+          value=""
+          vertex="1"
+          parent="hub"
+          style="fillColor=#6791AB;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="70"
+            y="202"
+            width="340"
+            height="1"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="t0"
+          value="云端大模型资源"
+          vertex="1"
+          parent="hub"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=27;fontColor=#BDDFFF;fontStyle=1;">
+          <mxGeometry
+            x="0"
+            y="213"
+            width="480"
+            height="41"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="d0"
+          value="按需为院内孪生应用提供推理服务"
+          vertex="1"
+          parent="hub"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#FFFFFF;fontStyle=0;">
+          <mxGeometry
+            x="0"
+            y="255"
+            width="480"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="bar1"
+          value=""
+          vertex="1"
+          parent="hub"
+          style="fillColor=#6791AB;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="70"
+            y="303"
+            width="340"
+            height="1"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="t1"
+          value="联邦学习平台"
+          vertex="1"
+          parent="hub"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=27;fontColor=#A3F5E2;fontStyle=1;">
+          <mxGeometry
+            x="0"
+            y="314"
+            width="480"
+            height="41"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="d1"
+          value="聚合更新，管理全局与个性化模型"
+          vertex="1"
+          parent="hub"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#FFFFFF;fontStyle=0;">
+          <mxGeometry
+            x="0"
+            y="356"
+            width="480"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="shield"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI1NiAwYzQuNiAwIDkuMiAxIDEzLjQgMi45TDQ1Ny44IDgyLjhjMjIgOS4zIDM4LjQgMzEgMzguMyA1Ny4yLS41IDk5LjItNDEuMyAyODAuNy0yMTMuNiAzNjMuMi0xNi43IDgtMzYuMSA4LTUyLjggMC0xNzIuNC04Mi41LTIxMy4xLTI2NC0yMTMuNi0zNjMuMi0uMS0yNi4yIDE2LjMtNDcuOSAzOC4zLTU3LjJMMjQyLjcgMi45QzI0Ni45IDEgMjUxLjQgMCAyNTYgMHptMCA2Ni44bDAgMzc4LjFjMTM4LTY2LjggMTc1LjEtMjE0LjggMTc2LTMwMy40bC0xNzYtNzQuNiAwIDB6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="797"
+            y="161"
+            width="37"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="privacy"
+          value="原始医疗数据不出域"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=29;fontColor=#007C71;fontStyle=1;">
+          <mxGeometry
+            x="840"
+            y="157"
+            width="292"
+            height="43"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="more"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=#ECF4FA;strokeColor=#7EABCB;strokeWidth=2;rounded=1;arcSize=10;dashed=1;dashPattern=6 5;">
+          <mxGeometry
+            x="1336"
+            y="608"
+            width="550"
+            height="436"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="circle"
+          value=""
+          vertex="1"
+          parent="more"
+          style="fillColor=#FFFFFF;strokeColor=#B7D1E1;strokeWidth=2;rounded=1;arcSize=10;ellipse;">
+          <mxGeometry
+            x="227"
+            y="40"
+            width="96"
+            height="96"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="plus"
+          value=""
+          vertex="1"
+          parent="more"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTI1NiA2NGMwLTE3LjctMTQuMy0zMi0zMi0zMnMtMzIgMTQuMy0zMiAzMmwwIDE2MC0xNjAgMGMtMTcuNyAwLTMyIDE0LjMtMzIgMzJzMTQuMyAzMiAzMiAzMmwxNjAgMCAwIDE2MGMwIDE3LjcgMTQuMyAzMiAzMiAzMnMzMi0xNC4zIDMyLTMybDAtMTYwIDE2MCAwYzE3LjcgMCAzMi0xNC4zIDMyLTMycy0xNC4zLTMyLTMyLTMybC0xNjAgMCAwLTE2MHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="251"
+            y="64"
+            width="48"
+            height="48"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="join"
+          value="更多医院接入"
+          vertex="1"
+          parent="more"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=31;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="0"
+            y="150"
+            width="550"
+            height="45"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="join-icon-0"
+          value=""
+          vertex="1"
+          parent="more"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTY0IDk2YzAtMzUuMyAyOC43LTY0IDY0LTY0bDM4NCAwYzM1LjMgMCA2NCAyOC43IDY0IDY0bDAgMjQwLTY0IDAgMC0yNDAtMzg0IDAgMCAyNDAtNjQgMCAwLTI0MHpNMCA0MDMuMkMwIDM5Mi42IDguNiAzODQgMTkuMiAzODRsNjAxLjYgMGMxMC42IDAgMTkuMiA4LjYgMTkuMiAxOS4yIDAgNDIuNC0zNC40IDc2LjgtNzYuOCA3Ni44TDc2LjggNDgwQzM0LjQgNDgwIDAgNDQ1LjYgMCA0MDMuMnpNMjg4IDE2MGMwLTguOCA3LjItMTYgMTYtMTZsMzIgMGM4LjggMCAxNiA3LjIgMTYgMTZsMCA0MCA0MCAwYzguOCAwIDE2IDcuMiAxNiAxNmwwIDMyYzAgOC44LTcuMiAxNi0xNiAxNmwtNDAgMCAwIDQwYzAgOC44LTcuMiAxNi0xNiAxNmwtMzIgMGMtOC44IDAtMTYtNy4yLTE2LTE2bDAtNDAtNDAgMGMtOC44IDAtMTYtNy4yLTE2LTE2bDAtMzJjMC04LjggNy4yLTE2IDE2LTE2bDQwIDAgMC00MHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="45"
+            y="229"
+            width="32"
+            height="32"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="join-note-0"
+          value="体域网络与云端协同支撑智能诊疗"
+          vertex="1"
+          parent="more"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=27;fontColor=#225BBE;fontStyle=1;">
+          <mxGeometry
+            x="99"
+            y="224"
+            width="405"
+            height="41"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="join-icon-1"
+          value=""
+          vertex="1"
+          parent="more"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzExMzQ1NyIgZD0iTTY1LjkgMjI4LjVjMTMuMy05MyA5My40LTE2NC41IDE5MC4xLTE2NC41IDUzIDAgMTAxIDIxLjUgMTM1LjggNTYuMiAuMiAuMiAuNCAuNCAuNiAuNmw3LjYgNy4yLTQ3LjkgMGMtMTcuNyAwLTMyIDE0LjMtMzIgMzJzMTQuMyAzMiAzMiAzMmwxMjggMGMxNy43IDAgMzItMTQuMyAzMi0zMmwwLTEyOGMwLTE3LjctMTQuMy0zMi0zMi0zMnMtMzIgMTQuMy0zMiAzMmwwIDUzLjQtMTEuMy0xMC43QzM5MC41IDI4LjYgMzI2LjUgMCAyNTYgMCAxMjcgMCAyMC4zIDk1LjQgMi42IDIxOS41IC4xIDIzNyAxMi4yIDI1My4yIDI5LjcgMjU1LjdzMzMuNy05LjcgMzYuMi0yNy4xem00NDMuNSA2NGMyLjUtMTcuNS05LjctMzMuNy0yNy4xLTM2LjJzLTMzLjcgOS43LTM2LjIgMjcuMWMtMTMuMyA5My05My40IDE2NC41LTE5MC4xIDE2NC41LTUzIDAtMTAxLTIxLjUtMTM1LjgtNTYuMi0uMi0uMi0uNC0uNC0uNi0uNmwtNy42LTcuMiA0Ny45IDBjMTcuNyAwIDMyLTE0LjMgMzItMzJzLTE0LjMtMzItMzItMzJMMzIgMzIwYy04LjUgMC0xNi43IDMuNC0yMi43IDkuNVMtLjEgMzQzLjcgMCAzNTIuM2wxIDEyN2MuMSAxNy43IDE0LjYgMzEuOSAzMi4zIDMxLjdTNjUuMiA0OTYuNCA2NSA0NzguN2wtLjQtNTEuNSAxMC43IDEwLjFjNDYuMyA0Ni4xIDExMC4yIDc0LjcgMTgwLjcgNzQuNyAxMjkgMCAyMzUuNy05NS40IDI1My40LTIxOS41eiIvPjwvc3ZnPg==;">
+          <mxGeometry
+            x="45"
+            y="294"
+            width="32"
+            height="32"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="join-note-1"
+          value="联邦学习持续优化医学模型"
+          vertex="1"
+          parent="more"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=27;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="99"
+            y="289"
+            width="324"
+            height="41"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="join-icon-2"
+          value=""
+          vertex="1"
+          parent="more"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI1NiAwYzQuNiAwIDkuMiAxIDEzLjQgMi45TDQ1Ny44IDgyLjhjMjIgOS4zIDM4LjQgMzEgMzguMyA1Ny4yLS41IDk5LjItNDEuMyAyODAuNy0yMTMuNiAzNjMuMi0xNi43IDgtMzYuMSA4LTUyLjggMC0xNzIuNC04Mi41LTIxMy4xLTI2NC0yMTMuNi0zNjMuMi0uMS0yNi4yIDE2LjMtNDcuOSAzOC4zLTU3LjJMMjQyLjcgMi45QzI0Ni45IDEgMjUxLjQgMCAyNTYgMHptMCA2Ni44bDAgMzc4LjFjMTM4LTY2LjggMTc1LjEtMjE0LjggMTc2LTMwMy40bC0xNzYtNzQuNiAwIDB6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="45"
+            y="359"
+            width="32"
+            height="32"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="join-note-2"
+          value="原始医疗数据不出院"
+          vertex="1"
+          parent="more"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=27;fontColor=#007C71;fontStyle=1;">
+          <mxGeometry
+            x="99"
+            y="354"
+            width="243"
+            height="41"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="expand"
+          source="hub"
+          target="more"
+          parent="1"
+          edge="1"
+          style="edgeStyle=none;rounded=1;strokeColor=#6087B0;strokeWidth=4;exitX=0.9;exitY=0.8;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=5;dashed=1;endArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1220" y="826" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell
+          id="site-A"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=#FFFFFF;strokeColor=#B7D1E1;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="34"
+            y="143"
+            width="550"
+            height="436"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Ahos"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTEyOCA2NGMwLTM1LjMgMjguNy02NCA2NC02NEwzODQgMGMzNS4zIDAgNjQgMjguNyA2NCA2NGwwIDY0IDY0IDBjMzUuMyAwIDY0IDI4LjcgNjQgNjRsMCAyNTZjMCAzNS4zLTI4LjcgNjQtNjQgNjRMNjQgNTEyYy0zNS4zIDAtNjQtMjguNy02NC02NEwwIDE5MmMwLTM1LjMgMjguNy02NCA2NC02NGw2NCAwIDAtNjR6TTI3MiAzNTJjLTE3LjcgMC0zMiAxNC4zLTMyIDMybDAgODAgOTYgMCAwLTgwYzAtMTcuNy0xNC4zLTMyLTMyLTMybC0zMiAwek0xMjggMzY4bDAtMzJjMC04LjgtNy4yLTE2LTE2LTE2bC0zMiAwYy04LjggMC0xNiA3LjItMTYgMTZsMCAzMmMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMGM4LjggMCAxNi03LjIgMTYtMTZ6TTExMiAyNTZjOC44IDAgMTYtNy4yIDE2LTE2bDAtMzJjMC04LjgtNy4yLTE2LTE2LTE2bC0zMiAwYy04LjggMC0xNiA3LjItMTYgMTZsMCAzMmMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMHpNNTEyIDM2OGwwLTMyYzAtOC44LTcuMi0xNi0xNi0xNmwtMzIgMGMtOC44IDAtMTYgNy4yLTE2IDE2bDAgMzJjMCA4LjggNy4yIDE2IDE2IDE2bDMyIDBjOC44IDAgMTYtNy4yIDE2LTE2ek00OTYgMjU2YzguOCAwIDE2LTcuMiAxNi0xNmwwLTMyYzAtOC44LTcuMi0xNi0xNi0xNmwtMzIgMGMtOC44IDAtMTYgNy4yLTE2IDE2bDAgMzJjMCA4LjggNy4yIDE2IDE2IDE2bDMyIDB6TTI2NCAxMDRsMCAzMi0zMiAwYy04LjggMC0xNiA3LjItMTYgMTZsMCAxNmMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMCAwIDMyYzAgOC44IDcuMiAxNiAxNiAxNmwxNiAwYzguOCAwIDE2LTcuMiAxNi0xNmwwLTMyIDMyIDBjOC44IDAgMTYtNy4yIDE2LTE2bDAtMTZjMC04LjgtNy4yLTE2LTE2LTE2bC0zMiAwIDAtMzJjMC04LjgtNy4yLTE2LTE2LTE2bC0xNiAwYy04LjggMC0xNiA3LjItMTYgMTZ6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="22"
+            y="11"
+            width="43"
+            height="43"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Atitle"
+          value="医院 A"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=30;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="77"
+            y="10"
+            width="107"
+            height="44"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Ascope"
+          value="医学业务模型：云端或院内部署"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#436382;fontStyle=0;">
+          <mxGeometry
+            x="202"
+            y="15"
+            width="330"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Aline"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=#DEEBF2;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="20"
+            y="65"
+            width="510"
+            height="2"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Abody"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=#EEFAF7;strokeColor=#72C4B9;strokeWidth=2;rounded=1;arcSize=10;ellipse;dashed=1;">
+          <mxGeometry
+            x="109"
+            y="77"
+            width="92"
+            height="92"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Aperson"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI0OCAyNGE1NiA1NiAwIDEgMCAtMTEyIDAgNTYgNTYgMCAxIDAgMTEyIDB6bTI0IDIxMi43bDQ2LjMgNjIuNGMxMC41IDE0LjIgMzAuNiAxNy4yIDQ0LjggNi42czE3LjItMzAuNiA2LjYtNDQuOGwtNzAuNS05NUMyNzQgMTMyIDIzNC4zIDExMiAxOTIgMTEycy04MiAyMC0xMDcuMiA1My45bC03MC41IDk1Yy0xMC41IDE0LjItNy42IDM0LjIgNi42IDQ0LjhzMzQuMiA3LjYgNDQuOC02LjZMMTEyIDIzNi43IDExMiA1MTJjMCAxNy43IDE0LjMgMzIgMzIgMzJzMzItMTQuMyAzMi0zMmwwLTE2MGMwLTguOCA3LjItMTYgMTYtMTZzMTYgNy4yIDE2IDE2bDAgMTYwYzAgMTcuNyAxNC4zIDMyIDMyIDMyczMyLTE0LjMgMzItMzJsMC0yNzUuM3oiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="122"
+            y="90"
+            width="66"
+            height="66"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Aheart"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI1NiAxMDcuOUwyNDEgODcuMUMyMTYgNTIuNSAxNzUuOSAzMiAxMzMuMSAzMiA1OS42IDMyIDAgOTEuNiAwIDE2NS4xbDAgMi42YzAgMjMuNiA2LjIgNDggMTYuNiA3Mi4zbDEwNiAwYzMuMiAwIDYuMS0xLjkgNy40LTQuOWwzMS44LTc2LjNjMy43LTguOCAxMi4zLTE0LjYgMjEuOC0xNC44czE4LjMgNS40IDIyLjIgMTQuMWw1MS4zIDExMy45IDQxLjQtODIuOGM0LjEtOC4xIDEyLjQtMTMuMyAyMS41LTEzLjNzMTcuNCA1LjEgMjEuNSAxMy4zbDIzLjIgNDYuM2MxLjQgMi43IDQuMSA0LjQgNy4yIDQuNGwxMjMuNiAwYzEwLjUtMjQuMyAxNi42LTQ4LjcgMTYuNi03Mi4zbDAtMi42QzUxMiA5MS42IDQ1Mi40IDMyIDM3OC45IDMyIDMzNi4yIDMyIDI5NiA1Mi41IDI3MSA4Ny4xbC0xNSAyMC43ek00NjkuNiAyODhsLTk3LjggMGMtMjEuMiAwLTQwLjYtMTItNTAuMS0zMWwtMS43LTMuNC00Mi41IDg1LjFjLTQuMSA4LjMtMTIuNyAxMy41LTIyIDEzLjNzLTE3LjYtNS43LTIxLjQtMTQuMWwtNDkuMy0xMDkuNS0xMC41IDI1LjJjLTguNyAyMC45LTI5LjEgMzQuNS01MS43IDM0LjVsLTgwLjIgMGM0Ny4yIDczLjggMTIzIDE0MS43IDE3MC40IDE3Ny45IDEyLjQgOS40IDI3LjYgMTQuMSA0My4xIDE0LjFzMzAuOC00LjYgNDMuMS0xNC4xQzM0Ni42IDQyOS43IDQyMi40IDM2MS44IDQ2OS42IDI4OHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="80"
+            y="83"
+            width="34"
+            height="34"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Aradio"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI4OCA5NmMtOTAuOSAwLTE3My4yIDM2LTIzMy43IDk0LjYtMTIuNyAxMi4zLTMzIDEyLTQ1LjItLjdzLTEyLTMzIC43LTQ1LjJDODEuNyA3NC45IDE3OS45IDMyIDI4OCAzMlM0OTQuMyA3NC45IDU2Ni4zIDE0NC43YzEyLjcgMTIuMyAxMyAzMi42IC43IDQ1LjJzLTMyLjYgMTMtNDUuMiAuN0M0NjEuMiAxMzIgMzc4LjkgOTYgMjg4IDk2ek0yNDAgNDMyYTQ4IDQ4IDAgMSAxIDk2IDAgNDggNDggMCAxIDEgLTk2IDB6TTE2OCAzMjYuMmMtMTEuNyAxMy4zLTMxLjkgMTQuNS00NS4yIDIuOHMtMTQuNS0zMS45LTIuOC00NS4yQzE2MSAyMzcuNCAyMjEuMSAyMDggMjg4IDIwOHMxMjcgMjkuNCAxNjggNzUuOGMxMS43IDEzLjMgMTAuNCAzMy41LTIuOCA0NS4ycy0zMy41IDEwLjQtNDUuMi0yLjhDMzc4LjYgMjkyLjkgMzM1LjggMjcyIDI4OCAyNzJzLTkwLjYgMjAuOS0xMjAgNTQuMnoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="184"
+            y="124"
+            width="34"
+            height="34"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Asensor"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTE2IDY0QzE2IDI4LjcgNDQuNyAwIDgwIDBMMzA0IDBjMzUuMyAwIDY0IDI4LjcgNjQgNjRsMCAzODRjMCAzNS4zLTI4LjcgNjQtNjQgNjRMODAgNTEyYy0zNS4zIDAtNjQtMjguNy02NC02NEwxNiA2NHptNjQgMGwwIDMwNCAyMjQgMCAwLTMwNC0yMjQgMHpNMTkyIDQ3MmMxNy43IDAgMzItMTQuMyAzMi0zMnMtMTQuMy0zMi0zMi0zMi0zMiAxNC4zLTMyIDMyIDE0LjMgMzIgMzIgMzJ6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="78"
+            y="133"
+            width="30"
+            height="30"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Awear"
+          value="可穿戴与便携式设备"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="0"
+            y="171"
+            width="310"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Acompress"
+          value="压缩模型编码 → 传输 → 院内解压"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=18;fontColor=#007C71;fontStyle=0;">
+          <mxGeometry
+            x="0"
+            y="206"
+            width="310"
+            height="32"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Adivider"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=#DAE6EF;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="310"
+            y="91"
+            width="1"
+            height="133"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Adb"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTAgNjRDMCAyOC43IDI4LjcgMCA2NCAwTDIxMy41IDBjMTcgMCAzMy4zIDYuNyA0NS4zIDE4LjdMMzY1LjMgMTI1LjNjMTIgMTIgMTguNyAyOC4zIDE4LjcgNDUuM0wzODQgNDQ4YzAgMzUuMy0yOC43IDY0LTY0IDY0TDY0IDUxMmMtMzUuMyAwLTY0LTI4LjctNjQtNjRMMCA2NHptMjA4LTUuNWwwIDkzLjVjMCAxMy4zIDEwLjcgMjQgMjQgMjRMMzI1LjUgMTc2IDIwOCA1OC41ek0xNjAgMjgwbDAgNDAtNDAgMGMtOC44IDAtMTYgNy4yLTE2IDE2bDAgMzJjMCA4LjggNy4yIDE2IDE2IDE2bDQwIDAgMCA0MGMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMGM4LjggMCAxNi03LjIgMTYtMTZsMC00MCA0MCAwYzguOCAwIDE2LTcuMiAxNi0xNmwwLTMyYzAtOC44LTcuMi0xNi0xNi0xNmwtNDAgMCAwLTQwYzAtOC44LTcuMi0xNi0xNi0xNmwtMzIgMGMtOC44IDAtMTYgNy4yLTE2IDE2eiIvPjwvc3ZnPg==;">
+          <mxGeometry
+            x="398"
+            y="93"
+            width="64"
+            height="64"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Asource"
+          value="院内信息系统"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="309"
+            y="171"
+            width="238"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Afields"
+          value="病历、检查与检验数据"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=19;fontColor=#436382;fontStyle=0;">
+          <mxGeometry
+            x="309"
+            y="206"
+            width="238"
+            height="33"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Afusion"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=#F0F5F9;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="17"
+            y="250"
+            width="516"
+            height="44"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Afusiondesc"
+          value="生理监测与诊疗数据融合"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="17"
+            y="253"
+            width="516"
+            height="36"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Aapp0"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=#E8F2FF;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="17"
+            y="302"
+            width="516"
+            height="54"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Abadge0"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTY0IDk2YzAtMzUuMyAyOC43LTY0IDY0LTY0bDM4NCAwYzM1LjMgMCA2NCAyOC43IDY0IDY0bDAgMjQwLTY0IDAgMC0yNDAtMzg0IDAgMCAyNDAtNjQgMCAwLTI0MHpNMCA0MDMuMkMwIDM5Mi42IDguNiAzODQgMTkuMiAzODRsNjAxLjYgMGMxMC42IDAgMTkuMiA4LjYgMTkuMiAxOS4yIDAgNDIuNC0zNC40IDc2LjgtNzYuOCA3Ni44TDc2LjggNDgwQzM0LjQgNDgwIDAgNDQ1LjYgMCA0MDMuMnpNMjg4IDE2MGMwLTguOCA3LjItMTYgMTYtMTZsMzIgMGM4LjggMCAxNiA3LjIgMTYgMTZsMCA0MCA0MCAwYzguOCAwIDE2IDcuMiAxNiAxNmwwIDMyYzAgOC44LTcuMiAxNi0xNiAxNmwtNDAgMCAwIDQwYzAgOC44LTcuMiAxNi0xNiAxNmwtMzIgMGMtOC44IDAtMTYtNy4yLTE2LTE2bDAtNDAtNDAgMGMtOC44IDAtMTYtNy4yLTE2LTE2bDAtMzJjMC04LjggNy4yLTE2IDE2LTE2bDQwIDAgMC00MHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="31"
+            y="314"
+            width="29"
+            height="29"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Arole0"
+          value="医疗数字孪生"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#225BBE;fontStyle=1;">
+          <mxGeometry
+            x="63"
+            y="311"
+            width="231"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Atask0"
+          value="病情推演与风险评估"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#113457;fontStyle=0;">
+          <mxGeometry
+            x="291"
+            y="312"
+            width="240"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Aapp1"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=#DEF5EF;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="17"
+            y="364"
+            width="516"
+            height="54"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Abadge1"
+          value=""
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTE3NiAyNGMwLTEzLjMtMTAuNy0yNC0yNC0yNHMtMjQgMTAuNy0yNCAyNGwwIDQwYy0zNS4zIDAtNjQgMjguNy02NCA2NGwtNDAgMGMtMTMuMyAwLTI0IDEwLjctMjQgMjRzMTAuNyAyNCAyNCAyNGw0MCAwIDAgNTYtNDAgMGMtMTMuMyAwLTI0IDEwLjctMjQgMjRzMTAuNyAyNCAyNCAyNGw0MCAwIDAgNTYtNDAgMGMtMTMuMyAwLTI0IDEwLjctMjQgMjRzMTAuNyAyNCAyNCAyNGw0MCAwYzAgMzUuMyAyOC43IDY0IDY0IDY0bDAgNDBjMCAxMy4zIDEwLjcgMjQgMjQgMjRzMjQtMTAuNyAyNC0yNGwwLTQwIDU2IDAgMCA0MGMwIDEzLjMgMTAuNyAyNCAyNCAyNHMyNC0xMC43IDI0LTI0bDAtNDAgNTYgMCAwIDQwYzAgMTMuMyAxMC43IDI0IDI0IDI0czI0LTEwLjcgMjQtMjRsMC00MGMzNS4zIDAgNjQtMjguNyA2NC02NGw0MCAwYzEzLjMgMCAyNC0xMC43IDI0LTI0cy0xMC43LTI0LTI0LTI0bC00MCAwIDAtNTYgNDAgMGMxMy4zIDAgMjQtMTAuNyAyNC0yNHMtMTAuNy0yNC0yNC0yNGwtNDAgMCAwLTU2IDQwIDBjMTMuMyAwIDI0LTEwLjcgMjQtMjRzLTEwLjctMjQtMjQtMjRsLTQwIDBjMC0zNS4zLTI4LjctNjQtNjQtNjRsMC00MGMwLTEzLjMtMTAuNy0yNC0yNC0yNHMtMjQgMTAuNy0yNCAyNGwwIDQwLTU2IDAgMC00MGMwLTEzLjMtMTAuNy0yNC0yNC0yNHMtMjQgMTAuNy0yNCAyNGwwIDQwLTU2IDAgMC00MHpNMTYwIDEyOGwxOTIgMGMxNy43IDAgMzIgMTQuMyAzMiAzMmwwIDE5MmMwIDE3LjctMTQuMyAzMi0zMiAzMmwtMTkyIDBjLTE3LjcgMC0zMi0xNC4zLTMyLTMybDAtMTkyYzAtMTcuNyAxNC4zLTMyIDMyLTMyem0xNiA0OGwwIDE2MCAxNjAgMCAwLTE2MC0xNjAgMHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="31"
+            y="376"
+            width="29"
+            height="29"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Arole1"
+          value="联邦学习运行时代理"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#007C71;fontStyle=1;">
+          <mxGeometry
+            x="63"
+            y="373"
+            width="231"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Atask1"
+          value="本地个性化训练"
+          vertex="1"
+          parent="site-A"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#113457;fontStyle=0;">
+          <mxGeometry
+            x="291"
+            y="374"
+            width="240"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Across0"
+          source="hub"
+          target="site-A"
+          parent="1"
+          edge="1"
+          style="edgeStyle=none;rounded=1;strokeColor=#225BBE;strokeWidth=4;exitX=0.022380214268480834;exitY=0.35208333333333336;entryX=1;entryY=0.7545871559633027;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Albl0"
+          value="云端推理"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#225BBE;fontStyle=1;">
+          <mxGeometry
+            x="584"
+            y="428"
+            width="136"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Across1"
+          source="hub"
+          target="site-A"
+          parent="1"
+          edge="1"
+          style="edgeStyle=none;rounded=1;strokeColor=#007C71;strokeWidth=4;exitX=3.906402599819596e-05;exitY=0.50625;entryX=1;entryY=0.8967889908256881;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=5;startArrow=block;startFill=1;startSize=5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Albl1"
+          value="联邦训练"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#007C71;fontStyle=1;">
+          <mxGeometry
+            x="584"
+            y="490"
+            width="136"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-B"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=#FFFFFF;strokeColor=#B7D1E1;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="1336"
+            y="143"
+            width="550"
+            height="436"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bhos"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTEyOCA2NGMwLTM1LjMgMjguNy02NCA2NC02NEwzODQgMGMzNS4zIDAgNjQgMjguNyA2NCA2NGwwIDY0IDY0IDBjMzUuMyAwIDY0IDI4LjcgNjQgNjRsMCAyNTZjMCAzNS4zLTI4LjcgNjQtNjQgNjRMNjQgNTEyYy0zNS4zIDAtNjQtMjguNy02NC02NEwwIDE5MmMwLTM1LjMgMjguNy02NCA2NC02NGw2NCAwIDAtNjR6TTI3MiAzNTJjLTE3LjcgMC0zMiAxNC4zLTMyIDMybDAgODAgOTYgMCAwLTgwYzAtMTcuNy0xNC4zLTMyLTMyLTMybC0zMiAwek0xMjggMzY4bDAtMzJjMC04LjgtNy4yLTE2LTE2LTE2bC0zMiAwYy04LjggMC0xNiA3LjItMTYgMTZsMCAzMmMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMGM4LjggMCAxNi03LjIgMTYtMTZ6TTExMiAyNTZjOC44IDAgMTYtNy4yIDE2LTE2bDAtMzJjMC04LjgtNy4yLTE2LTE2LTE2bC0zMiAwYy04LjggMC0xNiA3LjItMTYgMTZsMCAzMmMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMHpNNTEyIDM2OGwwLTMyYzAtOC44LTcuMi0xNi0xNi0xNmwtMzIgMGMtOC44IDAtMTYgNy4yLTE2IDE2bDAgMzJjMCA4LjggNy4yIDE2IDE2IDE2bDMyIDBjOC44IDAgMTYtNy4yIDE2LTE2ek00OTYgMjU2YzguOCAwIDE2LTcuMiAxNi0xNmwwLTMyYzAtOC44LTcuMi0xNi0xNi0xNmwtMzIgMGMtOC44IDAtMTYgNy4yLTE2IDE2bDAgMzJjMCA4LjggNy4yIDE2IDE2IDE2bDMyIDB6TTI2NCAxMDRsMCAzMi0zMiAwYy04LjggMC0xNiA3LjItMTYgMTZsMCAxNmMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMCAwIDMyYzAgOC44IDcuMiAxNiAxNiAxNmwxNiAwYzguOCAwIDE2LTcuMiAxNi0xNmwwLTMyIDMyIDBjOC44IDAgMTYtNy4yIDE2LTE2bDAtMTZjMC04LjgtNy4yLTE2LTE2LTE2bC0zMiAwIDAtMzJjMC04LjgtNy4yLTE2LTE2LTE2bC0xNiAwYy04LjggMC0xNiA3LjItMTYgMTZ6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="22"
+            y="11"
+            width="43"
+            height="43"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Btitle"
+          value="医院 B"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=30;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="77"
+            y="10"
+            width="107"
+            height="44"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bscope"
+          value="医学业务模型：云端或院内部署"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#436382;fontStyle=0;">
+          <mxGeometry
+            x="202"
+            y="15"
+            width="330"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bline"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=#DEEBF2;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="20"
+            y="65"
+            width="510"
+            height="2"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bbody"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=#EEFAF7;strokeColor=#72C4B9;strokeWidth=2;rounded=1;arcSize=10;ellipse;dashed=1;">
+          <mxGeometry
+            x="109"
+            y="77"
+            width="92"
+            height="92"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bperson"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI0OCAyNGE1NiA1NiAwIDEgMCAtMTEyIDAgNTYgNTYgMCAxIDAgMTEyIDB6bTI0IDIxMi43bDQ2LjMgNjIuNGMxMC41IDE0LjIgMzAuNiAxNy4yIDQ0LjggNi42czE3LjItMzAuNiA2LjYtNDQuOGwtNzAuNS05NUMyNzQgMTMyIDIzNC4zIDExMiAxOTIgMTEycy04MiAyMC0xMDcuMiA1My45bC03MC41IDk1Yy0xMC41IDE0LjItNy42IDM0LjIgNi42IDQ0LjhzMzQuMiA3LjYgNDQuOC02LjZMMTEyIDIzNi43IDExMiA1MTJjMCAxNy43IDE0LjMgMzIgMzIgMzJzMzItMTQuMyAzMi0zMmwwLTE2MGMwLTguOCA3LjItMTYgMTYtMTZzMTYgNy4yIDE2IDE2bDAgMTYwYzAgMTcuNyAxNC4zIDMyIDMyIDMyczMyLTE0LjMgMzItMzJsMC0yNzUuM3oiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="122"
+            y="90"
+            width="66"
+            height="66"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bheart"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI1NiAxMDcuOUwyNDEgODcuMUMyMTYgNTIuNSAxNzUuOSAzMiAxMzMuMSAzMiA1OS42IDMyIDAgOTEuNiAwIDE2NS4xbDAgMi42YzAgMjMuNiA2LjIgNDggMTYuNiA3Mi4zbDEwNiAwYzMuMiAwIDYuMS0xLjkgNy40LTQuOWwzMS44LTc2LjNjMy43LTguOCAxMi4zLTE0LjYgMjEuOC0xNC44czE4LjMgNS40IDIyLjIgMTQuMWw1MS4zIDExMy45IDQxLjQtODIuOGM0LjEtOC4xIDEyLjQtMTMuMyAyMS41LTEzLjNzMTcuNCA1LjEgMjEuNSAxMy4zbDIzLjIgNDYuM2MxLjQgMi43IDQuMSA0LjQgNy4yIDQuNGwxMjMuNiAwYzEwLjUtMjQuMyAxNi42LTQ4LjcgMTYuNi03Mi4zbDAtMi42QzUxMiA5MS42IDQ1Mi40IDMyIDM3OC45IDMyIDMzNi4yIDMyIDI5NiA1Mi41IDI3MSA4Ny4xbC0xNSAyMC43ek00NjkuNiAyODhsLTk3LjggMGMtMjEuMiAwLTQwLjYtMTItNTAuMS0zMWwtMS43LTMuNC00Mi41IDg1LjFjLTQuMSA4LjMtMTIuNyAxMy41LTIyIDEzLjNzLTE3LjYtNS43LTIxLjQtMTQuMWwtNDkuMy0xMDkuNS0xMC41IDI1LjJjLTguNyAyMC45LTI5LjEgMzQuNS01MS43IDM0LjVsLTgwLjIgMGM0Ny4yIDczLjggMTIzIDE0MS43IDE3MC40IDE3Ny45IDEyLjQgOS40IDI3LjYgMTQuMSA0My4xIDE0LjFzMzAuOC00LjYgNDMuMS0xNC4xQzM0Ni42IDQyOS43IDQyMi40IDM2MS44IDQ2OS42IDI4OHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="80"
+            y="83"
+            width="34"
+            height="34"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bradio"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI4OCA5NmMtOTAuOSAwLTE3My4yIDM2LTIzMy43IDk0LjYtMTIuNyAxMi4zLTMzIDEyLTQ1LjItLjdzLTEyLTMzIC43LTQ1LjJDODEuNyA3NC45IDE3OS45IDMyIDI4OCAzMlM0OTQuMyA3NC45IDU2Ni4zIDE0NC43YzEyLjcgMTIuMyAxMyAzMi42IC43IDQ1LjJzLTMyLjYgMTMtNDUuMiAuN0M0NjEuMiAxMzIgMzc4LjkgOTYgMjg4IDk2ek0yNDAgNDMyYTQ4IDQ4IDAgMSAxIDk2IDAgNDggNDggMCAxIDEgLTk2IDB6TTE2OCAzMjYuMmMtMTEuNyAxMy4zLTMxLjkgMTQuNS00NS4yIDIuOHMtMTQuNS0zMS45LTIuOC00NS4yQzE2MSAyMzcuNCAyMjEuMSAyMDggMjg4IDIwOHMxMjcgMjkuNCAxNjggNzUuOGMxMS43IDEzLjMgMTAuNCAzMy41LTIuOCA0NS4ycy0zMy41IDEwLjQtNDUuMi0yLjhDMzc4LjYgMjkyLjkgMzM1LjggMjcyIDI4OCAyNzJzLTkwLjYgMjAuOS0xMjAgNTQuMnoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="184"
+            y="124"
+            width="34"
+            height="34"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bsensor"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTE2IDY0QzE2IDI4LjcgNDQuNyAwIDgwIDBMMzA0IDBjMzUuMyAwIDY0IDI4LjcgNjQgNjRsMCAzODRjMCAzNS4zLTI4LjcgNjQtNjQgNjRMODAgNTEyYy0zNS4zIDAtNjQtMjguNy02NC02NEwxNiA2NHptNjQgMGwwIDMwNCAyMjQgMCAwLTMwNC0yMjQgMHpNMTkyIDQ3MmMxNy43IDAgMzItMTQuMyAzMi0zMnMtMTQuMy0zMi0zMi0zMi0zMiAxNC4zLTMyIDMyIDE0LjMgMzIgMzIgMzJ6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="78"
+            y="133"
+            width="30"
+            height="30"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bwear"
+          value="可穿戴与便携式设备"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="0"
+            y="171"
+            width="310"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bcompress"
+          value="压缩模型编码 → 传输 → 院内解压"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=18;fontColor=#007C71;fontStyle=0;">
+          <mxGeometry
+            x="0"
+            y="206"
+            width="310"
+            height="32"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bdivider"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=#DAE6EF;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="310"
+            y="91"
+            width="1"
+            height="133"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bdb"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTAgNjRDMCAyOC43IDI4LjcgMCA2NCAwTDIxMy41IDBjMTcgMCAzMy4zIDYuNyA0NS4zIDE4LjdMMzY1LjMgMTI1LjNjMTIgMTIgMTguNyAyOC4zIDE4LjcgNDUuM0wzODQgNDQ4YzAgMzUuMy0yOC43IDY0LTY0IDY0TDY0IDUxMmMtMzUuMyAwLTY0LTI4LjctNjQtNjRMMCA2NHptMjA4LTUuNWwwIDkzLjVjMCAxMy4zIDEwLjcgMjQgMjQgMjRMMzI1LjUgMTc2IDIwOCA1OC41ek0xNjAgMjgwbDAgNDAtNDAgMGMtOC44IDAtMTYgNy4yLTE2IDE2bDAgMzJjMCA4LjggNy4yIDE2IDE2IDE2bDQwIDAgMCA0MGMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMGM4LjggMCAxNi03LjIgMTYtMTZsMC00MCA0MCAwYzguOCAwIDE2LTcuMiAxNi0xNmwwLTMyYzAtOC44LTcuMi0xNi0xNi0xNmwtNDAgMCAwLTQwYzAtOC44LTcuMi0xNi0xNi0xNmwtMzIgMGMtOC44IDAtMTYgNy4yLTE2IDE2eiIvPjwvc3ZnPg==;">
+          <mxGeometry
+            x="398"
+            y="93"
+            width="64"
+            height="64"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bsource"
+          value="院内信息系统"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="309"
+            y="171"
+            width="238"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bfields"
+          value="病历、检查与检验数据"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=19;fontColor=#436382;fontStyle=0;">
+          <mxGeometry
+            x="309"
+            y="206"
+            width="238"
+            height="33"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bfusion"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=#F0F5F9;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="17"
+            y="250"
+            width="516"
+            height="44"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bfusiondesc"
+          value="生理监测与诊疗数据融合"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="17"
+            y="253"
+            width="516"
+            height="36"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bapp0"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=#E8F2FF;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="17"
+            y="302"
+            width="516"
+            height="54"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bbadge0"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTY0IDk2YzAtMzUuMyAyOC43LTY0IDY0LTY0bDM4NCAwYzM1LjMgMCA2NCAyOC43IDY0IDY0bDAgMjQwLTY0IDAgMC0yNDAtMzg0IDAgMCAyNDAtNjQgMCAwLTI0MHpNMCA0MDMuMkMwIDM5Mi42IDguNiAzODQgMTkuMiAzODRsNjAxLjYgMGMxMC42IDAgMTkuMiA4LjYgMTkuMiAxOS4yIDAgNDIuNC0zNC40IDc2LjgtNzYuOCA3Ni44TDc2LjggNDgwQzM0LjQgNDgwIDAgNDQ1LjYgMCA0MDMuMnpNMjg4IDE2MGMwLTguOCA3LjItMTYgMTYtMTZsMzIgMGM4LjggMCAxNiA3LjIgMTYgMTZsMCA0MCA0MCAwYzguOCAwIDE2IDcuMiAxNiAxNmwwIDMyYzAgOC44LTcuMiAxNi0xNiAxNmwtNDAgMCAwIDQwYzAgOC44LTcuMiAxNi0xNiAxNmwtMzIgMGMtOC44IDAtMTYtNy4yLTE2LTE2bDAtNDAtNDAgMGMtOC44IDAtMTYtNy4yLTE2LTE2bDAtMzJjMC04LjggNy4yLTE2IDE2LTE2bDQwIDAgMC00MHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="31"
+            y="314"
+            width="29"
+            height="29"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Brole0"
+          value="医疗数字孪生"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#225BBE;fontStyle=1;">
+          <mxGeometry
+            x="63"
+            y="311"
+            width="231"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Btask0"
+          value="病情推演与风险评估"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#113457;fontStyle=0;">
+          <mxGeometry
+            x="291"
+            y="312"
+            width="240"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bapp1"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=#DEF5EF;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="17"
+            y="364"
+            width="516"
+            height="54"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bbadge1"
+          value=""
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTE3NiAyNGMwLTEzLjMtMTAuNy0yNC0yNC0yNHMtMjQgMTAuNy0yNCAyNGwwIDQwYy0zNS4zIDAtNjQgMjguNy02NCA2NGwtNDAgMGMtMTMuMyAwLTI0IDEwLjctMjQgMjRzMTAuNyAyNCAyNCAyNGw0MCAwIDAgNTYtNDAgMGMtMTMuMyAwLTI0IDEwLjctMjQgMjRzMTAuNyAyNCAyNCAyNGw0MCAwIDAgNTYtNDAgMGMtMTMuMyAwLTI0IDEwLjctMjQgMjRzMTAuNyAyNCAyNCAyNGw0MCAwYzAgMzUuMyAyOC43IDY0IDY0IDY0bDAgNDBjMCAxMy4zIDEwLjcgMjQgMjQgMjRzMjQtMTAuNyAyNC0yNGwwLTQwIDU2IDAgMCA0MGMwIDEzLjMgMTAuNyAyNCAyNCAyNHMyNC0xMC43IDI0LTI0bDAtNDAgNTYgMCAwIDQwYzAgMTMuMyAxMC43IDI0IDI0IDI0czI0LTEwLjcgMjQtMjRsMC00MGMzNS4zIDAgNjQtMjguNyA2NC02NGw0MCAwYzEzLjMgMCAyNC0xMC43IDI0LTI0cy0xMC43LTI0LTI0LTI0bC00MCAwIDAtNTYgNDAgMGMxMy4zIDAgMjQtMTAuNyAyNC0yNHMtMTAuNy0yNC0yNC0yNGwtNDAgMCAwLTU2IDQwIDBjMTMuMyAwIDI0LTEwLjcgMjQtMjRzLTEwLjctMjQtMjQtMjRsLTQwIDBjMC0zNS4zLTI4LjctNjQtNjQtNjRsMC00MGMwLTEzLjMtMTAuNy0yNC0yNC0yNHMtMjQgMTAuNy0yNCAyNGwwIDQwLTU2IDAgMC00MGMwLTEzLjMtMTAuNy0yNC0yNC0yNHMtMjQgMTAuNy0yNCAyNGwwIDQwLTU2IDAgMC00MHpNMTYwIDEyOGwxOTIgMGMxNy43IDAgMzIgMTQuMyAzMiAzMmwwIDE5MmMwIDE3LjctMTQuMyAzMi0zMiAzMmwtMTkyIDBjLTE3LjcgMC0zMi0xNC4zLTMyLTMybDAtMTkyYzAtMTcuNyAxNC4zLTMyIDMyLTMyem0xNiA0OGwwIDE2MCAxNjAgMCAwLTE2MC0xNjAgMHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="31"
+            y="376"
+            width="29"
+            height="29"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Brole1"
+          value="联邦学习运行时代理"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#007C71;fontStyle=1;">
+          <mxGeometry
+            x="63"
+            y="373"
+            width="231"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Btask1"
+          value="本地个性化训练"
+          vertex="1"
+          parent="site-B"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#113457;fontStyle=0;">
+          <mxGeometry
+            x="291"
+            y="374"
+            width="240"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bcross0"
+          source="hub"
+          target="site-B"
+          parent="1"
+          edge="1"
+          style="edgeStyle=none;rounded=1;strokeColor=#225BBE;strokeWidth=4;exitX=0.9776197857315192;exitY=0.35208333333333336;entryX=0;entryY=0.7545871559633027;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Blbl0"
+          value="云端推理"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#225BBE;fontStyle=1;">
+          <mxGeometry
+            x="1200"
+            y="428"
+            width="136"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Bcross1"
+          source="hub"
+          target="site-B"
+          parent="1"
+          edge="1"
+          style="edgeStyle=none;rounded=1;strokeColor=#007C71;strokeWidth=4;exitX=0.999960935974002;exitY=0.50625;entryX=0;entryY=0.8967889908256881;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=5;startArrow=block;startFill=1;startSize=5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Blbl1"
+          value="联邦训练"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#007C71;fontStyle=1;">
+          <mxGeometry
+            x="1200"
+            y="490"
+            width="136"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-C"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=#FFFFFF;strokeColor=#B7D1E1;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="34"
+            y="608"
+            width="550"
+            height="436"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Chos"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTEyOCA2NGMwLTM1LjMgMjguNy02NCA2NC02NEwzODQgMGMzNS4zIDAgNjQgMjguNyA2NCA2NGwwIDY0IDY0IDBjMzUuMyAwIDY0IDI4LjcgNjQgNjRsMCAyNTZjMCAzNS4zLTI4LjcgNjQtNjQgNjRMNjQgNTEyYy0zNS4zIDAtNjQtMjguNy02NC02NEwwIDE5MmMwLTM1LjMgMjguNy02NCA2NC02NGw2NCAwIDAtNjR6TTI3MiAzNTJjLTE3LjcgMC0zMiAxNC4zLTMyIDMybDAgODAgOTYgMCAwLTgwYzAtMTcuNy0xNC4zLTMyLTMyLTMybC0zMiAwek0xMjggMzY4bDAtMzJjMC04LjgtNy4yLTE2LTE2LTE2bC0zMiAwYy04LjggMC0xNiA3LjItMTYgMTZsMCAzMmMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMGM4LjggMCAxNi03LjIgMTYtMTZ6TTExMiAyNTZjOC44IDAgMTYtNy4yIDE2LTE2bDAtMzJjMC04LjgtNy4yLTE2LTE2LTE2bC0zMiAwYy04LjggMC0xNiA3LjItMTYgMTZsMCAzMmMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMHpNNTEyIDM2OGwwLTMyYzAtOC44LTcuMi0xNi0xNi0xNmwtMzIgMGMtOC44IDAtMTYgNy4yLTE2IDE2bDAgMzJjMCA4LjggNy4yIDE2IDE2IDE2bDMyIDBjOC44IDAgMTYtNy4yIDE2LTE2ek00OTYgMjU2YzguOCAwIDE2LTcuMiAxNi0xNmwwLTMyYzAtOC44LTcuMi0xNi0xNi0xNmwtMzIgMGMtOC44IDAtMTYgNy4yLTE2IDE2bDAgMzJjMCA4LjggNy4yIDE2IDE2IDE2bDMyIDB6TTI2NCAxMDRsMCAzMi0zMiAwYy04LjggMC0xNiA3LjItMTYgMTZsMCAxNmMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMCAwIDMyYzAgOC44IDcuMiAxNiAxNiAxNmwxNiAwYzguOCAwIDE2LTcuMiAxNi0xNmwwLTMyIDMyIDBjOC44IDAgMTYtNy4yIDE2LTE2bDAtMTZjMC04LjgtNy4yLTE2LTE2LTE2bC0zMiAwIDAtMzJjMC04LjgtNy4yLTE2LTE2LTE2bC0xNiAwYy04LjggMC0xNiA3LjItMTYgMTZ6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="22"
+            y="11"
+            width="43"
+            height="43"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Ctitle"
+          value="医院 C"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=30;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="77"
+            y="10"
+            width="107"
+            height="44"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cscope"
+          value="医学业务模型：云端或院内部署"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#436382;fontStyle=0;">
+          <mxGeometry
+            x="202"
+            y="15"
+            width="330"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cline"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=#DEEBF2;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="20"
+            y="65"
+            width="510"
+            height="2"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cbody"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=#EEFAF7;strokeColor=#72C4B9;strokeWidth=2;rounded=1;arcSize=10;ellipse;dashed=1;">
+          <mxGeometry
+            x="109"
+            y="77"
+            width="92"
+            height="92"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cperson"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI0OCAyNGE1NiA1NiAwIDEgMCAtMTEyIDAgNTYgNTYgMCAxIDAgMTEyIDB6bTI0IDIxMi43bDQ2LjMgNjIuNGMxMC41IDE0LjIgMzAuNiAxNy4yIDQ0LjggNi42czE3LjItMzAuNiA2LjYtNDQuOGwtNzAuNS05NUMyNzQgMTMyIDIzNC4zIDExMiAxOTIgMTEycy04MiAyMC0xMDcuMiA1My45bC03MC41IDk1Yy0xMC41IDE0LjItNy42IDM0LjIgNi42IDQ0LjhzMzQuMiA3LjYgNDQuOC02LjZMMTEyIDIzNi43IDExMiA1MTJjMCAxNy43IDE0LjMgMzIgMzIgMzJzMzItMTQuMyAzMi0zMmwwLTE2MGMwLTguOCA3LjItMTYgMTYtMTZzMTYgNy4yIDE2IDE2bDAgMTYwYzAgMTcuNyAxNC4zIDMyIDMyIDMyczMyLTE0LjMgMzItMzJsMC0yNzUuM3oiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="122"
+            y="90"
+            width="66"
+            height="66"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cheart"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI1NiAxMDcuOUwyNDEgODcuMUMyMTYgNTIuNSAxNzUuOSAzMiAxMzMuMSAzMiA1OS42IDMyIDAgOTEuNiAwIDE2NS4xbDAgMi42YzAgMjMuNiA2LjIgNDggMTYuNiA3Mi4zbDEwNiAwYzMuMiAwIDYuMS0xLjkgNy40LTQuOWwzMS44LTc2LjNjMy43LTguOCAxMi4zLTE0LjYgMjEuOC0xNC44czE4LjMgNS40IDIyLjIgMTQuMWw1MS4zIDExMy45IDQxLjQtODIuOGM0LjEtOC4xIDEyLjQtMTMuMyAyMS41LTEzLjNzMTcuNCA1LjEgMjEuNSAxMy4zbDIzLjIgNDYuM2MxLjQgMi43IDQuMSA0LjQgNy4yIDQuNGwxMjMuNiAwYzEwLjUtMjQuMyAxNi42LTQ4LjcgMTYuNi03Mi4zbDAtMi42QzUxMiA5MS42IDQ1Mi40IDMyIDM3OC45IDMyIDMzNi4yIDMyIDI5NiA1Mi41IDI3MSA4Ny4xbC0xNSAyMC43ek00NjkuNiAyODhsLTk3LjggMGMtMjEuMiAwLTQwLjYtMTItNTAuMS0zMWwtMS43LTMuNC00Mi41IDg1LjFjLTQuMSA4LjMtMTIuNyAxMy41LTIyIDEzLjNzLTE3LjYtNS43LTIxLjQtMTQuMWwtNDkuMy0xMDkuNS0xMC41IDI1LjJjLTguNyAyMC45LTI5LjEgMzQuNS01MS43IDM0LjVsLTgwLjIgMGM0Ny4yIDczLjggMTIzIDE0MS43IDE3MC40IDE3Ny45IDEyLjQgOS40IDI3LjYgMTQuMSA0My4xIDE0LjFzMzAuOC00LjYgNDMuMS0xNC4xQzM0Ni42IDQyOS43IDQyMi40IDM2MS44IDQ2OS42IDI4OHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="80"
+            y="83"
+            width="34"
+            height="34"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cradio"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI4OCA5NmMtOTAuOSAwLTE3My4yIDM2LTIzMy43IDk0LjYtMTIuNyAxMi4zLTMzIDEyLTQ1LjItLjdzLTEyLTMzIC43LTQ1LjJDODEuNyA3NC45IDE3OS45IDMyIDI4OCAzMlM0OTQuMyA3NC45IDU2Ni4zIDE0NC43YzEyLjcgMTIuMyAxMyAzMi42IC43IDQ1LjJzLTMyLjYgMTMtNDUuMiAuN0M0NjEuMiAxMzIgMzc4LjkgOTYgMjg4IDk2ek0yNDAgNDMyYTQ4IDQ4IDAgMSAxIDk2IDAgNDggNDggMCAxIDEgLTk2IDB6TTE2OCAzMjYuMmMtMTEuNyAxMy4zLTMxLjkgMTQuNS00NS4yIDIuOHMtMTQuNS0zMS45LTIuOC00NS4yQzE2MSAyMzcuNCAyMjEuMSAyMDggMjg4IDIwOHMxMjcgMjkuNCAxNjggNzUuOGMxMS43IDEzLjMgMTAuNCAzMy41LTIuOCA0NS4ycy0zMy41IDEwLjQtNDUuMi0yLjhDMzc4LjYgMjkyLjkgMzM1LjggMjcyIDI4OCAyNzJzLTkwLjYgMjAuOS0xMjAgNTQuMnoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="184"
+            y="124"
+            width="34"
+            height="34"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Csensor"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTE2IDY0QzE2IDI4LjcgNDQuNyAwIDgwIDBMMzA0IDBjMzUuMyAwIDY0IDI4LjcgNjQgNjRsMCAzODRjMCAzNS4zLTI4LjcgNjQtNjQgNjRMODAgNTEyYy0zNS4zIDAtNjQtMjguNy02NC02NEwxNiA2NHptNjQgMGwwIDMwNCAyMjQgMCAwLTMwNC0yMjQgMHpNMTkyIDQ3MmMxNy43IDAgMzItMTQuMyAzMi0zMnMtMTQuMy0zMi0zMi0zMi0zMiAxNC4zLTMyIDMyIDE0LjMgMzIgMzIgMzJ6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="78"
+            y="133"
+            width="30"
+            height="30"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cwear"
+          value="可穿戴与便携式设备"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="0"
+            y="171"
+            width="310"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Ccompress"
+          value="压缩模型编码 → 传输 → 院内解压"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=18;fontColor=#007C71;fontStyle=0;">
+          <mxGeometry
+            x="0"
+            y="206"
+            width="310"
+            height="32"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cdivider"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=#DAE6EF;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="310"
+            y="91"
+            width="1"
+            height="133"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cdb"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTAgNjRDMCAyOC43IDI4LjcgMCA2NCAwTDIxMy41IDBjMTcgMCAzMy4zIDYuNyA0NS4zIDE4LjdMMzY1LjMgMTI1LjNjMTIgMTIgMTguNyAyOC4zIDE4LjcgNDUuM0wzODQgNDQ4YzAgMzUuMy0yOC43IDY0LTY0IDY0TDY0IDUxMmMtMzUuMyAwLTY0LTI4LjctNjQtNjRMMCA2NHptMjA4LTUuNWwwIDkzLjVjMCAxMy4zIDEwLjcgMjQgMjQgMjRMMzI1LjUgMTc2IDIwOCA1OC41ek0xNjAgMjgwbDAgNDAtNDAgMGMtOC44IDAtMTYgNy4yLTE2IDE2bDAgMzJjMCA4LjggNy4yIDE2IDE2IDE2bDQwIDAgMCA0MGMwIDguOCA3LjIgMTYgMTYgMTZsMzIgMGM4LjggMCAxNi03LjIgMTYtMTZsMC00MCA0MCAwYzguOCAwIDE2LTcuMiAxNi0xNmwwLTMyYzAtOC44LTcuMi0xNi0xNi0xNmwtNDAgMCAwLTQwYzAtOC44LTcuMi0xNi0xNi0xNmwtMzIgMGMtOC44IDAtMTYgNy4yLTE2IDE2eiIvPjwvc3ZnPg==;">
+          <mxGeometry
+            x="398"
+            y="93"
+            width="64"
+            height="64"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Csource"
+          value="院内信息系统"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="309"
+            y="171"
+            width="238"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cfields"
+          value="病历、检查与检验数据"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=19;fontColor=#436382;fontStyle=0;">
+          <mxGeometry
+            x="309"
+            y="206"
+            width="238"
+            height="33"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cfusion"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=#F0F5F9;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="17"
+            y="250"
+            width="516"
+            height="44"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cfusiondesc"
+          value="生理监测与诊疗数据融合"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=22;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="17"
+            y="253"
+            width="516"
+            height="36"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Capp0"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=#E8F2FF;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="17"
+            y="302"
+            width="516"
+            height="54"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cbadge0"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzIyNUJCRSIgZD0iTTY0IDk2YzAtMzUuMyAyOC43LTY0IDY0LTY0bDM4NCAwYzM1LjMgMCA2NCAyOC43IDY0IDY0bDAgMjQwLTY0IDAgMC0yNDAtMzg0IDAgMCAyNDAtNjQgMCAwLTI0MHpNMCA0MDMuMkMwIDM5Mi42IDguNiAzODQgMTkuMiAzODRsNjAxLjYgMGMxMC42IDAgMTkuMiA4LjYgMTkuMiAxOS4yIDAgNDIuNC0zNC40IDc2LjgtNzYuOCA3Ni44TDc2LjggNDgwQzM0LjQgNDgwIDAgNDQ1LjYgMCA0MDMuMnpNMjg4IDE2MGMwLTguOCA3LjItMTYgMTYtMTZsMzIgMGM4LjggMCAxNiA3LjIgMTYgMTZsMCA0MCA0MCAwYzguOCAwIDE2IDcuMiAxNiAxNmwwIDMyYzAgOC44LTcuMiAxNi0xNiAxNmwtNDAgMCAwIDQwYzAgOC44LTcuMiAxNi0xNiAxNmwtMzIgMGMtOC44IDAtMTYtNy4yLTE2LTE2bDAtNDAtNDAgMGMtOC44IDAtMTYtNy4yLTE2LTE2bDAtMzJjMC04LjggNy4yLTE2IDE2LTE2bDQwIDAgMC00MHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="31"
+            y="314"
+            width="29"
+            height="29"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Crole0"
+          value="医疗数字孪生"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#225BBE;fontStyle=1;">
+          <mxGeometry
+            x="63"
+            y="311"
+            width="231"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Ctask0"
+          value="病情推演与风险评估"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#113457;fontStyle=0;">
+          <mxGeometry
+            x="291"
+            y="312"
+            width="240"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Capp1"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=#DEF5EF;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;">
+          <mxGeometry
+            x="17"
+            y="364"
+            width="516"
+            height="54"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Cbadge1"
+          value=""
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTE3NiAyNGMwLTEzLjMtMTAuNy0yNC0yNC0yNHMtMjQgMTAuNy0yNCAyNGwwIDQwYy0zNS4zIDAtNjQgMjguNy02NCA2NGwtNDAgMGMtMTMuMyAwLTI0IDEwLjctMjQgMjRzMTAuNyAyNCAyNCAyNGw0MCAwIDAgNTYtNDAgMGMtMTMuMyAwLTI0IDEwLjctMjQgMjRzMTAuNyAyNCAyNCAyNGw0MCAwIDAgNTYtNDAgMGMtMTMuMyAwLTI0IDEwLjctMjQgMjRzMTAuNyAyNCAyNCAyNGw0MCAwYzAgMzUuMyAyOC43IDY0IDY0IDY0bDAgNDBjMCAxMy4zIDEwLjcgMjQgMjQgMjRzMjQtMTAuNyAyNC0yNGwwLTQwIDU2IDAgMCA0MGMwIDEzLjMgMTAuNyAyNCAyNCAyNHMyNC0xMC43IDI0LTI0bDAtNDAgNTYgMCAwIDQwYzAgMTMuMyAxMC43IDI0IDI0IDI0czI0LTEwLjcgMjQtMjRsMC00MGMzNS4zIDAgNjQtMjguNyA2NC02NGw0MCAwYzEzLjMgMCAyNC0xMC43IDI0LTI0cy0xMC43LTI0LTI0LTI0bC00MCAwIDAtNTYgNDAgMGMxMy4zIDAgMjQtMTAuNyAyNC0yNHMtMTAuNy0yNC0yNC0yNGwtNDAgMCAwLTU2IDQwIDBjMTMuMyAwIDI0LTEwLjcgMjQtMjRzLTEwLjctMjQtMjQtMjRsLTQwIDBjMC0zNS4zLTI4LjctNjQtNjQtNjRsMC00MGMwLTEzLjMtMTAuNy0yNC0yNC0yNHMtMjQgMTAuNy0yNCAyNGwwIDQwLTU2IDAgMC00MGMwLTEzLjMtMTAuNy0yNC0yNC0yNHMtMjQgMTAuNy0yNCAyNGwwIDQwLTU2IDAgMC00MHpNMTYwIDEyOGwxOTIgMGMxNy43IDAgMzIgMTQuMyAzMiAzMmwwIDE5MmMwIDE3LjctMTQuMyAzMi0zMiAzMmwtMTkyIDBjLTE3LjcgMC0zMi0xNC4zLTMyLTMybDAtMTkyYzAtMTcuNyAxNC4zLTMyIDMyLTMyem0xNiA0OGwwIDE2MCAxNjAgMCAwLTE2MC0xNjAgMHoiLz48L3N2Zz4=;">
+          <mxGeometry
+            x="31"
+            y="376"
+            width="29"
+            height="29"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Crole1"
+          value="联邦学习运行时代理"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=23;fontColor=#007C71;fontStyle=1;">
+          <mxGeometry
+            x="63"
+            y="373"
+            width="231"
+            height="37"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Ctask1"
+          value="本地个性化训练"
+          vertex="1"
+          parent="site-C"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#113457;fontStyle=0;">
+          <mxGeometry
+            x="291"
+            y="374"
+            width="240"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Ccross0"
+          source="hub"
+          target="site-C"
+          parent="1"
+          edge="1"
+          style="edgeStyle=none;rounded=1;strokeColor=#225BBE;strokeWidth=4;exitX=0.07065638761011002;exitY=0.75625;entryX=1;entryY=0.7545871559633027;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="692" y="771" />
+              <mxPoint x="692" y="937" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell
+          id="site-Clbl0"
+          value="云端推理"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#225BBE;fontStyle=1;">
+          <mxGeometry
+            x="584"
+            y="894"
+            width="108"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="site-Ccross1"
+          source="hub"
+          target="site-C"
+          parent="1"
+          edge="1"
+          style="edgeStyle=none;rounded=1;strokeColor=#007C71;strokeWidth=4;exitX=0.17406651155659247;exitY=0.8791666666666667;entryX=1;entryY=0.8967889908256881;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=5;startArrow=block;startFill=1;startSize=5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="736" y="830" />
+              <mxPoint x="736" y="999" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell
+          id="site-Clbl1"
+          value="联邦训练"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#007C71;fontStyle=1;">
+          <mxGeometry
+            x="584"
+            y="956"
+            width="108"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="cycle"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTY1LjkgMjI4LjVjMTMuMy05MyA5My40LTE2NC41IDE5MC4xLTE2NC41IDUzIDAgMTAxIDIxLjUgMTM1LjggNTYuMiAuMiAuMiAuNCAuNCAuNiAuNmw3LjYgNy4yLTQ3LjkgMGMtMTcuNyAwLTMyIDE0LjMtMzIgMzJzMTQuMyAzMiAzMiAzMmwxMjggMGMxNy43IDAgMzItMTQuMyAzMi0zMmwwLTEyOGMwLTE3LjctMTQuMy0zMi0zMi0zMnMtMzIgMTQuMy0zMiAzMmwwIDUzLjQtMTEuMy0xMC43QzM5MC41IDI4LjYgMzI2LjUgMCAyNTYgMCAxMjcgMCAyMC4zIDk1LjQgMi42IDIxOS41IC4xIDIzNyAxMi4yIDI1My4yIDI5LjcgMjU1LjdzMzMuNy05LjcgMzYuMi0yNy4xem00NDMuNSA2NGMyLjUtMTcuNS05LjctMzMuNy0yNy4xLTM2LjJzLTMzLjcgOS43LTM2LjIgMjcuMWMtMTMuMyA5My05My40IDE2NC41LTE5MC4xIDE2NC41LTUzIDAtMTAxLTIxLjUtMTM1LjgtNTYuMi0uMi0uMi0uNC0uNC0uNi0uNmwtNy42LTcuMiA0Ny45IDBjMTcuNyAwIDMyLTE0LjMgMzItMzJzLTE0LjMtMzItMzItMzJMMzIgMzIwYy04LjUgMC0xNi43IDMuNC0yMi43IDkuNVMtLjEgMzQzLjcgMCAzNTIuM2wxIDEyN2MuMSAxNy43IDE0LjYgMzEuOSAzMi4zIDMxLjdTNjUuMiA0OTYuNCA2NSA0NzguN2wtLjQtNTEuNSAxMC43IDEwLjFjNDYuMyA0Ni4xIDExMC4yIDc0LjcgMTgwLjcgNzQuNyAxMjkgMCAyMzUuNy05NS40IDI1My40LTIxOS41eiIvPjwvc3ZnPg==;">
+          <mxGeometry
+            x="852"
+            y="829"
+            width="38"
+            height="38"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="iterate"
+          value="模型持续迭代"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=29;fontColor=#007C71;fontStyle=1;">
+          <mxGeometry
+            x="895"
+            y="825"
+            width="192"
+            height="43"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="phase0"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTIyNCA4YTEyMCAxMjAgMCAxIDAgMCAyNDAgMTIwIDEyMCAwIDEgMCAwLTI0MHptNjAgMzEyLjhjLTUuNC0uNS0xMS0uOC0xNi42LS44bC04Ni45IDBjLTUuNiAwLTExLjEgLjMtMTYuNiAuOGwwIDY3LjVjMTYuNSA3LjYgMjggMjQuMyAyOCA0My42IDAgMjYuNS0yMS41IDQ4LTQ4IDQ4cy00OC0yMS41LTQ4LTQ4YzAtMTkuNCAxMS41LTM2LjEgMjgtNDMuNmwwLTU4LjRDNjEgMzUzIDE2IDQxMy42IDE2IDQ4NC42IDE2IDQ5OS43IDI4LjMgNTEyIDQzLjQgNTEybDM2MS4xIDBjMTUuMSAwIDI3LjQtMTIuMyAyNy40LTI3LjQgMC03MS00NS0xMzEuNS0xMDgtMTU0LjZsMCAzNy40YzIzLjMgOC4yIDQwIDMwLjUgNDAgNTYuNmwwIDMyYzAgMTEtOSAyMC0yMCAyMHMtMjAtOS0yMC0yMGwwLTMyYzAtMTEtOS0yMC0yMC0yMHMtMjAgOS0yMCAyMGwwIDMyYzAgMTEtOSAyMC0yMCAyMHMtMjAtOS0yMC0yMGwwLTMyYzAtMjYuMSAxNi43LTQ4LjMgNDAtNTYuNmwwLTQ2LjZ6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="808"
+            y="906"
+            width="42"
+            height="42"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="note0"
+          value="人工验证反馈"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="751"
+            y="957"
+            width="156"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="phase1"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTI0OCA4OGw4MCAwIDAgNDgtODAgMCAwLTQ4em0tOC01NmMtMjYuNSAwLTQ4IDIxLjUtNDggNDhsMCA2NGMwIDI2LjUgMjEuNSA0OCA0OCA0OGwxNiAwIDAgMzItMjI0IDBjLTE3LjcgMC0zMiAxNC4zLTMyIDMyczE0LjMgMzIgMzIgMzJsOTYgMCAwIDMyLTE2IDBjLTI2LjUgMC00OCAyMS41LTQ4IDQ4bDAgNjRjMCAyNi41IDIxLjUgNDggNDggNDhsOTYgMGMyNi41IDAgNDgtMjEuNSA0OC00OGwwLTY0YzAtMjYuNS0yMS41LTQ4LTQ4LTQ4bC0xNiAwIDAtMzIgMTkyIDAgMCAzMi0xNiAwYy0yNi41IDAtNDggMjEuNS00OCA0OGwwIDY0YzAgMjYuNSAyMS41IDQ4IDQ4IDQ4bDk2IDBjMjYuNSAwIDQ4LTIxLjUgNDgtNDhsMC02NGMwLTI2LjUtMjEuNS00OC00OC00OGwtMTYgMCAwLTMyIDk2IDBjMTcuNyAwIDMyLTE0LjMgMzItMzJzLTE0LjMtMzItMzItMzJsLTIyNCAwIDAtMzIgMTYgMGMyNi41IDAgNDgtMjEuNSA0OC00OGwwLTY0YzAtMjYuNS0yMS41LTQ4LTQ4LTQ4bC05NiAwek00NDggMzc2bDggMCAwIDQ4LTgwIDAgMC00OCA3MiAwem0tMjU2IDBsOCAwIDAgNDgtODAgMCAwLTQ4IDcyIDB6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="966"
+            y="906"
+            width="42"
+            height="42"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="note1"
+          value="联邦训练优化"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="909"
+            y="957"
+            width="156"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="step1"
+          source="phase0"
+          target="phase1"
+          parent="1"
+          edge="1"
+          style="edgeStyle=none;rounded=1;strokeColor=#007C71;strokeWidth=4;exitX=1.25;exitY=0.5;entryX=-0.25;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell
+          id="phase2"
+          value=""
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;shape=image;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA3LjMuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZmlsbD0iIzAwN0M3MSIgZD0iTTE0NCA0ODBjLTc5LjUgMC0xNDQtNjQuNS0xNDQtMTQ0IDAtNjMuNCA0MS0xMTcuMiA5Ny45LTEzNi41LTEuMy03LjctMS45LTE1LjUtMS45LTIzLjUgMC03OS41IDY0LjUtMTQ0IDE0NC0xNDQgNTUuNCAwIDEwMy41IDMxLjMgMTI3LjYgNzcuMSAxNC4yLTguMyAzMC44LTEzLjEgNDguNC0xMy4xIDUzIDAgOTYgNDMgOTYgOTYgMCAxNS43LTMuOCAzMC42LTEwLjUgNDMuNyA0NCAyMC4zIDc0LjUgNjQuNyA3NC41IDExNi4zIDAgNzAuNy01Ny4zIDEyOC0xMjggMTI4bC0zMDQgMHpNMzc3IDMxM2M5LjQtOS40IDkuNC0yNC42IDAtMzMuOXMtMjQuNi05LjQtMzMuOSAwbC0zMSAzMSAwLTEwMi4xYzAtMTMuMy0xMC43LTI0LTI0LTI0cy0yNCAxMC43LTI0IDI0bDAgMTAyLjEtMzEtMzFjLTkuNC05LjQtMjQuNi05LjQtMzMuOSAwcy05LjQgMjQuNiAwIDMzLjlsNzIgNzJjOS40IDkuNCAyNC42IDkuNCAzMy45IDBsNzItNzJ6Ii8+PC9zdmc+;">
+          <mxGeometry
+            x="1124"
+            y="906"
+            width="42"
+            height="42"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="note2"
+          value="模型更新部署"
+          vertex="1"
+          parent="1"
+          style="fillColor=none;strokeColor=none;strokeWidth=2;rounded=1;arcSize=10;text;spacing=0;align=center;verticalAlign=middle;fontFamily=PingFang SC;fontSize=21;fontColor=#113457;fontStyle=1;">
+          <mxGeometry
+            x="1067"
+            y="957"
+            width="156"
+            height="35"
+            as="geometry" />
+        </mxCell>
+        <mxCell
+          id="step2"
+          source="phase1"
+          target="phase2"
+          parent="1"
+          edge="1"
+          style="edgeStyle=none;rounded=1;strokeColor=#007C71;strokeWidth=4;exitX=1.25;exitY=0.5;entryX=-0.25;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell
+          id="repeat"
+          source="phase2"
+          target="phase0"
+          parent="1"
+          edge="1"
+          style="edgeStyle=none;rounded=1;strokeColor=#007C71;strokeWidth=4;exitX=0.5;exitY=2.25;entryX=0.5;entryY=2.25;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1145" y="1029" />
+              <mxPoint x="829" y="1029" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
