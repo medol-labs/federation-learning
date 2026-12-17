@@ -10,6 +10,7 @@ import jakarta.persistence.Table
 
 import tech.medo.shared.application.metadata.MetadataProjection
 import java.util.UUID
+import java.math.BigDecimal
 import tech.medo.modelrepository.domain.states.ModelArtifactStateEnum
 import java.time.LocalDateTime
 import org.springframework.format.annotation.DateTimeFormat
@@ -43,6 +44,23 @@ class ModelArtifactCatalogReadModelEntity : MetadataProjection {
     var personalizationTargetId: UUID? = null
     var personalizationCohortId: UUID? = null
     var baseGlobalModelId: UUID? = null
+    var trainingRunConfigurationId: UUID? = null
+    var featureSchemaId: UUID? = null
+    var featureSchemaVersion: String? = null
+    var roundNumber: Int? = null
+    @Column(columnDefinition = "text")
+    var modelInputConfig: String? = null
+    @Column(columnDefinition = "text")
+    var trainingSnapshot: String? = null
+    var evaluationTaskType: String? = null
+    @Column(columnDefinition = "text")
+    var evaluationSummary: String? = null
+    var validationDatasetVersion: String? = null
+    var validationDatasetDigest: String? = null
+    var evaluatedSampleCount: Int? = null
+    @Column(columnDefinition = "numeric")
+    var globalAccuracy: BigDecimal? = null
+    var selectedForJob: Boolean? = null
     @Enumerated(EnumType.STRING)
     var state: ModelArtifactStateEnum? = null
     var registeredAt: LocalDateTime? = null

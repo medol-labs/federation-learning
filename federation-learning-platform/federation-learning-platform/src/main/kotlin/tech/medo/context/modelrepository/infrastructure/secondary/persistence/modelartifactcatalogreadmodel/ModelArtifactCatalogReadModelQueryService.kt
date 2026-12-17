@@ -10,6 +10,7 @@ import tech.jhipster.service.filter.RangeFilter
 import java.util.function.Function
 import java.time.LocalDateTime
 import java.util.UUID
+import java.math.BigDecimal
 import tech.medo.modelrepository.domain.states.ModelArtifactStateEnum
 import org.springframework.format.annotation.DateTimeFormat
 import com.fasterxml.jackson.annotation.JsonFormat
@@ -44,6 +45,19 @@ class ModelArtifactCatalogReadModelQueryService() : QueryService<ModelArtifactCa
             criteria.personalizationTargetId?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("personalizationTargetId") as JpaExpression<UUID>).cast(String::class.java) })) }
             criteria.personalizationCohortId?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("personalizationCohortId") as JpaExpression<UUID>).cast(String::class.java) })) }
             criteria.baseGlobalModelId?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("baseGlobalModelId") as JpaExpression<UUID>).cast(String::class.java) })) }
+            criteria.trainingRunConfigurationId?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("trainingRunConfigurationId") as JpaExpression<UUID>).cast(String::class.java) })) }
+            criteria.featureSchemaId?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("featureSchemaId") as JpaExpression<UUID>).cast(String::class.java) })) }
+            criteria.featureSchemaVersion?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> root.get("featureSchemaVersion") })) }
+            criteria.roundNumber?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<Int>> { root -> root.get("roundNumber") })) }
+            criteria.modelInputConfig?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> root.get("modelInputConfig") })) }
+            criteria.trainingSnapshot?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> root.get("trainingSnapshot") })) }
+            criteria.evaluationTaskType?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> root.get("evaluationTaskType") })) }
+            criteria.evaluationSummary?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> root.get("evaluationSummary") })) }
+            criteria.validationDatasetVersion?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> root.get("validationDatasetVersion") })) }
+            criteria.validationDatasetDigest?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<String>> { root -> root.get("validationDatasetDigest") })) }
+            criteria.evaluatedSampleCount?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<Int>> { root -> root.get("evaluatedSampleCount") })) }
+            criteria.globalAccuracy?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<BigDecimal>> { root -> root.get("globalAccuracy") })) }
+            criteria.selectedForJob?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<Boolean>> { root -> root.get("selectedForJob") })) }
             criteria.state?.let { specification = specification.and(buildSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<ModelArtifactStateEnum>> { root -> root.get("state") })) }
             criteria.registeredAt?.let { specification = specification.and(buildLocalDateTimeRangeSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<LocalDateTime>> { root -> root.get("registeredAt") })) }
             criteria.projectionUpdatedAt?.let { specification = specification.and(buildLocalDateTimeRangeSpecification(it, Function<Root<ModelArtifactCatalogReadModelEntity>, Expression<LocalDateTime>> { root -> root.get("projectionUpdatedAt") })) }
@@ -127,6 +141,19 @@ class ModelArtifactCatalogReadModelQueryService() : QueryService<ModelArtifactCa
             it.personalizationTargetId = this@toProjection.personalizationTargetId
             it.personalizationCohortId = this@toProjection.personalizationCohortId
             it.baseGlobalModelId = this@toProjection.baseGlobalModelId
+            it.trainingRunConfigurationId = this@toProjection.trainingRunConfigurationId
+            it.featureSchemaId = this@toProjection.featureSchemaId
+            it.featureSchemaVersion = this@toProjection.featureSchemaVersion
+            it.roundNumber = this@toProjection.roundNumber
+            it.modelInputConfig = this@toProjection.modelInputConfig
+            it.trainingSnapshot = this@toProjection.trainingSnapshot
+            it.evaluationTaskType = this@toProjection.evaluationTaskType
+            it.evaluationSummary = this@toProjection.evaluationSummary
+            it.validationDatasetVersion = this@toProjection.validationDatasetVersion
+            it.validationDatasetDigest = this@toProjection.validationDatasetDigest
+            it.evaluatedSampleCount = this@toProjection.evaluatedSampleCount
+            it.globalAccuracy = this@toProjection.globalAccuracy
+            it.selectedForJob = this@toProjection.selectedForJob
             it.state = this@toProjection.state
             it.registeredAt = this@toProjection.registeredAt
             it.projectionUpdatedAt = this@toProjection.projectionUpdatedAt

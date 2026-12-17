@@ -27,5 +27,14 @@ data class TrainingRoundCompletedEvent(
     val modelFormat: String,
     val modelArtifactDigest: String,
     val aggregatedModelSignatureUri: String?,
-    val globalAccuracy: BigDecimal
+    val globalAccuracy: BigDecimal,
+    val trainingStopped: Boolean,
+    val stopReason: String,
+    val selectionMetric: String,
+    val bestScore: BigDecimal?,
+    val bestIteration: Int?,
+    val bestEvaluationId: UUID?,
+    val bestModelId: UUID?,
+    val bestCheckpointDigest: String?,
+    val bestAccuracy: BigDecimal?
 )

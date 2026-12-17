@@ -9,6 +9,64 @@ The generated project is intended to be open and reviewable: keep the model,
 generated artifacts, and hand-written business extensions in clear boundaries so
 the system can be regenerated without losing domain-specific code.
 
+## Training termination and checkpoint selection
+
+The training run configuration controls both the stop condition and the
+winning **global** checkpoint. Example for binary classification:
+
+```json
+{
+  "maxRounds": 20,
+  "minimumAccuracy": 0,
+  "selectionMetric": "F1",
+  "targetScore": 0.9,
+  "patienceRounds": 3
+}
+```
+
+- `ACCURACY` is the default. With no explicit target, a positive
+  `minimumAccuracy` is its target. Use zero and omit `targetScore` and
+  `patienceRounds` for a fixed round count. **Existing configurations with
+  positive minimum accuracy can now stop early.**
+- Other metrics require an explicit `modelInputConfig.taskType`:
+  binary classification supports `F1`, `PRECISION`, `RECALL`; multiclass
+  and multilabel support `MACRO_F1`, `MICRO_F1`; segmentation supports
+  `DICE`, `IOU`. These ignore `minimumAccuracy`. Scores are in [0, 1].
+  Missing or undefined scores block completion rather than switching metrics.
+- Stop in priority order: target reached, round limit reached, then no strict
+  improvement for the configured number of rounds. Omit patience to disable it.
+  Ties keep the first checkpoint. Validation version and digest must stay fixed.
+- Example: F1 scores 0.78, 0.84, 0.82, 0.84, 0.80 stop at round 5 with
+  `PATIENCE_EXHAUSTED` and select round 2. Training always continues from
+  the latest weights. The job's `finalRoundId` records the stopping round;
+  `finalEvaluationReportId`, model ID, digest and accuracy refer to the winner.
+  Historical completion events without selection metadata retain their original
+  last-round semantics on replay.
+
+## Model artifact metadata
+
+Open **Model Artifact Catalog** and select a trained version. Global and
+personalized registrations freeze the configuration ID, feature schema ID
+and version, ordered input mapping, producing job and round, and base
+global model ID. The versioned training snapshot describes the configured
+engine, optimization, aggregation and stopping parameters. An image tag
+without a digest is not proof of the exact image that executed. The
+snapshot is not a copy of the weights, the original dataset, or a guarantee
+of deterministic retraining.
+
+For global artifacts the evaluation summary belongs to that exact model.
+`selectedForJob` marks the winner only after job completion, not every
+intermediate leader. The selected checkpoint can precede the stopping
+round. Personalized metrics remain in **Personalized Model Catalog**;
+participant-local artifacts are not copied to the platform.
+
+The platform joins evaluation and completion events by model ID, job ID,
+evaluation round and digest. A versioned `artifact_metadata_inbox` projection
+holds early arrivals until registration. Rebuild it together with the model
+artifact catalog on a full projection reset. Existing rows are not
+automatically backfilled. Historical registration events without a training
+snapshot cannot reconstruct one from the current configuration.
+
 ## Layout
 
 - `.medol/source.medol` is the MEDOL source snapshot that captures the business

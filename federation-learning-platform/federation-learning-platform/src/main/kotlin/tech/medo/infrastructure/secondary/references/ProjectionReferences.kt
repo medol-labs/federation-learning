@@ -19,6 +19,7 @@ import tech.medo.runtimeprovisioning.runtimeinstallationguide.*
 import tech.medo.runtimeprovisioning.runtimeinstallationplancatalog.*
 import tech.medo.datasetgovernance.runtimedatasetmetadatacatalog.*
 import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.*
+import tech.medo.infrastructure.secondary.trainingorchestration.StoppingPolicyProjectionUpdater
 
 // Source events may arrive before or after the dependent projection. Only fill missing snapshots.
 @Component
@@ -224,7 +225,7 @@ class RuntimeDatasetMetadataCatalogReferences(
 class TrainingRunConfigurationCatalogReferences(
     rows: TrainingRunConfigurationCatalogReadModelRepository,
     private val refs: ProjectionReferences,
-) : DefaultTrainingRunConfigurationCatalogReadModelProjectionUpdater(
+) : StoppingPolicyProjectionUpdater(
     object : TrainingRunConfigurationCatalogReadModelRepository by rows {
         override fun save(projection: TrainingRunConfigurationCatalogReadModelProjection) {
             with(projection) {

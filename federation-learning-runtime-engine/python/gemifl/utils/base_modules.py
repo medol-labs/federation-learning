@@ -13,7 +13,8 @@ import logging
 import pandas as pd
 from gemifl.network.grpc_client import Client
 from torch.utils.data import DataLoader, TensorDataset
-from transformers import BertTokenizer, BertForSequenceClassification, AdamW
+from transformers import BertTokenizer, BertForSequenceClassification
+from torch.optim import AdamW
 from typing import Dict
 from abc import abstractmethod, ABCMeta
 

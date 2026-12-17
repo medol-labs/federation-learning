@@ -11,6 +11,11 @@ private val contracts by lazy {
 private fun contract(section: String, code: String?): JsonNode? =
     contracts.path(section).firstOrNull { p -> p.path("code").asText() == code || p.path("aliases").any { it.asText() == code } }
 
+internal fun validateTrainingParameters(epochs: Int, batch: Int, rate: java.math.BigDecimal, clip: java.math.BigDecimal?) {
+    require(epochs > 0 && batch > 0 && rate.signum() > 0) { "Epochs, batch size and learning rate must be positive." }
+    require(clip == null || clip.signum() > 0) { "Gradient clipping norm must be positive." }
+}
+
 internal fun validateTrainingOptions(modelPlugin: String?, optimizer: String?, lossFunction: String?) {
     val model = contract("models", modelPlugin) ?: return
     for ((field, selected) in listOf("optimizer" to optimizer, "lossFunction" to lossFunction)) {
@@ -19,7 +24,13 @@ internal fun validateTrainingOptions(modelPlugin: String?, optimizer: String?, l
     }
 }
 
-internal fun inputLayout(plugin: String?) = contract("models", plugin)?.get("inputLayout")?.asText()
+internal fun taskLoss(plugin: String?, task: String): String? =
+    contract("models", plugin)?.path("taskLosses")?.get(task)?.asText()
+
+internal fun inputLayout(plugin: String?): JsonNode? {
+    val name = contract("models", plugin)?.get("inputLayout")?.asText() ?: return null
+    return checkNotNull(contracts.path("inputLayouts").get(name)) { "Missing input contract: $name" }
+}
 
 internal fun hasParticipantAggregates(algorithm: String?) =
     contract("algorithms", algorithm)?.path("participantCheckpoints")?.asBoolean() == true

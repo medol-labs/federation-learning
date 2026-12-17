@@ -399,7 +399,7 @@ class HomoUNet3d:
             # We only need to log the loss stats if we are in training phase
             with torch.set_grad_enabled(phase == 'train'):
                 outputs = self.model(inputs)
-                if self.in_channels != 1:
+                if self.in_channels != 1 and not self.config.get_model_parameter("modelInputConfig"):
                     labels = F.one_hot(labels, self.n_classes).permute(0, 4, 1, 2, 3)
                 loss = self.criterion(outputs, labels)
 

@@ -14,8 +14,8 @@ import org.springframework.stereotype.Component
 class CompleteJobWhenTrainingStopCriteriaMetProcessor(private val commandGateway: CommandGateway) {
     @EventHandler
     fun on(event: TrainingRoundCompletedEvent): java.util.concurrent.CompletableFuture<*> =
-        if (event.roundNumber >= event.maxRounds) {
-            commandGateway.send(CompleteTrainingJobCommand(trainingJobId = event.trainingJobId, finalRoundId = event.roundId, finalModelId = event.aggregatedModelId, finalModelArtifactDigest = event.modelArtifactDigest, finalGlobalAccuracy = event.globalAccuracy, finalEvaluationReportId = event.roundId, trainingJobObjective = event.trainingJobObjective)).resultMessage
+        if (event.trainingStopped == true) {
+            commandGateway.send(CompleteTrainingJobCommand(trainingJobId = event.trainingJobId, finalRoundId = event.roundId, finalModelId = event.bestModelId!!, finalModelArtifactDigest = event.bestCheckpointDigest!!, finalGlobalAccuracy = event.bestAccuracy!!, finalEvaluationReportId = event.bestEvaluationId!!, trainingJobObjective = event.trainingJobObjective, stopReason = event.stopReason)).resultMessage
         } else {
             java.util.concurrent.CompletableFuture.completedFuture(null)
         }

@@ -1,4 +1,1486 @@
 {
+  "profileAliases": {
+    "all": "full",
+    "base": "core",
+    "pytorch": "full",
+    "torchvision": "pytorch-vision",
+    "vision": "pytorch-vision",
+    "tabular": "pytorch-tabular",
+    "nlp": "pytorch-nlp",
+    "graph": "pytorch-graph"
+  },
+  "inputLayouts": {
+    "event-sequence-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "eventsField": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "staticFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "lookbackHours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "positiveWeight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stats": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              ]
+            }
+          },
+          "categories": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "uniqueItems": true
+            }
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "BINARY_CLASSIFICATION"
+            ]
+          }
+        },
+        "required": [
+          "eventsField",
+          "variables",
+          "staticFields",
+          "label",
+          "lookbackHours",
+          "stats"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "eventsField": "events",
+        "variables": [
+          "a",
+          "b"
+        ],
+        "staticFields": [
+          "age"
+        ],
+        "label": "y",
+        "lookbackHours": 72,
+        "stats": {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "age": [
+            50,
+            15
+          ]
+        },
+        "categories": {
+          "a": [
+            "positive"
+          ]
+        },
+        "taskType": "BINARY_CLASSIFICATION"
+      },
+      "rules": {
+        "features": {
+          "eventsField": [
+            "STRING",
+            "TEXT"
+          ],
+          "staticFields": [
+            "INTEGER",
+            "DECIMAL"
+          ]
+        },
+        "labels": {
+          "label": 2
+        },
+        "distinct": [
+          "variables",
+          "staticFields",
+          "eventsField",
+          "label"
+        ],
+        "exactKeys": {
+          "stats": [
+            "variables",
+            "staticFields"
+          ]
+        },
+        "subsetKeys": {
+          "categories": [
+            "variables"
+          ]
+        }
+      },
+      "datasetFormats": [
+        "CSV"
+      ]
+    },
+    "time-grid-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "eventsField": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "staticFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "lookbackHours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "positiveWeight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stats": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              ]
+            }
+          },
+          "binHours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "BINARY_CLASSIFICATION"
+            ]
+          }
+        },
+        "required": [
+          "eventsField",
+          "variables",
+          "staticFields",
+          "label",
+          "lookbackHours",
+          "stats",
+          "binHours"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "eventsField": "events",
+        "variables": [
+          "a",
+          "b"
+        ],
+        "staticFields": [
+          "age"
+        ],
+        "label": "y",
+        "lookbackHours": 72,
+        "stats": {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "age": [
+            50,
+            15
+          ]
+        },
+        "binHours": 6,
+        "taskType": "BINARY_CLASSIFICATION"
+      },
+      "rules": {
+        "features": {
+          "eventsField": [
+            "STRING",
+            "TEXT"
+          ],
+          "staticFields": [
+            "INTEGER",
+            "DECIMAL"
+          ]
+        },
+        "labels": {
+          "label": 2
+        },
+        "distinct": [
+          "variables",
+          "staticFields",
+          "eventsField",
+          "label"
+        ],
+        "exactKeys": {
+          "stats": [
+            "variables",
+            "staticFields"
+          ]
+        },
+        "grid": {
+          "window": "lookbackHours",
+          "width": "binHours",
+          "maxBins": 2000
+        }
+      },
+      "datasetFormats": [
+        "CSV"
+      ]
+    },
+    "bilstm-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "channels": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 10,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "uniqueItems": true,
+              "minItems": 1,
+              "oneOf": [
+                {
+                  "minItems": 12,
+                  "maxItems": 12
+                },
+                {
+                  "minItems": 24,
+                  "maxItems": 24
+                }
+              ]
+            }
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "MULTICLASS_CLASSIFICATION"
+            ]
+          }
+        },
+        "required": [
+          "channels",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "channels": [
+          [
+            "signal_0_0",
+            "signal_0_1",
+            "signal_0_2",
+            "signal_0_3",
+            "signal_0_4",
+            "signal_0_5",
+            "signal_0_6",
+            "signal_0_7",
+            "signal_0_8",
+            "signal_0_9",
+            "signal_0_10",
+            "signal_0_11"
+          ],
+          [
+            "signal_1_0",
+            "signal_1_1",
+            "signal_1_2",
+            "signal_1_3",
+            "signal_1_4",
+            "signal_1_5",
+            "signal_1_6",
+            "signal_1_7",
+            "signal_1_8",
+            "signal_1_9",
+            "signal_1_10",
+            "signal_1_11"
+          ],
+          [
+            "signal_2_0",
+            "signal_2_1",
+            "signal_2_2",
+            "signal_2_3",
+            "signal_2_4",
+            "signal_2_5",
+            "signal_2_6",
+            "signal_2_7",
+            "signal_2_8",
+            "signal_2_9",
+            "signal_2_10",
+            "signal_2_11"
+          ],
+          [
+            "signal_3_0",
+            "signal_3_1",
+            "signal_3_2",
+            "signal_3_3",
+            "signal_3_4",
+            "signal_3_5",
+            "signal_3_6",
+            "signal_3_7",
+            "signal_3_8",
+            "signal_3_9",
+            "signal_3_10",
+            "signal_3_11"
+          ],
+          [
+            "signal_4_0",
+            "signal_4_1",
+            "signal_4_2",
+            "signal_4_3",
+            "signal_4_4",
+            "signal_4_5",
+            "signal_4_6",
+            "signal_4_7",
+            "signal_4_8",
+            "signal_4_9",
+            "signal_4_10",
+            "signal_4_11"
+          ],
+          [
+            "signal_5_0",
+            "signal_5_1",
+            "signal_5_2",
+            "signal_5_3",
+            "signal_5_4",
+            "signal_5_5",
+            "signal_5_6",
+            "signal_5_7",
+            "signal_5_8",
+            "signal_5_9",
+            "signal_5_10",
+            "signal_5_11"
+          ],
+          [
+            "signal_6_0",
+            "signal_6_1",
+            "signal_6_2",
+            "signal_6_3",
+            "signal_6_4",
+            "signal_6_5",
+            "signal_6_6",
+            "signal_6_7",
+            "signal_6_8",
+            "signal_6_9",
+            "signal_6_10",
+            "signal_6_11"
+          ],
+          [
+            "signal_7_0",
+            "signal_7_1",
+            "signal_7_2",
+            "signal_7_3",
+            "signal_7_4",
+            "signal_7_5",
+            "signal_7_6",
+            "signal_7_7",
+            "signal_7_8",
+            "signal_7_9",
+            "signal_7_10",
+            "signal_7_11"
+          ],
+          [
+            "signal_8_0",
+            "signal_8_1",
+            "signal_8_2",
+            "signal_8_3",
+            "signal_8_4",
+            "signal_8_5",
+            "signal_8_6",
+            "signal_8_7",
+            "signal_8_8",
+            "signal_8_9",
+            "signal_8_10",
+            "signal_8_11"
+          ],
+          [
+            "signal_9_0",
+            "signal_9_1",
+            "signal_9_2",
+            "signal_9_3",
+            "signal_9_4",
+            "signal_9_5",
+            "signal_9_6",
+            "signal_9_7",
+            "signal_9_8",
+            "signal_9_9",
+            "signal_9_10",
+            "signal_9_11"
+          ]
+        ],
+        "label": "target",
+        "taskType": "MULTICLASS_CLASSIFICATION"
+      },
+      "rules": {
+        "features": {
+          "channels": [
+            "INTEGER",
+            "DECIMAL"
+          ]
+        },
+        "labels": {
+          "label": 3
+        },
+        "equalLengths": [
+          "channels"
+        ],
+        "distinct": [
+          "channels",
+          "label"
+        ]
+      },
+      "optional": true,
+      "datasetFormats": [
+        "CSV"
+      ]
+    },
+    "sequence-classifier-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "channels": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          },
+          "staticFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "binaryOptions": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "positiveWeight": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10000
+              },
+              "samplingStrategy": {
+                "enum": [
+                  "SHUFFLE",
+                  "BALANCED"
+                ]
+              },
+              "decisionThreshold": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "randomSeed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              }
+            }
+          },
+          "preprocessing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "method",
+              "missing",
+              "mean",
+              "std"
+            ],
+            "properties": {
+              "method": {
+                "const": "STANDARDIZE_V1"
+              },
+              "missing": {
+                "enum": [
+                  "MASK"
+                ]
+              },
+              "mean": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "std": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "BINARY_CLASSIFICATION"
+            ]
+          }
+        },
+        "required": [
+          "channels",
+          "staticFields",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "channels": [
+          [
+            "value_0",
+            "value_1",
+            "value_2"
+          ],
+          [
+            "interval_0",
+            "interval_1",
+            "interval_2"
+          ]
+        ],
+        "staticFields": [],
+        "label": "y",
+        "taskType": "BINARY_CLASSIFICATION"
+      },
+      "rules": {
+        "features": {
+          "channels": [
+            "INTEGER",
+            "DECIMAL"
+          ],
+          "staticFields": [
+            "INTEGER",
+            "DECIMAL"
+          ]
+        },
+        "labels": {
+          "label": 2
+        },
+        "distinct": [
+          "channels",
+          "staticFields",
+          "label"
+        ],
+        "equalLengths": [
+          "channels"
+        ],
+        "normalizationAxes": [
+          "channels",
+          "staticFields"
+        ]
+      },
+      "datasetFormats": [
+        "CSV"
+      ]
+    },
+    "mlp-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 2
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "classCount": {
+            "type": "integer",
+            "enum": [
+              2,
+              4
+            ]
+          },
+          "preprocessing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "method",
+              "missing",
+              "mean",
+              "std"
+            ],
+            "properties": {
+              "method": {
+                "const": "STANDARDIZE_V1"
+              },
+              "missing": {
+                "enum": [
+                  "REJECT",
+                  "MEAN"
+                ]
+              },
+              "mean": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "std": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "BINARY_CLASSIFICATION",
+              "MULTICLASS_CLASSIFICATION"
+            ]
+          }
+        },
+        "required": [
+          "features",
+          "label",
+          "classCount"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "BINARY_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classCount": {
+                  "const": 2
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "MULTICLASS_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classCount": {
+                  "minimum": 3
+                }
+              }
+            }
+          }
+        ]
+      },
+      "example": {
+        "features": [
+          "value_0",
+          "value_1"
+        ],
+        "label": "y",
+        "classCount": 2,
+        "taskType": "BINARY_CLASSIFICATION"
+      },
+      "rules": {
+        "features": {
+          "features": [
+            "INTEGER",
+            "DECIMAL"
+          ]
+        },
+        "labels": {
+          "label": "classCount"
+        },
+        "distinct": [
+          "features",
+          "label"
+        ],
+        "normalizationAxes": [
+          "features"
+        ]
+      },
+      "optional": true,
+      "datasetFormats": [
+        "CSV"
+      ]
+    },
+    "tabular-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "preprocessing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "method",
+              "missing",
+              "mean",
+              "std"
+            ],
+            "properties": {
+              "method": {
+                "const": "STANDARDIZE_V1"
+              },
+              "missing": {
+                "enum": [
+                  "REJECT",
+                  "MEAN"
+                ]
+              },
+              "mean": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "std": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "BINARY_CLASSIFICATION"
+            ]
+          }
+        },
+        "required": [
+          "features",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "features": [
+          "value_0",
+          "value_1"
+        ],
+        "label": "y",
+        "taskType": "BINARY_CLASSIFICATION"
+      },
+      "rules": {
+        "features": {
+          "features": [
+            "INTEGER",
+            "DECIMAL"
+          ]
+        },
+        "labels": {
+          "label": 2
+        },
+        "distinct": [
+          "features",
+          "label"
+        ],
+        "normalizationAxes": [
+          "features"
+        ]
+      },
+      "optional": true,
+      "datasetFormats": [
+        "CSV"
+      ]
+    },
+    "image-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "imageSize": {
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 4096
+          },
+          "mean": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "std": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 2
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "BINARY_CLASSIFICATION",
+              "MULTICLASS_CLASSIFICATION"
+            ]
+          }
+        },
+        "required": [
+          "imageSize",
+          "mean",
+          "std",
+          "classes"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "BINARY_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classes": {
+                  "maxItems": 2
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "MULTICLASS_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classes": {
+                  "minItems": 3
+                }
+              }
+            }
+          }
+        ]
+      },
+      "example": {
+        "imageSize": 224,
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "classes": [
+          "negative",
+          "positive"
+        ],
+        "taskType": "BINARY_CLASSIFICATION"
+      },
+      "rules": {},
+      "optional": true,
+      "datasetFormats": [
+        "IMAGE_FOLDER"
+      ]
+    },
+    "tabnet-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "classCount": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10000
+          },
+          "preprocessing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "method",
+              "missing",
+              "mean",
+              "std"
+            ],
+            "properties": {
+              "method": {
+                "const": "STANDARDIZE_V1"
+              },
+              "missing": {
+                "enum": [
+                  "REJECT",
+                  "MEAN"
+                ]
+              },
+              "mean": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "std": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "BINARY_CLASSIFICATION",
+              "MULTICLASS_CLASSIFICATION"
+            ]
+          }
+        },
+        "required": [
+          "features",
+          "label",
+          "classCount"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "BINARY_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classCount": {
+                  "const": 2
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "MULTICLASS_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classCount": {
+                  "minimum": 3
+                }
+              }
+            }
+          }
+        ]
+      },
+      "example": {
+        "features": [
+          "value_0",
+          "value_1"
+        ],
+        "label": "y",
+        "classCount": 2,
+        "taskType": "BINARY_CLASSIFICATION"
+      },
+      "rules": {
+        "features": {
+          "features": [
+            "INTEGER",
+            "DECIMAL"
+          ]
+        },
+        "labels": {
+          "label": "classCount"
+        },
+        "distinct": [
+          "features",
+          "label"
+        ],
+        "normalizationAxes": [
+          "features"
+        ]
+      },
+      "optional": true,
+      "datasetFormats": [
+        "CSV"
+      ]
+    },
+    "segmentation-2d-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "imageKey": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "maskKey": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "uniqueItems": true,
+            "maxItems": 3
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "SEGMENTATION"
+            ]
+          }
+        },
+        "required": [
+          "imageKey",
+          "maskKey",
+          "channels"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "imageKey": "images",
+        "maskKey": "masks",
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "taskType": "SEGMENTATION"
+      },
+      "rules": {
+        "distinct": [
+          "imageKey",
+          "maskKey"
+        ]
+      },
+      "optional": true,
+      "datasetFormats": [
+        "TENSOR_DATASET"
+      ]
+    },
+    "segmentation-3d-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "imageKey": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "maskKey": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "SEGMENTATION"
+            ]
+          }
+        },
+        "required": [
+          "imageKey",
+          "maskKey",
+          "channels"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "imageKey": "images",
+        "maskKey": "masks",
+        "channels": [
+          0
+        ],
+        "taskType": "SEGMENTATION"
+      },
+      "rules": {
+        "distinct": [
+          "imageKey",
+          "maskKey"
+        ]
+      },
+      "optional": true,
+      "datasetFormats": [
+        "TENSOR_DATASET"
+      ]
+    },
+    "text-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "textFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "classCount": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10000
+          },
+          "maxLength": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 512
+          },
+          "delimiter": {
+            "enum": [
+              ",",
+              "\t"
+            ]
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "BINARY_CLASSIFICATION",
+              "MULTICLASS_CLASSIFICATION"
+            ]
+          }
+        },
+        "required": [
+          "textFields",
+          "label",
+          "classCount",
+          "maxLength",
+          "delimiter"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "BINARY_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classCount": {
+                  "const": 2
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "MULTICLASS_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classCount": {
+                  "minimum": 3
+                }
+              }
+            }
+          }
+        ]
+      },
+      "example": {
+        "textFields": [
+          "text"
+        ],
+        "label": "y",
+        "classCount": 2,
+        "maxLength": 128,
+        "delimiter": ",",
+        "taskType": "BINARY_CLASSIFICATION"
+      },
+      "rules": {
+        "features": {
+          "textFields": [
+            "TEXT",
+            "STRING"
+          ]
+        },
+        "labels": {
+          "label": "classCount"
+        },
+        "distinct": [
+          "textFields",
+          "label"
+        ]
+      },
+      "optional": true,
+      "datasetFormats": [
+        "CSV",
+        "TSV"
+      ]
+    },
+    "graph-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "nodesKey": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "adjacencyKey": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "labelsKey": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "featureIndices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "classCount": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10000
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "MULTILABEL_CLASSIFICATION"
+            ]
+          }
+        },
+        "required": [
+          "nodesKey",
+          "adjacencyKey",
+          "labelsKey",
+          "featureIndices",
+          "classCount"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "nodesKey": "x",
+        "adjacencyKey": "adj",
+        "labelsKey": "y",
+        "featureIndices": [
+          0,
+          1
+        ],
+        "classCount": 2,
+        "taskType": "MULTILABEL_CLASSIFICATION"
+      },
+      "rules": {
+        "distinct": [
+          "nodesKey",
+          "adjacencyKey",
+          "labelsKey"
+        ]
+      },
+      "optional": true,
+      "datasetFormats": [
+        "GRAPH_JSON"
+      ]
+    }
+  },
   "models": [
     {
       "code": "PYTORCH_EVENT_GRU_CLASSIFIER",
@@ -6,6 +1488,17 @@
       "inputLayout": "event-sequence-v1",
       "lossFunction": "BINARY_CROSS_ENTROPY",
       "aliases": [],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT"
@@ -17,6 +1510,17 @@
       "inputLayout": "time-grid-v1",
       "lossFunction": "BINARY_CROSS_ENTROPY",
       "aliases": [],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT"
@@ -25,8 +1529,20 @@
     {
       "code": "PYTORCH_ELECTROLYTE_BILSTM",
       "optimizer": "ADAM",
+      "inputLayout": "bilstm-v1",
       "lossFunction": "CROSS_ENTROPY",
       "aliases": [],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT"
@@ -40,6 +1556,17 @@
       "aliases": [
         "PYTORCH_AKI_LSTM"
       ],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT"
@@ -53,6 +1580,17 @@
       "aliases": [
         "PYTORCH_AKI_GRU"
       ],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT"
@@ -60,7 +1598,22 @@
     },
     {
       "code": "HARMOFGL_MLP",
+      "optimizer": "ADAM",
+      "inputLayout": "mlp-v1",
       "aliases": [],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
       "provides": [
         "probeRepresentation"
       ],
@@ -70,10 +1623,23 @@
     },
     {
       "code": "SKLEARN_LOGISTIC_REGRESSION",
+      "optimizer": "SGD",
+      "inputLayout": "tabular-v1",
       "aliases": [
         "linear.LogisticRegression",
         "SKLEARN_LOGISTIC_REGRESSION"
       ],
+      "profiles": [
+        "sklearn",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "JSON"
@@ -81,11 +1647,26 @@
     },
     {
       "code": "PYTORCH_DENSENET_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "image-v1",
       "aliases": [
         "DENSENET",
         "HOMO_DENSENET",
         "HomoDenseNet"
       ],
+      "profiles": [
+        "pytorch-vision",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT",
@@ -94,11 +1675,26 @@
     },
     {
       "code": "PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "image-v1",
       "aliases": [
         "TORCHVISION_DENSENET121",
         "DENSENET121",
         "PYTORCH_DENSENET121_CLASSIFIER"
       ],
+      "profiles": [
+        "pytorch-vision",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": true,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
       "provides": [
         "parameterGroups",
         "probeRepresentation",
@@ -110,11 +1706,26 @@
     },
     {
       "code": "PYTORCH_RESNET_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "image-v1",
       "aliases": [
         "RESNET",
         "HOMO_RESNET",
         "HomoResNet"
       ],
+      "profiles": [
+        "pytorch-vision",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
       "provides": [
         "parameterGroups",
         "probeRepresentation"
@@ -126,11 +1737,26 @@
     },
     {
       "code": "PYTORCH_TABNET_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "tabnet-v1",
       "aliases": [
         "TABNET",
         "HOMO_TABNET",
         "HomoTabNetClassifer"
       ],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT",
@@ -139,12 +1765,25 @@
     },
     {
       "code": "PYTORCH_UNET_2D_SEGMENTER",
+      "optimizer": "ADAM",
+      "inputLayout": "segmentation-2d-v1",
       "aliases": [
         "UNET",
         "UNET_2D",
         "HOMO_UNET_2D",
         "HomoUNet2d"
       ],
+      "profiles": [
+        "pytorch-vision",
+        "full"
+      ],
+      "supportedTasks": [
+        "SEGMENTATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "SEGMENTATION": "BCE_DICE"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT",
@@ -153,11 +1792,24 @@
     },
     {
       "code": "PYTORCH_UNET_3D_SEGMENTER",
+      "optimizer": "ADAM",
+      "inputLayout": "segmentation-3d-v1",
       "aliases": [
         "UNET_3D",
         "HOMO_UNET_3D",
         "HomoUNet3d"
       ],
+      "profiles": [
+        "pytorch-vision",
+        "full"
+      ],
+      "supportedTasks": [
+        "SEGMENTATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "SEGMENTATION": "BCE_DICE"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT",
@@ -166,11 +1818,26 @@
     },
     {
       "code": "PYTORCH_BERT_CLASSIFIER",
+      "optimizer": "ADAMW",
+      "inputLayout": "text-v1",
       "aliases": [
         "BERT",
         "HOMO_BERT",
         "HomoBertClassifier"
       ],
+      "profiles": [
+        "pytorch-nlp",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT",
@@ -179,12 +1846,27 @@
     },
     {
       "code": "PYTORCH_CLINICAL_BERT_CLASSIFIER",
+      "optimizer": "ADAMW",
+      "inputLayout": "text-v1",
       "aliases": [
         "CLINICAL_BERT",
         "CLINICALBERT",
         "HOMO_CLINICAL_BERT",
         "HomoClinicalBert"
       ],
+      "profiles": [
+        "pytorch-nlp",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT",
@@ -193,11 +1875,24 @@
     },
     {
       "code": "PYTORCH_GCN_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "graph-v1",
       "aliases": [
         "GCN",
         "HOMO_GCN",
         "HomoGcn"
       ],
+      "profiles": [
+        "pytorch-graph",
+        "full"
+      ],
+      "supportedTasks": [
+        "MULTILABEL_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "MULTILABEL_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
       "provides": [],
       "formats": [
         "PYTORCH_STATE_DICT",

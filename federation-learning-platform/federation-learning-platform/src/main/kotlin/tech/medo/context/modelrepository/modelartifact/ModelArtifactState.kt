@@ -45,13 +45,19 @@ class ModelArtifactState @EntityCreator constructor() {
     var trainingJobId: UUID? = null
     var trainingJobObjective: String? = null
     var roundId: UUID? = null
+    var baseGlobalModelId: UUID? = null
+    var trainingRunConfigurationId: UUID? = null
+    var featureSchemaId: UUID? = null
+    var featureSchemaVersion: String? = null
+    var roundNumber: Int? = null
+    var modelInputConfig: String? = null
+    var trainingSnapshot: String? = null
     var personalizedModelStorageLocation: String? = null
     var platformManagedArtifactRef: String? = null
     var personalizationMode: String? = null
     var personalizationTargetType: String? = null
     var personalizationTargetId: UUID? = null
     var personalizationCohortId: UUID? = null
-    var baseGlobalModelId: UUID? = null
 
     @EventSourcingHandler
     fun evolve(event: ModelArtifactRegisteredEvent): ModelArtifactState = apply {
@@ -99,6 +105,13 @@ class ModelArtifactState @EntityCreator constructor() {
         trainingJobId = event.trainingJobId
         trainingJobObjective = event.trainingJobObjective
         roundId = event.roundId
+        baseGlobalModelId = event.baseGlobalModelId
+        trainingRunConfigurationId = event.trainingRunConfigurationId
+        featureSchemaId = event.featureSchemaId
+        featureSchemaVersion = event.featureSchemaVersion
+        roundNumber = event.roundNumber
+        modelInputConfig = event.modelInputConfig
+        trainingSnapshot = event.trainingSnapshot
     }
 
     @EventSourcingHandler
@@ -127,5 +140,11 @@ class ModelArtifactState @EntityCreator constructor() {
         personalizationTargetId = event.personalizationTargetId
         personalizationCohortId = event.personalizationCohortId
         baseGlobalModelId = event.baseGlobalModelId
+        trainingRunConfigurationId = event.trainingRunConfigurationId
+        featureSchemaId = event.featureSchemaId
+        featureSchemaVersion = event.featureSchemaVersion
+        roundNumber = event.roundNumber
+        modelInputConfig = event.modelInputConfig
+        trainingSnapshot = event.trainingSnapshot
     }
 }

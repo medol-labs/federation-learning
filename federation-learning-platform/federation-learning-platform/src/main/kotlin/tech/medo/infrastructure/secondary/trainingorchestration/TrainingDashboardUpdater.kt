@@ -55,9 +55,17 @@ class TrainingDashboardUpdater(
         refresh(event.trainingJobId) { stopReason = event.cancelReason }
     }
 
+    override fun update(event: TrainingJobQualityRejectedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId)
+    }
+
     override fun update(event: TrainingJobCompletedEvent, message: EventMessage) {
         super.update(event, message)
-        refresh(event.trainingJobId) { globalAccuracy = event.finalGlobalAccuracy }
+        refresh(event.trainingJobId) {
+            globalAccuracy = event.finalGlobalAccuracy
+            roundProgressPercent = 100
+        }
     }
 
     override fun update(event: TrainingRoundStartedEvent, message: EventMessage) {
@@ -79,7 +87,10 @@ class TrainingDashboardUpdater(
 
     override fun update(event: TrainingRoundCompletedEvent, message: EventMessage) {
         super.update(event, message)
-        refresh(event.trainingJobId) { roundProgressPercent = progress(event.roundNumber, event.maxRounds) }
+        refresh(event.trainingJobId) {
+            roundProgressPercent = if (event.trainingStopped) 100 else progress(event.roundNumber, event.maxRounds)
+            stopReason = event.stopReason.takeIf { event.trainingStopped }
+        }
     }
 
     private fun progress(completed: Int, total: Int) =
@@ -111,7 +122,7 @@ class TrainingDashboardUpdater(
                 TrainingJobStateEnum.Draft -> 1
                 TrainingJobStateEnum.Submitted -> 2
                 TrainingJobStateEnum.Running, TrainingJobStateEnum.Paused -> 3
-                TrainingJobStateEnum.Canceled, TrainingJobStateEnum.Completed -> 4
+                TrainingJobStateEnum.Canceled, TrainingJobStateEnum.Completed, TrainingJobStateEnum.Failed -> 4
                 else -> null
             }
             canSubmit = state == TrainingJobStateEnum.Draft

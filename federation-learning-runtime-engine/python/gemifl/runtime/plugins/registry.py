@@ -3,6 +3,11 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from importlib import import_module
+from typing import Callable
+
+from ..binary_scorers import logistic_scores, mlp_scores, sequence_scores
+
+from .input_layouts import INPUT_LAYOUTS
 
 
 @dataclass(frozen=True)
@@ -12,7 +17,6 @@ class PluginRegistration:
     module: str
     class_name: str
     supported_formats: tuple[str, ...] = ()
-    supported_tasks: tuple[str, ...] = ()
     supported_update_formats: tuple[str, ...] = ()
     profiles: tuple[str, ...] = ("full",)
     provides: tuple[str, ...] = ()
@@ -21,6 +25,28 @@ class PluginRegistration:
     optimizer: str | None = None
     loss_function: str | None = None
     input_layout: str | None = None
+    local_adaptation: bool = False
+    task_loss: str | tuple[str, ...] | None = None
+    binary_scorer: Callable | None = None
+
+    @property
+    def task_losses(self):
+        loss = self.task_loss or self.loss_function
+        if not loss:
+            return {}
+        if isinstance(loss, str):
+            return dict.fromkeys(self.supported_tasks, loss)
+        return dict(zip(self.supported_tasks, loss, strict=True))
+
+    @property
+    def input_contract(self):
+        return INPUT_LAYOUTS[self.input_layout] if self.input_layout else None
+
+    @property
+    def supported_tasks(self):
+        if not self.input_contract:
+            return ()
+        return tuple(self.input_contract["schema"]["properties"]["taskType"]["enum"])
 
 
 PROFILE_ALIASES = {
@@ -37,8 +63,9 @@ PROFILE_ALIASES = {
 
 MODEL_PLUGIN_REGISTRY = (
     *(PluginRegistration(code=code, aliases=(), module="gemifl.runtime.plugins.event_sequence",
+                         binary_scorer=sequence_scores,
                          class_name=cls, supported_formats=("PYTORCH_STATE_DICT",),
-                         supported_tasks=("BINARY_CLASSIFICATION",), profiles=("pytorch-tabular", "full"),
+                         profiles=("pytorch-tabular", "full"),
                          optimizer="ADAM", loss_function="BINARY_CROSS_ENTROPY", input_layout=layout)
       for code, cls, layout in (
           ("PYTORCH_EVENT_GRU_CLASSIFIER", "EventPlugin", "event-sequence-v1"),
@@ -46,25 +73,33 @@ MODEL_PLUGIN_REGISTRY = (
       )),
     *(PluginRegistration(code=code, aliases=aliases,
                          module="gemifl.runtime.plugins.clinical_sequence",
-                         class_name=cls, supported_formats=("PYTORCH_STATE_DICT",), supported_tasks=(task,),
+                         binary_scorer=sequence_scores if task == "BINARY_CLASSIFICATION" else None,
+                         class_name=cls, supported_formats=("PYTORCH_STATE_DICT",),
                          optimizer=optimizer, loss_function=loss,
-                         input_layout="sequence-classifier-v1" if task == "BINARY_CLASSIFICATION" else None,
+                         input_layout="sequence-classifier-v1" if task == "BINARY_CLASSIFICATION" else "bilstm-v1",
                          profiles=("pytorch-tabular", "full")) for code, cls, task, optimizer, loss, aliases in (
         ("PYTORCH_ELECTROLYTE_BILSTM", "ElectrolytePlugin", "MULTICLASS_CLASSIFICATION", "ADAM", "CROSS_ENTROPY", ()),
         ("PYTORCH_LSTM_CLASSIFIER", "LstmClassifierPlugin", "BINARY_CLASSIFICATION", "ADAMW", "BINARY_CROSS_ENTROPY", ("PYTORCH_AKI_LSTM",)),
         ("PYTORCH_GRU_CLASSIFIER", "GruClassifierPlugin", "BINARY_CLASSIFICATION", "ADAMW", "BINARY_CROSS_ENTROPY", ("PYTORCH_AKI_GRU",)),
     )),
     PluginRegistration(code="HARMOFGL_MLP", aliases=(), module="gemifl.runtime.plugins.harmofgl.runtime",
+                       binary_scorer=mlp_scores,
                        provides=("probeRepresentation",),
-                       class_name="HarmoFGLTrainingPlugin", supported_formats=("PYTORCH_STATE_DICT",), supported_tasks=("BINARY_CLASSIFICATION", "MULTICLASS_CLASSIFICATION"),
+                       class_name="HarmoFGLTrainingPlugin",
+                       input_layout="mlp-v1", supported_formats=("PYTORCH_STATE_DICT",),
+                       task_loss=("BINARY_CROSS_ENTROPY", "CROSS_ENTROPY"),
+                       optimizer="ADAM",
                        profiles=("pytorch-tabular", "full")),
     PluginRegistration(
         code="SKLEARN_LOGISTIC_REGRESSION",
+        binary_scorer=logistic_scores,
         aliases=("linear.LogisticRegression", "SKLEARN_LOGISTIC_REGRESSION"),
         module="gemifl.runtime.plugins.sklearn_logistic_regression",
         class_name="SklearnLogisticRegressionPlugin",
+        input_layout="tabular-v1",
+        optimizer="SGD",
+        task_loss="BINARY_CROSS_ENTROPY",
         supported_formats=("JSON",),
-        supported_tasks=("BINARY_CLASSIFICATION",),
         profiles=("sklearn", "full"),
     ),
     PluginRegistration(
@@ -72,18 +107,23 @@ MODEL_PLUGIN_REGISTRY = (
         aliases=("DENSENET", "HOMO_DENSENET", "HomoDenseNet"),
         module="gemifl.runtime.plugins.densenet",
         class_name="DenseNetPlugin",
+        input_layout="image-v1",
+        optimizer="ADAM",
+        task_loss="CROSS_ENTROPY",
         supported_formats=("PYTORCH_STATE_DICT", "PICKLE"),
-        supported_tasks=("IMAGE_CLASSIFICATION", "MEDICAL_IMAGE_CLASSIFICATION"),
         profiles=("pytorch-vision", "full"),
     ),
     PluginRegistration(
         code="PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER",
+        local_adaptation=True,
         provides=("parameterGroups", "probeRepresentation", "phasedTraining"),
         aliases=("TORCHVISION_DENSENET121", "DENSENET121", "PYTORCH_DENSENET121_CLASSIFIER"),
         module="gemifl.runtime.plugins.torchvision_densenet",
         class_name="TorchvisionDenseNet121ClassifierPlugin",
+        input_layout="image-v1",
+        optimizer="ADAM",
+        task_loss="CROSS_ENTROPY",
         supported_formats=("PYTORCH_STATE_DICT",),
-        supported_tasks=("IMAGE_CLASSIFICATION", "MEDICAL_IMAGE_CLASSIFICATION"),
         profiles=("pytorch-vision", "full"),
     ),
     PluginRegistration(
@@ -92,8 +132,10 @@ MODEL_PLUGIN_REGISTRY = (
         aliases=("RESNET", "HOMO_RESNET", "HomoResNet"),
         module="gemifl.runtime.plugins.resnet",
         class_name="ResNetPlugin",
+        input_layout="image-v1",
+        optimizer="ADAM",
+        task_loss="CROSS_ENTROPY",
         supported_formats=("PYTORCH_STATE_DICT", "PICKLE"),
-        supported_tasks=("IMAGE_CLASSIFICATION", "MEDICAL_IMAGE_CLASSIFICATION"),
         profiles=("pytorch-vision", "full"),
     ),
     PluginRegistration(
@@ -101,8 +143,10 @@ MODEL_PLUGIN_REGISTRY = (
         aliases=("TABNET", "HOMO_TABNET", "HomoTabNetClassifer"),
         module="gemifl.runtime.plugins.tabnet",
         class_name="TabNetPlugin",
+        input_layout="tabnet-v1",
+        optimizer="ADAM",
+        task_loss="CROSS_ENTROPY",
         supported_formats=("PYTORCH_STATE_DICT", "PICKLE"),
-        supported_tasks=("TABULAR_CLASSIFICATION", "BINARY_CLASSIFICATION", "MULTICLASS_CLASSIFICATION"),
         profiles=("pytorch-tabular", "full"),
     ),
     PluginRegistration(
@@ -110,8 +154,10 @@ MODEL_PLUGIN_REGISTRY = (
         aliases=("UNET", "UNET_2D", "HOMO_UNET_2D", "HomoUNet2d"),
         module="gemifl.runtime.plugins.unet",
         class_name="UNet2DPlugin",
+        input_layout="segmentation-2d-v1",
+        optimizer="ADAM",
+        task_loss="BCE_DICE",
         supported_formats=("PYTORCH_STATE_DICT", "PICKLE"),
-        supported_tasks=("IMAGE_SEGMENTATION", "MEDICAL_IMAGE_SEGMENTATION"),
         profiles=("pytorch-vision", "full"),
     ),
     PluginRegistration(
@@ -119,8 +165,10 @@ MODEL_PLUGIN_REGISTRY = (
         aliases=("UNET_3D", "HOMO_UNET_3D", "HomoUNet3d"),
         module="gemifl.runtime.plugins.unet",
         class_name="UNet3DPlugin",
+        input_layout="segmentation-3d-v1",
+        optimizer="ADAM",
+        task_loss="BCE_DICE",
         supported_formats=("PYTORCH_STATE_DICT", "PICKLE"),
-        supported_tasks=("IMAGE_SEGMENTATION", "MEDICAL_IMAGE_SEGMENTATION"),
         profiles=("pytorch-vision", "full"),
     ),
     PluginRegistration(
@@ -128,8 +176,10 @@ MODEL_PLUGIN_REGISTRY = (
         aliases=("BERT", "HOMO_BERT", "HomoBertClassifier"),
         module="gemifl.runtime.plugins.bert",
         class_name="BertPlugin",
+        input_layout="text-v1",
+        optimizer="ADAMW",
+        task_loss="BINARY_CROSS_ENTROPY",
         supported_formats=("PYTORCH_STATE_DICT", "PICKLE"),
-        supported_tasks=("TEXT_CLASSIFICATION", "NLP_CLASSIFICATION"),
         profiles=("pytorch-nlp", "full"),
     ),
     PluginRegistration(
@@ -137,8 +187,10 @@ MODEL_PLUGIN_REGISTRY = (
         aliases=("CLINICAL_BERT", "CLINICALBERT", "HOMO_CLINICAL_BERT", "HomoClinicalBert"),
         module="gemifl.runtime.plugins.clinical_bert",
         class_name="ClinicalBertPlugin",
+        input_layout="text-v1",
+        optimizer="ADAMW",
+        task_loss="CROSS_ENTROPY",
         supported_formats=("PYTORCH_STATE_DICT", "PICKLE"),
-        supported_tasks=("TEXT_CLASSIFICATION", "CLINICAL_TEXT_CLASSIFICATION"),
         profiles=("pytorch-nlp", "full"),
     ),
     PluginRegistration(
@@ -146,8 +198,10 @@ MODEL_PLUGIN_REGISTRY = (
         aliases=("GCN", "HOMO_GCN", "HomoGcn"),
         module="gemifl.runtime.plugins.gcn",
         class_name="GCNPlugin",
+        input_layout="graph-v1",
+        optimizer="ADAM",
+        task_loss="BINARY_CROSS_ENTROPY",
         supported_formats=("PYTORCH_STATE_DICT", "PICKLE"),
-        supported_tasks=("GRAPH_CLASSIFICATION", "MOLECULAR_GRAPH_CLASSIFICATION"),
         profiles=("pytorch-graph", "full"),
     ),
 )
@@ -230,6 +284,7 @@ def model_plugin_capabilities() -> list[dict]:
             "aliases": list(registration.aliases),
             "supportedFormats": list(registration.supported_formats),
             "supportedTasks": list(registration.supported_tasks),
+            **({"inputLayout": registration.input_layout} if registration.input_layout else {}),
             "provides": list(registration.provides),
             "profiles": list(registration.profiles),
         }

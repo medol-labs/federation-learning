@@ -56,6 +56,21 @@ export const RoundSubmissionLedgerSchema = z.object({
     }
   }, z.array(ModelUpdateReceiptSchema))
 });
+export const GlobalEvaluationMetricSchema = z.object({
+  metricCode: z.string(),
+  metricValue: z.coerce.number().optional().nullable()
+});
+export const GlobalEvaluationMetricsSchema = z.object({
+  observations: z.preprocess((value) => {
+    if (typeof value !== "string") return value;
+    if (!value.trim()) return [];
+    try {
+      return JSON.parse(value);
+    } catch {
+      return value;
+    }
+  }, z.array(GlobalEvaluationMetricSchema))
+});
 export const NotificationCategorySchema = z.enum(["SYSTEM", "DATA_EXCHANGE", "SECURITY"]);
 export const NotificationSeveritySchema = z.enum(["INFO", "SUCCESS", "WARNING", "ERROR"]);
 export const NotificationToastPolicySchema = z.enum(["NONE", "DEFAULT", "IMPORTANT"]);
@@ -411,6 +426,10 @@ export const DefineTrainingRunConfigurationCommandSchema = z.object({
   optimizer: z.string(),
   lossFunction: z.string(),
   modelInputConfig: z.string().optional().nullable(),
+  evaluationConfig: z.string().optional().nullable(),
+  selectionMetric: z.string().optional().nullable(),
+  targetScore: z.coerce.number().optional().nullable(),
+  patienceRounds: z.coerce.number().int().optional().nullable(),
   gradientClippingNorm: z.coerce.number().optional().nullable(),
   secureAggregationRequired: z.boolean(),
   minimumAccuracy: z.coerce.number(),
@@ -452,6 +471,10 @@ export const UpdateTrainingRunConfigurationCommandSchema = z.object({
   optimizer: z.string(),
   lossFunction: z.string(),
   modelInputConfig: z.string().optional().nullable(),
+  evaluationConfig: z.string().optional().nullable(),
+  selectionMetric: z.string().optional().nullable(),
+  targetScore: z.coerce.number().optional().nullable(),
+  patienceRounds: z.coerce.number().int().optional().nullable(),
   gradientClippingNorm: z.coerce.number().optional().nullable(),
   secureAggregationRequired: z.boolean(),
   minimumAccuracy: z.coerce.number(),

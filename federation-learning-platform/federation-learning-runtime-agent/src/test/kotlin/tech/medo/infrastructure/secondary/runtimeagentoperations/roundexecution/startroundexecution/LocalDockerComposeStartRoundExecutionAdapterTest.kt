@@ -41,7 +41,7 @@ class LocalDockerComposeStartRoundExecutionAdapterTest {
             manager, client, bindingRepository(listOf(binding(filePath = "/workspace/datasets/images"))),
             PlatformTrainingParametersClient { id ->
                 assertEquals(plan.trainingRunConfigurationId, id)
-                ExecutionTrainingParameters(200, 0.05)
+                ExecutionTrainingParameters(200, 0.05, optimizer = "SGD", lossFunction = "BINARY_CROSS_ENTROPY", gradientClippingNorm = 1.5)
             }
         )
         val digest = "sha256:" + "a".repeat(64)
@@ -51,6 +51,9 @@ class LocalDockerComposeStartRoundExecutionAdapterTest {
         assertEquals(listOf(image), images)
         assertEquals(200, client.jobs.single().modelParameter["epoch"])
         assertEquals(0.05, client.jobs.single().modelParameter["learningRate"])
+        assertEquals("SGD", client.jobs.single().modelParameter["optimizer"])
+        assertEquals("BINARY_CROSS_ENTROPY", client.jobs.single().modelParameter["lossFunction"])
+        assertEquals(1.5, client.jobs.single().modelParameter["gradientClippingNorm"])
     }
 
     @Test

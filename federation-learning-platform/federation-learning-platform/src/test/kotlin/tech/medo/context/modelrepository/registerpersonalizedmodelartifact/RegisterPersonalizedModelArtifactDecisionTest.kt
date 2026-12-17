@@ -33,6 +33,9 @@ class RegisterPersonalizedModelArtifactDecisionTest {
             trainingJobId = java.util.UUID.randomUUID(),
             trainingJobObjective = "",
             roundId = java.util.UUID.randomUUID(),
+            trainingRunConfigurationId = java.util.UUID.randomUUID(),
+            featureSchemaId = java.util.UUID.randomUUID(),
+            roundNumber = 0,
             personalizationMode = null,
             personalizationTargetType = null,
             personalizationTargetId = null,
@@ -69,5 +72,8 @@ class RegisterPersonalizedModelArtifactDecisionTest {
         assertEquals(command.personalizationTargetId, event.personalizationTargetId)
         assertEquals(command.personalizationCohortId, event.personalizationCohortId)
         assertEquals(command.baseGlobalModelId, event.baseGlobalModelId)
+        assertEquals(command.trainingRunConfigurationId, event.trainingRunConfigurationId)
+        assertEquals(command.featureSchemaId, event.featureSchemaId)
+        assertEquals(command.roundNumber, event.roundNumber)
     }
 }

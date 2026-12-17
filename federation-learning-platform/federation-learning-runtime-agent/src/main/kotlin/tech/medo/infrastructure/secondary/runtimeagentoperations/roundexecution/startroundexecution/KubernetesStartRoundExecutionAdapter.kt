@@ -93,9 +93,9 @@ class KubernetesStartRoundExecutionAdapter(
             operation = "train",
             input = buildMap {
                 put("dataset", datasetInput(datasetPath))
-                if (!input.baseModelArtifactUri.startsWith("builtin://")) put("globalModel", input.baseModelArtifactUri)
+                if (!input.baseModelArtifactUri.startsWith("builtin://")) put("globalModel", properties.modelLocation(input.baseModelArtifactUri))
                 input.personalizedBaseModelArtifactUri?.takeIf { it.isNotBlank() }
-                    ?.let { put("personalizedBaseModel", it) }
+                    ?.let { put("personalizedBaseModel", properties.modelLocation(it)) }
             },
             output = mapOf(
                 "localUpdate" to "$outputRoot/local_update.json",
@@ -105,13 +105,13 @@ class KubernetesStartRoundExecutionAdapter(
             ) + personalizedOutputs(outputRoot) + input.ciphertextOutput(outputRoot),
             modelParameter = mapOf(
                 "modelPlugin" to modelPlugin,
+                "initialSeed" to (input.baseModelId.hashCode() and Int.MAX_VALUE),
+                "baseModelArtifactDigest" to input.baseModelArtifactDigest.takeIf {
+                    input.baseModelArtifactUri.startsWith("file://") && !input.baseModelArtifactUri.startsWith("file:///")
+                },
                 "engine" to "python",
                 "process" to "train",
-                "epochs" to parameters.localEpochs,
-                "epoch" to parameters.localEpochs,
-                "batchSize" to parameters.batchSize,
-                "learningRate" to parameters.learningRate
-            ) + input.personalizationParameters() + input.modelInputConfig?.let {
+            ) + parameters.engineParameters() + input.personalizationParameters() + input.modelInputConfig?.let {
                 mapOf("modelInputConfig" to com.fasterxml.jackson.databind.ObjectMapper().readTree(it))
             }.orEmpty(),
             jobParameter = input.protectionParameters(),

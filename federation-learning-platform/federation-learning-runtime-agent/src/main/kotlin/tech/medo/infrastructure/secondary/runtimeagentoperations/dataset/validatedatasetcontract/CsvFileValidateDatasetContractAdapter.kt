@@ -3,6 +3,7 @@ package tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.valida
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetBindingLookup
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetBindingMatch
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetFormat
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.parser
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.resolveRuntimeDatasetPath
@@ -11,7 +12,6 @@ import tech.medo.runtimeagentoperations.datasetcapability.DatasetCapabilityReadM
 import tech.medo.runtimeagentoperations.validatedatasetcontract.ValidateDatasetContractInput
 import tech.medo.runtimeagentoperations.validatedatasetcontract.ValidateDatasetContractResult
 import tech.medo.runtimeagentoperations.validatedatasetcontract.ValidateDatasetContractService
-import org.apache.commons.csv.CSVFormat
 import java.io.IOException
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -31,7 +31,7 @@ class CsvFileValidateDatasetContractAdapter(
     private val datasetContainerRoot: String = "/workspace/datasets"
 ) : ValidateDatasetContractService {
     override fun supports(input: ValidateDatasetContractInput): Boolean =
-        findCsvBinding(input) != null
+        findDelimitedBinding(input) != null
 
     override fun execute(input: ValidateDatasetContractInput): ValidateDatasetContractResult {
         val datasetCapability = datasetCapabilityRepository.findById(input.datasetId)
@@ -45,35 +45,36 @@ class CsvFileValidateDatasetContractAdapter(
             return rejected("Dataset feature schema snapshot has no features for dataset ${input.datasetId}.")
         }
 
-        val binding = findCsvBinding(input)
-            ?: return rejected("CSV runtime dataset binding was not found for dataset ${input.datasetId}.")
+        val binding = findDelimitedBinding(input)
+            ?: return rejected("Delimited runtime dataset binding was not found for dataset ${input.datasetId}.")
 
+        val format = binding.format
         val filePath = binding.filePath?.trim()
         if (filePath.isNullOrEmpty()) {
-            return rejected("CSV runtime dataset binding filePath is required.")
+            return rejected("$format runtime dataset binding filePath is required.")
         }
 
         val path = resolveRuntimeDatasetPath(filePath, datasetHostRoot, datasetContainerRoot)
         if (!Files.isRegularFile(path)) {
-            return rejected("CSV dataset file does not exist: $filePath")
+            return rejected("$format dataset file does not exist: $filePath")
         }
         if (!Files.isReadable(path)) {
-            return rejected("CSV dataset file is not readable: $filePath")
+            return rejected("$format dataset file is not readable: $filePath")
         }
 
         val profile = try {
-            readCsvProfile(path, datasetCapability)
+            readCsvProfile(path, format, datasetCapability)
         } catch (_: IOException) {
-            return rejected("CSV dataset could not be read as a valid CSV file.")
+            return rejected("$format dataset could not be read as a valid $format file.")
         } catch (_: IllegalStateException) {
-            return rejected("CSV dataset could not be read as a valid CSV file.")
-        } ?: return rejected("CSV dataset file is empty: $filePath")
+            return rejected("$format dataset could not be read as a valid $format file.")
+        } ?: return rejected("$format dataset file is empty: $filePath")
 
         if (profile.headerColumns.isEmpty()) {
-            return rejected("CSV dataset file has no readable header: $filePath")
+            return rejected("$format dataset file has no readable header: $filePath")
         }
         if (profile.sampleRowCount == 0) {
-            return rejected("CSV dataset file has no readable sample row: $filePath")
+            return rejected("$format dataset file has no readable sample row: $filePath")
         }
 
         val schemaResult = profile.validateSchema()
@@ -106,12 +107,12 @@ class CsvFileValidateDatasetContractAdapter(
             failureReason = reason
         )
 
-    private fun findCsvBinding(input: ValidateDatasetContractInput): RuntimeDatasetBindingMatch? =
-        bindingRepository.find(input.datasetId, RuntimeDatasetFormat.CSV, null)
+    private fun findDelimitedBinding(input: ValidateDatasetContractInput): RuntimeDatasetBindingMatch? =
+        bindingRepository.resolve(input.datasetId, RuntimeDatasetFormat.delimited, null)
 
-    private fun readCsvProfile(path: Path, dataset: DatasetCapabilityReadModel): CsvProfile? {
+    private fun readCsvProfile(path: Path, format: RuntimeDatasetFormat, dataset: DatasetCapabilityReadModel): CsvProfile? {
         Files.newBufferedReader(path).use { reader ->
-            CSVFormat.DEFAULT.parse(reader).use { parser ->
+            format.parser().parse(reader).use { parser ->
                 val rows = parser.iterator()
                 if (!rows.hasNext()) return null
                 val header = rows.next().map { it.removePrefix("\uFEFF").trim() }
@@ -119,16 +120,16 @@ class CsvFileValidateDatasetContractAdapter(
                 val featureErrors = linkedSetOf<String>()
                 val labelErrors = linkedSetOf<String>()
                 if (header.any { it.isBlank() } || positions.size != header.size) {
-                    featureErrors.add("CSV requires nonempty, distinct column names.")
+                    featureErrors.add("$format requires nonempty, distinct column names.")
                 }
                 val features = dataset.features.mapNotNull { field ->
                     val index = positions[normalize(field.featureName)]
-                    if (index == null && field.required) featureErrors.add("CSV dataset is missing feature columns: ${field.featureName}.")
+                    if (index == null && field.required) featureErrors.add("$format dataset is missing feature columns: ${field.featureName}.")
                     index?.let { it to field }
                 }
                 val labels = dataset.labels.mapNotNull { field ->
                     val index = positions[normalize(field.labelName)]
-                    if (index == null) labelErrors.add("CSV dataset is missing label columns: ${field.labelName}.")
+                    if (index == null) labelErrors.add("$format dataset is missing label columns: ${field.labelName}.")
                     index?.let { it to field }
                 }
                 var rowCount = 0
@@ -142,18 +143,18 @@ class CsvFileValidateDatasetContractAdapter(
                     for ((index, feature) in features) {
                         val value = if (index < cells.size()) cells[index].trim() else ""
                         if ((value.isEmpty() && !feature.nullable) || (value.isNotEmpty() && !matchesType(value, feature.dataType))) {
-                            featureErrors.add("CSV feature ${feature.featureName} has an invalid or missing value.")
+                            featureErrors.add("$format feature ${feature.featureName} has an invalid or missing value.")
                         }
                     }
                     for ((index, label) in labels) {
                         val value = if (index < cells.size()) cells[index].trim() else ""
                         if (value.isEmpty() || !matchesType(value, label.dataType)
                             || (!label.isMultilabel && label.classLabels.isNotEmpty() && value !in label.classLabels)) {
-                            labelErrors.add("CSV label ${label.labelName} has an invalid or missing value.")
+                            labelErrors.add("$format label ${label.labelName} has an invalid or missing value.")
                         }
                     }
                 }
-                if (invalidRows > 0) featureErrors.add("CSV records do not match the header width.")
+                if (invalidRows > 0) featureErrors.add("$format records do not match the header width.")
                 return CsvProfile(header, rowCount, invalidRows, missingCells, rowCount * header.size, featureErrors, labelErrors)
             }
         }

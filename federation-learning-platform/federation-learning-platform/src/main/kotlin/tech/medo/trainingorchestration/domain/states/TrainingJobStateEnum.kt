@@ -6,5 +6,6 @@ enum class TrainingJobStateEnum {
     Running,
     Paused,
     Canceled,
-    Completed
+    Completed,
+    Failed
 }

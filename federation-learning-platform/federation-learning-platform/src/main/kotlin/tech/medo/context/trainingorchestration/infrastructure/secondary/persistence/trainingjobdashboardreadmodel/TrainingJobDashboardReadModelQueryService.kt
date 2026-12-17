@@ -54,6 +54,9 @@ class TrainingJobDashboardReadModelQueryService(
             criteria.roundProgressPercent?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingJobDashboardReadModelEntity>, Expression<Int>> { root -> root.get("roundProgressPercent") })) }
             criteria.globalAccuracy?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingJobDashboardReadModelEntity>, Expression<BigDecimal>> { root -> root.get("globalAccuracy") })) }
             criteria.finalModelId?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingJobDashboardReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("finalModelId") as JpaExpression<UUID>).cast(String::class.java) })) }
+            criteria.bestIteration?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingJobDashboardReadModelEntity>, Expression<Int>> { root -> root.get("bestIteration") })) }
+            criteria.selectionMetric?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingJobDashboardReadModelEntity>, Expression<String>> { root -> root.get("selectionMetric") })) }
+            criteria.bestScore?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingJobDashboardReadModelEntity>, Expression<BigDecimal>> { root -> root.get("bestScore") })) }
             criteria.personalizedModelCount?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingJobDashboardReadModelEntity>, Expression<Int>> { root -> root.get("personalizedModelCount") })) }
             criteria.meanPersonalizedAccuracy?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingJobDashboardReadModelEntity>, Expression<BigDecimal>> { root -> root.get("meanPersonalizedAccuracy") })) }
             criteria.worstPersonalizedAccuracy?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingJobDashboardReadModelEntity>, Expression<BigDecimal>> { root -> root.get("worstPersonalizedAccuracy") })) }
@@ -150,6 +153,9 @@ class TrainingJobDashboardReadModelQueryService(
             it.roundProgressPercent = this@toProjection.roundProgressPercent
             it.globalAccuracy = this@toProjection.globalAccuracy
             it.finalModelId = this@toProjection.finalModelId
+            it.bestIteration = this@toProjection.bestIteration
+            it.selectionMetric = this@toProjection.selectionMetric
+            it.bestScore = this@toProjection.bestScore
             it.personalizedModelCount = this@toProjection.personalizedModelCount
             it.meanPersonalizedAccuracy = this@toProjection.meanPersonalizedAccuracy
             it.worstPersonalizedAccuracy = this@toProjection.worstPersonalizedAccuracy

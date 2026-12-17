@@ -23,6 +23,18 @@ class TrainingRoundEventCompatibilityModule : SimpleModule("training-round-compl
 
         override fun deserialize(parser: JsonParser, context: DeserializationContext): Any {
             val node = parser.codec.readTree<ObjectNode>(parser)
+            if (!node.has("trainingStopped")) {
+                val stopped = node.required("roundNumber").intValue() >= node.required("maxRounds").intValue()
+                node.put("trainingStopped", stopped)
+                node.put("stopReason", if (stopped) "MAX_ROUNDS" else "CONTINUE")
+                node.put("selectionMetric", "ACCURACY")
+                node.set<JsonNode>("bestScore", node.required("globalAccuracy"))
+                node.set<JsonNode>("bestAccuracy", node.required("globalAccuracy"))
+                node.set<JsonNode>("bestIteration", node.required("roundNumber"))
+                node.set<JsonNode>("bestEvaluationId", node.required("roundId"))
+                node.set<JsonNode>("bestModelId", node.required("aggregatedModelId"))
+                node.set<JsonNode>("bestCheckpointDigest", node.required("modelArtifactDigest"))
+            }
             if (!node.has("nextRoundId")) {
                 val job = UUID.fromString(node.required("trainingJobId").asText())
                 val round = node.required("roundNumber").intValue()

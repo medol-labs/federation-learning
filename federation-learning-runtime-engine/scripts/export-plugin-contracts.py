@@ -5,16 +5,21 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
-from gemifl.runtime.plugins.registry import AGGREGATION_PLUGIN_REGISTRY, MODEL_PLUGIN_REGISTRY
+from gemifl.runtime.plugins.registry import AGGREGATION_PLUGIN_REGISTRY, MODEL_PLUGIN_REGISTRY, PROFILE_ALIASES
+from gemifl.runtime.plugins.input_layouts import DATASET_FORMATS
 
 
 def render():
     return json.dumps({
+        "profileAliases": PROFILE_ALIASES,
+        "inputLayouts": {p.input_layout: {**p.input_contract, "datasetFormats": DATASET_FORMATS[p.input_layout]}
+                         for p in MODEL_PLUGIN_REGISTRY if p.input_layout},
         "models": [
             dict(code=p.code, **({"optimizer": p.optimizer} if p.optimizer else {}),
                  **({"inputLayout": p.input_layout} if p.input_layout else {}),
                  **({"lossFunction": p.loss_function} if p.loss_function else {}),
-                 aliases=p.aliases, provides=p.provides, formats=p.supported_formats)
+                 aliases=p.aliases, profiles=p.profiles, supportedTasks=p.supported_tasks, localAdaptation=p.local_adaptation,
+                 taskLosses=p.task_losses, provides=p.provides, formats=p.supported_formats)
             for p in MODEL_PLUGIN_REGISTRY
         ],
         "algorithms": [
@@ -29,25 +34,34 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--input-examples", type=Path, help="Export console JSON input examples")
+    parser.add_argument("--agent", type=Path, help="Export the same contracts for execution plan preflight")
+    parser.add_argument("--input-examples", type=Path, help="Export console examples and adjacent model-input-contracts.json")
     args = parser.parse_args()
-    if args.check:
-        if args.output.read_text() != render():
-            sys.exit("Platform plugin contracts differ from the runtime registry")
-    else:
-        args.output.write_text(render())
+    for output in filter(None, (args.output, args.agent)):
+        if args.check:
+            if output.read_text() != render():
+                sys.exit(f"Plugin contracts differ from the runtime registry: {output}")
+        else:
+            output.write_text(render())
     if args.input_examples:
-        example = {
-            "channels": [["value_0", "value_1", "value_2"], ["interval_0", "interval_1", "interval_2"]],
-            "staticFields": [], "label": "y",
-        }
-        examples = {"sequence-classifier-v1": example}
-        events = dict(eventsField="events", variables=["a", "b"], staticFields=["age"],
-                      label="y", lookbackHours=72, stats={"a": [0, 1], "b": [0, 1], "age": [50, 15]})
-        examples["event-sequence-v1"] = dict(events, categories={"a": ["positive"]})
-        examples["time-grid-v1"] = dict(events, binHours=6)
-        content = json.dumps({p.code: examples[p.input_layout] for p in MODEL_PLUGIN_REGISTRY
-                              if p.input_layout}, indent=2) + "\n"
+        contracts = json.loads(render())["inputLayouts"]
+        for contract in contracts.values():
+            del contract["example"]
+        snapshot = json.dumps({
+            "layouts": contracts,
+            "optimizers": {code: p.optimizer for p in MODEL_PLUGIN_REGISTRY for code in (p.code, *p.aliases)},
+            "losses": {code: p.task_losses for p in MODEL_PLUGIN_REGISTRY for code in (p.code, *p.aliases)},
+            "plugins": {code: p.input_layout for p in MODEL_PLUGIN_REGISTRY
+                        if p.input_layout for code in (p.code, *p.aliases)},
+        }, indent=2) + "\n"
+        destination = args.input_examples.with_name("model-input-contracts.json")
+        if args.check:
+            if not destination.exists() or destination.read_text() != snapshot:
+                sys.exit("Console input contracts differ from the runtime registry")
+        else:
+            destination.write_text(snapshot)
+        content = json.dumps({code: p.input_contract["example"] for p in MODEL_PLUGIN_REGISTRY
+                              if p.input_layout for code in (p.code, *p.aliases)}, indent=2) + "\n"
         if args.check:
             if args.input_examples.read_text() != content:
                 sys.exit("Console input examples differ from the runtime registry")

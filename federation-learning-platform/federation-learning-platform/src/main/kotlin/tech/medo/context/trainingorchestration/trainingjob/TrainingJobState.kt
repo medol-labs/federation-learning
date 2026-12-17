@@ -12,6 +12,8 @@ import tech.medo.trainingorchestration.events.TrainingJobPausedEvent
 import tech.medo.trainingorchestration.events.TrainingJobResumedEvent
 import tech.medo.trainingorchestration.events.TrainingJobCanceledEvent
 import tech.medo.trainingorchestration.events.TrainingJobCompletedEvent
+import tech.medo.trainingorchestration.events.TrainingJobCheckpointSelectedEvent
+import tech.medo.trainingorchestration.events.TrainingJobQualityRejectedEvent
 import tech.medo.trainingorchestration.domain.states.TrainingJobStateEnum
 
 import java.util.UUID;
@@ -42,6 +44,8 @@ class TrainingJobState @EntityCreator constructor() {
     var finalGlobalAccuracy: BigDecimal? = null
     var finalEvaluationReportId: UUID? = null
     var stopReason: String? = null
+    var roundId: UUID? = null
+    var blockedReason: String? = null
 
     @EventSourcingHandler
     fun evolve(event: TrainingJobCreatedEvent): TrainingJobState = apply {
@@ -106,5 +110,26 @@ class TrainingJobState @EntityCreator constructor() {
         finalEvaluationReportId = event.finalEvaluationReportId
         trainingJobObjective = event.trainingJobObjective
         stopReason = event.stopReason
+    }
+
+    @EventSourcingHandler
+    fun evolve(event: TrainingJobCheckpointSelectedEvent): TrainingJobState = apply {
+        trainingJobId = event.trainingJobId
+        finalRoundId = event.finalRoundId
+        finalModelId = event.finalModelId
+        finalModelArtifactDigest = event.finalModelArtifactDigest
+        finalGlobalAccuracy = event.finalGlobalAccuracy
+        finalEvaluationReportId = event.finalEvaluationReportId
+        trainingJobObjective = event.trainingJobObjective
+        stopReason = event.stopReason
+    }
+
+    @EventSourcingHandler
+    fun evolve(event: TrainingJobQualityRejectedEvent): TrainingJobState = apply {
+        currentState = TrainingJobStateEnum.Failed
+        trainingJobId = event.trainingJobId
+        roundId = event.roundId
+        stopReason = event.stopReason
+        blockedReason = event.blockedReason
     }
 }

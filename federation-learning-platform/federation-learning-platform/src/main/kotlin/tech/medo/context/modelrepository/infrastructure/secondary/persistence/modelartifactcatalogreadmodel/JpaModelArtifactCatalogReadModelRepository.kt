@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable
 import org.springframework.stereotype.Repository
 
 import java.util.UUID;
+import java.math.BigDecimal;
 import tech.medo.modelrepository.domain.states.ModelArtifactStateEnum;
 import java.time.LocalDateTime;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -82,6 +83,19 @@ class JpaModelArtifactCatalogReadModelRepository(
             it.personalizationTargetId = this@toProjection.personalizationTargetId
             it.personalizationCohortId = this@toProjection.personalizationCohortId
             it.baseGlobalModelId = this@toProjection.baseGlobalModelId
+            it.trainingRunConfigurationId = this@toProjection.trainingRunConfigurationId
+            it.featureSchemaId = this@toProjection.featureSchemaId
+            it.featureSchemaVersion = this@toProjection.featureSchemaVersion
+            it.roundNumber = this@toProjection.roundNumber
+            it.modelInputConfig = this@toProjection.modelInputConfig
+            it.trainingSnapshot = this@toProjection.trainingSnapshot
+            it.evaluationTaskType = this@toProjection.evaluationTaskType
+            it.evaluationSummary = this@toProjection.evaluationSummary
+            it.validationDatasetVersion = this@toProjection.validationDatasetVersion
+            it.validationDatasetDigest = this@toProjection.validationDatasetDigest
+            it.evaluatedSampleCount = this@toProjection.evaluatedSampleCount
+            it.globalAccuracy = this@toProjection.globalAccuracy
+            it.selectedForJob = this@toProjection.selectedForJob
             it.state = this@toProjection.state
             it.registeredAt = this@toProjection.registeredAt
             it.projectionUpdatedAt = this@toProjection.projectionUpdatedAt
@@ -118,6 +132,19 @@ class JpaModelArtifactCatalogReadModelRepository(
             it.personalizationTargetId = this@toEntity.personalizationTargetId
             it.personalizationCohortId = this@toEntity.personalizationCohortId
             it.baseGlobalModelId = this@toEntity.baseGlobalModelId
+            it.trainingRunConfigurationId = this@toEntity.trainingRunConfigurationId
+            it.featureSchemaId = this@toEntity.featureSchemaId
+            it.featureSchemaVersion = this@toEntity.featureSchemaVersion
+            it.roundNumber = this@toEntity.roundNumber
+            it.modelInputConfig = this@toEntity.modelInputConfig
+            it.trainingSnapshot = this@toEntity.trainingSnapshot
+            it.evaluationTaskType = this@toEntity.evaluationTaskType
+            it.evaluationSummary = this@toEntity.evaluationSummary
+            it.validationDatasetVersion = this@toEntity.validationDatasetVersion
+            it.validationDatasetDigest = this@toEntity.validationDatasetDigest
+            it.evaluatedSampleCount = this@toEntity.evaluatedSampleCount
+            it.globalAccuracy = this@toEntity.globalAccuracy
+            it.selectedForJob = this@toEntity.selectedForJob
             it.state = this@toEntity.state
             it.registeredAt = this@toEntity.registeredAt
             it.projectionUpdatedAt = this@toEntity.projectionUpdatedAt

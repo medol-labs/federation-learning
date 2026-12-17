@@ -239,6 +239,21 @@ export const TrainingJobDashboardShow = () => {
             </div>
             <Separator />
             <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_job_dashboard.fields.bestIteration.label", "Best Iteration")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-job-dashboard:display:bestIteration", { value: record?.bestIteration, record, resource: "training-job-dashboard", field: "bestIteration", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.bestIteration, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_job_dashboard.fields.selectionMetric.label", "Selection Metric")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-job-dashboard:display:selectionMetric", { value: record?.selectionMetric, record, resource: "training-job-dashboard", field: "selectionMetric", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.selectionMetric, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_job_dashboard.fields.bestScore.label", "Best Score")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-job-dashboard:display:bestScore", { value: record?.bestScore, record, resource: "training-job-dashboard", field: "bestScore", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.bestScore, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.training_job_dashboard.fields.worstPersonalizedAccuracy.label", "Worst Personalized Accuracy")}</h4>
               {renderFieldOverride(frontendComposition, "field:training-job-dashboard:display:worstPersonalizedAccuracy", { value: record?.worstPersonalizedAccuracy, record, resource: "training-job-dashboard", field: "worstPersonalizedAccuracy", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.worstPersonalizedAccuracy, t, dictionaryLabel, undefined)}</p>}
             </div>

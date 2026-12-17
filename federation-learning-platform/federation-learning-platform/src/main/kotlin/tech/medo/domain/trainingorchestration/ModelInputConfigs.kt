@@ -1,7 +1,12 @@
 package tech.medo.domain.trainingorchestration
 
 import com.fasterxml.jackson.databind.DeserializationFeature
+import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
+import com.networknt.schema.JsonSchema
+import com.networknt.schema.JsonSchemaFactory
+import com.networknt.schema.SpecVersion
+import java.util.concurrent.ConcurrentHashMap
 import org.springframework.stereotype.Component
 import tech.medo.datasetgovernance.featureschemacatalog.FeatureSchemaCatalogReadModelRepository
 import java.util.UUID
@@ -11,88 +16,85 @@ class ModelInputConfigs(private val schemas: FeatureSchemaCatalogReadModelReposi
     private val reader = mapper.reader().with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
         .with(DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY)
 
-    fun validate(raw: String?, plugin: String?, schemaId: UUID): String? {
+    private val factory = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V7)
+    private val validators = ConcurrentHashMap<JsonNode, JsonSchema>()
+
+    fun validate(raw: String?, plugin: String?, schemaId: UUID, lossFunction: String? = null): String? {
+        val layout = inputLayout(plugin)
         if (raw.isNullOrBlank()) {
-            require(inputLayout(plugin) == null || plugin in setOf("PYTORCH_AKI_LSTM", "PYTORCH_AKI_GRU")) { "$plugin requires an input mapping." }
+            require(layout == null || layout.path("optional").asBoolean()) { "$plugin requires an input mapping." }
             return null
         }
-        val layout = inputLayout(plugin)
-        val config = try { reader.readTree(raw) } catch (e: com.fasterxml.jackson.core.JsonProcessingException) {
+        requireNotNull(layout) { "$plugin does not support a model input configuration." }
+        val config = try {
+            reader.readTree(raw)
+        } catch (e: com.fasterxml.jackson.core.JsonProcessingException) {
             throw IllegalArgumentException("Model input configuration must be valid JSON.", e)
         }
-        if (layout == "event-sequence-v1" || layout == "time-grid-v1") {
-            validateEvents(config, schemaId, layout == "time-grid-v1")
-            return config.toString()
+        val validator = validators.computeIfAbsent(layout.required("schema")) { factory.getSchema(it) }
+        val errors = validator.validate(config)
+        require(errors.isEmpty()) { errors.joinToString("; ", limit = 5) { it.message } }
+        config.get("taskType")?.asText()?.let { task ->
+            val expected = requireNotNull(taskLoss(plugin, task)) { "Unsupported task $task for $plugin" }
+            require(lossFunction == expected) { "$plugin requires $expected for $task." }
         }
-        require(layout == "sequence-classifier-v1") { "$plugin does not support a model input configuration." }
-        require(config.isObject && config.fieldNames().asSequence().toSet() == setOf("channels", "staticFields", "label")) {
-            "Expected channels, staticFields and label."
-        }
-        val channels = config.path("channels")
-        require(channels.isArray && channels.size() > 0 && channels.all { it.isArray && it.size() > 0 && it.size() == channels[0].size() }) {
-            "Select nonempty ordered channels with equal numbers of time steps."
-        }
-        if (plugin in setOf("PYTORCH_AKI_LSTM", "PYTORCH_AKI_GRU")) {
-            require(channels.size() == 4 && channels[0].size() == 6) { "Legacy AKI mapping requires four channels of six steps." }
-        }
-        val static = config.path("staticFields")
-        require(static.isArray) { "staticFields must be an ordered list (possibly empty)." }
-        val schema = requireNotNull(schemas.findProjectionById(schemaId)) { "Feature schema not found: $schemaId" }
-        val fields = channels.flatMap { it.toList() } + static.toList()
-        val names = fields.map { it.asText() }
-        val allowed = schema.features.filter { !it.isIdentifier && it.dataType in setOf("INTEGER", "DECIMAL") }
-            .map { it.featureName }.toSet()
-        require(fields.all { it.isTextual } && names.distinct().size == names.size) {
-            "Input fields must be distinct column names."
-        }
-        require(names.all { it in allowed }) {
-            "Unknown, nonnumeric or identifier features: ${names.filterNot { it in allowed }.joinToString()}"
-        }
-        val label = config.path("label")
-        require(label.isTextual && label.asText() !in names && schema.labels.any { it.labelName == label.asText() && it.cardinality == 2 }) {
-            "Select a binary label from the feature schema."
-        }
+        validateRules(config, layout.required("rules"), schemaId)
         return config.toString()
     }
 
-    private fun validateEvents(c: com.fasterxml.jackson.databind.JsonNode, id: UUID, grid: Boolean) {
-        val allowed = setOf("eventsField", "variables", "staticFields", "label", "lookbackHours", "stats", "positiveWeight") +
-            (if (grid) "binHours" else "categories")
-        require(c.isObject && c.fieldNames().asSequence().all { it in allowed }) { "Unexpected event configuration field." }
-        fun names(key: String): List<String> {
-            val list = c.path(key)
-            require(list.isArray && list.all { it.isTextual && it.asText().isNotBlank() }) { "Invalid $key." }
-            return list.map { it.asText() }
+    private fun validateRules(config: JsonNode, rules: JsonNode, schemaId: UUID) {
+        fun names(node: JsonNode): List<String> =
+            if (node.isArray) node.flatMap { names(it) } else listOf(node.asText())
+
+        fun fields(keys: JsonNode) = keys.flatMap { names(config.required(it.asText())) }
+
+        val distinct = fields(rules.path("distinct"))
+        config.get("preprocessing")?.let { preprocessing ->
+            val width = rules.required("normalizationAxes").sumOf { config.required(it.asText()).size() }
+            for (key in listOf("mean", "std")) {
+                val vector = preprocessing.required(key)
+                require(vector.size() == width && vector.all { it.asDouble().isFinite() && (key != "std" || it.asDouble() > 0) }) {
+                    "Invalid preprocessing.$key: expected $width finite values and positive standard deviations."
+                }
+            }
         }
-        val variables = names("variables")
-        val static = names("staticFields")
-        val fields = variables + static
-        val events = c.path("eventsField").textValue()
-        val label = c.path("label").textValue()
-        require(variables.isNotEmpty() && (fields + listOf(events, label)).distinct().size == fields.size + 2) {
-            "Event variables, static fields, event column and label must be distinct."
+        require(distinct.size == distinct.toSet().size) { "Input fields and labels must be distinct." }
+        for (key in rules.path("equalLengths")) {
+            val rows = config.required(key.asText())
+            require(rows.all { it.size() == rows[0].size() }) { "$key must have equal lengths." }
         }
-        val schema = requireNotNull(schemas.findProjectionById(id)) { "Feature schema not found." }
+        rules.path("exactKeys").fields().forEach { (key, sources) ->
+            require(config.required(key).fieldNames().asSequence().toSet() == fields(sources).toSet()) {
+                "$key must contain exactly the selected fields."
+            }
+        }
+        rules.path("subsetKeys").fields().forEach { (key, sources) ->
+            val allowed = fields(sources).toSet()
+            require(config.path(key).fieldNames().asSequence().all { it in allowed }) { "Unknown field in $key." }
+        }
+        rules.get("grid")?.let { grid ->
+            val hours = config.required(grid.required("window").asText()).asInt()
+            val width = config.required(grid.required("width").asText()).asInt()
+            require(width > 0 && hours % width == 0 && hours / width <= grid.required("maxBins").asInt()) {
+                "Invalid time grid."
+            }
+        }
+
+        if (!rules.has("features") && !rules.has("labels")) return
+        val schema = requireNotNull(schemas.findProjectionById(schemaId)) { "Feature schema not found: $schemaId" }
         val features = schema.features.filterNot { it.isIdentifier }.associateBy { it.featureName }
-        require(features[events]?.dataType in setOf("STRING", "TEXT") &&
-            static.all { features[it]?.dataType in setOf("INTEGER", "DECIMAL") } &&
-            schema.labels.any { it.labelName == label && it.cardinality == 2 }) { "Invalid event schema or binary label." }
-        val hours = c.path("lookbackHours")
-        require(hours.isInt && hours.asInt() > 0) { "Expected positive lookbackHours." }
-        if (grid) {
-            val width = c.path("binHours")
-            require(width.isInt && width.asInt() > 0 && hours.asInt() % width.asInt() == 0 &&
-                hours.asInt() / width.asInt() <= 2000) { "Invalid time grid." }
+        rules.path("features").fields().forEach { (key, types) ->
+            val allowed = types.map { it.asText() }.toSet()
+            for (name in names(config.required(key))) {
+                require(features[name]?.dataType in allowed) { "Invalid feature '$name' in $key. Expected $allowed." }
+            }
         }
-        val stats = c.path("stats")
-        require(stats.isObject && stats.fieldNames().asSequence().toSet() == fields.toSet() &&
-            stats.all { pair -> pair.isArray && pair.size() == 2 && pair.all { it.isNumber && it.asDouble().isFinite() } &&
-                pair[1].asDouble() > 0 }) { "Expected [mean, positive standard deviation] for each variable and static field." }
-        c.get("positiveWeight")?.let { require(it.isNumber && it.asDouble().isFinite() && it.asDouble() > 0) }
-        c.get("categories")?.let { cats ->
-            require(cats.isObject && cats.fieldNames().asSequence().all { it in variables } &&
-                cats.all { list -> list.isArray && list.all { it.isTextual && it.asText().isNotBlank() } &&
-                    list.distinct().size == list.size() }) { "Invalid category vocabulary." }
+        rules.path("labels").fields().forEach { (key, cardinality) ->
+            val label = config.required(key).asText()
+            val count = if (cardinality.isTextual) config.required(cardinality.asText()).asInt() else cardinality.asInt()
+            require(schema.labels.any { it.labelName == label && it.cardinality == count }) {
+                "Invalid label '$label'. Expected cardinality $count."
+            }
         }
     }
 }

@@ -2,7 +2,7 @@ import os
 import pickle
 import numpy as np
 import torch
-from transformers import AdamW
+from torch.optim import AdamW
 from gemifl.utils.base_modules import Tokenizer, DataHandler, ModelLoad
 from gemifl.utils.metrics_module import *
 
@@ -81,11 +81,12 @@ class HomoClinicalBert:
         self.tokenizer = Tokenizer(
             self.config.get_model_parameter("load_token_path"))
         self.data_loader = DataHandler(
-            self.config.get_nodes_parameter(self.my_node_name)["data_source"], self.tokenizer, batch_size=16)
+            self.config.get_nodes_parameter(self.my_node_name)["data_source"], self.tokenizer, batch_size=self.train_batch_size)
 
     def train_one_epoch(self):
         self.model.to(self.device)
-        optimizer = AdamW(self.model.parameters(), lr=1e-5, eps=1e-8)
+        if not hasattr(self, "optimizer"):
+            self.optimizer = AdamW(self.model.parameters(), lr=self.config.get_model_parameter("lr"), eps=1e-8)
         self.get_data()
 
         self.model.train()
@@ -106,7 +107,9 @@ class HomoClinicalBert:
             loss = outputs[0]
             loss.backward()
 
-            optimizer.step()
+            from gemifl.runtime.training_options import clip_gradients
+            clip_gradients(self.model, self.config.model_parameter)
+            self.optimizer.step()
 
     def evaluate_bak(self, task_type):
         self.model.eval()

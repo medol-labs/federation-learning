@@ -34,6 +34,9 @@ import { UpdateTrainingRunConfigurationCommandSchema, type UpdateTrainingRunConf
 const modelInputConfigEditor = import.meta.glob<{ default: ComponentType }>(
   "/src/domain/command-fields/*/*.tsx", { eager: true },
 )["/src/domain/command-fields/updateTrainingRunConfiguration/modelInputConfig.tsx"]?.default;
+const evaluationConfigEditor = import.meta.glob<{ default: ComponentType }>(
+  "/src/domain/command-fields/*/*.tsx", { eager: true },
+)["/src/domain/command-fields/updateTrainingRunConfiguration/evaluationConfig.tsx"]?.default;
 import { ResourceMultiSelect, ResourceSelect } from "@/components/refine-ui/form/resource-select";
 
 export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () => {
@@ -64,6 +67,10 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
     optimizer: searchParams.get("optimizer") ?? undefined,
     lossFunction: searchParams.get("lossFunction") ?? undefined,
     modelInputConfig: searchParams.get("modelInputConfig") ?? undefined,
+    evaluationConfig: searchParams.get("evaluationConfig") ?? undefined,
+    selectionMetric: searchParams.get("selectionMetric") ?? undefined,
+    targetScore: (() => { const value = searchParams.get("targetScore"); return value === null ? undefined : Number(value); })(),
+    patienceRounds: (() => { const value = searchParams.get("patienceRounds"); return value === null ? undefined : Number(value); })(),
     gradientClippingNorm: (() => { const value = searchParams.get("gradientClippingNorm"); return value === null ? undefined : Number(value); })(),
     secureAggregationRequired: (() => { const value = searchParams.get("secureAggregationRequired"); return value === null ? undefined : value === "true"; })(),
     minimumAccuracy: (() => { const value = searchParams.get("minimumAccuracy"); return value === null ? undefined : Number(value); })(),
@@ -797,6 +804,81 @@ export const TrainingRunConfigurationCatalogUpdateTrainingRunConfiguration = () 
             )}
           />
           )}
+          {evaluationConfigEditor ? createElement(evaluationConfigEditor) : (
+          <FormField
+            control={form.control}
+            name="evaluationConfig"
+            rules={{}}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.evaluationConfig.label", "Evaluation Config")}</FormLabel>
+                <FormControl>
+                  <Input
+                    {...field}
+                    value={field.value || ""}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.evaluationConfig.placeholder", "")}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          )}
+          <FormField
+            control={form.control}
+            name="selectionMetric"
+            rules={{}}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.selectionMetric.label", "Selection Metric")}</FormLabel>
+                <FormControl>
+                  <Input
+                    {...field}
+                    value={field.value || ""}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.selectionMetric.placeholder", "")}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="targetScore"
+            rules={{}}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.targetScore.label", "Target Score")}</FormLabel>
+                <FormControl>
+                  <Input
+                    {...field}
+                    value={field.value || ""}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.targetScore.placeholder", "")}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="patienceRounds"
+            rules={{}}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.patienceRounds.label", "Patience Rounds")}</FormLabel>
+                <FormControl>
+                  <Input
+                    type="number"
+                    {...field}
+                    value={field.value || ""}
+                    placeholder={t("resources.training_run_configuration_catalog.commands.updateTrainingRunConfiguration.fields.patienceRounds.placeholder", "")}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
           <FormField
             control={form.control}
             name="gradientClippingNorm"

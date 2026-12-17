@@ -59,6 +59,12 @@ class TrainingRunConfigurationCatalogReadModelEntity : MetadataProjection {
     var lossFunction: String? = null
     @Column(columnDefinition = "text")
     var modelInputConfig: String? = null
+    @Column(columnDefinition = "text")
+    var evaluationConfig: String? = null
+    var selectionMetric: String? = null
+    @Column(columnDefinition = "numeric")
+    var targetScore: BigDecimal? = null
+    var patienceRounds: Int? = null
     @Column(columnDefinition = "numeric")
     var gradientClippingNorm: BigDecimal? = null
     var secureAggregationRequired: Boolean? = null

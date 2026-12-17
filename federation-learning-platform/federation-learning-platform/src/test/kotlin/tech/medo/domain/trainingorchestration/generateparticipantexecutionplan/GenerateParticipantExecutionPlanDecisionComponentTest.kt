@@ -2,6 +2,17 @@ package tech.medo.domain.trainingorchestration.generateparticipantexecutionplan
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import com.fasterxml.jackson.databind.ObjectMapper
+import org.springframework.http.MediaType
+import org.springframework.test.web.client.MockRestServiceServer
+import org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo
+import org.springframework.test.web.client.response.MockRestResponseCreators.*
+import org.springframework.web.client.RestClient
+import tech.medo.infrastructure.secondary.trainingorchestration.participantexecutionplan.generateparticipantexecutionplan.RuntimeEngineInitialWeights
+import tech.medo.infrastructure.secondary.trainingorchestration.traininground.submitglobalmodelevaluation.GlobalModelEvaluationRuntime
+import tech.medo.infrastructure.secondary.trainingorchestration.traininground.submitglobalmodelevaluation.GlobalModelEvaluationProperties
+import tech.medo.infrastructure.secondary.secureaggregation.secureaggregationsession.completehomomorphicaggregationsession.AggregationRuntimeProperties
+import tech.medo.infrastructure.secondary.secureaggregation.secureaggregationsession.completehomomorphicaggregationsession.RestClientAggregatedModelFileUploadClient
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.PageImpl
 import org.springframework.data.domain.Pageable
@@ -110,12 +121,33 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
         assertEquals(null, newcomer.personalizedBaseModelArtifactUri)
     }
 
+    private fun afterFirstRound(personalizedModels: Array<PersonalizedModelCatalogReadModelProjection>) =
+        decision(
+            configuration = configuration(),
+            progress = arrayOf(TrainingRoundProgressReadModelProjection().apply {
+                trainingJobId = this@GenerateParticipantExecutionPlanDecisionComponentTest.trainingJobId
+                roundId = UUID.randomUUID()
+                roundNumber = 1
+                aggregatedModelId = initialAggregateId
+            }),
+            modelArtifacts = arrayOf(aggregatedModel(initialAggregateId)),
+            personalizedModels = personalizedModels,
+        )
+
+    private val initialAggregateId = UUID.randomUUID()
+
+    @Test
+    fun missingAggregateCannotRestartFromInitialWeights() {
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException::class.java) {
+            decision(configuration()).decide(command(roundNumber = 2))
+        }
+    }
+
     @Test
     fun fillsPersonalizedBaseModelSnapshotForPersonalizedLaterRounds() {
         val personalizedModelId = uuid("12121212-1212-4121-8121-121212121212")
         val targetId = uuid("abababab-abab-4aba-8bab-abababababab")
-        val decision = decision(
-            configuration = configuration(),
+        val decision = afterFirstRound(
             personalizedModels = ((2..110).map { newerRound ->
                 personalizedModel(UUID.randomUUID(), targetId).apply { roundNumber = newerRound }
             } + personalizedModel(personalizedModelId, targetId) +
@@ -141,8 +173,7 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
     fun fallsBackToLegacyPersonalizedModelWithoutRoundNumber() {
         val modelId = UUID.randomUUID()
         val targetId = UUID.randomUUID()
-        val decision = decision(
-            configuration = configuration(),
+        val decision = afterFirstRound(
             personalizedModels = arrayOf(personalizedModel(modelId, targetId).apply { roundNumber = null }),
         )
 
@@ -156,17 +187,51 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
         assertEquals(modelId, event.personalizedBaseModelId)
     }
 
+    @Test
+    fun twoParticipantsReuseOneVerifiedInitialArtifact() {
+        val builder = RestClient.builder()
+        val server = MockRestServiceServer.bindTo(builder).build()
+        val config = configuration().apply {
+            initialModelArtifactUri = "builtin://test"
+            modelInputConfig = """{"features":["x"],"label":"y"}"""
+        }
+        val properties = AggregationRuntimeProperties(runtimeEngineEndpoint = "http://engine", supportEndpoint = "http://support")
+        val runtime = GlobalModelEvaluationRuntime(GlobalModelEvaluationProperties(mode = "remote"), properties,
+            Mockito.mock(io.fabric8.kubernetes.client.KubernetesClient::class.java), configurationRepository(config),
+            Mockito.mock(tech.medo.trainingorchestration.runtimeengineprofilecatalog.RuntimeEngineProfileCatalogReadModelRepository::class.java))
+        val service = RuntimeEngineInitialWeights(builder, ObjectMapper(), runtime, RestClientAggregatedModelFileUploadClient(builder), properties)
+        val bytes = """{"weights":[0.0],"bias":0.0}""".toByteArray()
+        val digest = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes))
+        val id = UUID.nameUUIDFromBytes("initial-v1:$trainingJobId:$trainingRunConfigurationId:${initialModelId}:SKLEARN_LOGISTIC_REGRESSION:JSON:${config.modelInputConfig}".toByteArray())
+        val url = "http://support/api/files/$id/content"
+        server.expect(requestTo(url)).andRespond(withResourceNotFound())
+        server.expect(requestTo("http://engine/initial-models")).andRespond(withSuccess(bytes, MediaType.APPLICATION_OCTET_STREAM))
+        server.expect(requestTo("http://support/uploadedfile/uploadfile/file")).andRespond(withSuccess(
+            """{"fileId":"$id","fileLocation":"$url","originalFileName":"initial.json","checksum":"$digest"}""", MediaType.APPLICATION_JSON))
+        repeat(2) { server.expect(requestTo(url)).andRespond(withSuccess(bytes, MediaType.APPLICATION_OCTET_STREAM)) }
+        val component = decision(config, initialWeights = service)
+        repeat(2) {
+            val event = component.decide(command().copy(runtimeId = UUID.randomUUID())).single() as ParticipantExecutionPlanGeneratedEvent
+            assertEquals("file://$id", event.baseModelArtifactUri)
+            assertEquals("sha256:$digest", event.baseModelArtifactDigest)
+            assertEquals(null, event.baseModelSignatureUri)
+        }
+        server.verify()
+    }
+
     private fun decision(
         configuration: TrainingRunConfigurationCatalogReadModelProjection,
         progress: Array<TrainingRoundProgressReadModelProjection> = emptyArray(),
         modelArtifacts: Array<ModelArtifactCatalogReadModelProjection> = emptyArray(),
         personalizedModels: Array<PersonalizedModelCatalogReadModelProjection> = emptyArray(),
+        initialWeights: InitialWeights = InitialWeights { _, _ -> error("Stored models must not be reinitialized") },
     ): GenerateParticipantExecutionPlanDecisionComponent =
         GenerateParticipantExecutionPlanDecisionComponent(
             trainingRunConfigurationCatalog = configurationRepository(configuration),
             trainingRoundProgress = progressRepository(*progress),
             modelArtifactCatalog = modelArtifactRepository(*modelArtifacts),
             participantAggregates = aggregates,
+            initialWeights = initialWeights,
             personalizedModelCatalog = personalizedModelRepository(*personalizedModels),
         )
 

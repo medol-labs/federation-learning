@@ -8,7 +8,7 @@ import pandas as pd
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
-from gemifl.runtime.plugins.clinical_sequence import ELECTROLYTES, ElectrolytePlugin
+from gemifl.runtime.plugins.clinical_sequence import ELECTROLYTES
 
 
 def main():
@@ -30,7 +30,7 @@ def main():
     table["y"] = y.reshape(-1).numpy()
     table.to_csv(args.output, index=False, mode="x")
     with Path(str(args.output) + ".schema.json").open("x") as handle:
-        json.dump(dict(modelPlugin=ElectrolytePlugin.code, target=args.target, windowHours=args.hours), handle)
+        json.dump(dict(target=args.target, windowHours=args.hours), handle)
 
 
 if __name__ == "__main__":

@@ -30,7 +30,10 @@ class RegisterFederatedModelArtifactDecisionTest {
             modelSizeBytes = null,
             trainingJobId = java.util.UUID.randomUUID(),
             trainingJobObjective = "",
-            roundId = java.util.UUID.randomUUID()
+            roundId = java.util.UUID.randomUUID(),
+            trainingRunConfigurationId = java.util.UUID.randomUUID(),
+            featureSchemaId = java.util.UUID.randomUUID(),
+            roundNumber = 0
         )
 
         val events = (object : RegisterFederatedModelArtifactDecision {}).decide(
@@ -55,5 +58,8 @@ class RegisterFederatedModelArtifactDecisionTest {
         assertEquals(command.trainingJobId, event.trainingJobId)
         assertEquals(command.trainingJobObjective, event.trainingJobObjective)
         assertEquals(command.roundId, event.roundId)
+        assertEquals(command.trainingRunConfigurationId, event.trainingRunConfigurationId)
+        assertEquals(command.featureSchemaId, event.featureSchemaId)
+        assertEquals(command.roundNumber, event.roundNumber)
     }
 }

@@ -21,10 +21,16 @@ class SubmitGlobalModelEvaluationServiceRouter(private val adapters: ObjectProvi
             1 -> try {
                 candidates.first().execute(input)
             } catch (ex: Exception) {
-                throw ex
+                SubmitGlobalModelEvaluationResult.Unavailable(
+                    failureReason = ex.message ?: "SubmitGlobalModelEvaluationService is unavailable."
+                )
             }
-            0 -> error("No SubmitGlobalModelEvaluationService adapter supports the requested input.")
-            else -> error("Multiple SubmitGlobalModelEvaluationService adapters support the requested input.")
+            0 -> SubmitGlobalModelEvaluationResult.Unavailable(
+                failureReason = "No SubmitGlobalModelEvaluationService adapter supports the requested input."
+            )
+            else -> SubmitGlobalModelEvaluationResult.Unavailable(
+                failureReason = "Multiple SubmitGlobalModelEvaluationService adapters support the requested input."
+            )
         }
     }
 }

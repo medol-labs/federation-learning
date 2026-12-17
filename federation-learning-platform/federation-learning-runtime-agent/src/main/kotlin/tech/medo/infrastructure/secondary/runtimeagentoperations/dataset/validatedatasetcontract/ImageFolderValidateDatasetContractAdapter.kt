@@ -91,7 +91,7 @@ class ImageFolderValidateDatasetContractAdapter(
         )
 
     private fun findImageFolderBinding(input: ValidateDatasetContractInput): RuntimeDatasetBindingMatch? =
-        bindingRepository.find(input.datasetId, RuntimeDatasetFormat.IMAGE_FOLDER, null)
+        bindingRepository.resolve(input.datasetId, setOf(RuntimeDatasetFormat.IMAGE_FOLDER), null)
 
     private fun profileSplit(path: Path): ImageFolderSplitProfile? {
         if (!Files.isDirectory(path) || !Files.isReadable(path)) {

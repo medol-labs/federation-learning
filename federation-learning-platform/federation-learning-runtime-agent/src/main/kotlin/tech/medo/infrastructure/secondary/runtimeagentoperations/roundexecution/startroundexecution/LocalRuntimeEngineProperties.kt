@@ -34,8 +34,15 @@ data class LocalRuntimeEngineProperties(
     val kubernetesDatasetHostPath: String = "/workspace/datasets",
     val kubernetesRuntimeHostPath: String = "/workspace/tmp/runtime-engine",
     val prestartedImage: String = "",
-    val kubernetesCaSecret: String = ""
+    val kubernetesCaSecret: String = "",
+    val supportUrl: String = "http://localhost:8080",
 ) {
+    fun modelLocation(reference: String): String {
+        if (!reference.startsWith("file://") || reference.startsWith("file:///")) return reference
+        val fileId = java.util.UUID.fromString(reference.removePrefix("file://"))
+        return "${supportUrl.trimEnd('/')}/api/files/$fileId/content"
+    }
+
     fun usesPrestartedEngine(): Boolean = mode.equals("prestarted", ignoreCase = true)
 
     fun usesDockerCompose(): Boolean = mode.equals("docker-compose", ignoreCase = true)

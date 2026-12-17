@@ -160,10 +160,27 @@ class RuntimeHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
-        if parsed.path == "/evaluations":
-            from gemifl.runtime.evaluation import evaluate
+        if parsed.path == "/initial-models":
             try:
-                self.respond(200, evaluate(self.read_json()))
+                from gemifl.runtime.initialization import initialize
+                body = initialize(self.read_json())
+            except Exception as error:
+                log.exception("Initial model generation failed")
+                self.respond(422, {"error": str(error)})
+                return
+            self.send_response(200)
+            self.send_header("content-type", "application/octet-stream")
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if parsed.path in ("/evaluations", "/evaluations/participant", "/evaluations/merge"):
+            from gemifl.runtime.evaluation import evaluate, participant_report
+            from gemifl.runtime.federated_evaluation import merge
+            try:
+                handler = {"/evaluations": evaluate, "/evaluations/participant": participant_report,
+                           "/evaluations/merge": merge}[parsed.path]
+                self.respond(200, handler(self.read_json()))
             except Exception as error:
                 log.exception("Round evaluation failed")
                 self.respond(422, {"error": str(error)})

@@ -3,6 +3,7 @@ import { useShow, useTranslate } from "@refinedev/core";
 
 import { frontendComposition } from "@/app/composition/composition.resolved";
 import { ShowView, ShowViewHeader } from "@/components/refine-ui/views/show-view";
+import { CopyableText } from "@/components/refine-ui/fields/copyable-text";
 import {
   Card,
   CardContent,
@@ -176,6 +177,71 @@ export const ModelArtifactCatalogShow = () => {
               {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:state", { value: record?.state, record, resource: "model-artifact-catalog", field: "state", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.state, t, dictionaryLabel, [
                 { label: t("resources.model_artifact_catalog.fields.state.options.Registered", "Registered"), value: "Registered" },
               ])}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.trainingRunConfigurationId.label", "Training Run Configuration Id")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:trainingRunConfigurationId", { value: record?.trainingRunConfigurationId, record, resource: "model-artifact-catalog", field: "trainingRunConfigurationId", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.trainingRunConfigurationId, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.featureSchemaId.label", "Feature Schema Id")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:featureSchemaId", { value: record?.featureSchemaId, record, resource: "model-artifact-catalog", field: "featureSchemaId", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.featureSchemaId, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.featureSchemaVersion.label", "Feature Schema Version")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:featureSchemaVersion", { value: record?.featureSchemaVersion, record, resource: "model-artifact-catalog", field: "featureSchemaVersion", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.featureSchemaVersion, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.roundNumber.label", "Round Number")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:roundNumber", { value: record?.roundNumber, record, resource: "model-artifact-catalog", field: "roundNumber", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.roundNumber, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.modelInputConfig.label", "Model Input Config")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:modelInputConfig", { value: record?.modelInputConfig, record, resource: "model-artifact-catalog", field: "modelInputConfig", view: "display" }) ?? <CopyableText value={record?.modelInputConfig} />}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.trainingSnapshot.label", "Training Snapshot")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:trainingSnapshot", { value: record?.trainingSnapshot, record, resource: "model-artifact-catalog", field: "trainingSnapshot", view: "display" }) ?? <CopyableText value={record?.trainingSnapshot} />}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.evaluationTaskType.label", "Evaluation Task Type")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:evaluationTaskType", { value: record?.evaluationTaskType, record, resource: "model-artifact-catalog", field: "evaluationTaskType", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.evaluationTaskType, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.evaluationSummary.label", "Evaluation Summary")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:evaluationSummary", { value: record?.evaluationSummary, record, resource: "model-artifact-catalog", field: "evaluationSummary", view: "display" }) ?? <CopyableText value={record?.evaluationSummary} />}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.validationDatasetVersion.label", "Validation Dataset Version")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:validationDatasetVersion", { value: record?.validationDatasetVersion, record, resource: "model-artifact-catalog", field: "validationDatasetVersion", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.validationDatasetVersion, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.validationDatasetDigest.label", "Validation Dataset Digest")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:validationDatasetDigest", { value: record?.validationDatasetDigest, record, resource: "model-artifact-catalog", field: "validationDatasetDigest", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.validationDatasetDigest, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.evaluatedSampleCount.label", "Evaluated Sample Count")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:evaluatedSampleCount", { value: record?.evaluatedSampleCount, record, resource: "model-artifact-catalog", field: "evaluatedSampleCount", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.evaluatedSampleCount, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.globalAccuracy.label", "Global Accuracy")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:globalAccuracy", { value: record?.globalAccuracy, record, resource: "model-artifact-catalog", field: "globalAccuracy", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.globalAccuracy, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.model_artifact_catalog.fields.selectedForJob.label", "Selected For Job")}</h4>
+              {renderFieldOverride(frontendComposition, "field:model-artifact-catalog:display:selectedForJob", { value: record?.selectedForJob, record, resource: "model-artifact-catalog", field: "selectedForJob", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.selectedForJob, t, dictionaryLabel, undefined)}</p>}
             </div>
             <Separator />
             <div>

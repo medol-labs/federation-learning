@@ -25,5 +25,12 @@ data class FederatedModelArtifactRegisteredEvent(
     val modelSizeBytes: Int?,
     val trainingJobId: UUID,
     val trainingJobObjective: String,
-    val roundId: UUID
+    val roundId: UUID,
+    val baseGlobalModelId: UUID?,
+    val trainingRunConfigurationId: UUID?,
+    val featureSchemaId: UUID?,
+    val featureSchemaVersion: String?,
+    val roundNumber: Int?,
+    val modelInputConfig: String?,
+    val trainingSnapshot: String?
 )

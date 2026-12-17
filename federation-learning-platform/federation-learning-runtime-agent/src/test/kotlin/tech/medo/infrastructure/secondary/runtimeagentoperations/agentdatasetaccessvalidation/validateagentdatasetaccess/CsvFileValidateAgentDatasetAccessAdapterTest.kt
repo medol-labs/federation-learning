@@ -68,11 +68,11 @@ class CsvFileValidateAgentDatasetAccessAdapterTest {
 
         assertTrue(result is ValidateAgentDatasetAccessResult.Rejected)
         result as ValidateAgentDatasetAccessResult.Rejected
-        assertEquals("Only CSV file dataset access validation is supported.", result.failureReason)
+        assertEquals("Only CSV and TSV file dataset access validation is supported.", result.failureReason)
     }
 
     @Test
-    fun supportsOnlyCsvFormats() {
+    fun supportsDelimitedFormats() {
         val adapter = CsvFileValidateAgentDatasetAccessAdapter()
 
         assertTrue(adapter.supports(input(dataFormat = "csv", filePath = tempDir.resolve("dataset.csv").toString())))

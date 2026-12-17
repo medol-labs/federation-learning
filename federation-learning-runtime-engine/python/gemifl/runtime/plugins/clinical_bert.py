@@ -5,6 +5,10 @@ from gemifl.runtime.plugins.legacy_model import LegacyModelPlugin
 
 
 class ClinicalBertPlugin(LegacyModelPlugin):
+    def evaluation_network(self, model_path, classes):
+        from transformers import BertForSequenceClassification
+        return BertForSequenceClassification.from_pretrained(str(model_path), num_labels=classes, local_files_only=True)
+
     code = "PYTORCH_CLINICAL_BERT_CLASSIFIER"
     aliases = ("CLINICAL_BERT", "CLINICALBERT", "HOMO_CLINICAL_BERT", "HomoClinicalBert")
     supported_formats = ("PYTORCH_STATE_DICT", "PICKLE")

@@ -10,6 +10,7 @@ import java.time.LocalDateTime
 import org.springframework.format.annotation.DateTimeFormat
 import com.fasterxml.jackson.annotation.JsonFormat
 import java.math.BigDecimal
+import tech.medo.trainingorchestration.domain.types.GlobalEvaluationMetrics
 import tech.jhipster.service.filter.BigDecimalFilter
 import tech.jhipster.service.filter.BooleanFilter
 import tech.jhipster.service.filter.Filter
@@ -74,6 +75,16 @@ class TrainingRoundProgressReadModelCriteria {
     var validationDatasetVersion: StringFilter? = null
     var validationDatasetDigest: StringFilter? = null
     var evaluatedSampleCount: IntegerFilter? = null
+    var evaluationTaskType: StringFilter? = null
+    var selectionMetric: StringFilter? = null
+    var bestScore: BigDecimalFilter? = null
+    var bestIteration: IntegerFilter? = null
+    var bestEvaluationId: StringFilter? = null
+    var bestModelId: StringFilter? = null
+    var bestCheckpointDigest: StringFilter? = null
+    var bestAccuracy: BigDecimalFilter? = null
+    var trainingStopped: BooleanFilter? = null
+    var stopReason: StringFilter? = null
     var truePositiveCount: IntegerFilter? = null
     var trueNegativeCount: IntegerFilter? = null
     var falsePositiveCount: IntegerFilter? = null
@@ -136,6 +147,17 @@ class TrainingRoundProgressReadModelProjection : MetadataProjection {
     var validationDatasetVersion: String? = null
     var validationDatasetDigest: String? = null
     var evaluatedSampleCount: Int? = null
+    var evaluationTaskType: String? = null
+    var evaluationMetrics: GlobalEvaluationMetrics? = null
+    var selectionMetric: String? = null
+    var bestScore: BigDecimal? = null
+    var bestIteration: Int? = null
+    var bestEvaluationId: UUID? = null
+    var bestModelId: UUID? = null
+    var bestCheckpointDigest: String? = null
+    var bestAccuracy: BigDecimal? = null
+    var trainingStopped: Boolean? = null
+    var stopReason: String? = null
     var truePositiveCount: Int? = null
     var trueNegativeCount: Int? = null
     var falsePositiveCount: Int? = null
@@ -214,6 +236,17 @@ fun TrainingRoundProgressReadModelProjection.toReadModel(): TrainingRoundProgres
     validationDatasetVersion = validationDatasetVersion,
     validationDatasetDigest = validationDatasetDigest,
     evaluatedSampleCount = evaluatedSampleCount,
+    evaluationTaskType = evaluationTaskType,
+    evaluationMetrics = evaluationMetrics,
+    selectionMetric = selectionMetric,
+    bestScore = bestScore,
+    bestIteration = bestIteration,
+    bestEvaluationId = bestEvaluationId,
+    bestModelId = bestModelId,
+    bestCheckpointDigest = bestCheckpointDigest,
+    bestAccuracy = bestAccuracy,
+    trainingStopped = trainingStopped,
+    stopReason = stopReason,
     truePositiveCount = truePositiveCount,
     trueNegativeCount = trueNegativeCount,
     falsePositiveCount = falsePositiveCount,
@@ -292,6 +325,17 @@ data class TrainingRoundProgressReadModel(
     val validationDatasetVersion: String?,
     val validationDatasetDigest: String?,
     val evaluatedSampleCount: Int?,
+    val evaluationTaskType: String?,
+    val evaluationMetrics: GlobalEvaluationMetrics?,
+    val selectionMetric: String?,
+    val bestScore: BigDecimal?,
+    val bestIteration: Int?,
+    val bestEvaluationId: UUID?,
+    val bestModelId: UUID?,
+    val bestCheckpointDigest: String?,
+    val bestAccuracy: BigDecimal?,
+    val trainingStopped: Boolean?,
+    val stopReason: String?,
     val truePositiveCount: Int?,
     val trueNegativeCount: Int?,
     val falsePositiveCount: Int?,

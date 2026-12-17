@@ -93,6 +93,9 @@ class JpaTrainingJobDashboardReadModelRepository(
             it.roundProgressPercent = this@toProjection.roundProgressPercent
             it.globalAccuracy = this@toProjection.globalAccuracy
             it.finalModelId = this@toProjection.finalModelId
+            it.bestIteration = this@toProjection.bestIteration
+            it.selectionMetric = this@toProjection.selectionMetric
+            it.bestScore = this@toProjection.bestScore
             it.personalizedModelCount = this@toProjection.personalizedModelCount
             it.meanPersonalizedAccuracy = this@toProjection.meanPersonalizedAccuracy
             it.worstPersonalizedAccuracy = this@toProjection.worstPersonalizedAccuracy
@@ -142,6 +145,9 @@ class JpaTrainingJobDashboardReadModelRepository(
             it.roundProgressPercent = this@toEntity.roundProgressPercent
             it.globalAccuracy = this@toEntity.globalAccuracy
             it.finalModelId = this@toEntity.finalModelId
+            it.bestIteration = this@toEntity.bestIteration
+            it.selectionMetric = this@toEntity.selectionMetric
+            it.bestScore = this@toEntity.bestScore
             it.personalizedModelCount = this@toEntity.personalizedModelCount
             it.meanPersonalizedAccuracy = this@toEntity.meanPersonalizedAccuracy
             it.worstPersonalizedAccuracy = this@toEntity.worstPersonalizedAccuracy

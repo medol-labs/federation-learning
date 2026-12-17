@@ -20,6 +20,8 @@ import tech.medo.trainingorchestration.events.PlainModelAggregationFailedEvent
 import tech.medo.trainingorchestration.events.SecureAggregationRequestedEvent
 import tech.medo.trainingorchestration.events.GlobalModelUpdatedEvent
 import tech.medo.trainingorchestration.events.GlobalModelEvaluationSubmittedEvent
+import tech.medo.trainingorchestration.events.GlobalModelEvaluationFailedEvent
+import tech.medo.trainingorchestration.events.GlobalModelEvaluationRetryRequestedEvent
 import tech.medo.trainingorchestration.events.TrainingRoundCompletedEvent
 import tech.medo.trainingorchestration.events.TrainingRoundFailedEvent
 import tech.medo.trainingorchestration.events.HistoricalTrainingRoundRecoveredEvent
@@ -29,6 +31,7 @@ import java.util.UUID;
 import java.math.BigDecimal;
 import tech.medo.trainingorchestration.domain.types.TrainingRoundParticipant;
 import tech.medo.trainingorchestration.domain.types.RoundSubmissionLedger;
+import tech.medo.trainingorchestration.domain.types.GlobalEvaluationMetrics;
 
 
 @EventSourced(idType = UUID::class, tagKey = TrainingRoundTags.ROUND_ID)
@@ -119,11 +122,24 @@ class TrainingRoundState @EntityCreator constructor() {
     var validationDatasetVersion: String? = null
     var validationDatasetDigest: String? = null
     var evaluatedSampleCount: Int? = null
+    var evaluationTaskType: String? = null
+    var evaluationMetrics: GlobalEvaluationMetrics? = null
     var truePositiveCount: Int? = null
     var trueNegativeCount: Int? = null
     var falsePositiveCount: Int? = null
     var falseNegativeCount: Int? = null
+    var evaluationFailures: Int? = null
+    var evaluationRetryAllowed: Boolean? = null
     var nextRoundId: UUID? = null
+    var trainingStopped: Boolean? = null
+    var stopReason: String? = null
+    var selectionMetric: String? = null
+    var bestScore: BigDecimal? = null
+    var bestIteration: Int? = null
+    var bestEvaluationId: UUID? = null
+    var bestModelId: UUID? = null
+    var bestCheckpointDigest: String? = null
+    var bestAccuracy: BigDecimal? = null
     var recoverySubmissionIds: List<UUID> = emptyList()
 
     @EventSourcingHandler
@@ -505,10 +521,41 @@ class TrainingRoundState @EntityCreator constructor() {
         validationDatasetVersion = event.validationDatasetVersion
         validationDatasetDigest = event.validationDatasetDigest
         evaluatedSampleCount = event.evaluatedSampleCount
+        evaluationTaskType = event.evaluationTaskType
+        evaluationMetrics = event.evaluationMetrics
         truePositiveCount = event.truePositiveCount
         trueNegativeCount = event.trueNegativeCount
         falsePositiveCount = event.falsePositiveCount
         falseNegativeCount = event.falseNegativeCount
+    }
+
+    @EventSourcingHandler
+    fun evolve(event: GlobalModelEvaluationFailedEvent): TrainingRoundState = apply {
+        trainingJobId = event.trainingJobId
+        roundId = event.roundId
+        evaluationFailures = event.evaluationFailures
+        evaluationRetryAllowed = event.evaluationRetryAllowed
+        failureReason = event.failureReason
+    }
+
+    @EventSourcingHandler
+    fun evolve(event: GlobalModelEvaluationRetryRequestedEvent): TrainingRoundState = apply {
+        trainingJobId = event.trainingJobId
+        roundId = event.roundId
+        evaluationRetryAllowed = event.evaluationRetryAllowed
+        trainingRunConfigurationId = event.trainingRunConfigurationId
+        trainingJobObjective = event.trainingJobObjective
+        featureSchemaId = event.featureSchemaId
+        roundNumber = event.roundNumber
+        maxRounds = event.maxRounds
+        minimumAccuracy = event.minimumAccuracy
+        aggregatedModelId = event.aggregatedModelId
+        modelPlugin = event.modelPlugin
+        aggregatedModelArtifactUri = event.aggregatedModelArtifactUri
+        aggregatedModelRegistryRef = event.aggregatedModelRegistryRef
+        modelFormat = event.modelFormat
+        modelArtifactDigest = event.modelArtifactDigest
+        aggregatedModelSignatureUri = event.aggregatedModelSignatureUri
     }
 
     @EventSourcingHandler
@@ -532,6 +579,15 @@ class TrainingRoundState @EntityCreator constructor() {
         modelArtifactDigest = event.modelArtifactDigest
         aggregatedModelSignatureUri = event.aggregatedModelSignatureUri
         globalAccuracy = event.globalAccuracy
+        trainingStopped = event.trainingStopped
+        stopReason = event.stopReason
+        selectionMetric = event.selectionMetric
+        bestScore = event.bestScore
+        bestIteration = event.bestIteration
+        bestEvaluationId = event.bestEvaluationId
+        bestModelId = event.bestModelId
+        bestCheckpointDigest = event.bestCheckpointDigest
+        bestAccuracy = event.bestAccuracy
     }
 
     @EventSourcingHandler

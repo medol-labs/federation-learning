@@ -32,5 +32,11 @@ data class PersonalizedModelArtifactRegisteredEvent(
     val personalizationTargetType: String?,
     val personalizationTargetId: UUID?,
     val personalizationCohortId: UUID?,
-    val baseGlobalModelId: UUID?
+    val baseGlobalModelId: UUID?,
+    val trainingRunConfigurationId: UUID?,
+    val featureSchemaId: UUID?,
+    val featureSchemaVersion: String?,
+    val roundNumber: Int?,
+    val modelInputConfig: String?,
+    val trainingSnapshot: String?
 )

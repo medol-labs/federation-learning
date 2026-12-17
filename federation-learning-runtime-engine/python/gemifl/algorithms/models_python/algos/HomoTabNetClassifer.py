@@ -66,6 +66,8 @@ class HomoTabNetClassifer:
         net_config["device_name"] = device
         # Specify optimizer which performs Gradient Descent
         net_config["optimizer_fn"] = optim.Adam
+        if "gradientClippingNorm" in self.config.model_parameter:
+            net_config["clip_value"] = self.config.get_model_parameter("gradientClippingNorm")
         net_config["optimizer_params"] = {"lr":self.lr}
         # Decay LR
         net_config["scheduler_fn"] = optim.lr_scheduler.StepLR
@@ -74,6 +76,12 @@ class HomoTabNetClassifer:
             "gamma": 0.9
         }
         self.model = TabNetClassifier(**net_config)
+        if self.config.get_model_parameter("modelInputConfig"):
+            # Initialize the network without optimizing before loading federated weights.
+            x, y = self.dataloaders["train"]
+            self.model.fit(x, y, max_epochs=0)
+            self.warm_start = True
+            return
         input_dim = net_config.get("input_dim")
         output_dim = net_config.get("output_dim")
         x = random.randn(input_dim,output_dim)
@@ -138,3 +146,4 @@ class HomoTabNetClassifer:
 
     def dumpfile(self):
         self.model.save_model(self.model_save)
+        torch.save(self.model.network.state_dict(), self.weight_save)

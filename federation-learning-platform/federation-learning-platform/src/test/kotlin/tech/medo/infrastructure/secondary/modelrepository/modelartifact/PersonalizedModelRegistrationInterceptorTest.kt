@@ -35,6 +35,7 @@ class PersonalizedModelRegistrationInterceptorTest {
             modelArtifactUri = "file:///runtime/personalized.pt", modelFormat = "",
             modelArtifactDigest = "sha256:" + "a".repeat(64), personalizedModelStorageLocation = "RUNTIME_LOCAL",
             platformManagedArtifactRef = null, trainingJobId = jobId, trainingJobObjective = "", roundId = roundId,
+            trainingRunConfigurationId = configId, featureSchemaId = UUID.randomUUID(), roundNumber = 1,
             personalizationMode = "LOCAL_ADAPTATION", personalizationTargetType = "PARTICIPANT",
             personalizationTargetId = UUID.randomUUID(), personalizationCohortId = null, baseGlobalModelId = null
         )

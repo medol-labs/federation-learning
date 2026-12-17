@@ -4,10 +4,13 @@ import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import tech.medo.shared.application.metadata.MetadataProjection
 import java.util.UUID
+import java.math.BigDecimal
 import tech.medo.modelrepository.domain.states.ModelArtifactStateEnum
 import java.time.LocalDateTime
 import org.springframework.format.annotation.DateTimeFormat
 import com.fasterxml.jackson.annotation.JsonFormat
+import tech.jhipster.service.filter.BigDecimalFilter
+import tech.jhipster.service.filter.BooleanFilter
 import tech.jhipster.service.filter.Filter
 import tech.jhipster.service.filter.IntegerFilter
 import tech.jhipster.service.filter.RangeFilter
@@ -40,6 +43,19 @@ class ModelArtifactCatalogReadModelCriteria {
     var personalizationTargetId: StringFilter? = null
     var personalizationCohortId: StringFilter? = null
     var baseGlobalModelId: StringFilter? = null
+    var trainingRunConfigurationId: StringFilter? = null
+    var featureSchemaId: StringFilter? = null
+    var featureSchemaVersion: StringFilter? = null
+    var roundNumber: IntegerFilter? = null
+    var modelInputConfig: StringFilter? = null
+    var trainingSnapshot: StringFilter? = null
+    var evaluationTaskType: StringFilter? = null
+    var evaluationSummary: StringFilter? = null
+    var validationDatasetVersion: StringFilter? = null
+    var validationDatasetDigest: StringFilter? = null
+    var evaluatedSampleCount: IntegerFilter? = null
+    var globalAccuracy: BigDecimalFilter? = null
+    var selectedForJob: BooleanFilter? = null
     var state: Filter<ModelArtifactStateEnum>? = null
     var registeredAt: RangeFilter<LocalDateTime>? = null
     var projectionUpdatedAt: RangeFilter<LocalDateTime>? = null
@@ -70,6 +86,19 @@ class ModelArtifactCatalogReadModelProjection : MetadataProjection {
     var personalizationTargetId: UUID? = null
     var personalizationCohortId: UUID? = null
     var baseGlobalModelId: UUID? = null
+    var trainingRunConfigurationId: UUID? = null
+    var featureSchemaId: UUID? = null
+    var featureSchemaVersion: String? = null
+    var roundNumber: Int? = null
+    var modelInputConfig: String? = null
+    var trainingSnapshot: String? = null
+    var evaluationTaskType: String? = null
+    var evaluationSummary: String? = null
+    var validationDatasetVersion: String? = null
+    var validationDatasetDigest: String? = null
+    var evaluatedSampleCount: Int? = null
+    var globalAccuracy: BigDecimal? = null
+    var selectedForJob: Boolean? = null
     var state: ModelArtifactStateEnum? = null
     var registeredAt: LocalDateTime? = null
     var projectionUpdatedAt: LocalDateTime? = null
@@ -116,6 +145,19 @@ fun ModelArtifactCatalogReadModelProjection.toReadModel(): ModelArtifactCatalogR
     personalizationTargetId = personalizationTargetId,
     personalizationCohortId = personalizationCohortId,
     baseGlobalModelId = baseGlobalModelId,
+    trainingRunConfigurationId = trainingRunConfigurationId,
+    featureSchemaId = featureSchemaId,
+    featureSchemaVersion = featureSchemaVersion,
+    roundNumber = roundNumber,
+    modelInputConfig = modelInputConfig,
+    trainingSnapshot = trainingSnapshot,
+    evaluationTaskType = evaluationTaskType,
+    evaluationSummary = evaluationSummary,
+    validationDatasetVersion = validationDatasetVersion,
+    validationDatasetDigest = validationDatasetDigest,
+    evaluatedSampleCount = evaluatedSampleCount,
+    globalAccuracy = globalAccuracy,
+    selectedForJob = selectedForJob,
     state = state,
     registeredAt = registeredAt,
     projectionUpdatedAt = projectionUpdatedAt,
@@ -160,6 +202,19 @@ data class ModelArtifactCatalogReadModel(
     val personalizationTargetId: UUID?,
     val personalizationCohortId: UUID?,
     val baseGlobalModelId: UUID?,
+    val trainingRunConfigurationId: UUID?,
+    val featureSchemaId: UUID?,
+    val featureSchemaVersion: String?,
+    val roundNumber: Int?,
+    val modelInputConfig: String?,
+    val trainingSnapshot: String?,
+    val evaluationTaskType: String?,
+    val evaluationSummary: String?,
+    val validationDatasetVersion: String?,
+    val validationDatasetDigest: String?,
+    val evaluatedSampleCount: Int?,
+    val globalAccuracy: BigDecimal?,
+    val selectedForJob: Boolean?,
     val state: ModelArtifactStateEnum?,
     val registeredAt: LocalDateTime?,
     val projectionUpdatedAt: LocalDateTime? = null,

@@ -308,6 +308,141 @@ the platform dictionary entries that describe available model and aggregation
 plugins. New plugins are added by implementing a plugin class and registering it
 in `gemifl.runtime.plugins.registry`.
 
+### Participant dataset bindings
+
+Refresh the support dictionary from the repository root with
+`node dictionary-init/init-dictionaries.mjs --insert-only` (configure the
+support URL and token first). Bind the actual dataset path visible to the
+participant, not a schema file. Mount adjacent files in the same directory.
+Binding validation happens before a model is selected, so it describes the
+dataset, not the subset of channels or feature indices selected for training.
+
+- **TSV**: UTF-8 file with a tab-separated header. Declare feature and label
+  columns in Feature Schema. For text training use `"delimiter":"\t"`.
+- **GRAPH_JSON**: one JSON object, for example
+  `{"x":[[[1,2],[3,4]]],"adj":[[[0,1],[1,0]]],"y":[[1,0]]}`.
+  Declare features `x` and `adj`, and one label `y` whose cardinality is the
+  binary vector width. Each graph must have a nonempty node matrix, consistent
+  feature width and square adjacency matching the node count. For custom keys
+  add `<path>.schema.json` with `nodesKey`, `adjacencyKey` and `labelsKey`
+  matching the model input configuration. The profile counts graphs and
+  node features, not nodes or JSON properties.
+- **TENSOR_DATASET**: declare the image key as a feature and the mask key as
+  a binary label. For a trusted local PyTorch tensor dictionary run this
+  command from the Engine directory on the participant's data preparation
+  host (requires PyTorch):
+
+  ```sh
+  python scripts/inspect-tensor-dataset.py /data/batch.pt --image-key images --mask-key masks
+  ```
+
+  Keep `batch.pt.schema.json` next to `batch.pt`. The script checks shape,
+  finite pixels and binary masks. The JVM agent checks the declared dimensions
+  and streams the file to verify SHA-256 without deserializing PyTorch objects.
+  The digest detects stale summaries, not a forged file and summary pair.
+  Regenerate the summary after replacing the data. The profile counts images
+  and channels. Neither pixels nor mask contents are included in the summary.
+
+### Model inputs
+
+Set `modelParameter.modelInputConfig` to an object in an Engine job, or edit
+the JSON in Training Run Configuration. The plugin selects its layout; do not
+send the layout name or a dataset path inside this object. Each participant
+supplies its own files through `input.dataset`. Use the same mapping across
+participants and rounds. Missing configuration keeps the old loader for the
+optional layouts below; pass no mapping rather than an empty object.
+
+| Plugins | Configured input |
+| --- | --- |
+| Logistic regression | CSV: `{"features":["b","a"],"label":"y"}`. Only these numeric columns, in order. |
+| TabNet, HarmoFGL MLP | Same CSV plus `classCount`. TabNet needs every class in training. MLP needs at least two inputs and 2 or 4 classes. |
+| DenseNet, torchvision DenseNet121, ResNet | RGB ImageFolder: `{"imageSize":224,"mean":[0.485,0.456,0.406],"std":[0.229,0.224,0.225],"classes":["negative","positive"]}`. Each split must contain the same folders; array order assigns indices. |
+| BERT, ClinicalBERT | `{"textFields":["title","body"],"label":"y","classCount":2,"delimiter":",","maxLength":128}`. Join columns in order with spaces. Use comma or tab. Tokenizer comes from the model, not the mapping. |
+| U-Net 2D/3D | Local tensor dictionary saved with torch.save: `{"imageKey":"images","maskKey":"masks","channels":[0,1,2]}`. Images [N,C,...], binary masks [N,...]. Select exactly 3 channels for 2D. |
+| GCN | Local JSON: `{"nodesKey":"x","adjacencyKey":"adj","labelsKey":"y","featureIndices":[0,1],"classCount":2}`. Each key points to an array of graphs: node matrices, square dense adjacency matrices and binary category vectors respectively. |
+| Electrolyte BiLSTM | Ordered `channels` and `label`; ten channels of 12 or 24 steps matching the dataset sidecar. |
+
+CSV and text class labels are zero-based integer indices. Separate validation
+files can be supplied via `input.dataset.val` to the legacy loaders; absent a
+validation split their local metrics are **not** independent holdout results.
+Engine file support does not imply the deployment's agent can bind every format.
+See [sequence inputs and contract export](docs/clinical-sequence.md#input-contract-maintenance)
+for required LSTM, GRU, Event GRU and GRU-D mappings and export instructions.
+
+### Fixed numeric preprocessing
+
+Training Run Configuration stores the transform in `modelInputConfig.preprocessing`.
+Choose Standardize in the model input editor after mapping the columns. The
+initial means (0) and standard deviations (1) are identity values, not fitted
+estimates. Supply frozen training-only values in the displayed order. Never
+fit them separately on validation data or use label or identifier statistics.
+
+```json
+{
+  "features": ["a", "b"], "label": "y",
+  "preprocessing": {
+    "method": "STANDARDIZE_V1", "missing": "MEAN",
+    "mean": [10, 20], "std": [2, 3]
+  }
+}
+```
+
+Logistic regression, MLP and TabNet apply `(x - mean) / std` in feature order.
+`REJECT` fails on missing values; `MEAN` fills them with the supplied mean
+(zero after transformation). Infinities are rejected. For LSTM and GRU use
+`MASK` and one pair per channel followed by one per static field:
+
+```json
+{
+  "channels": [["t0", "t1"]], "staticFields": ["age"], "label": "y",
+  "preprocessing": {
+    "method": "STANDARDIZE_V1", "missing": "MASK",
+    "mean": [10, 50], "std": [2, 15]
+  }
+}
+```
+
+Sequence values retain the existing clipping and observation masks. All
+standard deviations must be positive. Fixed statistics replace local sidecar
+statistics and holdout statistics. The holdout still declares ordered features
+and label. An explicitly pinned modelInputConfig must match the job.
+Without preprocessing, legacy loaders and sidecars are unchanged.
+
+For replay or inference, pair the checkpoint with the model artifact catalog's
+modelInputConfig snapshot, not a later training configuration. A standalone
+PyTorch state dictionary does not contain these parameters. This is fixed
+preprocessing, not automatic federated estimation of population statistics.
+
+### Shared initial weights
+
+For a first-round `builtin://` model, Platform asks one Engine to materialize
+the weights before dispatching the participant plans. An explicit input mapping
+is required, even for layouts that can infer dimensions from a local dataset.
+The initializer never receives participant data. A pre-existing artifact
+bypasses initialization. Subsequent rounds require the previous round's aggregate.
+
+The internal HTTP endpoint returns binary checkpoint bytes (JSON bytes for
+logistic regression). For example:
+
+```sh
+curl --fail --output initial.pt http://localhost:18080/initial-models \
+  -H 'Content-Type: application/json' \
+  -d '{"modelPlugin":"PYTORCH_LSTM_CLASSIFIER","modelFormat":"PYTORCH_STATE_DICT","initialSeed":711,"modelInputConfig":{"channels":[["x0","x1"]],"staticFields":[],"label":"y"}}'
+```
+
+The configured Engine profile must include the selected plugin. For a remote
+Engine set `FL_AGGREGATION_RUNTIME_ENGINE_ENDPOINT` on Platform. Kubernetes uses
+the configured training image and a temporary Job without a validation volume.
+Expose the Engine API only to trusted callers. The Engine must be able to
+download Support files via the URL configured on Agent (`RUNTIME_AGENT_ENGINE_SUPPORT_URL`)
+and have the matching internal token.
+
+Platform stores the checkpoint in Support under a deterministic job/configuration
+file ID and verifies its digest before dispatch. Plans carry the `file://<uuid>`
+reference and SHA-256. Engines verify the downloaded bytes before passing a
+local file to the trainer. Plugins without `initial_state(spec)`, including
+the BERT variants, require existing model resources instead of scratch initialization.
+
 ### Registering Plugins
 
 Runtime plugins are registered in code. There is no dynamic plugin installation
@@ -655,13 +790,40 @@ existing device behavior.
 If an Agent creates the engine container itself, configure it to use this
 GB10 Compose configuration and image as well; changing a manually launched
 engine does not change the Agent's deployment configuration.
-### Per-round binary logistic evaluation
+### Per-round model evaluation
 
-The platform sends the exact Support artifact bytes to the aggregation engine's
-`POST /evaluations` endpoint. Set `FL_AGGREGATION_RUNTIME_ENGINE_ENDPOINT` on
-the platform, even when aggregation itself runs in embedded mode. A valid JSON
+Platform sends the Support checkpoint bytes, digest, model plugin and training
+input mapping to `POST /evaluations`. In remote mode set
+`FL_AGGREGATION_RUNTIME_ENGINE_ENDPOINT` even for embedded aggregation. A valid JSON
 logistic model must contain learned weights and bias, not a list of updates.
 Unsupported plugins, invalid artifacts and failed evaluations do not complete a round.
+
+Use the same Engine profile and input mapping as training. A validation manifest
+contains a nonempty version, the feature schema ID, the validation file (or
+ImageFolder directory) relative to the manifest, and its SHA-256, for example:
+
+```json
+{"version":"v1","featureSchemaId":"11111111-1111-4111-8111-111111111111","file":"holdout.csv","sha256":"<hex digest>"}
+```
+
+For directories use `gemifl.runtime.task_evaluation.dataset_digest` to hash the
+ordered relative paths and contents. Text models need a local
+`pretrainedDirectory` with the model and tokenizer. The BiLSTM needs a
+`sequenceContract` with the training window and target. Binary CSV scorers
+also use the manifest's ordered `features` and `label` and, for sequence
+models, their preprocessing contract. Never mix training and validation data.
+
+| Task | Accuracy denominator | Additional metrics |
+| --- | --- | --- |
+| Binary classification | samples | precision, recall, F1 and four confusion counts |
+| Multiclass classification | samples | macro and micro F1 |
+| Multilabel classification | samples, exact label-set match | macro and micro F1 |
+| Binary segmentation | pixels or voxels | pooled foreground Dice and IoU |
+
+Macro F1 averages over all configured classes, counting absent classes as zero.
+An entirely empty ground truth and predicted mask gives Dice and IoU of one.
+Platform stores the task and observations in Training Round Progress. Only
+binary classification populates the four legacy confusion counts.
 
 The bundled synthetic holdout is for the readmission simulation only, not a
 clinical benchmark. For another task, mount a separate, immutable validation CSV
@@ -697,10 +859,9 @@ the added dictionary entries with the additive import in the dictionary-init REA
 
 Each participant supplies a preprocessed numeric CSV with the same ordered
 feature columns, units and preprocessing, a configured label column, and an
-optional ID column excluded from training. The platform training and holdout
-evaluation use binary labels 0/1. The standalone engine can also use the delivery's
-four-class head with `modelParameter.numClasses=4`; the platform's binary
-confusion-matrix evaluation cannot score this mode. Supply a fixed evaluation
+optional ID column excluded from training. Select binary labels 0/1 or
+set `modelInputConfig.classCount=4` and `taskType=MULTICLASS_CLASSIFICATION`
+for the four-class head with labels 0 through 3. Supply a fixed evaluation
 manifest with matching feature order and preprocessing to the aggregation engine.
 Raw hospital CSV preprocessing and patient-level splitting belong upstream.
 
@@ -749,16 +910,110 @@ BiLSTM and AKI sequence-plus-tabular LSTM/GRU training contracts.
 Declare model capabilities (`provides`) and aggregation prerequisites
 (`requires`) in the runtime plugin registry. The engine validates explicitly
 selected pairs before training or aggregation. After changing a registration,
-refresh the platform's offline contract snapshot from the engine directory:
+refresh the platform and agent offline contract snapshots from the engine directory:
 
 ```sh
-python3 scripts/export-plugin-contracts.py ../federation-learning-platform/federation-learning-platform/src/main/resources/runtime-plugin-contracts.json
+python3 scripts/export-plugin-contracts.py \
+  ../federation-learning-platform/federation-learning-platform/src/main/resources/runtime-plugin-contracts.json \
+  --agent ../federation-learning-platform/federation-learning-runtime-agent/src/main/resources/runtime-plugin-contracts.json \
+  --input-examples ../federation-learning-console/src/domain/model-input-examples.json
 ```
 
-Use the same command with `--check` to detect registry drift. This snapshot
+Training jobs pass `epochs`, `learningRate`, `batchSize`, `optimizer`,
+`lossFunction` and optional positive `gradientClippingNorm` in `modelParameter`.
+Optimizers and losses are fixed by the plugin/task; conflicting values are rejected.
+Agents derive `initialSeed` from the base model ID. A seed helps reproducibility
+within one runtime version; use a shared checkpoint for exact initialization.
+
+For central validation, `RUNTIME_ENGINE_EVALUATION_CONFIG` may point to
+a single manifest or a JSON index keyed by training configuration:
+`{"configurations":{"11111111-1111-4111-8111-111111111111":"run/manifest.json"}}`.
+Index paths are relative to the index. Unknown configurations are rejected.
+For disjoint validation shards, replace the manifest's top-level file and sha256
+with `"shards":[{"file":"a.csv","sha256":"..."},{"file":"b.csv","sha256":"..."}]`.
+All shards use the same features, labels and version. Counts are added before
+calculating accuracy, precision, recall and F1; undefined ratios return null.
+These are centrally mounted files, not participant-side evaluation.
+
+For participant-side evaluation the internal Engine API has two separate steps:
+
+1. Send the same checkpoint and evaluation request to each local Engine via
+   `POST /evaluations/participant`. Include `runtimeId`, `roundId`,
+   `trainingRunConfigurationId`, `featureSchemaId`, `modelPlugin`,
+   `modelArtifactDigest`, `modelContent` and an explicit `modelInputConfig.taskType`.
+   The local manifest must additionally pin `runtimeId`, `featureSchemaId` and
+   the full `modelInputConfig`. Each response contains only the runtime ID,
+   contract digest, dataset version and digest, and sufficient statistics.
+2. Send the common request without `runtimeId` or `modelContent` to
+   `POST /evaluations/merge`. Add `reports` (the list of responses),
+   `validationDatasetVersion` (the cohort version) and a separately pinned
+   `validationDatasets` map, e.g. `{"node-a":{"version":"v1","sha256":"<digest>"}}`.
+   Each runtime must report exactly once. Counts are pooled before computing
+   metrics, including exact-match accuracy for multilabel tasks and pixel
+   accuracy for segmentation. Digests identify inputs, not caller identity.
+
+The platform defaults to central validation. For federated validation set
+`evaluationConfig` in the training run configuration, for example:
+
+```json
+{
+  "mode": "FEDERATED_VALIDATION",
+  "validationDatasetVersion": "holdout-2026-01",
+  "validationDatasets": {
+    "11111111-1111-4111-8111-111111111111": {
+      "version": "v1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  }
+}
+```
+
+Replace the example runtime ID and digest with the registered runtime ID
+and local validation data digest. Pin all evaluators, independently of the
+training sample for each round. Each Agent needs a reachable, trusted
+evaluation Engine with its own read-only validation manifest and matching
+plugin. Set `RUNTIME_AGENT_EVALUATION_ENDPOINT` on the Agent (e.g.
+`http://evaluation-engine:8080`) and `RUNTIME_ENGINE_EVALUATION_CONFIG`
+on that Engine. The participant Compose overlay reuses the prestarted
+training Engine and reads `evaluation/manifest.json` under
+`PARTICIPANT_DATASETS_DIR` by default. For on-demand deployments the
+training container may already be gone at this
+point. The Agent does not provision the evaluation Engine automatically.
+The platform resolves the connected Agent endpoints and calls
+`POST /internal/evaluations/participant` with the internal service token.
+Missing reports fail the round evaluation without falling back to central data.
+
+These endpoints require trusted orchestration. Counts are plaintext and may disclose information
+about small cohorts; this protocol does not provide secure aggregation.
+
+The training form stores Task Type in `modelInputConfig.taskType`. Existing
+mappings may omit it to retain the plugin's default behavior. For explicit
+tasks the registry defines the allowed losses per plugin, not per modality.
+Two-class image models use cross-entropy, whereas sequence binary classifiers
+use binary cross-entropy. Multiclass mappings require at least three classes.
+GCN uses multilabel targets (one binary value per category); UNet uses
+segmentation masks. No regression plugin is registered.
+
+The console export includes both JSON examples and `model-input-contracts.json`
+for validation in the create and edit forms. Use the same command with
+`--check` to detect registry drift. This snapshot
 describes built-in compatibility, not which plugins are installed on a node.
 Platform configuration currently rejects phased training because the execution
 plan does not yet convey that policy to the agent.
+
+Before accepting a participant plan, Runtime Agent checks its local binding,
+the dataset schema and file, the declared engine profile, and the model/aggregation
+combination from the platform training configuration. It rejects a plan if the
+configuration cannot be retrieved or the input mapping differs. Inspect
+`ExecutionPlanRejectedEvent.rejectionReasons` on failure. No Engine needs to
+be running at this stage. This is not a check of live CPU/GPU capacity.
+
+Uploaded `file://<UUID>` model references resolve through
+`RUNTIME_AGENT_ENGINE_SUPPORT_URL` (defaults to `FEDERATION_LEARNING_SUPPORT_URL`).
+Use a Support URL reachable **from the Engine**, not a host-only localhost URL.
+Other HTTP(S) artifacts keep their URL. Remote weight availability and tensor
+shape compatibility are checked by the trainer when loading the actual model,
+before optimization, not by downloading weights into the agent.
 
 The vision engine also registers `FEDPER` and `FEDREP` for plaintext
 PyTorch classifier updates. Set `modelParameter.modelPlugin` on the aggregation
@@ -795,3 +1050,27 @@ runtime-engine aggregation rather than embedded aggregation on the platform.
 The managed update descriptor must include runtimeId, weightArtifact and
 positive train_size. The platform verifies the set of output owners before
 recording their files and routes them by aggregate model ID and runtime ID.
+## Offline binary inference
+
+Use a trusted export of the selected GLOBAL model artifact catalog row (one
+JSON object, including modelInputConfig, modelPlugin, selectedForJob and
+modelArtifactDigest), the downloaded weight file and an unlabeled CSV.
+The command runs at the participant, checks the SHA-256 against the export
+and will not overwrite an existing output file. The metadata itself must
+come from a trusted source; the digest does not authenticate the export.
+
+```sh
+PYTHONPATH=python python3 -m gemifl.runtime.predict --catalog selected.json \
+  --weights model.pt --input features.csv --output predictions.csv
+```
+
+Supported binary adapters: logistic regression, HarmoFGL MLP, LSTM and GRU.
+Recurrent models require fixed preprocessing in modelInputConfig, not only
+local training sidecars. Columns are ordered using that mapping. Predictions
+contain the one-based input row number, positive probability and binary class.
+For LSTM/GRU, optional modelInputConfig.binaryOptions accepts positiveWeight
+(default 1), samplingStrategy (SHUFFLE or BALANCED), decisionThreshold (default
+0.5, strictly between 0 and 1) and randomSeed for local training. BALANCED
+requires both classes locally. The initial model seed remains independent.
+Evaluation and inference use the same threshold. Pin matching input mappings
+in validation manifests.

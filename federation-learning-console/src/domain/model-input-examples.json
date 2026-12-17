@@ -28,7 +28,8 @@
       "a": [
         "positive"
       ]
-    }
+    },
+    "taskType": "BINARY_CLASSIFICATION"
   },
   "PYTORCH_GRUD_CLASSIFIER": {
     "eventsField": "events",
@@ -55,7 +56,154 @@
         15
       ]
     },
-    "binHours": 6
+    "binHours": 6,
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_ELECTROLYTE_BILSTM": {
+    "channels": [
+      [
+        "signal_0_0",
+        "signal_0_1",
+        "signal_0_2",
+        "signal_0_3",
+        "signal_0_4",
+        "signal_0_5",
+        "signal_0_6",
+        "signal_0_7",
+        "signal_0_8",
+        "signal_0_9",
+        "signal_0_10",
+        "signal_0_11"
+      ],
+      [
+        "signal_1_0",
+        "signal_1_1",
+        "signal_1_2",
+        "signal_1_3",
+        "signal_1_4",
+        "signal_1_5",
+        "signal_1_6",
+        "signal_1_7",
+        "signal_1_8",
+        "signal_1_9",
+        "signal_1_10",
+        "signal_1_11"
+      ],
+      [
+        "signal_2_0",
+        "signal_2_1",
+        "signal_2_2",
+        "signal_2_3",
+        "signal_2_4",
+        "signal_2_5",
+        "signal_2_6",
+        "signal_2_7",
+        "signal_2_8",
+        "signal_2_9",
+        "signal_2_10",
+        "signal_2_11"
+      ],
+      [
+        "signal_3_0",
+        "signal_3_1",
+        "signal_3_2",
+        "signal_3_3",
+        "signal_3_4",
+        "signal_3_5",
+        "signal_3_6",
+        "signal_3_7",
+        "signal_3_8",
+        "signal_3_9",
+        "signal_3_10",
+        "signal_3_11"
+      ],
+      [
+        "signal_4_0",
+        "signal_4_1",
+        "signal_4_2",
+        "signal_4_3",
+        "signal_4_4",
+        "signal_4_5",
+        "signal_4_6",
+        "signal_4_7",
+        "signal_4_8",
+        "signal_4_9",
+        "signal_4_10",
+        "signal_4_11"
+      ],
+      [
+        "signal_5_0",
+        "signal_5_1",
+        "signal_5_2",
+        "signal_5_3",
+        "signal_5_4",
+        "signal_5_5",
+        "signal_5_6",
+        "signal_5_7",
+        "signal_5_8",
+        "signal_5_9",
+        "signal_5_10",
+        "signal_5_11"
+      ],
+      [
+        "signal_6_0",
+        "signal_6_1",
+        "signal_6_2",
+        "signal_6_3",
+        "signal_6_4",
+        "signal_6_5",
+        "signal_6_6",
+        "signal_6_7",
+        "signal_6_8",
+        "signal_6_9",
+        "signal_6_10",
+        "signal_6_11"
+      ],
+      [
+        "signal_7_0",
+        "signal_7_1",
+        "signal_7_2",
+        "signal_7_3",
+        "signal_7_4",
+        "signal_7_5",
+        "signal_7_6",
+        "signal_7_7",
+        "signal_7_8",
+        "signal_7_9",
+        "signal_7_10",
+        "signal_7_11"
+      ],
+      [
+        "signal_8_0",
+        "signal_8_1",
+        "signal_8_2",
+        "signal_8_3",
+        "signal_8_4",
+        "signal_8_5",
+        "signal_8_6",
+        "signal_8_7",
+        "signal_8_8",
+        "signal_8_9",
+        "signal_8_10",
+        "signal_8_11"
+      ],
+      [
+        "signal_9_0",
+        "signal_9_1",
+        "signal_9_2",
+        "signal_9_3",
+        "signal_9_4",
+        "signal_9_5",
+        "signal_9_6",
+        "signal_9_7",
+        "signal_9_8",
+        "signal_9_9",
+        "signal_9_10",
+        "signal_9_11"
+      ]
+    ],
+    "label": "target",
+    "taskType": "MULTICLASS_CLASSIFICATION"
   },
   "PYTORCH_LSTM_CLASSIFIER": {
     "channels": [
@@ -71,7 +219,25 @@
       ]
     ],
     "staticFields": [],
-    "label": "y"
+    "label": "y",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_AKI_LSTM": {
+    "channels": [
+      [
+        "value_0",
+        "value_1",
+        "value_2"
+      ],
+      [
+        "interval_0",
+        "interval_1",
+        "interval_2"
+      ]
+    ],
+    "staticFields": [],
+    "label": "y",
+    "taskType": "BINARY_CLASSIFICATION"
   },
   "PYTORCH_GRU_CLASSIFIER": {
     "channels": [
@@ -87,6 +253,517 @@
       ]
     ],
     "staticFields": [],
-    "label": "y"
+    "label": "y",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_AKI_GRU": {
+    "channels": [
+      [
+        "value_0",
+        "value_1",
+        "value_2"
+      ],
+      [
+        "interval_0",
+        "interval_1",
+        "interval_2"
+      ]
+    ],
+    "staticFields": [],
+    "label": "y",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HARMOFGL_MLP": {
+    "features": [
+      "value_0",
+      "value_1"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "SKLEARN_LOGISTIC_REGRESSION": {
+    "features": [
+      "value_0",
+      "value_1"
+    ],
+    "label": "y",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "linear.LogisticRegression": {
+    "features": [
+      "value_0",
+      "value_1"
+    ],
+    "label": "y",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_DENSENET_CLASSIFIER": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "DENSENET": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HOMO_DENSENET": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HomoDenseNet": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "TORCHVISION_DENSENET121": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "DENSENET121": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_DENSENET121_CLASSIFIER": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_RESNET_CLASSIFIER": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "RESNET": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HOMO_RESNET": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HomoResNet": {
+    "imageSize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "negative",
+      "positive"
+    ],
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_TABNET_CLASSIFIER": {
+    "features": [
+      "value_0",
+      "value_1"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "TABNET": {
+    "features": [
+      "value_0",
+      "value_1"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HOMO_TABNET": {
+    "features": [
+      "value_0",
+      "value_1"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HomoTabNetClassifer": {
+    "features": [
+      "value_0",
+      "value_1"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_UNET_2D_SEGMENTER": {
+    "imageKey": "images",
+    "maskKey": "masks",
+    "channels": [
+      0,
+      1,
+      2
+    ],
+    "taskType": "SEGMENTATION"
+  },
+  "UNET": {
+    "imageKey": "images",
+    "maskKey": "masks",
+    "channels": [
+      0,
+      1,
+      2
+    ],
+    "taskType": "SEGMENTATION"
+  },
+  "UNET_2D": {
+    "imageKey": "images",
+    "maskKey": "masks",
+    "channels": [
+      0,
+      1,
+      2
+    ],
+    "taskType": "SEGMENTATION"
+  },
+  "HOMO_UNET_2D": {
+    "imageKey": "images",
+    "maskKey": "masks",
+    "channels": [
+      0,
+      1,
+      2
+    ],
+    "taskType": "SEGMENTATION"
+  },
+  "HomoUNet2d": {
+    "imageKey": "images",
+    "maskKey": "masks",
+    "channels": [
+      0,
+      1,
+      2
+    ],
+    "taskType": "SEGMENTATION"
+  },
+  "PYTORCH_UNET_3D_SEGMENTER": {
+    "imageKey": "images",
+    "maskKey": "masks",
+    "channels": [
+      0
+    ],
+    "taskType": "SEGMENTATION"
+  },
+  "UNET_3D": {
+    "imageKey": "images",
+    "maskKey": "masks",
+    "channels": [
+      0
+    ],
+    "taskType": "SEGMENTATION"
+  },
+  "HOMO_UNET_3D": {
+    "imageKey": "images",
+    "maskKey": "masks",
+    "channels": [
+      0
+    ],
+    "taskType": "SEGMENTATION"
+  },
+  "HomoUNet3d": {
+    "imageKey": "images",
+    "maskKey": "masks",
+    "channels": [
+      0
+    ],
+    "taskType": "SEGMENTATION"
+  },
+  "PYTORCH_BERT_CLASSIFIER": {
+    "textFields": [
+      "text"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "maxLength": 128,
+    "delimiter": ",",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "BERT": {
+    "textFields": [
+      "text"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "maxLength": 128,
+    "delimiter": ",",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HOMO_BERT": {
+    "textFields": [
+      "text"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "maxLength": 128,
+    "delimiter": ",",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HomoBertClassifier": {
+    "textFields": [
+      "text"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "maxLength": 128,
+    "delimiter": ",",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_CLINICAL_BERT_CLASSIFIER": {
+    "textFields": [
+      "text"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "maxLength": 128,
+    "delimiter": ",",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "CLINICAL_BERT": {
+    "textFields": [
+      "text"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "maxLength": 128,
+    "delimiter": ",",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "CLINICALBERT": {
+    "textFields": [
+      "text"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "maxLength": 128,
+    "delimiter": ",",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HOMO_CLINICAL_BERT": {
+    "textFields": [
+      "text"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "maxLength": 128,
+    "delimiter": ",",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "HomoClinicalBert": {
+    "textFields": [
+      "text"
+    ],
+    "label": "y",
+    "classCount": 2,
+    "maxLength": 128,
+    "delimiter": ",",
+    "taskType": "BINARY_CLASSIFICATION"
+  },
+  "PYTORCH_GCN_CLASSIFIER": {
+    "nodesKey": "x",
+    "adjacencyKey": "adj",
+    "labelsKey": "y",
+    "featureIndices": [
+      0,
+      1
+    ],
+    "classCount": 2,
+    "taskType": "MULTILABEL_CLASSIFICATION"
+  },
+  "GCN": {
+    "nodesKey": "x",
+    "adjacencyKey": "adj",
+    "labelsKey": "y",
+    "featureIndices": [
+      0,
+      1
+    ],
+    "classCount": 2,
+    "taskType": "MULTILABEL_CLASSIFICATION"
+  },
+  "HOMO_GCN": {
+    "nodesKey": "x",
+    "adjacencyKey": "adj",
+    "labelsKey": "y",
+    "featureIndices": [
+      0,
+      1
+    ],
+    "classCount": 2,
+    "taskType": "MULTILABEL_CLASSIFICATION"
+  },
+  "HomoGcn": {
+    "nodesKey": "x",
+    "adjacencyKey": "adj",
+    "labelsKey": "y",
+    "featureIndices": [
+      0,
+      1
+    ],
+    "classCount": 2,
+    "taskType": "MULTILABEL_CLASSIFICATION"
   }
 }

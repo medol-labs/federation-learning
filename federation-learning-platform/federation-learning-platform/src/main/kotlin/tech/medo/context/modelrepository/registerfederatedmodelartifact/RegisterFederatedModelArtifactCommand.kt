@@ -23,7 +23,10 @@ data class RegisterFederatedModelArtifactCommand(
     val modelSizeBytes: Int?,
     val trainingJobId: UUID,
     val trainingJobObjective: String,
-    val roundId: UUID
+    val roundId: UUID,
+    val trainingRunConfigurationId: UUID,
+    val featureSchemaId: UUID,
+    val roundNumber: Int
 ) {
 
     @TargetEntityId

@@ -24,13 +24,30 @@ class GlobalModelEvaluationRuntime(
 ) {
     private val log = LoggerFactory.getLogger(javaClass)
 
-    fun <T> withEndpoint(input: SubmitGlobalModelEvaluationInput, action: (String) -> T): T {
+    fun configuration(input: SubmitGlobalModelEvaluationInput): tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelProjection {
+        val config = requireNotNull(configurations.findProjectionById(input.trainingRunConfigurationId)) {
+            "Training configuration unavailable for evaluation"
+        }
+        require(config.featureSchemaId == input.featureSchemaId) { "Evaluation feature schema differs from training configuration." }
+        return config
+    }
+
+    fun <T> withMerger(input: SubmitGlobalModelEvaluationInput, action: (String) -> T): T =
+        runEngine(input.trainingRunConfigurationId, input.featureSchemaId, input.roundId, false, action)
+
+    fun <T> withEndpoint(input: SubmitGlobalModelEvaluationInput, action: (String) -> T): T =
+        runEngine(input.trainingRunConfigurationId, input.featureSchemaId, input.roundId, true, action)
+
+    fun <T> withInitializer(configurationId: UUID, schemaId: UUID, jobId: UUID, action: (String) -> T): T =
+        runEngine(configurationId, schemaId, jobId, false, action)
+
+    private fun <T> runEngine(configurationId: UUID, schemaId: UUID, id: UUID, evaluation: Boolean, action: (String) -> T): T {
         if (properties.mode.equals("remote", ignoreCase = true)) return action(aggregation.requireRuntimeEngineEndpoint())
         require(properties.mode.lowercase() in setOf("kubernetes", "k3s")) { "Unsupported global evaluation mode: ${properties.mode}" }
-        val configuration = requireNotNull(configurations.findProjectionById(input.trainingRunConfigurationId)) {
-            "Training run configuration ${input.trainingRunConfigurationId} is not available for evaluation."
+        val configuration = requireNotNull(configurations.findProjectionById(configurationId)) {
+            "Training run configuration $configurationId is unavailable."
         }
-        require(configuration.featureSchemaId == input.featureSchemaId) { "Evaluation feature schema differs from training configuration." }
+        require(configuration.featureSchemaId == schemaId) { "Feature schema differs from training configuration." }
         // Locked configuration snapshots keep evaluation on the same image as training.
         val snapshotImage = configuration.runtimeEngineImage?.takeIf(String::isNotBlank)
         val profile = if (snapshotImage == null) profiles.findProjectionById(requireNotNull(configuration.runtimeEngineProfileId)) else null
@@ -41,8 +58,10 @@ class GlobalModelEvaluationRuntime(
         val pluginProfile = requireNotNull(configuration.runtimeEnginePluginProfile?.takeIf(String::isNotBlank) ?: profile?.pluginProfile) {
             "Evaluation requires a runtime engine plugin profile."
         }
-        val name = "global-eval-${input.roundId.toString().replace("-", "")}-${UUID.randomUUID().toString().take(8)}"
-        val labels = mapOf("app" to name, "medol.dev/evaluation-round-id" to input.roundId.toString())
+        val prefix = if (evaluation) "global-eval" else "initial-model"
+        val name = "$prefix-${id.toString().replace("-", "")}-${UUID.randomUUID().toString().take(8)}"
+        val label = if (evaluation) "medol.dev/evaluation-round-id" else "medol.dev/initialization-job-id"
+        val labels = mapOf("app" to name, label to id.toString())
         val jobs = client.batch().v1().jobs().inNamespace(properties.namespace)
         val services = client.services().inNamespace(properties.namespace)
         val job = JobBuilder()
@@ -58,12 +77,18 @@ class GlobalModelEvaluationRuntime(
             .addNewEnv().withName("RUNTIME_ENGINE_HOST").withValue("0.0.0.0").endEnv()
             .addNewEnv().withName("RUNTIME_ENGINE_PORT").withValue("8080").endEnv()
             .addNewEnv().withName("RUNTIME_ENGINE_PLUGIN_PROFILE").withValue(pluginProfile).endEnv()
-            .addNewEnv().withName("RUNTIME_ENGINE_EVALUATION_CONFIG").withValue("/workspace/evaluation/${input.featureSchemaId}/manifest.json").endEnv()
-            .addNewVolumeMount().withName("evaluation-data").withMountPath("/workspace/evaluation").withReadOnly(true).endVolumeMount()
+            .apply {
+                if (evaluation) {
+                    addNewEnv().withName("RUNTIME_ENGINE_EVALUATION_CONFIG").withValue("/workspace/evaluation/$schemaId/manifest.json").endEnv()
+                    addNewVolumeMount().withName("evaluation-data").withMountPath("/workspace/evaluation").withReadOnly(true).endVolumeMount()
+                }
+            }
             .withNewReadinessProbe().withNewHttpGet().withPath("/healthz").withNewPort(8080).endHttpGet()
             .withPeriodSeconds(2).withTimeoutSeconds(2).endReadinessProbe()
             .endContainer()
-            .addNewVolume().withName("evaluation-data").withNewHostPath().withPath(properties.datasetHostPath).withType("Directory").endHostPath().endVolume()
+            .apply {
+                if (evaluation) addNewVolume().withName("evaluation-data").withNewHostPath().withPath(properties.datasetHostPath).withType("Directory").endHostPath().endVolume()
+            }
             .endSpec().endTemplate().endSpec().build()
         try {
             val created = jobs.resource(job).create()
@@ -80,7 +105,7 @@ class GlobalModelEvaluationRuntime(
                 check(Instant.now().isBefore(deadline)) { "Evaluation engine Job $name did not become ready within ${properties.startupTimeout}." }
                 Thread.sleep(properties.pollInterval.toMillis().coerceAtLeast(100))
             }
-            log.info("Global evaluation engine ready. roundId={}, job={}, image={}", input.roundId, name, image)
+            log.info("Platform engine ready. id={}, job={}, image={}", id, name, image)
             return action("http://$name.${properties.namespace}.svc.cluster.local:8080")
         } finally {
             runCatching { services.withName(name).delete() }.onFailure { log.warn("Could not delete evaluation Service {}", name, it) }

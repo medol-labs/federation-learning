@@ -9,6 +9,7 @@ from torch import nn
 from torch.nn.utils.rnn import pack_padded_sequence, pad_sequence
 
 from .clinical_sequence import ClinicalPlugin, columns
+from .input_layouts import INPUT_LAYOUTS
 
 
 def observations(raw, config):
@@ -133,6 +134,10 @@ class GRUD(nn.Module):
 
 
 class EventPlugin(ClinicalPlugin):
+    def initial_state(self, spec):
+        count = sum(len(spec.get("categories", {}).get(name, [])) for name in spec["variables"])
+        return EventGRU(len(spec["variables"]), count, len(spec["staticFields"])).state_dict()
+
     code = "PYTORCH_EVENT_GRU_CLASSIFIER"
     kind = "EVENT_GRU"
 
@@ -173,12 +178,16 @@ class EventPlugin(ClinicalPlugin):
 
 
 class GridPlugin(EventPlugin):
+    def initial_state(self, spec):
+        return GRUD(len(spec["variables"]), len(spec["staticFields"]), spec["binHours"]).state_dict()
+
     code = "PYTORCH_GRUD_CLASSIFIER"
     kind = "GRUD"
 
     def encode(self, samples, spec):
         width = spec["binHours"]
-        if type(width) is not int or width <= 0 or spec["lookbackHours"] % width or spec["lookbackHours"] // width > 2000:
+        max_bins = INPUT_LAYOUTS["time-grid-v1"]["rules"]["grid"]["maxBins"]
+        if type(width) is not int or width <= 0 or spec["lookbackHours"] % width or spec["lookbackHours"] // width > max_bins:
             raise ValueError("Invalid time grid")
         if len(samples) * (spec["lookbackHours"] // width) * len(spec["variables"]) * 6 > 200_000_000:
             raise ValueError("Time grid exceeds memory budget; increase binHours")

@@ -18,7 +18,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { useDictionaryTranslation } from "@/lib/dictionary-i18n";
 import { renderFieldOverride, renderSlotExtensions } from "@/platform/composition";
-import type { TrainingRoundParticipant } from "@/contexts/domain/value-types";
+import type { GlobalEvaluationMetrics, TrainingRoundParticipant } from "@/contexts/domain/value-types";
 
 type TrainingRoundProgressRecord = {
   trainingJobId: string;
@@ -73,6 +73,17 @@ type TrainingRoundProgressRecord = {
   validationDatasetVersion?: string;
   validationDatasetDigest?: string;
   evaluatedSampleCount?: number;
+  evaluationTaskType?: string;
+  evaluationMetrics?: GlobalEvaluationMetrics;
+  selectionMetric?: string;
+  bestScore?: string;
+  bestIteration?: number;
+  bestEvaluationId?: string;
+  bestModelId?: string;
+  bestCheckpointDigest?: string;
+  bestAccuracy?: string;
+  trainingStopped?: boolean;
+  stopReason?: string;
   truePositiveCount?: number;
   trueNegativeCount?: number;
   falsePositiveCount?: number;
@@ -1491,6 +1502,286 @@ export const TrainingRoundProgressList = () => {
             },
           ) ?? String(getValue() ?? "-"),
       }),
+      columnHelper.accessor("evaluationTaskType", {
+        id: "evaluationTaskType",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.evaluationTaskType.label", "Evaluation Task Type")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.evaluationTaskType.label", "Evaluation Task Type"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:evaluationTaskType",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "evaluationTaskType",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("evaluationMetrics", {
+        id: "evaluationMetrics",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.evaluationMetrics.label", "Evaluation Metrics")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: false,
+        meta: {
+          label: t("resources.training_round_progress.fields.evaluationMetrics.label", "Evaluation Metrics"),
+          placeholder: t("resources.training_round_progress.fields.evaluationMetrics.placeholder", "{\n  \"observations\": []\n}"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:evaluationMetrics",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "evaluationMetrics",
+              view: "display",
+              compact: true,
+            },
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
+      }),
+      columnHelper.accessor("selectionMetric", {
+        id: "selectionMetric",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.selectionMetric.label", "Selection Metric")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.selectionMetric.label", "Selection Metric"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:selectionMetric",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "selectionMetric",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("bestScore", {
+        id: "bestScore",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.bestScore.label", "Best Score")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.bestScore.label", "Best Score"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:bestScore",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "bestScore",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("bestIteration", {
+        id: "bestIteration",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.bestIteration.label", "Best Iteration")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.bestIteration.label", "Best Iteration"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:bestIteration",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "bestIteration",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("bestEvaluationId", {
+        id: "bestEvaluationId",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.bestEvaluationId.label", "Best Evaluation Id")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.bestEvaluationId.label", "Best Evaluation Id"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:bestEvaluationId",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "bestEvaluationId",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("bestModelId", {
+        id: "bestModelId",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.bestModelId.label", "Best Model Id")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.bestModelId.label", "Best Model Id"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:bestModelId",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "bestModelId",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("bestCheckpointDigest", {
+        id: "bestCheckpointDigest",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.bestCheckpointDigest.label", "Best Checkpoint Digest")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.bestCheckpointDigest.label", "Best Checkpoint Digest"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:bestCheckpointDigest",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "bestCheckpointDigest",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("bestAccuracy", {
+        id: "bestAccuracy",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.bestAccuracy.label", "Best Accuracy")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.bestAccuracy.label", "Best Accuracy"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:bestAccuracy",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "bestAccuracy",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("trainingStopped", {
+        id: "trainingStopped",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.trainingStopped.label", "Training Stopped")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.trainingStopped.label", "Training Stopped"),
+          variant: "boolean",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:trainingStopped",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "trainingStopped",
+              view: "display",
+              compact: true,
+            },
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
+      }),
+      columnHelper.accessor("stopReason", {
+        id: "stopReason",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_round_progress.fields.stopReason.label", "Stop Reason")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_round_progress.fields.stopReason.label", "Stop Reason"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRoundProgressRecord>(
+            frontendComposition,
+            "field:training-round-progress:display:stopReason",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-round-progress",
+              field: "stopReason",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
       columnHelper.accessor("truePositiveCount", {
         id: "truePositiveCount",
         header: ({ column }) => (
@@ -1719,7 +2010,7 @@ export const TrainingRoundProgressList = () => {
         tableName: "training_round_progress_read_model_entity",
         idField: "trainingJobId",
         idFields: ["trainingJobId","roundId"],
-        queryFields: ["trainingJobId","trainingRunConfigurationId","featureSchemaId","roundId","trainingJobObjective","featureDomain","featureSchemaVersion","roundNumber","state","selectedOrganizationCount","selectedRuntimeCount","targetRuntimeCount","executionPlanDispatchedCount","roundExecutionStartedCount","submittedModelUpdateCount","rejectedUpdateCount","acceptedModelUpdateCount","acceptedUpdateCount","pendingUpdateCount","failedRoundExecutionCount","completedRoundExecutionCount","retriedRoundExecutionCount","failedRoundExecutionRetryCount","quorumMet","quorumStatus","minimumNodesPerRound","aggregationReady","secureAggregationRequired","secureAggregationStatus","evaluationComplete","progressPercent","currentPhase","nextAction","blockedReason","delayedReason","roundStartedAt","contributionDeadlineAt","aggregationStartedAt","evaluationSubmittedAt","completedAt","failedAt","baseModelId","aggregatedModelId","globalAccuracy","globalFairnessScore","validationDatasetVersion","validationDatasetDigest","evaluatedSampleCount","truePositiveCount","trueNegativeCount","falsePositiveCount","falseNegativeCount","failureReason"],
+        queryFields: ["trainingJobId","trainingRunConfigurationId","featureSchemaId","roundId","trainingJobObjective","featureDomain","featureSchemaVersion","roundNumber","state","selectedOrganizationCount","selectedRuntimeCount","targetRuntimeCount","executionPlanDispatchedCount","roundExecutionStartedCount","submittedModelUpdateCount","rejectedUpdateCount","acceptedModelUpdateCount","acceptedUpdateCount","pendingUpdateCount","failedRoundExecutionCount","completedRoundExecutionCount","retriedRoundExecutionCount","failedRoundExecutionRetryCount","quorumMet","quorumStatus","minimumNodesPerRound","aggregationReady","secureAggregationRequired","secureAggregationStatus","evaluationComplete","progressPercent","currentPhase","nextAction","blockedReason","delayedReason","roundStartedAt","contributionDeadlineAt","aggregationStartedAt","evaluationSubmittedAt","completedAt","failedAt","baseModelId","aggregatedModelId","globalAccuracy","globalFairnessScore","validationDatasetVersion","validationDatasetDigest","evaluatedSampleCount","evaluationTaskType","selectionMetric","bestScore","bestIteration","bestEvaluationId","bestModelId","bestCheckpointDigest","bestAccuracy","trainingStopped","stopReason","truePositiveCount","trueNegativeCount","falsePositiveCount","falseNegativeCount","failureReason"],
         label: t("resources.training_round_progress.label", "Training Round Progress"),
         aggregateRoute: "traininground",
         queryRoute: "trainingroundprogress",

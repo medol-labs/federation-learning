@@ -257,10 +257,13 @@ class HomoGcn:
         self.model.train()
         self.get_data()
 
-        for tmp_feature, tmp_label, tmp_adj in zip(
+        size = len(self.train_dataloader["y"])
+        for index, (tmp_feature, tmp_label, tmp_adj) in enumerate(zip(
                 self.train_dataloader["x"], self.train_dataloader["y"],
-                self.train_dataloader["adj"]):
-            self.optimizer.zero_grad()
+                self.train_dataloader["adj"])):
+            if index % self.train_batch_size == 0:
+                self.optimizer.zero_grad()
+                group_size = min(self.train_batch_size, size - index)
 
             # convert to tensor
             tmp_adj = torch.tensor(tmp_adj.todense(),
@@ -276,8 +279,9 @@ class HomoGcn:
             loss = self.criterion(logits, tmp_label)
             loss = loss.mean()
 
-            loss.backward()
-            self.optimizer.step()
+            (loss / group_size).backward()
+            if (index + 1) % self.train_batch_size == 0 or index + 1 == size:
+                self.optimizer.step()
 
     def evaluate(self, task_type):
         self.model.eval()

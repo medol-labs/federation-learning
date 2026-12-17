@@ -3,6 +3,7 @@ package tech.medo.infrastructure.secondary.runtimeagentoperations.agentdatasetpr
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetBindingLookup
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetBindingMatch
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetFormat
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.parser
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component
 import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.CsvDatasetProperties
@@ -22,34 +23,42 @@ class CsvFileProfileAgentDatasetAdapter(
     @Value("\${runtime-agent.local-runtime-engine.dataset-host-root:../../volumes/datasets}")
     private val datasetHostRoot: String = "../../volumes/datasets",
     @Value("\${runtime-agent.local-runtime-engine.dataset-container-root:/workspace/datasets}")
-    private val datasetContainerRoot: String = "/workspace/datasets"
+    private val datasetContainerRoot: String = "/workspace/datasets",
+    private val datasets: tech.medo.runtimeagentoperations.datasetcapability.DatasetCapabilityReadModelRepository? = null,
 ) : ProfileAgentDatasetService {
     override fun supports(input: ProfileAgentDatasetInput): Boolean =
-        findCsvBinding(input) != null
+        findDelimitedBinding(input) != null
 
     override fun execute(input: ProfileAgentDatasetInput): ProfileAgentDatasetResult {
-        val binding = findCsvBinding(input)
-            ?: return rejected("CSV runtime dataset binding was not found for binding ${input.runtimeDatasetBindingId}.")
+        val binding = findDelimitedBinding(input)
+            ?: return rejected("Delimited runtime dataset binding was not found for binding ${input.runtimeDatasetBindingId}.")
 
+        val format = binding.format
         val filePath = binding.filePath?.trim()
         if (filePath.isNullOrEmpty()) {
-            return rejected("CSV runtime dataset binding filePath is required.")
+            return rejected("$format runtime dataset binding filePath is required.")
         }
 
         val path = resolveRuntimeDatasetPath(filePath, datasetHostRoot, datasetContainerRoot)
         if (!Files.isRegularFile(path)) {
-            return rejected("CSV dataset file does not exist: $filePath")
+            return rejected("$format dataset file does not exist: $filePath")
         }
         if (!Files.isReadable(path)) {
-            return rejected("CSV dataset file is not readable: $filePath")
+            return rejected("$format dataset file is not readable: $filePath")
         }
 
-        val expectedLabelColumns = properties.normalizedLabelColumns()
-        val profile = readCsvProfile(path, expectedLabelColumns)
-            ?: return rejected("CSV dataset file is empty: $filePath")
+        val expectedLabelColumns = datasets?.findById(input.datasetId)
+            ?.takeIf { it.featureSchemaId == input.featureSchemaId && it.labels.isNotEmpty() }
+            ?.labels?.map { it.labelName.normalized() }?.toSet() ?: properties.normalizedLabelColumns()
+        val profile = try {
+            readCsvProfile(path, format, expectedLabelColumns)
+        } catch (e: Exception) {
+            return rejected("$format dataset could not be parsed: ${e.message}")
+        }
+            ?: return rejected("$format dataset file is empty: $filePath")
 
         if (profile.headerColumns.isEmpty()) {
-            return rejected("CSV dataset file has no readable header: $filePath")
+            return rejected("$format dataset file has no readable header: $filePath")
         }
 
         return ProfileAgentDatasetResult.Succeeded(
@@ -68,11 +77,11 @@ class CsvFileProfileAgentDatasetAdapter(
     private fun rejected(reason: String): ProfileAgentDatasetResult.Rejected =
         ProfileAgentDatasetResult.Rejected(failureReason = reason)
 
-    private fun findCsvBinding(input: ProfileAgentDatasetInput): RuntimeDatasetBindingMatch? =
-        bindingRepository.find(input.datasetId, RuntimeDatasetFormat.CSV, input.runtimeDatasetBindingId)
+    private fun findDelimitedBinding(input: ProfileAgentDatasetInput): RuntimeDatasetBindingMatch? =
+        bindingRepository.resolve(input.datasetId, RuntimeDatasetFormat.delimited, input.runtimeDatasetBindingId)
 
-    private fun readCsvProfile(path: Path, expectedLabelColumns: Set<String>): CsvProfile? {
-        org.apache.commons.csv.CSVFormat.DEFAULT.parse(Files.newBufferedReader(path)).use { parser ->
+    private fun readCsvProfile(path: Path, format: RuntimeDatasetFormat, expectedLabelColumns: Set<String>): CsvProfile? {
+        format.parser().parse(Files.newBufferedReader(path)).use { parser ->
             val iterator = parser.iterator()
             if (!iterator.hasNext()) return null
             val headerColumns = iterator.next().map { it.removePrefix("\uFEFF").trim() }

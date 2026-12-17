@@ -2102,11 +2102,26 @@ context ModelRepository {
       personalizationTargetId: UUID?
       personalizationCohortId: UUID?
       baseGlobalModelId: UUID?
+      trainingRunConfigurationId: UUID?
+      featureSchemaId: UUID?
+      featureSchemaVersion: String?
+      roundNumber: Int?
+      modelInputConfig: Text?
+      trainingSnapshot: Text?
+      evaluationTaskType: String?
+      evaluationSummary: Text?
+      validationDatasetVersion: String?
+      validationDatasetDigest: String?
+      evaluatedSampleCount: Int?
+      globalAccuracy: Decimal?
+      selectedForJob: Boolean?
       state: ModelArtifact.State
       registeredAt: DateTime?
       subscribe ModelArtifactRegistered
       subscribe FederatedModelArtifactRegistered
       subscribe PersonalizedModelArtifactRegistered
+      subscribe GlobalModelEvaluationSubmitted
+      subscribe TrainingJobCompleted
       eligible for DefineTrainingRunConfiguration when {
         ModelArtifact.state == Registered
       }
@@ -2202,6 +2217,9 @@ context ModelRepository {
       trainingJobId: UUID from GlobalModelUpdated.trainingJobId
       trainingJobObjective: String from GlobalModelUpdated.trainingJobObjective
       roundId: UUID from GlobalModelUpdated.roundId
+      trainingRunConfigurationId: UUID from GlobalModelUpdated.trainingRunConfigurationId
+      featureSchemaId: UUID from GlobalModelUpdated.featureSchemaId
+      roundNumber: Int from GlobalModelUpdated.roundNumber
     }
 
     event FederatedModelArtifactRegistered {
@@ -2221,12 +2239,20 @@ context ModelRepository {
       trainingJobId: UUID
       trainingJobObjective: String
       roundId: UUID
+      baseGlobalModelId: UUID?
+      trainingRunConfigurationId: UUID?
+      featureSchemaId: UUID?
+      featureSchemaVersion: String?
+      roundNumber: Int?
+      modelInputConfig: Text?
+      trainingSnapshot: Text?
     }
 
     state Registered
 
     specification "Federated Round Model Is Registered From Managed Storage" {
       rule """
+        Freeze the training configuration, input mapping, feature schema version and actual base checkpoint at registration. Attach validation results by aggregated model identity and mark the winning artifact by the completed job's final model identity.
         A global model produced by the aggregation runtime is uploaded through the shared FileUpload storage boundary before GlobalModelUpdated is emitted. ModelArtifact registration records that file URI together with digest, format, size, producing training job, and round; it does not create a second storage area. The generated modelId is reused as both the upload record identifier and ModelArtifact identity for traceability.
       """
 
@@ -2273,6 +2299,9 @@ context ModelRepository {
       trainingJobId: UUID from PersonalizedModelResultRecorded.trainingJobId
       trainingJobObjective: String derived from TrainingJob.objective by trainingJobId
       roundId: UUID from PersonalizedModelResultRecorded.roundId
+      trainingRunConfigurationId: UUID from PersonalizedModelResultRecorded.trainingRunConfigurationId
+      featureSchemaId: UUID from PersonalizedModelResultRecorded.featureSchemaId
+      roundNumber: Int from PersonalizedModelResultRecorded.roundNumber
       personalizationMode: String? from PersonalizedModelResultRecorded.personalizationMode
       personalizationTargetType: String? from PersonalizedModelResultRecorded.personalizationTargetType
       personalizationTargetId: UUID? from PersonalizedModelResultRecorded.personalizationTargetId
@@ -2307,6 +2336,12 @@ context ModelRepository {
       personalizationTargetId: UUID?
       personalizationCohortId: UUID?
       baseGlobalModelId: UUID?
+      trainingRunConfigurationId: UUID?
+      featureSchemaId: UUID?
+      featureSchemaVersion: String?
+      roundNumber: Int?
+      modelInputConfig: Text?
+      trainingSnapshot: Text?
     }
 
     state Registered
@@ -2523,6 +2558,10 @@ context TrainingOrchestration {
       optimizer: String dictionary "TRAINING_OPTIMIZER"
       lossFunction: String dictionary "TRAINING_LOSS_FUNCTION"
       modelInputConfig: Text?
+      evaluationConfig: Text?
+      selectionMetric: String?
+      targetScore: Decimal?
+      patienceRounds: Int?
       gradientClippingNorm: Decimal?
       secureAggregationRequired: Boolean
       minimumAccuracy: Decimal
@@ -2598,6 +2637,10 @@ context TrainingOrchestration {
       optimizer: String dictionary "TRAINING_OPTIMIZER"
       lossFunction: String dictionary "TRAINING_LOSS_FUNCTION"
       modelInputConfig: Text?
+      evaluationConfig: Text?
+      selectionMetric: String?
+      targetScore: Decimal?
+      patienceRounds: Int?
       gradientClippingNorm: Decimal?
       secureAggregationRequired: Boolean
       minimumAccuracy: Decimal
@@ -2708,6 +2751,10 @@ context TrainingOrchestration {
       optimizer: String dictionary "TRAINING_OPTIMIZER"
       lossFunction: String dictionary "TRAINING_LOSS_FUNCTION"
       modelInputConfig: Text?
+      evaluationConfig: Text?
+      selectionMetric: String?
+      targetScore: Decimal?
+      patienceRounds: Int?
       gradientClippingNorm: Decimal?
       secureAggregationRequired: Boolean
       minimumAccuracy: Decimal
@@ -2784,6 +2831,10 @@ context TrainingOrchestration {
       optimizer: String dictionary "TRAINING_OPTIMIZER"
       lossFunction: String dictionary "TRAINING_LOSS_FUNCTION"
       modelInputConfig: Text?
+      evaluationConfig: Text?
+      selectionMetric: String?
+      targetScore: Decimal?
+      patienceRounds: Int?
       gradientClippingNorm: Decimal?
       secureAggregationRequired: Boolean
       minimumAccuracy: Decimal
@@ -2926,6 +2977,10 @@ context TrainingOrchestration {
       optimizer: String dictionary "TRAINING_OPTIMIZER"
       lossFunction: String dictionary "TRAINING_LOSS_FUNCTION"
       modelInputConfig: Text?
+      evaluationConfig: Text?
+      selectionMetric: String?
+      targetScore: Decimal?
+      patienceRounds: Int?
       gradientClippingNorm: Decimal?
       secureAggregationRequired: Boolean
       minimumAccuracy: Decimal
@@ -3110,6 +3165,9 @@ context TrainingOrchestration {
       roundProgressPercent: Int
       globalAccuracy: Decimal?
       finalModelId: UUID?
+      bestIteration: Int?
+      selectionMetric: String?
+      bestScore: Decimal?
       personalizedModelCount: Int
       meanPersonalizedAccuracy: Decimal?
       worstPersonalizedAccuracy: Decimal?
@@ -3122,6 +3180,7 @@ context TrainingOrchestration {
       subscribe TrainingJobPaused
       subscribe TrainingJobResumed
       subscribe TrainingJobCanceled
+      subscribe TrainingJobQualityRejected
       subscribe ParticipantExecutionStatusRecorded
       subscribe TrainingRoundStarted
       subscribe TrainingRoundCompleted
@@ -3237,7 +3296,7 @@ context TrainingOrchestration {
 
     automation SelectNextRoundParticipantsWhenTrainingShouldContinue {
       on TrainingRoundCompleted
-      condition roundNumber < maxRounds
+      condition trainingStopped == false
       emits SelectTrainingRoundParticipants
     }
   }
@@ -3247,19 +3306,19 @@ context TrainingOrchestration {
 
     automation CompleteJobWhenTrainingStopCriteriaMet {
       on TrainingRoundCompleted
-      condition roundNumber >= maxRounds
+      condition trainingStopped == true
       emits CompleteTrainingJob
     }
 
     command CompleteTrainingJob {
       trainingJobId: UUID id technical
       finalRoundId: UUID from TrainingRoundCompleted.roundId
-      finalModelId: UUID from TrainingRoundCompleted.aggregatedModelId
-      finalModelArtifactDigest: String from TrainingRoundCompleted.modelArtifactDigest
-      finalGlobalAccuracy: Decimal from TrainingRoundCompleted.globalAccuracy
-      finalEvaluationReportId: UUID from TrainingRoundCompleted.roundId
+      finalModelId: UUID from TrainingRoundCompleted.bestModelId
+      finalModelArtifactDigest: String from TrainingRoundCompleted.bestCheckpointDigest
+      finalGlobalAccuracy: Decimal from TrainingRoundCompleted.bestAccuracy
+      finalEvaluationReportId: UUID from TrainingRoundCompleted.bestEvaluationId
       trainingJobObjective: String from TrainingRoundCompleted.trainingJobObjective
-      stopReason: String generated technical
+      stopReason: String from TrainingRoundCompleted.stopReason
     }
 
     event TrainingJobCompleted {
@@ -3277,6 +3336,31 @@ context TrainingOrchestration {
   }
 
 
+  slice SelectTrainingJobCheckpoint {
+    event TrainingJobCheckpointSelected {
+      trainingJobId: UUID id technical
+      finalRoundId: UUID
+      finalModelId: UUID
+      finalModelArtifactDigest: String
+      finalGlobalAccuracy: Decimal
+      finalEvaluationReportId: UUID
+      trainingJobObjective: String
+      stopReason: String
+    }
+  }
+
+  slice RejectTrainingJobForQuality {
+    // Emitted with TrainingRoundFailed when the last evaluation leaves no eligible checkpoint.
+    event TrainingJobQualityRejected {
+      trainingJobId: UUID id technical
+      roundId: UUID
+      stopReason: String
+      blockedReason: String
+    }
+
+    state Failed
+  }
+
   concept TrainingJob {
     state Draft
     state Submitted
@@ -3284,6 +3368,7 @@ context TrainingOrchestration {
     state Paused
     state Canceled
     state Completed
+    state Failed
 
     slice CreateTrainingJob
     slice SubmitTrainingJob
@@ -3292,6 +3377,8 @@ context TrainingOrchestration {
     slice CancelTrainingJob
     slice ScheduleNextTrainingRound
     slice CompleteTrainingJob
+    slice SelectTrainingJobCheckpoint
+    slice RejectTrainingJobForQuality
     slice TrainingJobDashboard
     slice TrainingParticipantEligibility
   }
@@ -4654,6 +4741,15 @@ context TrainingOrchestration {
     state EvaluatingGlobalModel
   }
 
+  value GlobalEvaluationMetric {
+    metricCode: String
+    metricValue: Decimal?
+  }
+
+  value GlobalEvaluationMetrics {
+    observations: GlobalEvaluationMetric[]
+  }
+
   slice SubmitGlobalModelEvaluation {
     reactsTo GlobalModelUpdated
     port
@@ -4702,10 +4798,69 @@ context TrainingOrchestration {
       validationDatasetVersion: String portOutput
       validationDatasetDigest: String portOutput
       evaluatedSampleCount: Int portOutput
-      truePositiveCount: Int portOutput
-      trueNegativeCount: Int portOutput
-      falsePositiveCount: Int portOutput
-      falseNegativeCount: Int portOutput
+      evaluationTaskType: String? portOutput
+      evaluationMetrics: GlobalEvaluationMetrics? portOutput
+      truePositiveCount: Int? portOutput
+      trueNegativeCount: Int? portOutput
+      falsePositiveCount: Int? portOutput
+      falseNegativeCount: Int? portOutput
+    }
+
+    event GlobalModelEvaluationFailed {
+      trainingJobId: UUID id technical
+      roundId: UUID
+      evaluationFailures: Int
+      evaluationRetryAllowed: Boolean
+      failureReason: String portOutput
+    }
+
+    specification "Evaluate an immutable global checkpoint" {
+      rule """
+        An evaluator error is not a model score. Record the error and allow at most two operator retries.
+        After three failures fail the round and job without selecting a final artifact.
+      """
+      scenario "Evaluation succeeded" {
+        given GlobalModelUpdated
+        when SubmitGlobalModelEvaluation
+        then GlobalModelEvaluationSubmitted
+      }
+      scenario "Evaluation unavailable" {
+        given GlobalModelUpdated
+        when SubmitGlobalModelEvaluation
+        then GlobalModelEvaluationFailed
+      }
+    }
+  }
+
+  slice RetryGlobalModelEvaluation {
+    actor TrainingOperator
+    ui TrainingRoundProgress confirm
+    reactsTo GlobalModelEvaluationFailed
+    command RetryGlobalModelEvaluation {
+      trainingJobId: UUID id technical
+      roundId: UUID id technical
+    }
+    event GlobalModelEvaluationRetryRequested {
+      trainingJobId: UUID id technical
+      roundId: UUID
+      evaluationRetryAllowed: Boolean
+      trainingRunConfigurationId: UUID from GlobalModelUpdated.trainingRunConfigurationId
+      trainingJobObjective: String from GlobalModelUpdated.trainingJobObjective
+      featureSchemaId: UUID from GlobalModelUpdated.featureSchemaId
+      roundNumber: Int from GlobalModelUpdated.roundNumber
+      maxRounds: Int from GlobalModelUpdated.maxRounds
+      minimumAccuracy: Decimal from GlobalModelUpdated.minimumAccuracy
+      aggregatedModelId: UUID from GlobalModelUpdated.aggregatedModelId
+      modelPlugin: String from GlobalModelUpdated.modelPlugin
+      aggregatedModelArtifactUri: String from GlobalModelUpdated.aggregatedModelArtifactUri
+      aggregatedModelRegistryRef: String from GlobalModelUpdated.aggregatedModelRegistryRef
+      modelFormat: String from GlobalModelUpdated.modelFormat
+      modelArtifactDigest: String from GlobalModelUpdated.modelArtifactDigest
+      aggregatedModelSignatureUri: String? from GlobalModelUpdated.aggregatedModelSignatureUri
+    }
+    automation EvaluateGlobalModelWhenRetryRequested {
+      on GlobalModelEvaluationRetryRequested
+      emits SubmitGlobalModelEvaluation
     }
   }
 
@@ -4755,6 +4910,15 @@ context TrainingOrchestration {
       modelArtifactDigest: String
       aggregatedModelSignatureUri: String?
       globalAccuracy: Decimal
+      trainingStopped: Boolean
+      stopReason: String
+      selectionMetric: String
+      bestScore: Decimal?
+      bestIteration: Int?
+      bestEvaluationId: UUID?
+      bestModelId: UUID?
+      bestCheckpointDigest: String?
+      bestAccuracy: Decimal?
     }
 
     state Completed
@@ -4764,6 +4928,14 @@ context TrainingOrchestration {
         A training round can be completed only after the aggregated global model has been evaluated.
         Completing the same round again must not emit another completion or allocate another successor.
         The completed event retains federationId from the TrainingRound state so the next round selects participants from the same federation.
+        Compare the configured validation metric on the same validation set and retain the earliest eligible maximum.
+        A binary checkpoint needs both classes in the validation set and correct predictions for both classes.
+        All tasks must pass their non-degeneracy checks and evaluationConfig.qualityGate.minimumMetrics.
+        Only an eligible winner may produce TrainingJobCheckpointSelected. CompleteTrainingJob must match that receipt.
+        A missing selection metric or degenerate prediction cannot satisfy a target or become the best checkpoint.
+        Continue from the latest weights while rounds remain. If no checkpoint qualifies at the limit,
+        emit TrainingRoundFailed and TrainingJobQualityRejected instead of completing the job.
+        Stop at the target, exhausted patience or round limit. Resume from the latest model but publish the best checkpoint.
       """
 
       scenario "Complete Round After Global Evaluation" {
@@ -4948,6 +5120,17 @@ context TrainingOrchestration {
       validationDatasetVersion: String?
       validationDatasetDigest: String?
       evaluatedSampleCount: Int?
+      evaluationTaskType: String?
+      evaluationMetrics: GlobalEvaluationMetrics?
+      selectionMetric: String?
+      bestScore: Decimal?
+      bestIteration: Int?
+      bestEvaluationId: UUID?
+      bestModelId: UUID?
+      bestCheckpointDigest: String?
+      bestAccuracy: Decimal?
+      trainingStopped: Boolean?
+      stopReason: String?
       truePositiveCount: Int?
       trueNegativeCount: Int?
       falsePositiveCount: Int?
@@ -4969,6 +5152,8 @@ context TrainingOrchestration {
       subscribe SecureAggregationRequested
       subscribe GlobalModelUpdated
       subscribe GlobalModelEvaluationSubmitted
+      subscribe GlobalModelEvaluationFailed
+      subscribe GlobalModelEvaluationRetryRequested
       subscribe TrainingRoundCompleted
       subscribe TrainingRoundFailed
     }
@@ -5024,6 +5209,7 @@ context TrainingOrchestration {
     slice RequestSecureAggregation
     slice CompleteModelAggregation
     slice SubmitGlobalModelEvaluation
+    slice RetryGlobalModelEvaluation
     slice CompleteTrainingRound
     slice FailTrainingRound
     slice TrainingRoundProgress

@@ -16,7 +16,7 @@ data class CompleteTrainingJobCommand(
     val finalGlobalAccuracy: BigDecimal,
     val finalEvaluationReportId: UUID,
     val trainingJobObjective: String,
-    val stopReason: String = ""
+    val stopReason: String
 ) {
 
     @TargetEntityId

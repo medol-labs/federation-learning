@@ -34,7 +34,7 @@ type TrainingJobDashboardRecord = {
   personalizationScope?: string;
   personalizedArtifactPolicy?: string;
   secureAggregationRequired?: boolean;
-  state: "Draft" | "Submitted" | "Running" | "Paused" | "Canceled" | "Completed";
+  state: "Draft" | "Submitted" | "Running" | "Paused" | "Canceled" | "Completed" | "Failed";
   workflowStage: string;
   workflowStep: number;
   nextAction?: string;
@@ -53,6 +53,9 @@ type TrainingJobDashboardRecord = {
   roundProgressPercent: number;
   globalAccuracy?: string;
   finalModelId?: string;
+  bestIteration?: number;
+  selectionMetric?: string;
+  bestScore?: string;
   personalizedModelCount: number;
   meanPersonalizedAccuracy?: string;
   worstPersonalizedAccuracy?: string;
@@ -496,6 +499,7 @@ export const TrainingJobDashboardList = () => {
             { label: t("resources.training_job_dashboard.fields.state.options.Paused", "Paused"), value: "Paused" },
             { label: t("resources.training_job_dashboard.fields.state.options.Canceled", "Canceled"), value: "Canceled" },
             { label: t("resources.training_job_dashboard.fields.state.options.Completed", "Completed"), value: "Completed" },
+            { label: t("resources.training_job_dashboard.fields.state.options.Failed", "Failed"), value: "Failed" },
           ],
         },
         cell: ({ getValue, row }) =>
@@ -517,6 +521,7 @@ export const TrainingJobDashboardList = () => {
             { label: t("resources.training_job_dashboard.fields.state.options.Paused", "Paused"), value: "Paused" },
             { label: t("resources.training_job_dashboard.fields.state.options.Canceled", "Canceled"), value: "Canceled" },
             { label: t("resources.training_job_dashboard.fields.state.options.Completed", "Completed"), value: "Completed" },
+            { label: t("resources.training_job_dashboard.fields.state.options.Failed", "Failed"), value: "Failed" },
           ]),
       }),
       columnHelper.accessor("workflowStage", {
@@ -982,6 +987,83 @@ export const TrainingJobDashboardList = () => {
             },
           ) ?? String(getValue() ?? "-"),
       }),
+      columnHelper.accessor("bestIteration", {
+        id: "bestIteration",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_job_dashboard.fields.bestIteration.label", "Best Iteration")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_job_dashboard.fields.bestIteration.label", "Best Iteration"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingJobDashboardRecord>(
+            frontendComposition,
+            "field:training-job-dashboard:display:bestIteration",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-job-dashboard",
+              field: "bestIteration",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("selectionMetric", {
+        id: "selectionMetric",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_job_dashboard.fields.selectionMetric.label", "Selection Metric")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_job_dashboard.fields.selectionMetric.label", "Selection Metric"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingJobDashboardRecord>(
+            frontendComposition,
+            "field:training-job-dashboard:display:selectionMetric",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-job-dashboard",
+              field: "selectionMetric",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("bestScore", {
+        id: "bestScore",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_job_dashboard.fields.bestScore.label", "Best Score")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_job_dashboard.fields.bestScore.label", "Best Score"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingJobDashboardRecord>(
+            frontendComposition,
+            "field:training-job-dashboard:display:bestScore",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-job-dashboard",
+              field: "bestScore",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
       columnHelper.accessor("personalizedModelCount", {
         id: "personalizedModelCount",
         header: ({ column }) => (
@@ -1184,7 +1266,7 @@ export const TrainingJobDashboardList = () => {
         tableName: "training_job_dashboard_read_model_entity",
         idField: "trainingJobId",
         idFields: ["trainingJobId"],
-        queryFields: ["trainingJobId","federationId","trainingRunConfigurationId","featureSchemaId","federationName","featureDomain","featureSchemaVersion","objective","strategyName","aggregationAlgorithm","personalizationMode","personalizationScope","personalizedArtifactPolicy","secureAggregationRequired","state","workflowStage","workflowStep","nextAction","blockedReason","canSubmit","canStartRound","canPause","canResume","canCancel","canComplete","currentRoundNumber","startedRuntimeCount","minimumNodesPerRound","maxRounds","roundProgressPercent","globalAccuracy","finalModelId","personalizedModelCount","meanPersonalizedAccuracy","worstPersonalizedAccuracy","meanPersonalizationLift","stopReason"],
+        queryFields: ["trainingJobId","federationId","trainingRunConfigurationId","featureSchemaId","federationName","featureDomain","featureSchemaVersion","objective","strategyName","aggregationAlgorithm","personalizationMode","personalizationScope","personalizedArtifactPolicy","secureAggregationRequired","state","workflowStage","workflowStep","nextAction","blockedReason","canSubmit","canStartRound","canPause","canResume","canCancel","canComplete","currentRoundNumber","startedRuntimeCount","minimumNodesPerRound","maxRounds","roundProgressPercent","globalAccuracy","finalModelId","bestIteration","selectionMetric","bestScore","personalizedModelCount","meanPersonalizedAccuracy","worstPersonalizedAccuracy","meanPersonalizationLift","stopReason"],
         label: t("resources.training_job_dashboard.label", "Training Job Dashboard"),
         aggregateRoute: "trainingjob",
         queryRoute: "trainingjobdashboard",

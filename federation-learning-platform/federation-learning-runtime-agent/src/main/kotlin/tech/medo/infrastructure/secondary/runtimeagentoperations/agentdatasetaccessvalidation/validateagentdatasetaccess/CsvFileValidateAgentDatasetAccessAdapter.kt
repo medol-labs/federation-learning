@@ -7,7 +7,8 @@ import tech.medo.runtimeagentoperations.validateagentdatasetaccess.ValidateAgent
 import tech.medo.runtimeagentoperations.validateagentdatasetaccess.ValidateAgentDatasetAccessResult
 import tech.medo.runtimeagentoperations.validateagentdatasetaccess.ValidateAgentDatasetAccessService
 import java.nio.file.Files
-import java.nio.file.Path
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.RuntimeDatasetFormat
+import tech.medo.infrastructure.secondary.runtimeagentoperations.dataset.parser
 
 @Component
 class CsvFileValidateAgentDatasetAccessAdapter(
@@ -17,7 +18,7 @@ class CsvFileValidateAgentDatasetAccessAdapter(
     private val datasetContainerRoot: String = "/workspace/datasets"
 ) : ValidateAgentDatasetAccessService {
     override fun supports(input: ValidateAgentDatasetAccessInput): Boolean =
-        input.isCsvFileBinding()
+        RuntimeDatasetFormat.delimited.any { it.matches(input.dataFormat) }
 
     override fun execute(input: ValidateAgentDatasetAccessInput): ValidateAgentDatasetAccessResult {
         fun rejected(reason: String): ValidateAgentDatasetAccessResult.Rejected =
@@ -25,70 +26,37 @@ class CsvFileValidateAgentDatasetAccessAdapter(
                 failureReason = reason
             )
 
-        if (!input.isCsvFileBinding()) {
-            return rejected("Only CSV file dataset access validation is supported.")
-        }
+        val format = RuntimeDatasetFormat.delimited.firstOrNull { it.matches(input.dataFormat) }
+            ?: return rejected("Only CSV and TSV file dataset access validation is supported.")
 
         val filePath = input.filePath.trim()
         if (filePath.isEmpty()) {
-            return rejected("CSV dataset binding filePath is required.")
+            return rejected("$format dataset binding filePath is required.")
         }
 
         val path = resolveRuntimeDatasetPath(filePath, datasetHostRoot, datasetContainerRoot)
         if (!Files.isRegularFile(path)) {
-            return rejected("CSV dataset file does not exist: $filePath")
+            return rejected("$format dataset file does not exist: $filePath")
         }
         if (!Files.isReadable(path)) {
-            return rejected("CSV dataset file is not readable: $filePath")
+            return rejected("$format dataset file is not readable: $filePath")
         }
 
-        val readResult = readCsvShape(path)
-        return if (readResult.failureReason == null) {
-            ValidateAgentDatasetAccessResult.Succeeded(
-                readable = true,
-                schemaReadable = true,
-                sampleBatchReadable = true
-            )
-        } else {
-            rejected(readResult.failureReason)
-        }
-    }
-
-    private fun ValidateAgentDatasetAccessInput.isCsvFileBinding(): Boolean {
-        val format = dataFormat.normalized()
-        return format == "csv"
-    }
-
-    private fun readCsvShape(path: Path): CsvShapeReadResult {
-        Files.newBufferedReader(path).useLines { lines ->
-            val iterator = lines.iterator()
-            val header = iterator.nextNonBlankLine()
-                ?: return CsvShapeReadResult("CSV dataset file is empty: $path")
-            val headerColumns = header.split(',').map { it.trim() }.filter { it.isNotEmpty() }
-            if (headerColumns.isEmpty()) {
-                return CsvShapeReadResult("CSV dataset file has no readable header: $path")
+        return try {
+            format.parser().parse(Files.newBufferedReader(path)).use { parser ->
+                val rows = parser.iterator()
+                if (!rows.hasNext()) return rejected("$format dataset file is empty: $path")
+                val header = rows.next()
+                if (header.any { it.isBlank() } || (format == RuntimeDatasetFormat.TSV && header.size() < 2)) {
+                    return rejected("$format dataset file has no readable header: $path")
+                }
+                if (!rows.hasNext() || rows.next().size() != header.size()) {
+                    return rejected("$format dataset file has no readable sample row: $path")
+                }
+                ValidateAgentDatasetAccessResult.Succeeded(true, true, true)
             }
-            val sample = iterator.nextNonBlankLine()
-                ?: return CsvShapeReadResult("CSV dataset file has no readable sample row: $path")
-            if (sample.split(',').isEmpty()) {
-                return CsvShapeReadResult("CSV dataset file has no readable sample row: $path")
-            }
+        } catch (e: Exception) {
+            rejected("$format dataset could not be parsed: ${e.message}")
         }
-        return CsvShapeReadResult(null)
     }
-
-    private fun Iterator<String>.nextNonBlankLine(): String? {
-        while (hasNext()) {
-            val line = next().trim()
-            if (line.isNotEmpty()) {
-                return line
-            }
-        }
-        return null
-    }
-
-    private fun String?.normalized(): String =
-        this?.trim()?.lowercase()?.replace("-", "_") ?: ""
-
-    private data class CsvShapeReadResult(val failureReason: String?)
 }

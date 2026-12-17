@@ -20,22 +20,31 @@ def build_model(features, classes):
 
 
 class HarmoFGLTrainingPlugin:
+    def initial_state(self, spec):
+        schema = dict(features=spec["features"], classes=spec["classCount"], binaryFeatures=[])
+        return dict(schema=schema, state_dict=build_model(schema["features"], schema["classes"]).state_dict())
+
     code = "HARMOFGL_MLP"
 
     def train(self, config):
         params = config["modelParameter"]
         dataset = config["input"]["dataset"]
-        table = pd.read_csv(dataset["path"])
-        labels = table.pop(dataset.get("labelColumn", "y"))
-        if dataset.get("id") in table:
-            table.pop(dataset["id"])
+        spec = params.get("modelInputConfig")
+        if spec is not None:
+            from ..mapped_inputs import labeled_table
+            table, labels = labeled_table(dataset["path"], spec)
+        else:
+            table = pd.read_csv(dataset["path"])
+            labels = table.pop(dataset.get("labelColumn", "y"))
+            if dataset.get("id") in table:
+                table.pop(dataset["id"])
         features = list(table.columns)
-        classes = int(params.get("numClasses", 2))
+        classes = spec["classCount"] if spec else int(params.get("numClasses", 2))
         if not len(table) or not labels.isin(range(classes)).all():
             raise ValueError("Expected nonempty numeric data with integer class labels")
         x = torch.tensor(table.to_numpy(dtype=np.float32))
         y = torch.tensor(labels.to_numpy(dtype=np.int64))
-        seed = 2026
+        seed = int(params.get("initialSeed", 2026))
         torch.manual_seed(seed)
         model = build_model(features, classes)
         binary_features = list(params.get("binaryFeatures", []))
@@ -76,6 +85,8 @@ class HarmoFGLTrainingPlugin:
                 if not torch.isfinite(loss):
                     raise ValueError("Nonfinite HarmoFGL training loss")
                 loss.backward()
+                from ...training_options import clip_gradients
+                clip_gradients(model, params)
                 optimizer.step()
                 total += loss.item() * len(idx)
         weights = output_path(config, "weightArtifact", "model_state_dict.pt")

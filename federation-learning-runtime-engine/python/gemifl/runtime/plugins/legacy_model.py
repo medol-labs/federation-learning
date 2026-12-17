@@ -24,12 +24,37 @@ class LegacyModelPlugin:
     default_task_type = "multiclass"
     default_learning_rate = 0.001
 
+    def initial_network_config(self, spec, layout):
+        from .mapped_inputs import configure_legacy
+        params = {"modelInputConfig": spec}
+        self._apply_default_net_config(params)
+        configure_legacy(params, layout)
+        return params["net_config"]
+
     def train(self, config: dict) -> None:
         if self.legacy_model_class is None:
             raise ValueError(f"{self.__class__.__name__} must define legacy_model_class")
 
         legacy_config = self._to_legacy_config(config)
-        model = self.legacy_model_class(ConfigParser(legacy_config), log)
+        trainer = self.legacy_model_class
+        params = legacy_config["model_parameter"]
+        if params.get("modelInputConfig") is not None:
+            from .mapped_inputs import configure_legacy, mapped_trainer
+            from .registry import MODEL_PLUGIN_REGISTRY
+            layout = next(p.input_layout for p in MODEL_PLUGIN_REGISTRY if p.code == self.code)
+            configure_legacy(params, layout)
+            trainer = mapped_trainer(trainer, layout)
+        import torch
+        import random
+        import numpy as np
+        seed = int(params.get("initialSeed", 711))
+        random.seed(seed)
+        np.random.seed(seed)
+        torch.manual_seed(seed)
+        model = trainer(ConfigParser(legacy_config), log)
+        if params.get("gradientClippingNorm") is not None and hasattr(model, "optimizer"):
+            from ..training_options import clip_gradients
+            model.optimizer.register_step_pre_hook(lambda *_: clip_gradients(model.model, params))
         self._load_initial_model(model, config)
         epochs = int(legacy_config["model_parameter"].get("epochs", 1))
         task_type = legacy_config["model_parameter"].get("task_type", "multiclass")
@@ -40,6 +65,8 @@ class LegacyModelPlugin:
         metrics = model.evaluate(task_type) if getattr(model, "val_data_source", None) else {}
         model.set_best_weight()
         model.dumpfile()
+        if self.code == "PYTORCH_TABNET_CLASSIFIER":
+            params["model_save"] += ".zip"
 
         output = config.get("output", {})
         local_update = output.get("localUpdate") or default_artifact_path(config, "local_update.json")
@@ -57,7 +84,8 @@ class LegacyModelPlugin:
         if classes is not None:
             local_update_payload["classes"] = list(classes)
         write_json(local_update, local_update_payload)
-        write_json(metrics_path, metrics)
+        write_json(metrics_path, {key: value.item() if hasattr(value, "item") and value.ndim == 0 else value
+                                  for key, value in metrics.items()})
         log.info(
             "Legacy image classifier completed jobId=%s plugin=%s localUpdate=%s metrics=%s",
             config.get("jobId"),
@@ -93,7 +121,7 @@ class LegacyModelPlugin:
         if initial_model_path:
             model_parameter.setdefault("load_model_path", initial_model_path)
         model_parameter.setdefault("data_type", self.default_data_type)
-        model_parameter.setdefault("train_batch_size", self.default_train_batch_size)
+        model_parameter["train_batch_size"] = model_parameter.get("batchSize", model_parameter.get("train_batch_size", self.default_train_batch_size))
         model_parameter.setdefault("valid_batch_size", self.default_valid_batch_size)
         model_parameter.setdefault("epochs", model_parameter.get("epoch", 1))
         model_parameter.setdefault("task_type", self.default_task_type)
@@ -163,11 +191,7 @@ class LegacyModelPlugin:
             )
             return
 
-        log.info(
-            "Initial model was provided but no compatible legacy weight payload was found jobId=%s plugin=%s",
-            config.get("jobId"),
-            self.code,
-        )
+        raise ValueError(f"No compatible initial weights found for {self.code}")
 
     def _initial_model_parameters(self, initial_model):
         if isinstance(initial_model, dict):

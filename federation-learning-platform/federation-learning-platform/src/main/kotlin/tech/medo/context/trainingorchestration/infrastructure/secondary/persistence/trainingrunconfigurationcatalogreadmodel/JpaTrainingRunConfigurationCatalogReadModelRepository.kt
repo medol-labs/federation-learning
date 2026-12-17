@@ -95,6 +95,10 @@ class JpaTrainingRunConfigurationCatalogReadModelRepository(
             it.optimizer = this@toProjection.optimizer
             it.lossFunction = this@toProjection.lossFunction
             it.modelInputConfig = this@toProjection.modelInputConfig
+            it.evaluationConfig = this@toProjection.evaluationConfig
+            it.selectionMetric = this@toProjection.selectionMetric
+            it.targetScore = this@toProjection.targetScore
+            it.patienceRounds = this@toProjection.patienceRounds
             it.gradientClippingNorm = this@toProjection.gradientClippingNorm
             it.secureAggregationRequired = this@toProjection.secureAggregationRequired
             it.minimumAccuracy = this@toProjection.minimumAccuracy
@@ -151,6 +155,10 @@ class JpaTrainingRunConfigurationCatalogReadModelRepository(
             it.optimizer = this@toEntity.optimizer
             it.lossFunction = this@toEntity.lossFunction
             it.modelInputConfig = this@toEntity.modelInputConfig
+            it.evaluationConfig = this@toEntity.evaluationConfig
+            it.selectionMetric = this@toEntity.selectionMetric
+            it.targetScore = this@toEntity.targetScore
+            it.patienceRounds = this@toEntity.patienceRounds
             it.gradientClippingNorm = this@toEntity.gradientClippingNorm
             it.secureAggregationRequired = this@toEntity.secureAggregationRequired
             it.minimumAccuracy = this@toEntity.minimumAccuracy

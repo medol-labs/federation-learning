@@ -16,8 +16,31 @@ fun interface PlatformTrainingParametersClient {
     fun get(@PathVariable("id") id: UUID): ExecutionTrainingParameters
 }
 
-data class ExecutionTrainingParameters(val localEpochs: Int, val learningRate: Double, val batchSize: Int = 32) {
+data class ExecutionTrainingParameters(
+    val localEpochs: Int,
+    val learningRate: Double,
+    val batchSize: Int = 32,
+    val aggregationAlgorithm: String? = null,
+    val initialModelPlugin: String? = null,
+    val modelInputConfig: String? = null,
+    val optimizer: String? = null,
+    val lossFunction: String? = null,
+    val gradientClippingNorm: Double? = null,
+) {
     init {
         require(batchSize > 0 && localEpochs > 0 && learningRate.isFinite() && learningRate > 0)
+        require(gradientClippingNorm == null || gradientClippingNorm.isFinite() && gradientClippingNorm > 0) {
+            "gradientClippingNorm must be positive"
+        }
+    }
+
+    fun engineParameters(): Map<String, Any> = buildMap {
+        put("epochs", localEpochs)
+        put("epoch", localEpochs)
+        put("batchSize", batchSize)
+        put("learningRate", learningRate)
+        optimizer?.let { put("optimizer", it) }
+        lossFunction?.let { put("lossFunction", it) }
+        gradientClippingNorm?.let { put("gradientClippingNorm", it) }
     }
 }

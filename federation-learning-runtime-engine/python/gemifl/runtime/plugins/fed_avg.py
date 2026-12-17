@@ -31,8 +31,14 @@ class FedAvgJsonAggregationPlugin:
         total_size = 0
         for update_path in updates:
             update = read_json(update_path)
+            if weighted_weights is None:
+                mapping = update.get("inputMapping")
+            elif mapping != update.get("inputMapping"):
+                raise ValueError("Participant input mappings differ")
             train_size = int(update.get("train_size", 1))
             weights = np.array(update["weights"], dtype=float)
+            if weighted_weights is not None and weighted_weights.shape != weights.shape:
+                raise ValueError("Participant input dimensions differ")
             if weighted_weights is None:
                 weighted_weights = np.zeros_like(weights)
             weighted_weights += weights * train_size
@@ -47,6 +53,7 @@ class FedAvgJsonAggregationPlugin:
             "global_model.json",
         )
         global_model_payload = {
+            **({"inputMapping": mapping} if mapping is not None else {}),
             "weights": (weighted_weights / total_size).tolist(),
             "bias": weighted_bias / total_size,
             "train_size": total_size,

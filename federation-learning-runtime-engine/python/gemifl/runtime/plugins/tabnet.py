@@ -5,6 +5,15 @@ from gemifl.runtime.plugins.legacy_model import LegacyModelPlugin
 
 
 class TabNetPlugin(LegacyModelPlugin):
+    def initial_state(self, spec):
+        return self.build_network(spec).state_dict()
+
+    def build_network(self, spec):
+        import torch
+        from pytorch_tabnet.tab_network import TabNet
+        size = len(spec["features"])
+        return TabNet(input_dim=size, output_dim=spec["classCount"], group_attention_matrix=torch.eye(size))
+
     code = "PYTORCH_TABNET_CLASSIFIER"
     aliases = ("TABNET", "HOMO_TABNET", "HomoTabNetClassifer")
     supported_formats = ("PYTORCH_STATE_DICT", "PICKLE")

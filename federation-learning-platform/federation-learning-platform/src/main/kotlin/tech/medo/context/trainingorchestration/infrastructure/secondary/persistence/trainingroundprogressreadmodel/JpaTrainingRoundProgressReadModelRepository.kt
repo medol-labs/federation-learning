@@ -9,6 +9,7 @@ import com.fasterxml.jackson.module.kotlin.readValue
 
 import java.util.UUID;
 import tech.medo.trainingorchestration.domain.types.TrainingRoundParticipant;
+import tech.medo.trainingorchestration.domain.types.GlobalEvaluationMetrics;
 import tech.medo.trainingorchestration.domain.states.TrainingRoundStateEnum;
 import java.time.LocalDateTime;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -126,6 +127,17 @@ class JpaTrainingRoundProgressReadModelRepository(
             it.validationDatasetVersion = this@toProjection.validationDatasetVersion
             it.validationDatasetDigest = this@toProjection.validationDatasetDigest
             it.evaluatedSampleCount = this@toProjection.evaluatedSampleCount
+            it.evaluationTaskType = this@toProjection.evaluationTaskType
+            it.evaluationMetrics = this@toProjection.evaluationMetrics?.let { json -> objectMapper.readValue(json, object : com.fasterxml.jackson.core.type.TypeReference<GlobalEvaluationMetrics?>() {}) } ?: null
+            it.selectionMetric = this@toProjection.selectionMetric
+            it.bestScore = this@toProjection.bestScore
+            it.bestIteration = this@toProjection.bestIteration
+            it.bestEvaluationId = this@toProjection.bestEvaluationId
+            it.bestModelId = this@toProjection.bestModelId
+            it.bestCheckpointDigest = this@toProjection.bestCheckpointDigest
+            it.bestAccuracy = this@toProjection.bestAccuracy
+            it.trainingStopped = this@toProjection.trainingStopped
+            it.stopReason = this@toProjection.stopReason
             it.truePositiveCount = this@toProjection.truePositiveCount
             it.trueNegativeCount = this@toProjection.trueNegativeCount
             it.falsePositiveCount = this@toProjection.falsePositiveCount
@@ -194,6 +206,17 @@ class JpaTrainingRoundProgressReadModelRepository(
             it.validationDatasetVersion = this@toEntity.validationDatasetVersion
             it.validationDatasetDigest = this@toEntity.validationDatasetDigest
             it.evaluatedSampleCount = this@toEntity.evaluatedSampleCount
+            it.evaluationTaskType = this@toEntity.evaluationTaskType
+            it.evaluationMetrics = objectMapper.writeValueAsString(this@toEntity.evaluationMetrics)
+            it.selectionMetric = this@toEntity.selectionMetric
+            it.bestScore = this@toEntity.bestScore
+            it.bestIteration = this@toEntity.bestIteration
+            it.bestEvaluationId = this@toEntity.bestEvaluationId
+            it.bestModelId = this@toEntity.bestModelId
+            it.bestCheckpointDigest = this@toEntity.bestCheckpointDigest
+            it.bestAccuracy = this@toEntity.bestAccuracy
+            it.trainingStopped = this@toEntity.trainingStopped
+            it.stopReason = this@toEntity.stopReason
             it.truePositiveCount = this@toEntity.truePositiveCount
             it.trueNegativeCount = this@toEntity.trueNegativeCount
             it.falsePositiveCount = this@toEntity.falsePositiveCount

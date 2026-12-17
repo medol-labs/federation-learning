@@ -1,4 +1,4 @@
-import { CanAccess, useList, useResourceParams } from "@refinedev/core";
+import { CanAccess, useCreate, useList, useResourceParams } from "@refinedev/core";
 import { PersonalizationAnalysis } from "./job-analysis";
 import { Link, useSearchParams } from "react-router";
 import {
@@ -193,7 +193,46 @@ function RoundChart({job,page,move}:{job:string;page:number;move:(p:number)=>voi
     <div className="h-64"><ResponsiveContainer><BarChart data={[...result.data].sort((a,b)=>a.roundNumber-b.roundNumber)}><CartesianGrid vertical={false} strokeDasharray="3 4"/><XAxis dataKey="roundNumber" tickFormatter={v=>"第 "+v+" 轮"}/><YAxis allowDecimals={false}/><Tooltip/><Legend/>{series.map(([key,name,color])=><Bar key={key} dataKey={key} name={name} fill={color} maxBarSize={36} isAnimationActive={false}/>)}</BarChart></ResponsiveContainer></div>
     <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead className="bg-muted"><tr>{["轮次","状态",...series.map(s=>s[1])].map(h=><th key={h} className="p-2">{h}</th>)}</tr></thead><tbody>{result.data.map(r=><tr key={r.roundNumber} className="border-b">{[r.roundNumber,labels[r.state]??r.state,...series.map(([k])=>r[k])].map((v,i)=><td className="p-2" key={i}>{v??"—"}</td>)}</tr>)}</tbody></table></div>
     <AccuracyChart rows={result.data}/>
+    <EvaluationTable rows={result.data} refresh={() => query.refetch()} />
     <Pager page={page} total={result.total??0} move={move}/></section>;
+}
+function EvaluationTable({rows, refresh}:{rows:Record<string,any>[]; refresh:()=>void}) {
+  const { mutate, mutation } = useCreate();
+  return <div className="overflow-x-auto">
+    <table className="w-full text-left text-sm">
+      <caption className="py-2 text-left font-semibold">模型评估与选优</caption>
+      <thead><tr>{["轮次","验证样本","指标","最佳轮次","评估结果"].map(h=><th className="p-2" key={h}>{h}</th>)}</tr></thead>
+      <tbody>{rows.map(row => {
+        let metrics = row.evaluationMetrics;
+        if (typeof metrics === "string") {
+          try { metrics = JSON.parse(metrics); } catch { metrics = null; }
+        }
+        const observations: { metricCode:string; metricValue:number|null }[] = metrics?.observations ?? [];
+        return <tr className="border-t align-top" key={row.roundId}>
+          <td className="p-2">{row.roundNumber}</td>
+          <td className="p-2">{row.evaluatedSampleCount ?? "-"}</td>
+          <td className="p-2"><div className="flex flex-wrap gap-x-3 tabular-nums">
+            {observations.filter(m=>m.metricCode!=="NON_DEGENERATE").map(m=>
+              <span key={m.metricCode}>{m.metricCode}: {m.metricValue == null ? "-" : Number(m.metricValue).toFixed(3)}</span>)}
+          </div></td>
+          <td className="p-2">{row.bestIteration ?? "-"}</td>
+          <td className="max-w-xs break-words p-2">
+            {row.failureReason || row.stopReason || labels[row.state] || row.state}
+            {row.nextAction === "RetryGlobalModelEvaluation" &&
+              <CanAccess resource="retry_global_model_evaluation" action="execute">
+                <button className={button} disabled={mutation.isPending} onClick={()=>mutate({
+                  resource:"training_round_progress", dataProviderName:"federation-learning-platform",
+                  meta:{aggregateRoute:"traininground",command:"retryGlobalModelEvaluation"},
+                  values:{trainingJobId:row.trainingJobId, roundId:row.roundId},
+                }, {onSuccess:()=>{refresh(); window.setTimeout(refresh, 2000)}})}>
+                  <RefreshCw size={14}/>重试评估
+                </button>
+              </CanAccess>}
+          </td>
+        </tr>;
+      })}</tbody>
+    </table>
+  </div>;
 }
 function AccuracyChart({rows}:{rows:Record<string,any>[]}) {
   const data=rows.map(row=>{

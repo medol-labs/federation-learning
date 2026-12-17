@@ -41,6 +41,13 @@ export type ModelUpdateReceipt = {
 export type RoundSubmissionLedger = {
   receipts: ModelUpdateReceipt[];
 };
+export type GlobalEvaluationMetric = {
+  metricCode: string;
+  metricValue?: string;
+};
+export type GlobalEvaluationMetrics = {
+  observations: GlobalEvaluationMetric[];
+};
 export type NotificationCategory = "SYSTEM" | "DATA_EXCHANGE" | "SECURITY";
 export type NotificationSeverity = "INFO" | "SUCCESS" | "WARNING" | "ERROR";
 export type NotificationToastPolicy = "NONE" | "DEFAULT" | "IMPORTANT";

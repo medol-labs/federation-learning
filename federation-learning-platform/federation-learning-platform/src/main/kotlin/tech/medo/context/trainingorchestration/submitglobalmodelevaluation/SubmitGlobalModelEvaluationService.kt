@@ -2,6 +2,7 @@ package tech.medo.trainingorchestration.submitglobalmodelevaluation
 
 import java.util.UUID;
 import java.math.BigDecimal;
+import tech.medo.trainingorchestration.domain.types.GlobalEvaluationMetrics;
 
 interface SubmitGlobalModelEvaluationService {
     fun supports(input: SubmitGlobalModelEvaluationInput): Boolean = true
@@ -33,12 +34,22 @@ sealed interface SubmitGlobalModelEvaluationResult {
         val validationDatasetVersion: String,
         val validationDatasetDigest: String,
         val evaluatedSampleCount: Int,
-        val truePositiveCount: Int,
-        val trueNegativeCount: Int,
-        val falsePositiveCount: Int,
-        val falseNegativeCount: Int
+        val evaluationTaskType: String?,
+        val evaluationMetrics: GlobalEvaluationMetrics?,
+        val truePositiveCount: Int?,
+        val trueNegativeCount: Int?,
+        val falsePositiveCount: Int?,
+        val falseNegativeCount: Int?
     ) : SubmitGlobalModelEvaluationResult
 
 
+    data class Rejected(
+        val evaluationFailures: Int,
+        val evaluationRetryAllowed: Boolean,
+        val failureReason: String
+    ) : SubmitGlobalModelEvaluationResult
 
+    data class Unavailable(
+        val failureReason: String
+    ) : SubmitGlobalModelEvaluationResult
 }

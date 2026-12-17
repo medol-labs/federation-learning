@@ -56,6 +56,10 @@ class TrainingRunConfigurationCatalogReadModelCriteria {
     var optimizer: StringFilter? = null
     var lossFunction: StringFilter? = null
     var modelInputConfig: StringFilter? = null
+    var evaluationConfig: StringFilter? = null
+    var selectionMetric: StringFilter? = null
+    var targetScore: BigDecimalFilter? = null
+    var patienceRounds: IntegerFilter? = null
     var gradientClippingNorm: BigDecimalFilter? = null
     var secureAggregationRequired: BooleanFilter? = null
     var minimumAccuracy: BigDecimalFilter? = null
@@ -106,6 +110,10 @@ class TrainingRunConfigurationCatalogReadModelProjection : MetadataProjection {
     var optimizer: String? = null
     var lossFunction: String? = null
     var modelInputConfig: String? = null
+    var evaluationConfig: String? = null
+    var selectionMetric: String? = null
+    var targetScore: BigDecimal? = null
+    var patienceRounds: Int? = null
     var gradientClippingNorm: BigDecimal? = null
     var secureAggregationRequired: Boolean? = null
     var minimumAccuracy: BigDecimal? = null
@@ -172,6 +180,10 @@ fun TrainingRunConfigurationCatalogReadModelProjection.toReadModel(): TrainingRu
     optimizer = optimizer,
     lossFunction = lossFunction,
     modelInputConfig = modelInputConfig,
+    evaluationConfig = evaluationConfig,
+    selectionMetric = selectionMetric,
+    targetScore = targetScore,
+    patienceRounds = patienceRounds,
     gradientClippingNorm = gradientClippingNorm,
     secureAggregationRequired = secureAggregationRequired,
     minimumAccuracy = minimumAccuracy,
@@ -236,6 +248,10 @@ data class TrainingRunConfigurationCatalogReadModel(
     val optimizer: String?,
     val lossFunction: String?,
     val modelInputConfig: String?,
+    val evaluationConfig: String?,
+    val selectionMetric: String?,
+    val targetScore: BigDecimal?,
+    val patienceRounds: Int?,
     val gradientClippingNorm: BigDecimal?,
     val secureAggregationRequired: Boolean?,
     val minimumAccuracy: BigDecimal?,

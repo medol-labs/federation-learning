@@ -7,8 +7,9 @@ dictionary on existing deployments. Register the initial artifact as
 These are round trainers, not replacements for cohort extraction or clinical validation.
 
 Bind a participant-local **training-only CSV** (one prediction window per row)
-and mount its adjacent `<filename>.schema.json` at the same path in the training
-container. Use the agent's configured label column (default example: `y`).
+and, for legacy sequence mappings or electrolyte BiLSTM, mount its adjacent
+`<filename>.schema.json` in the training container. With [fixed preprocessing](../README.md#fixed-numeric-preprocessing)
+LSTM and GRU use the training configuration instead of the sidecar.
 Define matching numeric features in the platform dataset schema. Do not include
 patient identifiers as features. Split by patient before preparing files.
 Keep the same label mapping, schema, units, preprocessing and initial artifact
@@ -31,7 +32,7 @@ python scripts/prepare-electrolyte-csv.py /local/processed_data /local/train.csv
 This also writes `/local/train.csv.schema.json`:
 
 ```json
-{"modelPlugin":"PYTORCH_ELECTROLYTE_BILSTM","target":"Na","windowHours":12}
+{"target":"Na","windowHours":12}
 ```
 
 ## Recurrent binary classification
@@ -41,8 +42,11 @@ run configuration, supply ordered numeric channels (one or more equally long
 lists of columns), an ordered list of static columns (possibly empty), and
 a binary label. The encoder input width is twice the channel count (values
 and masks); the window length comes from the mapping. The first channel marks
-valid observations. The adjacent schema file must give the selected plugin,
-static column order and matching normalization statistics for all centers.
+valid observations. Without fixed preprocessing the adjacent schema file specifies static column order
+and matching normalization statistics for all centers. The training plan
+selects the plugin. LSTM and GRU can share a CSV, sidecar and validation
+manifest when their mappings agree, but need distinct compatible weights.
+Legacy modelPlugin values in the sidecar and sequenceContract are ignored.
 For example, a one-channel, three-step classifier with no static features can
 use `{"channels":[["v0","v1","v2"]],"staticFields":[],"label":"target"}` and
 sidecar stats `[[0],[1],[],[]]` for already standardized data.
@@ -61,12 +65,10 @@ steps (indices 0..5, left padded with blanks). At each step supply
 (value minus latest). The plugin standardizes, clips to [-8,8] and appends
 observed-value masks. The sidecar contains:
 
-- `modelPlugin`: the chosen classifier code; historical `PYTORCH_AKI_LSTM`
-  and `PYTORCH_AKI_GRU` sidecars and model codes remain supported.
 - `staticFeatures`: ordered list of static column names; for study weights
   use the exact `FULL` order from the study's cohort feature contract.
 - `stats`: four numeric arrays: sequence means, sequence standard deviations
-  (four values each), static means and static standard deviations. Use the
+  (one value per channel each), static means and static standard deviations. Use the
   selected model's saved stats from round one onward, or training-only stats
   fixed across sites for a fresh model. Do not fit on held-out cases.
 
@@ -74,7 +76,7 @@ observed-value masks. The sidecar contains:
 
 ### Platform field mapping
 
-For new classifier codes, Define/Update Training Run Configuration requires
+For LSTM and GRU classifier codes including aliases, Define/Update Training Run Configuration requires
 Model Input Config JSON. Use the example in the console, then replace its column
 names with numeric features and a binary label from the selected schema.
 For the AKI study weights only, the four `channels` arrays are in TRAJECTORY order; each contains six column
@@ -82,14 +84,32 @@ names, oldest first. Missing first-channel observations mark left padding.
 `staticFields` must match the ordered static names for the participant's
 normalization statistics. `label` names the binary target. Mapping changes
 column names, not units, normalization, clinical meaning or model architecture.
-For historical AKI configurations without a mapping the original CSV contract is unchanged.
+Historical configurations without a mapping must supply it before training.
+Channel count and steps are inferred from the mapping, not the plugin name.
+All channels must be nonempty and equally long. When reusing weights, match
+the original channel order and time window; tensor shapes alone cannot verify them.
 
 The platform snapshots the JSON into participant execution plans. Both local
 Compose and Kubernetes forward it as an object in `modelParameter.modelInputConfig`.
-To refresh the platform contracts and console examples together, from the engine:
+
+### Input contract maintenance
+
+Set `input_layout` in `python/gemifl/runtime/plugins/registry.py` to reuse a
+versioned contract from `input_layouts.py`. The plugin must implement the
+corresponding input transformation. Leave it unset for plugins without a mapping.
+For a new layout define a Draft 7 JSON Schema, one example and semantic rules.
+The platform applies the schema first, then checks feature types, label cardinality,
+distinct names, equal lengths, dictionary keys and grid limits when specified.
+New rule kinds require platform support. Version incompatible layouts separately.
+
+From the engine directory, regenerate both artifacts before building the platform
+and console. Append `--check` to verify them without writing files:
 
 ```sh
-python scripts/export-plugin-contracts.py ../federation-learning-platform/federation-learning-platform/src/main/resources/runtime-plugin-contracts.json --input-examples ../federation-learning-console/src/domain/model-input-examples.json
+python scripts/export-plugin-contracts.py \
+  ../federation-learning-platform/federation-learning-platform/src/main/resources/runtime-plugin-contracts.json \
+  --agent ../federation-learning-platform/federation-learning-runtime-agent/src/main/resources/runtime-plugin-contracts.json \
+  --input-examples ../federation-learning-console/src/domain/model-input-examples.json
 ```
 
 ### Engine tests
@@ -150,7 +170,7 @@ or a matching state dict. Verify preprocessing parity before reusing any weights
 
 For engine evaluation use a separate holdout CSV. In its validation manifest
 set features to ["events","age"], label to "y", and sequenceContract to the
-same input configuration plus modelPlugin. Set file, sha256 and version as
+same input configuration without a plugin identifier. Set file, sha256 and version as
 for other binary sequence holdouts.
 
 ### Two-center synthetic smoke test

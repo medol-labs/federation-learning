@@ -11,6 +11,7 @@ import java.util.function.Function
 import java.time.LocalDateTime
 import java.util.UUID
 import tech.medo.trainingorchestration.domain.types.TrainingRoundParticipant
+import tech.medo.trainingorchestration.domain.types.GlobalEvaluationMetrics
 import tech.medo.trainingorchestration.domain.states.TrainingRoundStateEnum
 import org.springframework.format.annotation.DateTimeFormat
 import com.fasterxml.jackson.annotation.JsonFormat
@@ -73,6 +74,16 @@ class TrainingRoundProgressReadModelQueryService(
             criteria.validationDatasetVersion?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<String>> { root -> root.get("validationDatasetVersion") })) }
             criteria.validationDatasetDigest?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<String>> { root -> root.get("validationDatasetDigest") })) }
             criteria.evaluatedSampleCount?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<Int>> { root -> root.get("evaluatedSampleCount") })) }
+            criteria.evaluationTaskType?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<String>> { root -> root.get("evaluationTaskType") })) }
+            criteria.selectionMetric?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<String>> { root -> root.get("selectionMetric") })) }
+            criteria.bestScore?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<BigDecimal>> { root -> root.get("bestScore") })) }
+            criteria.bestIteration?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<Int>> { root -> root.get("bestIteration") })) }
+            criteria.bestEvaluationId?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("bestEvaluationId") as JpaExpression<UUID>).cast(String::class.java) })) }
+            criteria.bestModelId?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<String>> { root -> (root.get<UUID>("bestModelId") as JpaExpression<UUID>).cast(String::class.java) })) }
+            criteria.bestCheckpointDigest?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<String>> { root -> root.get("bestCheckpointDigest") })) }
+            criteria.bestAccuracy?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<BigDecimal>> { root -> root.get("bestAccuracy") })) }
+            criteria.trainingStopped?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<Boolean>> { root -> root.get("trainingStopped") })) }
+            criteria.stopReason?.let { specification = specification.and(buildSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<String>> { root -> root.get("stopReason") })) }
             criteria.truePositiveCount?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<Int>> { root -> root.get("truePositiveCount") })) }
             criteria.trueNegativeCount?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<Int>> { root -> root.get("trueNegativeCount") })) }
             criteria.falsePositiveCount?.let { specification = specification.and(buildExpressionRangeSpecification(it, Function<Root<TrainingRoundProgressReadModelEntity>, Expression<Int>> { root -> root.get("falsePositiveCount") })) }
@@ -188,6 +199,17 @@ class TrainingRoundProgressReadModelQueryService(
             it.validationDatasetVersion = this@toProjection.validationDatasetVersion
             it.validationDatasetDigest = this@toProjection.validationDatasetDigest
             it.evaluatedSampleCount = this@toProjection.evaluatedSampleCount
+            it.evaluationTaskType = this@toProjection.evaluationTaskType
+            it.evaluationMetrics = this@toProjection.evaluationMetrics?.let { json -> objectMapper.readValue(json, object : com.fasterxml.jackson.core.type.TypeReference<GlobalEvaluationMetrics?>() {}) } ?: null
+            it.selectionMetric = this@toProjection.selectionMetric
+            it.bestScore = this@toProjection.bestScore
+            it.bestIteration = this@toProjection.bestIteration
+            it.bestEvaluationId = this@toProjection.bestEvaluationId
+            it.bestModelId = this@toProjection.bestModelId
+            it.bestCheckpointDigest = this@toProjection.bestCheckpointDigest
+            it.bestAccuracy = this@toProjection.bestAccuracy
+            it.trainingStopped = this@toProjection.trainingStopped
+            it.stopReason = this@toProjection.stopReason
             it.truePositiveCount = this@toProjection.truePositiveCount
             it.trueNegativeCount = this@toProjection.trueNegativeCount
             it.falsePositiveCount = this@toProjection.falsePositiveCount

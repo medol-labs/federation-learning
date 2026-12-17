@@ -1,4 +1,4 @@
-"""Evaluate an immutable binary logistic regression artifact on a fixed CSV holdout."""
+"""Evaluate an immutable checkpoint against pinned validation manifests."""
 
 import base64
 import csv
@@ -9,14 +9,41 @@ import logging
 import math
 import os
 from pathlib import Path
+from uuid import UUID
 
 
 def evaluate(request):
-    plugin = request["modelPlugin"]
-    events = plugin in ("PYTORCH_EVENT_GRU_CLASSIFIER", "PYTORCH_GRUD_CLASSIFIER")
-    sequence = events or plugin in ("PYTORCH_LSTM_CLASSIFIER", "PYTORCH_GRU_CLASSIFIER")
-    if not sequence and plugin not in ("linear.LogisticRegression", "SKLEARN_LOGISTIC_REGRESSION", "HARMOFGL_MLP"):
-        raise ValueError("Unsupported model plugin for binary holdout evaluation")
+    return _evaluate(request, participant=False)
+
+
+def participant_report(request):
+    from .federated_evaluation import contract
+    digest = contract(request)
+    result = _evaluate(request, participant=True)
+    return dict(runtimeId=request["runtimeId"], contractDigest=digest,
+                validationDatasetDigest=result["validationDatasetDigest"],
+                validationDatasetVersion=result["validationDatasetVersion"],
+                statistics=result["statistics"])
+
+
+def _evaluate(request, participant):
+    spec = request.get("modelInputConfig") or {}
+    plugin = request.get("modelPlugin")
+    from .plugins.registry import MODEL_PLUGIN_REGISTRY
+    entry = next((p for p in MODEL_PLUGIN_REGISTRY if plugin == p.code or plugin in p.aliases), None)
+    if not entry:
+        raise ValueError("Unknown evaluation plugin")
+    task = spec.get("taskType") or entry.supported_tasks[0]
+    if "taskType" not in spec and (spec.get("classCount") or len(spec.get("classes", []))) > 2 and "MULTICLASS_CLASSIFICATION" in entry.supported_tasks:
+        task = "MULTICLASS_CLASSIFICATION"
+    if task not in entry.supported_tasks:
+        raise ValueError("Evaluation task not supported by this plugin")
+    request = dict(request, modelPlugin=entry.code, scorer=entry.binary_scorer)
+    if "preprocessing" in spec:
+        from jsonschema import Draft7Validator
+        from .preprocessing import validate_preprocessing
+        Draft7Validator(entry.input_contract["schema"]).validate(spec)
+        validate_preprocessing(spec)
     raw = base64.b64decode(request["modelContent"], validate=True)
     digest = hashlib.sha256(raw).hexdigest()
     if digest != request["modelArtifactDigest"].lower().removeprefix("sha256:"):
@@ -27,69 +54,94 @@ def evaluate(request):
         raise ValueError("RUNTIME_ENGINE_EVALUATION_CONFIG must identify a fixed validation manifest")
     config_path = Path(configured)
     config = json.loads(config_path.read_text())
+    if "configurations" in config:
+        key = str(UUID(str(request.get("trainingRunConfigurationId"))))
+        if key not in config["configurations"]:
+            raise ValueError("No validation manifest for training configuration")
+        config_path = config_path.parent / config["configurations"][key]
+        config = json.loads(config_path.read_text())
+    if config.get("trainingRunConfigurationId") and config["trainingRunConfigurationId"] != request.get("trainingRunConfigurationId"):
+        raise ValueError("Validation manifest belongs to another training configuration")
     if config.get("featureSchemaId") and request.get("featureSchemaId") != config["featureSchemaId"]:
         raise ValueError("Validation dataset belongs to a different feature schema")
+    pinned = config.get("modelInputConfig")
+    if pinned is not None and ("preprocessing" in pinned or "preprocessing" in spec) and pinned != spec:
+        raise ValueError("Validation mapping differs from training")
+    if participant:
+        if not request.get("runtimeId") or request["runtimeId"] != config.get("runtimeId"):
+            raise ValueError("Validation manifest belongs to another runtime")
+        if not config.get("featureSchemaId") or spec.get("taskType") != task:
+            raise ValueError("Participant evaluation requires a pinned schema and explicit task")
+        if config.get("modelInputConfig") != spec:
+            raise ValueError("Validation mapping differs from training")
+    if task != "BINARY_CLASSIFICATION" or not entry.binary_scorer:
+        from jsonschema import Draft7Validator
+        from .task_evaluation import evaluate_network
+        Draft7Validator(entry.input_contract["schema"]).validate(spec)
+        return dict(evaluate_network(entry, task, spec, raw, config, config_path.parent), modelArtifactDigest=digest)
+    if "preprocessing" in spec and entry.input_layout == "sequence-classifier-v1":
+        from .preprocessing import sequence_contract
+        fixed = sequence_contract(spec)
+        for key in ("mappedChannels", "staticFeatures"):
+            if config.get("sequenceContract", {}).get(key, fixed[key]) != fixed[key]:
+                raise ValueError("Validation sequence order differs from training")
+        config["sequenceContract"] = fixed
+    if entry.input_layout in ("event-sequence-v1", "time-grid-v1", "sequence-classifier-v1"):
+        from jsonschema import Draft7Validator
+        contract = dict(config["sequenceContract"])
+        contract.pop("modelPlugin", None)  # Legacy dataset metadata, not a model selector.
+        if entry.input_layout == "sequence-classifier-v1":
+            if not {"mappedChannels", "staticFeatures", "stats"} <= contract.keys() or "eventsField" in contract:
+                raise ValueError("Expected a mapped sequence holdout with normalization statistics")
+            inputs = dict(channels=contract["mappedChannels"], staticFields=contract["staticFeatures"], label=config["label"])
+        else:
+            inputs = contract
+        if not Draft7Validator(entry.input_contract["schema"]).is_valid(inputs):
+            raise ValueError("Incompatible sequence holdout input layout")
+        if spec and any(inputs.get(key) != value for key, value in spec.items() if key not in ("taskType", "preprocessing", "binaryOptions")):
+            raise ValueError("Validation sequence order differs from training")
+    if "shards" not in config:
+        result = _evaluate_shard(request, raw, digest, config_path, config)
+    else:
+        shards = config["shards"]
+        if not shards or len({item["sha256"] for item in shards}) != len(shards):
+            raise ValueError("Expected distinct validation shards")
+        results = [_evaluate_shard(request, raw, digest, config_path,
+                                   dict(config, file=item["file"], sha256=item["sha256"])) for item in shards]
+        result = dict(results[0])
+        for key in ("evaluatedSampleCount", "truePositiveCount", "trueNegativeCount", "falsePositiveCount", "falseNegativeCount"):
+            result[key] = sum(part[key] for part in results)
+        result["validationDatasetDigest"] = hashlib.sha256(
+            b"".join(bytes.fromhex(item["sha256"]) for item in shards)).hexdigest()
+    tp, tn = result["truePositiveCount"], result["trueNegativeCount"]
+    fp, fn = result["falsePositiveCount"], result["falseNegativeCount"]
+    from .federated_evaluation import summarize
+    result.update(summarize(task, result["evaluatedSampleCount"], tp + tn, 0, [tp], [fp], [fn]))
+    return result
+
+
+def _evaluate_shard(request, raw, digest, config_path, config):
+    plugin = request["modelPlugin"]
     data = (config_path.parent / config["file"]).read_bytes()
     data_digest = hashlib.sha256(data).hexdigest()
     if data_digest != config["sha256"] or not config["version"].strip():
         raise ValueError("Invalid validation dataset version or SHA-256")
     features, label = config["features"], config["label"]
+    mapping = request.get("modelInputConfig") or {}
+    if mapping.get("label", label) != label or mapping.get("features", features) != features:
+        raise ValueError("Validation mapping differs from training")
     rows = csv.DictReader(io.StringIO(data.decode("utf-8-sig")))
     if len(set(features + [label])) != len(features) + 1 or not set(features + [label]).issubset(rows.fieldnames or []):
         raise ValueError("Validation schema does not match model")
-    if sequence:
-        import pandas as pd
-        import torch
-        from .plugins.clinical_sequence import GruClassifierPlugin, LstmClassifierPlugin
-        contract = config["sequenceContract"]
-        if events:
-            from .plugins.registry import get_model_plugin
-            implementation = get_model_plugin(plugin)
-            ordered = [contract["eventsField"], *contract["staticFields"]]
-            if contract["label"] != label:
-                raise ValueError("Event holdout label mismatch")
-        else:
-            implementation = LstmClassifierPlugin() if plugin == "PYTORCH_LSTM_CLASSIFIER" else GruClassifierPlugin()
-            ordered = [column for step in zip(*contract["mappedChannels"], strict=True) for column in step]
-            ordered.extend(contract["staticFeatures"])
-        if contract["modelPlugin"] != plugin or ordered != features:
-            raise ValueError("Sequence holdout must match model plugin and ordered columns")
-        frame = pd.read_csv(io.BytesIO(data))
-        if frame.empty:
-            raise ValueError("Empty validation dataset")
-        network, tensors, _ = implementation.prepare(frame, contract)
-        checkpoint = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
-        network.load_state_dict(checkpoint.get("state_dict", checkpoint))
-        network.eval()
-        with torch.inference_mode():
-            scores = iter(network(*tensors).tolist())
-    elif request["modelPlugin"] == "HARMOFGL_MLP":
-        import torch
-        from .plugins.harmofgl.runtime import build_model
-        checkpoint = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
-        if checkpoint["schema"]["classes"] != 2 or checkpoint["schema"]["features"] != features:
-            raise ValueError("HarmoFGL binary holdout must match the ordered model features")
-        network = build_model(features, 2)
-        network.load_state_dict(checkpoint["state_dict"])
-        network.eval()
-
-        @torch.no_grad()
-        def predict(values):
-            return network(torch.tensor([values], dtype=torch.float32))["logits"].item()
-    else:
-        model = json.loads(raw)
-        weights, bias = model["weights"], model["bias"]
-        if len(weights) != len(features) or not weights or not all(math.isfinite(v) for v in [bias, *weights]):
-            raise ValueError("Invalid logistic regression weights or feature schema")
-
-        def predict(values):
-            return bias + sum(w * v for w, v in zip(weights, values))
+    scorer = request["scorer"]
+    scores = scorer(plugin, raw, dict(config, modelInputConfig=mapping), data,
+                    csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
+    cutoff = logit_threshold(mapping)
     counts = [[0, 0], [0, 0]]
-    for row in rows:
-        score = next(scores) if sequence else predict([float(row[f]) for f in features])
+    for row, score in zip(rows, scores, strict=True):
         if row[label] not in ("0", "1") or not math.isfinite(score):
             raise ValueError("Invalid validation row")
-        counts[int(row[label])][int(score >= 0)] += 1
+        counts[int(row[label])][int(score >= cutoff)] += 1
     (tn, fp), (fn, tp) = counts
     n = tn + fp + fn + tp
     if not n:
@@ -104,3 +156,10 @@ def evaluate(request):
                 validationDatasetDigest=data_digest, evaluatedSampleCount=n,
                 truePositiveCount=tp, trueNegativeCount=tn, falsePositiveCount=fp,
                 falseNegativeCount=fn, globalAccuracy=(tp + tn) / n)
+
+
+def logit_threshold(mapping):
+    value = mapping.get("binaryOptions", {}).get("decisionThreshold", .5)
+    if type(value) not in (int, float) or not 0 < value < 1:
+        raise ValueError("decisionThreshold must be strictly between 0 and 1")
+    return math.log(value) - math.log1p(-value)

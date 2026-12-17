@@ -4,6 +4,7 @@ import org.axonframework.eventsourcing.annotation.EventTag
 import org.axonframework.messaging.eventhandling.annotation.Event
 import java.util.UUID;
 import java.math.BigDecimal;
+import tech.medo.trainingorchestration.domain.types.GlobalEvaluationMetrics;
 
 
 
@@ -30,8 +31,10 @@ data class GlobalModelEvaluationSubmittedEvent(
     val validationDatasetVersion: String,
     val validationDatasetDigest: String,
     val evaluatedSampleCount: Int,
-    val truePositiveCount: Int,
-    val trueNegativeCount: Int,
-    val falsePositiveCount: Int,
-    val falseNegativeCount: Int
+    val evaluationTaskType: String?,
+    val evaluationMetrics: GlobalEvaluationMetrics?,
+    val truePositiveCount: Int?,
+    val trueNegativeCount: Int?,
+    val falsePositiveCount: Int?,
+    val falseNegativeCount: Int?
 )

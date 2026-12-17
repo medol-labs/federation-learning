@@ -2,6 +2,7 @@ import base64
 import hashlib
 import json
 import unittest
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
 from http.server import ThreadingHTTPServer
@@ -13,6 +14,53 @@ from gemifl.runtime.node import RuntimeHandler
 
 
 class RoundEvaluationTest(unittest.TestCase):
+    def test_participant_reports_and_merge_over_http(self):
+        from gemifl.runtime.federated_evaluation import merge
+        spec = dict(taskType="BINARY_CLASSIFICATION", features=["a", "b", "c"], label="y")
+        common = dict(self.request(), modelInputConfig=spec, roundId="r1",
+                      featureSchemaId="schema", trainingRunConfigurationId="train")
+        reports, datasets = [], {}
+        with TemporaryDirectory() as tmp, ThreadingHTTPServer(("127.0.0.1", 0), RuntimeHandler) as server:
+            def post(action, payload):
+                thread = Thread(target=server.handle_request, daemon=True)
+                thread.start()
+                request = Request(f"http://127.0.0.1:{server.server_port}/evaluations/{action}",
+                                  data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+                with urlopen(request, timeout=5) as response:
+                    result = json.load(response)
+                thread.join(timeout=5)
+                return result
+
+            for runtime, values in [("a", [60]), ("b", [20, 10, 30])]:
+                root = Path(tmp) / runtime
+                root.mkdir()
+                data = ("a,b,c,y\n" + "".join(f"{v},0,0,1\n" for v in values)).encode()
+                (root / "test.csv").write_bytes(data)
+                datasets[runtime] = dict(version="v1", sha256=hashlib.sha256(data).hexdigest())
+                manifest = root / "manifest.json"
+                manifest.write_text(json.dumps(dict(**datasets[runtime], runtimeId=runtime,
+                    featureSchemaId="schema", modelInputConfig=spec, file="test.csv",
+                    features=spec["features"], label="y")))
+                with patch.dict("os.environ", RUNTIME_ENGINE_EVALUATION_CONFIG=str(manifest)):
+                    report = post("participant", dict(common, runtimeId=runtime))
+                self.assertEqual(set(report), {"runtimeId", "contractDigest", "statistics",
+                                               "validationDatasetVersion", "validationDatasetDigest"})
+                reports.append(report)
+            del common["modelContent"]
+            payload = dict(common, validationDatasets=datasets, reports=reports, validationDatasetVersion="test")
+            result = post("merge", payload)
+            self.assertEqual(result["metrics"], dict(ACCURACY=.25, PRECISION=1., RECALL=.25, F1=.4,
+                                                     SPECIFICITY=None, BALANCED_ACCURACY=None))
+            self.assertEqual(result, merge(dict(payload, reports=reports[::-1])))
+            for change in [dict(roundId="r2"), dict(reports=reports[:1]), dict(reports=reports[:1]*2),
+                           dict(modelArtifactDigest="a"*64),
+                           dict(validationDatasets=dict(datasets, a=dict(datasets["a"], version="v2")))]:
+                with self.assertRaises(ValueError):
+                    merge(dict(payload, **change))
+            reports[1]["statistics"]["samples"] = -1
+            with self.assertRaises(ValueError):
+                merge(payload)
+
     def setUp(self):
         manifest = Path(__file__).resolve().parents[1] / "gemifl/runtime/holdout.json"
         env = patch.dict("os.environ", RUNTIME_ENGINE_EVALUATION_CONFIG=str(manifest))
@@ -24,6 +72,26 @@ class RoundEvaluationTest(unittest.TestCase):
         return {"modelContent": base64.b64encode(raw).decode(),
                 "modelPlugin": "SKLEARN_LOGISTIC_REGRESSION",
                 "modelArtifactDigest": hashlib.sha256(raw).hexdigest()}
+
+    def test_per_configuration_shards_merge_counts_not_rates(self):
+        key = "11111111-1111-4111-8111-111111111111"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            index = root / "index.json"
+            index.write_text(json.dumps({"configurations": {key: "validation.json"}}))
+            shards = []
+            for filename, values in [("a.csv", [60]), ("b.csv", [20, 10, 30])]:
+                data = ("a,b,c,y\n" + "".join(f"{v},0,0,1\n" for v in values)).encode()
+                (root / filename).write_bytes(data)
+                shards.append({"file": filename, "sha256": hashlib.sha256(data).hexdigest()})
+            (root / "validation.json").write_text(json.dumps(dict(
+                version="1", features=["a", "b", "c"], label="y", shards=shards)))
+            with patch.dict("os.environ", RUNTIME_ENGINE_EVALUATION_CONFIG=str(index)):
+                result = evaluate(dict(self.request(), trainingRunConfigurationId=key))
+                self.assertEqual(result["metrics"], dict(ACCURACY=.25, PRECISION=1., RECALL=.25, F1=.4,
+                                                         SPECIFICITY=None, BALANCED_ACCURACY=None))
+                with self.assertRaisesRegex(ValueError, "No validation manifest"):
+                    evaluate(dict(self.request(), trainingRunConfigurationId=key.replace("1", "2")))
 
     def test_rounds_use_same_holdout_but_different_predictions(self):
         first = evaluate(self.request())

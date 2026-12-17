@@ -2,6 +2,8 @@ package tech.medo.domain.trainingorchestration.updatetrainingrunconfiguration
 
 import tech.medo.domain.trainingorchestration.validatePluginCombination
 import tech.medo.domain.trainingorchestration.validateTrainingOptions
+import tech.medo.domain.trainingorchestration.validatedEvaluationConfig
+import tech.medo.domain.trainingorchestration.stoppingPolicy
 import org.springframework.stereotype.Component
 import tech.medo.modelrepository.modelartifactcatalog.ModelArtifactCatalogReadModelRepository
 import tech.medo.trainingorchestration.domain.states.TrainingRunConfigurationStateEnum
@@ -25,6 +27,11 @@ class UpdateTrainingRunConfigurationDecisionComponent(
             ?: error("Initial model ${command.initialModelId} is required to update a training run configuration.")
 
         validateTrainingOptions(model.modelPlugin, command.optimizer, command.lossFunction)
+        val policy = stoppingPolicy(command.selectionMetric, command.targetScore, command.patienceRounds,
+            command.minimumAccuracy, command.maxRounds, command.modelInputConfig)
+        tech.medo.domain.trainingorchestration.validateTrainingParameters(
+            command.localEpochs, command.batchSize, command.learningRate, command.gradientClippingNorm,
+        )
         validatePluginCombination(command.aggregationAlgorithm, model.modelFormat,
             command.secureAggregationRequired, command.personalizationMode, model.modelPlugin, paillierEnabled)
         require(!command.secureAggregationRequired || command.minimumNodesPerRound >= 2) { "Paillier requires at least two participants." }
@@ -67,7 +74,11 @@ class UpdateTrainingRunConfigurationDecisionComponent(
                 learningRate = command.learningRate,
                 optimizer = command.optimizer,
                 lossFunction = command.lossFunction,
-                modelInputConfig = inputConfigs.validate(command.modelInputConfig, model.modelPlugin, command.featureSchemaId),
+                modelInputConfig = inputConfigs.validate(command.modelInputConfig, model.modelPlugin, command.featureSchemaId, command.lossFunction),
+                evaluationConfig = validatedEvaluationConfig(command.evaluationConfig, command.modelInputConfig),
+                selectionMetric = policy.metric,
+                targetScore = command.targetScore,
+                patienceRounds = policy.patience,
                 gradientClippingNorm = command.gradientClippingNorm,
                 secureAggregationRequired = command.secureAggregationRequired,
                 minimumAccuracy = command.minimumAccuracy,

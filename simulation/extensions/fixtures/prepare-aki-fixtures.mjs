@@ -4,22 +4,26 @@ import {resolve, join} from 'node:path';
 import {createHash} from 'node:crypto';
 
 if (!process.argv[2]) throw new Error('Provide a new fixture directory');
+const architecture = process.argv[3] ?? 'LSTM';
+const signal = process.argv[4] === '--signal-control';
+if (!['LSTM', 'GRU'].includes(architecture)) throw new Error('Expected LSTM or GRU');
 const root = resolve(process.argv[2]);
 mkdirSync(root); // never overwrite existing participant data
 const trajectory = ['scr', 'scr_to_index_h', 'scr_interval_h', 'scr_delta_from_latest'];
 const columns = Array.from({length:6}, (_, i) => trajectory.map(k => k + '_' + i)).flat();
-const schema = {modelPlugin:'PYTORCH_LSTM_CLASSIFIER', staticFeatures:['synthetic_baseline'],
+const schema = {staticFeatures:['synthetic_baseline'],
     stats:[[0,0,0,0],[1,1,1,1],[0],[1]]};
 const modelInputConfig = {channels:trajectory.map(k => Array.from({length:6}, (_, i) => k + '_' + i)),
     staticFields:schema.staticFeatures, label:'y'};
 writeFileSync(join(root, 'model-input-config.json'), JSON.stringify(modelInputConfig, null, 2)+'\n');
-const plugin = schema.modelPlugin;
+const plugin = `PYTORCH_${architecture}_CLASSIFIER`;
 const featureDomain = 'synthetic-aki-sequence';
 const featureSchemaId = 'e9aa8c4b-dfb1-404b-ad43-29b094f0a06b';
-const modelId = '83623a69-196d-4f76-8581-a246a0e1b197';
-const runtimeEngineProfileId = 'da62633c-94d9-41e4-8141-30e917eaab5f';
-const profileName = 'Simulation PyTorch Sequence';
-const modelName = 'Synthetic AKI LSTM';
+const gru = architecture === 'GRU';
+const modelId = gru ? 'a79b5d6b-bbd1-4ef8-baba-f22fbbddf58e' : '83623a69-196d-4f76-8581-a246a0e1b197';
+const runtimeEngineProfileId = gru ? 'e017a246-1cbb-43b8-9561-7af428268587' : 'da62633c-94d9-41e4-8141-30e917eaab5f';
+const profileName = gru ? 'Simulation PyTorch GRU' : 'Simulation PyTorch Sequence';
+const modelName = 'Synthetic AKI ' + architecture;
 const aggregationAlgorithm = 'FED_AVG_PYTORCH_STATE_DICT';
 const schemaRef = {featureSchemaId, featureDomain};
 const inputs = {
@@ -35,7 +39,7 @@ const inputs = {
         modelInputConfig:JSON.stringify(modelInputConfig),optimizer:'ADAMW',lossFunction:'BINARY_CROSS_ENTROPY',
         learningRate:0.001,maxRounds:2,minimumNodesPerRound:2,secureAggregationRequired:false,aggregationAlgorithm},
     dataset:schemaRef,binding:schemaRef,accessValidation:schemaRef,platformMetadata:schemaRef,
-    trainingJob:{featureDomain,objective:'Synthetic two-center AKI LSTM simulation'}
+    trainingJob:{featureDomain,objective:`Synthetic two-center AKI ${architecture} simulation`}
 };
 writeFileSync(join(root, 'seed-inputs.json'), JSON.stringify(inputs,null,2)+'\n');
 for (const mode of ['secure','fedamp']) {
@@ -58,7 +62,9 @@ for (const [slot, count] of [[1,24],[2,40],[3,17]]) {
             const delta = (i-5)*(0.02 + n%4*0.01);
             return [(latest+delta).toFixed(3),(5-i)*4,4,delta.toFixed(3)];
         }).flat();
-        rows.push([...sequence,(n%8)*0.1,(n+slot)%3===0?1:0].join(','));
+        const baseline = signal ? (n%8 - 3.5) + slot * 0.02 : (n%8)*0.1;
+        const label = signal ? Number(baseline > 0) : Number((n+slot)%3===0);
+        rows.push([...sequence,baseline,label].join(','));
     }
     const csv = rows.join('\n')+'\n';
     if (slot === 3) {

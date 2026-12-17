@@ -55,6 +55,10 @@ class TrainingJobDashboardReadModelEntity : MetadataProjection {
     @Column(columnDefinition = "numeric")
     var globalAccuracy: BigDecimal? = null
     var finalModelId: UUID? = null
+    var bestIteration: Int? = null
+    var selectionMetric: String? = null
+    @Column(columnDefinition = "numeric")
+    var bestScore: BigDecimal? = null
     var personalizedModelCount: Int? = null
     @Column(columnDefinition = "numeric")
     var meanPersonalizedAccuracy: BigDecimal? = null

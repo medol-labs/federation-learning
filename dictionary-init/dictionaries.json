@@ -479,6 +479,13 @@
           "displayOrder": 50,
           "description": "Huber loss for robust regression.",
           "active": true
+        },
+        {
+          "valueCode": "BCE_DICE",
+          "displayName": "二元交叉熵与 Dice 组合损失",
+          "displayOrder": 60,
+          "description": "Combined binary cross-entropy and Dice loss for segmentation.",
+          "active": true
         }
       ]
     },
@@ -701,6 +708,13 @@
           "active": true
         },
         {
+          "valueCode": "TSV",
+          "displayName": "TSV 格式",
+          "displayOrder": 25,
+          "description": "制表符分隔的带表头文件。",
+          "active": true
+        },
+        {
           "valueCode": "PARQUET",
           "displayName": "Parquet 格式",
           "displayOrder": 30,
@@ -726,6 +740,20 @@
           "displayName": "ImageFolder 图像目录",
           "displayOrder": 55,
           "description": "TorchVision ImageFolder-compatible image dataset layout.",
+          "active": true
+        },
+        {
+          "valueCode": "TENSOR_DATASET",
+          "displayName": "张量数据集",
+          "displayOrder": 56,
+          "description": "PyTorch 图像及二值掩码张量文件，附带校验摘要。",
+          "active": true
+        },
+        {
+          "valueCode": "GRAPH_JSON",
+          "displayName": "图数据集",
+          "displayOrder": 57,
+          "description": "包含节点特征、邻接矩阵和图标签的 JSON 文件。",
           "active": true
         },
         {

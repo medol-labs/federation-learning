@@ -55,7 +55,7 @@ class EventSequenceTest(unittest.TestCase):
                 raw = Path(weight).read_bytes()
                 manifest = root/"eval.json"
                 manifest.write_text(json.dumps(dict(file=csv.name, sha256=hashlib.sha256(csv.read_bytes()).hexdigest(),
-                    version="test", features=["events", "age"], label="y", sequenceContract=dict(spec, modelPlugin=code))))
+                    version="test", features=["events", "age"], label="y", sequenceContract=spec)))
                 with patch.dict(os.environ, RUNTIME_ENGINE_EVALUATION_CONFIG=str(manifest)):
                     metrics = evaluate(dict(modelPlugin=code, modelContent=base64.b64encode(raw).decode(),
                                             modelArtifactDigest=hashlib.sha256(raw).hexdigest()))

@@ -1,5 +1,7 @@
-FROM fl-local/federation-learning-runtime-engine:aki-lstm-local
-RUN pip install --no-cache-dir gmpy2
+ARG BASE=fl-local/federation-learning-runtime-engine:aki-lstm-local
+FROM ${BASE}
+COPY python/requirements-core.txt /tmp/requirements-core.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-core.txt gmpy2
 COPY python/gemifl /workspace/app/python/gemifl
 # Only the aggregation image serves the key API and decrypts final models.
 RUN cd /workspace/app/python/gemifl && rm -f runtime/secure_aggregator.py \

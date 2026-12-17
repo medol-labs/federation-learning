@@ -12,10 +12,14 @@ import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeData
 import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelCriteria
 import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelProjection
 import tech.medo.runtimeagentoperations.runtimedatasetbindingcatalog.RuntimeDatasetBindingCatalogReadModelRepository
-import tech.medo.runtimeagentoperations.roundexecutioncatalog.RoundExecutionCatalogReadModel
-import tech.medo.runtimeagentoperations.roundexecutioncatalog.RoundExecutionCatalogReadModelCriteria
-import tech.medo.runtimeagentoperations.roundexecutioncatalog.RoundExecutionCatalogReadModelProjection
-import tech.medo.runtimeagentoperations.roundexecutioncatalog.RoundExecutionCatalogReadModelRepository
+import org.mockito.Mockito.*
+import org.junit.jupiter.api.io.TempDir
+import java.nio.file.Path
+import java.nio.file.Files
+import tech.medo.infrastructure.secondary.runtimeagentoperations.roundexecution.startroundexecution.*
+import tech.medo.runtimeagentoperations.datasetcapability.*
+import tech.medo.runtimeagentoperations.domain.types.FeatureDefinition
+import tech.medo.runtimeagentoperations.domain.types.LabelDefinition
 import java.math.BigDecimal
 import java.time.LocalDateTime
 import java.util.UUID
@@ -29,7 +33,7 @@ class LocalAcceptExecutionPlanAdapterTest {
         val adapter = LocalAcceptExecutionPlanAdapter(
             { _, _ -> false },
             bindingRepository(binding(runtimeId = runtimeId, organizationId = organizationId)),
-            roundExecutionRepository(),
+            checks(),
         )
         val result = adapter.execute(input()) as AcceptExecutionPlanResult.Rejected
         assertTrue(result.rejectionReasons.any { "not approved" in it })
@@ -42,7 +46,7 @@ class LocalAcceptExecutionPlanAdapterTest {
             bindingRepository = bindingRepository(
                 binding(runtimeId = runtimeId, organizationId = organizationId)
             ),
-            roundExecutionRepository = roundExecutionRepository()
+            preflight = checks()
         )
 
         val result = adapter.execute(input())
@@ -61,7 +65,7 @@ class LocalAcceptExecutionPlanAdapterTest {
         val adapter = LocalAcceptExecutionPlanAdapter(
             { _, _ -> true },
             bindingRepository = bindingRepository(),
-            roundExecutionRepository = roundExecutionRepository()
+            preflight = checks()
         )
 
         val result = adapter.execute(input())
@@ -79,11 +83,86 @@ class LocalAcceptExecutionPlanAdapterTest {
         val adapter = LocalAcceptExecutionPlanAdapter(
             { _, _ -> true },
             bindingRepository(first, first.copy(runtimeDatasetBindingId = UUID.randomUUID(), filePath = "/data/duplicate.csv")),
-            roundExecutionRepository()
+            checks()
         )
         for (plan in listOf(input(), input().copy(datasetId = null), input().copy(datasetId = UUID.randomUUID()))) {
             assertTrue(adapter.execute(plan) is AcceptExecutionPlanResult.Rejected)
         }
+    }
+
+    @TempDir lateinit var root: Path
+    private val spec = """{"features":["age"],"label":"y"}"""
+
+    @Test fun resolvesUploadedWeightsWithoutRewritingOtherUris() {
+        val properties = LocalRuntimeEngineProperties(supportUrl = "http://support:8080/")
+        val id = UUID.randomUUID()
+        assertEquals("http://support:8080/api/files/$id/content", properties.modelLocation("file://$id"))
+        assertEquals("file:///workspace/model.pt", properties.modelLocation("file:///workspace/model.pt"))
+        assertEquals("https://models/model.pt", properties.modelLocation("https://models/model.pt"))
+    }
+
+    @Test fun verifiesSequenceDimensionsAgainstLocalStatistics() {
+        val file = binding(runtimeId, organizationId)
+        val mapping = """{"channels":[["age"]],"staticFields":[],"label":"y"}"""
+        val plan = input().copy(baseModelPlugin = "PYTORCH_LSTM_CLASSIFIER", baseModelFormat = "PYTORCH_STATE_DICT",
+            runtimeEnginePluginProfile = "pytorch-tabular", modelInputConfig = mapping)
+        val adapter = LocalAcceptExecutionPlanAdapter({ _, _ -> true }, bindingRepository(file),
+            checks("FED_AVG_PYTORCH_STATE_DICT", mapping, plan))
+        val sidecar = root.resolve("data.csv.schema.json")
+        val fixed = mapping.dropLast(1) + ""","preprocessing":{"method":"STANDARDIZE_V1","missing":"MASK","mean":[4],"std":[2]}}"""
+        fun withMapping(raw: String): AcceptExecutionPlanResult {
+            val candidate = plan.copy(modelInputConfig = raw)
+            return LocalAcceptExecutionPlanAdapter({ _, _ -> true }, bindingRepository(file),
+                checks("FED_AVG_PYTORCH_STATE_DICT", raw, candidate)).execute(candidate)
+        }
+        assertTrue(withMapping(fixed) is AcceptExecutionPlanResult.Succeeded)
+        assertTrue(withMapping(fixed.replace("[4]", "[4,5]")) is AcceptExecutionPlanResult.Rejected)
+        val valid = """{"staticFeatures":[],"stats":[[0],[1],[],[]]}"""
+        Files.writeString(sidecar, valid)
+        assertTrue(adapter.execute(plan) is AcceptExecutionPlanResult.Succeeded)
+        val gru = plan.copy(baseModelPlugin = "PYTORCH_GRU_CLASSIFIER")
+        val gruAdapter = LocalAcceptExecutionPlanAdapter({ _, _ -> true }, bindingRepository(file),
+            checks("FED_AVG_PYTORCH_STATE_DICT", mapping, gru))
+        assertTrue(gruAdapter.execute(gru) is AcceptExecutionPlanResult.Succeeded)
+        Files.writeString(sidecar, """{"modelPlugin":"PYTORCH_LSTM_CLASSIFIER",${valid.drop(1)}""")
+        assertTrue(gruAdapter.execute(gru) is AcceptExecutionPlanResult.Succeeded)
+        Files.writeString(sidecar, valid.replace("[1]", "[1,2]"))
+        val rejected = adapter.execute(plan) as AcceptExecutionPlanResult.Rejected
+        assertTrue(rejected.rejectionReasons.any { "dimensions" in it })
+    }
+
+    private fun checks(algorithm: String = "FED_AVG_JSON", mapping: String = spec, plan: AcceptExecutionPlanInput = input()): ExecutionPlanPreflight {
+        val repo = mock(DatasetCapabilityReadModelRepository::class.java)
+        val schema = DatasetCapabilityReadModelProjection().apply {
+            featureSchemaId = plan.featureSchemaId
+            features = listOf(FeatureDefinition("age", "INTEGER", true, false, null, emptyList(), null, false, false, null, emptyList()))
+            labels = listOf(LabelDefinition("y", "INTEGER", 2, emptyList(), false, null, emptyList(), null))
+        }
+        `when`(repo.findById(plan.datasetId!!)).thenReturn(schema.toReadModel())
+        return ExecutionPlanPreflight({ ExecutionTrainingParameters(1, 0.1, 8, algorithm, plan.baseModelPlugin, mapping) },
+            repo, LocalRuntimeEngineProperties())
+    }
+
+    @Test fun rejectsIncompatibleInputsBeforeTraining() {
+        val file = binding(runtimeId, organizationId)
+        val plan = input()
+        fun rejected(candidate: AcceptExecutionPlanInput, reason: String, algorithm: String = "FED_AVG_JSON") {
+            val adapter = LocalAcceptExecutionPlanAdapter({ _, _ -> true }, bindingRepository(file), checks(algorithm))
+            val result = adapter.execute(candidate) as AcceptExecutionPlanResult.Rejected
+            assertTrue(result.rejectionReasons.any { reason in it }, result.rejectionReasons.toString())
+        }
+        rejected(plan.copy(runtimeEnginePluginProfile = "pytorch-vision"), "Engine profile")
+        rejected(plan.copy(baseModelPlugin = "RESNET", runtimeEnginePluginProfile = "vision"), "cannot train on CSV")
+        rejected(plan.copy(baseModelPlugin = "UNKNOWN"), "Unknown models")
+        rejected(plan.copy(modelInputConfig = "{}"), "Invalid modelInputConfig")
+        rejected(plan.copy(baseModelFormat = "ONNX"), "incompatible")
+        rejected(plan.copy(baseModelArtifactUri = ""), "artifact")
+        rejected(plan, "incompatible", "FEDAMP")
+        rejected(plan.copy(secureAggregationRequired = true), "Paillier")
+        Files.writeString(root.resolve("data.csv"), "other,y\n1,0\n")
+        rejected(plan, "feature: age")
+        Files.delete(root.resolve("data.csv"))
+        rejected(plan, "not readable")
     }
 
     private fun input(): AcceptExecutionPlanInput =
@@ -109,11 +188,11 @@ class LocalAcceptExecutionPlanAdapterTest {
             personalizationCohortId = null,
             personalizationProfileId = null,
             baseModelId = UUID.fromString("99999999-9999-4999-8999-999999999999"),
-            baseModelArtifactUri = "oci://registry.example.com/fl/model@sha256:abc",
+            baseModelArtifactUri = "builtin://runtime-engine/model/logistic:1",
             baseModelRegistryRef = "oci://registry.example.com/fl",
-            modelInputConfig = null,
-            baseModelPlugin = "PYTORCH_RESNET_CLASSIFIER",
-            baseModelFormat = "ONNX",
+            modelInputConfig = spec,
+            baseModelPlugin = "SKLEARN_LOGISTIC_REGRESSION",
+            baseModelFormat = "JSON",
             baseModelArtifactDigest = "sha256:abc",
             baseModelSignatureUri = "oci://registry.example.com/fl/model.sig",
             personalizedBaseModelId = null,
@@ -121,10 +200,10 @@ class LocalAcceptExecutionPlanAdapterTest {
             personalizedBaseModelArtifactDigest = null,
             runtimeEngineProfileId = UUID.fromString("bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"),
             runtimeEngineProfileName = "PyTorch Vision Runtime",
-            runtimeEnginePluginProfile = "pytorch-vision",
+            runtimeEnginePluginProfile = "sklearn",
             runtimeEngineImage = "registry.example.com/runtime-engine:pytorch-vision",
             runtimeEngineImageDigest = "sha256:runtime-engine",
-            secureAggregationRequired = true,
+            secureAggregationRequired = false,
             secureAggregationSessionId = UUID.fromString("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
             encryptionScheme = "PAILLIER",
             publicKeyVersion = "local-dev-v1",
@@ -147,7 +226,7 @@ class LocalAcceptExecutionPlanAdapterTest {
             featureSchemaVersion = "v1",
             datasetName = "credit-risk",
             runtimeName = "local runtime",
-            filePath = "/data/credit-risk.csv",
+            filePath = Files.writeString(root.resolve("data.csv"), "age,y\n1,0\n").toString(),
             dataFormat = "CSV",
             configuredAt = LocalDateTime.now(),
             userId = null,
@@ -182,22 +261,4 @@ class LocalAcceptExecutionPlanAdapterTest {
             override fun save(projection: RuntimeDatasetBindingCatalogReadModelProjection) = Unit
         }
 
-    private fun roundExecutionRepository(
-        vararg executions: RoundExecutionCatalogReadModel
-    ): RoundExecutionCatalogReadModelRepository =
-        object : RoundExecutionCatalogReadModelRepository {
-            override fun findAll(pageable: Pageable): Page<RoundExecutionCatalogReadModel> =
-                PageImpl(executions.toList())
-
-            override fun findAllByCriteria(
-                criteria: RoundExecutionCatalogReadModelCriteria?,
-                pageable: Pageable
-            ): Page<RoundExecutionCatalogReadModel> =
-                findAll(pageable)
-
-            override fun findById(id: UUID): RoundExecutionCatalogReadModel? = null
-            override fun findByIdWithAccessPolicy(id: UUID): RoundExecutionCatalogReadModel? = findById(id)
-            override fun findProjectionById(id: UUID): RoundExecutionCatalogReadModelProjection? = null
-            override fun save(projection: RoundExecutionCatalogReadModelProjection) = Unit
-        }
 }

@@ -20,6 +20,12 @@ log = logging.getLogger("gemifl.runtime.plugins.torchvision_densenet")
 
 
 class TorchvisionDenseNet121ClassifierPlugin:
+    def initial_state(self, spec):
+        return self.build_network(spec).state_dict()
+
+    def build_network(self, spec):
+        return self._create_model({"initialSeed": torch.initial_seed()}, len(spec["classes"]))
+
     code = "PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER"
     aliases = ("TORCHVISION_DENSENET121", "DENSENET121", "PYTORCH_DENSENET121_CLASSIFIER")
     supported_formats = ("PYTORCH_STATE_DICT",)
@@ -38,14 +44,22 @@ class TorchvisionDenseNet121ClassifierPlugin:
             raise ValueError("Torchvision DenseNet121 requires input.dataset.train or input.dataset.path")
 
         image_size = int(model_parameter.get("imageSize", 224))
-        train_batch_size = int(model_parameter.get("trainBatchSize") or model_parameter.get("train_batch_size") or 8)
+        train_batch_size = int(model_parameter.get("batchSize") or model_parameter.get("trainBatchSize") or model_parameter.get("train_batch_size") or 8)
         valid_batch_size = int(model_parameter.get("validBatchSize") or model_parameter.get("valid_batch_size") or train_batch_size)
         epochs = int(model_parameter.get("epochs") or model_parameter.get("epoch") or 1)
         learning_rate = float(model_parameter.get("learningRate") or model_parameter.get("lr") or 0.001)
 
-        train_dataset = datasets.ImageFolder(train_dir, transform=self._transform(image_size, training=True))
-        val_dataset = datasets.ImageFolder(val_dir, transform=self._transform(image_size, training=False)) if val_dir else None
-        class_count = int(model_parameter.get("numClasses") or model_parameter.get("num_classes") or len(train_dataset.classes))
+        spec = model_parameter.get("modelInputConfig")
+        if spec is not None:
+            from .mapped_inputs import image_dataset
+            image_size = spec["imageSize"]
+            train_dataset = image_dataset(train_dir, spec, True)
+            val_dataset = image_dataset(val_dir, spec, False)
+            class_count = len(spec["classes"])
+        else:
+            train_dataset = datasets.ImageFolder(train_dir, transform=self._transform(image_size, training=True))
+            val_dataset = datasets.ImageFolder(val_dir, transform=self._transform(image_size, training=False)) if val_dir else None
+            class_count = int(model_parameter.get("numClasses") or model_parameter.get("num_classes") or len(train_dataset.classes))
         if class_count <= 1:
             raise ValueError("Torchvision DenseNet121 requires at least two classes")
         if class_count != len(train_dataset.classes):
@@ -120,6 +134,8 @@ class TorchvisionDenseNet121ClassifierPlugin:
                 optimizer.zero_grad()
                 loss = criterion(model(inputs), labels)
                 loss.backward()
+                from ..training_options import clip_gradients
+                clip_gradients(model, model_parameter)
                 optimizer.step()
                 last_loss = float(loss.item())
                 batch_samples = int(labels.size(0))
@@ -216,6 +232,8 @@ class TorchvisionDenseNet121ClassifierPlugin:
                 weights = models.DenseNet121_Weights.DEFAULT
             else:
                 raise ValueError(f"Unsupported DenseNet121 pretrainedWeights: {weights_name}")
+        import torch
+        torch.manual_seed(int(model_parameter.get("initialSeed", 711)))
         model = models.densenet121(weights=weights)
         model.classifier = nn.Linear(model.classifier.in_features, class_count)
         return model
@@ -262,6 +280,8 @@ class TorchvisionDenseNet121ClassifierPlugin:
                 optimizer.zero_grad()
                 loss = criterion(personalized(inputs.to(device)), labels.to(device))
                 loss.backward()
+                from ..training_options import clip_gradients
+                clip_gradients(personalized, parameters)
                 optimizer.step()
             accuracy = self._evaluate(personalized, val_loader, device)["validationAccuracy"]
             if accuracy >= best_accuracy:

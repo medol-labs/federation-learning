@@ -110,6 +110,10 @@ open class DefaultTrainingRunConfigurationCatalogReadModelProjectionUpdater(
             entity.optimizer = event.optimizer
             entity.lossFunction = event.lossFunction
             event.modelInputConfig?.let { entity.modelInputConfig = it }
+            event.evaluationConfig?.let { entity.evaluationConfig = it }
+            event.selectionMetric?.let { entity.selectionMetric = it }
+            event.targetScore?.let { entity.targetScore = it }
+            event.patienceRounds?.let { entity.patienceRounds = it }
             event.gradientClippingNorm?.let { entity.gradientClippingNorm = it }
             entity.secureAggregationRequired = event.secureAggregationRequired
             entity.minimumAccuracy = event.minimumAccuracy
@@ -167,6 +171,10 @@ open class DefaultTrainingRunConfigurationCatalogReadModelProjectionUpdater(
             entity.optimizer = event.optimizer
             entity.lossFunction = event.lossFunction
             event.modelInputConfig?.let { entity.modelInputConfig = it }
+            event.evaluationConfig?.let { entity.evaluationConfig = it }
+            event.selectionMetric?.let { entity.selectionMetric = it }
+            event.targetScore?.let { entity.targetScore = it }
+            event.patienceRounds?.let { entity.patienceRounds = it }
             event.gradientClippingNorm?.let { entity.gradientClippingNorm = it }
             entity.secureAggregationRequired = event.secureAggregationRequired
             entity.minimumAccuracy = event.minimumAccuracy

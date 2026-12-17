@@ -258,6 +258,26 @@ export const TrainingRunConfigurationCatalogShow = () => {
             </div>
             <Separator />
             <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_run_configuration_catalog.fields.evaluationConfig.label", "Evaluation Config")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-run-configuration-catalog:display:evaluationConfig", { value: record?.evaluationConfig, record, resource: "training-run-configuration-catalog", field: "evaluationConfig", view: "display" }) ?? <CopyableText value={record?.evaluationConfig} />}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_run_configuration_catalog.fields.selectionMetric.label", "Selection Metric")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-run-configuration-catalog:display:selectionMetric", { value: record?.selectionMetric, record, resource: "training-run-configuration-catalog", field: "selectionMetric", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.selectionMetric, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_run_configuration_catalog.fields.targetScore.label", "Target Score")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-run-configuration-catalog:display:targetScore", { value: record?.targetScore, record, resource: "training-run-configuration-catalog", field: "targetScore", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.targetScore, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_run_configuration_catalog.fields.patienceRounds.label", "Patience Rounds")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-run-configuration-catalog:display:patienceRounds", { value: record?.patienceRounds, record, resource: "training-run-configuration-catalog", field: "patienceRounds", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.patienceRounds, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.training_run_configuration_catalog.fields.minimumAccuracy.label", "Minimum Accuracy")}</h4>
               {renderFieldOverride(frontendComposition, "field:training-run-configuration-catalog:display:minimumAccuracy", { value: record?.minimumAccuracy, record, resource: "training-run-configuration-catalog", field: "minimumAccuracy", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.minimumAccuracy, t, dictionaryLabel, undefined)}</p>}
             </div>

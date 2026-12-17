@@ -14,7 +14,6 @@ from .io import default_artifact_path, read_artifact_bytes, read_json, write_jso
 
 ELECTROLYTES = ("potassium", "chloride", "previous_sodium", "glucose", "magnesium",
                 "urea_nitrogen", "calcium_total", "bicarbonate", "saline_volume_ml_proxy", "fluid_net_ml_proxy")
-TRAJECTORY = ("scr", "scr_to_index_h", "scr_interval_h", "scr_delta_from_latest")
 
 
 class MedicalLSTM(nn.Module):
@@ -60,31 +59,36 @@ class ClinicalPlugin:
     def train(self, config):
         source = config["input"]["dataset"]
         path = Path(source["path"])
-        contract = read_json(str(path) + ".schema.json")
-        contract.pop("mappedChannels", None)  # Only the dispatched plan may override the column mapping.
-        legacy = self.kind and contract.get("modelPlugin") == f"PYTORCH_AKI_{self.kind}"
-        if not legacy and contract.get("modelPlugin") != self.code:
-            raise ValueError("Dataset contract does not match modelPlugin")
-        frame = pd.read_csv(path)
         mapping = config.get("modelParameter", {}).get("modelInputConfig")
+        if self.kind and mapping and "preprocessing" in mapping:
+            from ..preprocessing import sequence_contract
+            contract = sequence_contract(mapping)
+        else:
+            contract = read_json(str(path) + ".schema.json")
+        contract.pop("mappedChannels", None)  # Only the dispatched plan may override the column mapping.
+        if self.kind:
+            if not isinstance(contract.get("staticFeatures"), list) or not isinstance(contract.get("stats"), list) or len(contract["stats"]) != 4:
+                raise ValueError("Sequence dataset requires staticFeatures and four normalization arrays")
+        elif not {"windowHours", "target"} <= contract.keys():
+            raise ValueError("BiLSTM dataset requires windowHours and target")
+        frame = pd.read_csv(path)
         if mapping is not None:
-            if not self.kind or not isinstance(mapping, dict) or set(mapping) != {"channels", "staticFields", "label"}:
+            keys = {"channels", "staticFields", "label"} if self.kind else {"channels", "label"}
+            if not isinstance(mapping, dict) or set(mapping) - {"taskType", "preprocessing", "binaryOptions"} != keys:
                 raise ValueError("Unsupported modelInputConfig")
-            channels, static, label = mapping["channels"], mapping["staticFields"], mapping["label"]
+            channels, static, label = mapping["channels"], mapping.get("staticFields", []), mapping["label"]
             if (not isinstance(channels, list) or not channels
                     or any(not isinstance(c, list) or not c for c in channels)
                     or len({len(c) for c in channels}) != 1 or not isinstance(static, list)):
                 raise ValueError("Expected nonempty ordered channels of equal length and a static field list")
-            if legacy and (len(channels) != 4 or len(channels[0]) != 6):
-                raise ValueError("Legacy AKI datasets require four channels of six steps")
             fields = [f for channel in channels for f in channel] + static + [label]
             if not all(isinstance(f, str) and f.strip() for f in fields) or len(set(fields)) != len(fields):
                 raise ValueError("Mapped columns must be distinct nonempty names")
-            if static != contract["staticFeatures"]:
+            if self.kind and static != contract["staticFeatures"]:
                 raise ValueError("Static field order differs from the dataset normalization contract")
             contract = {**contract, "mappedChannels": channels}
         else:
-            if self.kind and not legacy:
+            if self.kind:
                 raise ValueError("Sequence classifiers require modelInputConfig")
             label = source.get("labelColumn") or "y"
         if label in contract.get("staticFeatures", ()):
@@ -97,6 +101,13 @@ class ClinicalPlugin:
 
     def fit(self, config, frame, contract, y):
         params = config.get("modelParameter", {})
+        options = (params.get("modelInputConfig") or {}).get("binaryOptions", {})
+        if options:
+            from jsonschema import validate
+            from .input_layouts import INPUT_LAYOUTS
+            validate(options, INPUT_LAYOUTS["sequence-classifier-v1"]["schema"]["properties"]["binaryOptions"])
+            if self.kind not in ("LSTM", "GRU"):
+                raise ValueError("Unsupported binaryOptions")
         device = resolve_torch_device(params, torch)
         owner = config["input"].get("personalizedBaseModel")
         artifact = owner or config["input"].get("globalModel")
@@ -114,21 +125,33 @@ class ClinicalPlugin:
         if checkpoint is not None:
             if self.kind in ("LSTM", "GRU") and self.kind in checkpoint:
                 entry = checkpoint[self.kind]
-                layout = contract.get("mappedChannels")
-                if layout is not None and (len(layout) != 4 or len(layout[0]) != 6):
-                    raise ValueError("The AKI study checkpoint requires four channels of six steps")
                 if entry["stats"] != contract["stats"]:
-                    raise ValueError("AKI preprocessing statistics differ from the initial model")
+                    raise ValueError("Sequence preprocessing statistics differ from the initial model")
                 checkpoint = entry["weights"]
             model.load_state_dict(checkpoint.get("state_dict", checkpoint), strict=True)
+        if "positiveWeight" in options:
+            loss_fn = nn.BCEWithLogitsLoss(pos_weight=torch.tensor(float(options["positiveWeight"])))
         model.to(device)
         loss_fn.to(device)
         use_adamw = self.kind in ("LSTM", "GRU")
         optimizer_cls = torch.optim.AdamW if use_adamw else torch.optim.Adam
         optimizer = optimizer_cls(model.parameters(), lr=float(params.get("learningRate", .002 if self.kind else .001)),
                                   weight_decay=.002 if use_adamw else 0)
+        generator = None
+        if "randomSeed" in options:
+            seed = int(options["randomSeed"])
+            torch.manual_seed(seed)
+            generator = torch.Generator().manual_seed(seed)
+        sampler = None
+        if options.get("samplingStrategy") == "BALANCED":
+            counts = torch.bincount(y.long(), minlength=2)
+            if not counts.all():
+                raise ValueError("Balanced sampling requires both classes at this participant")
+            sampler = torch.utils.data.WeightedRandomSampler(
+                counts.double().reciprocal()[y.long()], len(y), replacement=True, generator=generator)
         loader = DataLoader(TensorDataset(*inputs, y if self.kind else y.long()),
-                            batch_size=int(params.get("batchSize", 64)), shuffle=True)
+                            batch_size=int(params.get("batchSize", 64)), shuffle=sampler is None,
+                            sampler=sampler, generator=generator)
         epochs = int(params.get("epochs", 1))
         if epochs < 1:
             raise ValueError("epochs must be positive")
@@ -138,6 +161,8 @@ class ClinicalPlugin:
                 optimizer.zero_grad()
                 loss = loss_fn(model(*(x.to(device) for x in xs)), target.to(device))
                 loss.backward()
+                from ..training_options import clip_gradients
+                clip_gradients(model, params)
                 optimizer.step()
                 loss_sum += loss.item() * len(target)
         output = config.get("output", {})
@@ -158,6 +183,9 @@ class ClinicalPlugin:
 
 
 class ElectrolytePlugin(ClinicalPlugin):
+    def initial_state(self, spec):
+        return MedicalLSTM().state_dict()
+
     code = "PYTORCH_ELECTROLYTE_BILSTM"
 
     def prepare(self, frame, contract):
@@ -165,6 +193,11 @@ class ElectrolytePlugin(ClinicalPlugin):
         if hours not in (12, 24) or target not in ("Na", "K"):
             raise ValueError("Expected Na/K and a 12/24 hour window")
         names = [f"{feature}_{t}" for t in range(hours) for feature in ELECTROLYTES]
+        if "mappedChannels" in contract:
+            channels = contract["mappedChannels"]
+            if len(channels) != 10 or len(channels[0]) != hours:
+                raise ValueError("BiLSTM channels must match the ten inputs and sidecar windowHours")
+            names = [field for step in zip(*channels) for field in step]
         x = columns(frame, names).reshape(-1, hours, 10)
         mask = torch.isfinite(x)
         weights = [5., 1., 10.] if target == "K" else [3., 1., 2.]
@@ -172,6 +205,9 @@ class ElectrolytePlugin(ClinicalPlugin):
 
 
 class LstmClassifierPlugin(ClinicalPlugin):
+    def initial_state(self, spec):
+        return SequenceClassifier(self.kind, len(spec["staticFields"]), len(spec["channels"])).state_dict()
+
     code = "PYTORCH_LSTM_CLASSIFIER"
     kind = "LSTM"
 
@@ -179,9 +215,7 @@ class LstmClassifierPlugin(ClinicalPlugin):
         names = contract["staticFeatures"]
         if not isinstance(names, list) or len(set(names)) != len(names):
             raise ValueError("Expected ordered distinct staticFeatures")
-        channels = contract.get("mappedChannels")
-        if channels is None:  # Historical AKI sidecars only.
-            channels = [[f"{f}_{t}" for t in range(6)] for f in TRAJECTORY]
+        channels = contract["mappedChannels"]
         steps = len(channels[0])
         seq = columns(frame, [name for step in zip(*channels) for name in step]).reshape(len(frame), steps, len(channels))
         static = columns(frame, names)
@@ -195,7 +229,7 @@ class LstmClassifierPlugin(ClinicalPlugin):
             mean, std = torch.tensor(mean), torch.tensor(std)
             if (mean.shape != (x.shape[-1],) or std.shape != mean.shape or not torch.isfinite(mean).all()
                     or not torch.isfinite(std).all() or (std <= 0).any()):
-                raise ValueError("Invalid fixed AKI normalization statistics")
+                raise ValueError("Invalid sequence normalization statistics")
             return torch.cat((((x - mean) / std).clamp(-8, 8).nan_to_num(), torch.isfinite(x)), dim=-1)
 
         seq = encode(seq, sm, sd)

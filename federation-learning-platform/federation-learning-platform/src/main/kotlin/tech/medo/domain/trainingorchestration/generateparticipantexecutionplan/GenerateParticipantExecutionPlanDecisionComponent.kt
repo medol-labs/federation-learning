@@ -24,6 +24,12 @@ import tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingR
 import tech.medo.infrastructure.secondary.trainingorchestration.traininground.aggregateplainmodelupdates.ParticipantAggregateStore
 import java.util.UUID
 
+fun interface InitialWeights {
+    fun prepare(command: GenerateParticipantExecutionPlanCommand, configuration: TrainingRunConfigurationCatalogReadModelProjection): Artifact
+
+    data class Artifact(val artifactUri: String, val digest: String)
+}
+
 @Component
 class GenerateParticipantExecutionPlanDecisionComponent(
     private val trainingRunConfigurationCatalog: TrainingRunConfigurationCatalogReadModelRepository,
@@ -31,6 +37,7 @@ class GenerateParticipantExecutionPlanDecisionComponent(
     private val modelArtifactCatalog: ModelArtifactCatalogReadModelRepository,
     private val participantAggregates: ParticipantAggregateStore,
     private val personalizedModelCatalog: PersonalizedModelCatalogReadModelRepository,
+    private val initialWeights: InitialWeights,
 ) : GenerateParticipantExecutionPlanDecision {
     private val log = LoggerFactory.getLogger(javaClass)
 
@@ -112,11 +119,13 @@ class GenerateParticipantExecutionPlanDecisionComponent(
         command: GenerateParticipantExecutionPlanCommand,
         configuration: TrainingRunConfigurationCatalogReadModelProjection,
     ): BaseModelSnapshot {
-        val needsPreviousRound = command.roundNumber > 1 && hasParticipantAggregates(configuration.aggregationAlgorithm)
-        previousRoundSnapshot(command, needsPreviousRound)?.let { return it }
-        check(!needsPreviousRound) { "Participant aggregation requires the completed aggregate from round ${command.roundNumber - 1}." }
+        if (command.roundNumber > 1) {
+            return checkNotNull(previousRoundSnapshot(command)) {
+                "Training requires the completed aggregate from round ${command.roundNumber - 1}."
+            }
+        }
 
-        return BaseModelSnapshot(
+        val initial = BaseModelSnapshot(
             baseModelId = configuration.initialModelId
                 ?: error("TrainingRunConfiguration ${command.trainingRunConfigurationId} does not provide initialModelId."),
             baseModelArtifactUri = configuration.initialModelArtifactUri
@@ -132,6 +141,13 @@ class GenerateParticipantExecutionPlanDecisionComponent(
             baseModelArtifactDigest = configuration.initialModelArtifactDigest
                 ?: error("TrainingRunConfiguration ${command.trainingRunConfigurationId} does not provide initialModelArtifactDigest."),
             baseModelSignatureUri = configuration.initialModelSignatureUri,
+        )
+        if (!initial.baseModelArtifactUri.startsWith("builtin://")) return initial
+        val weights = initialWeights.prepare(command, configuration)
+        return initial.copy(
+            baseModelArtifactUri = weights.artifactUri,
+            baseModelArtifactDigest = weights.digest,
+            baseModelSignatureUri = null,
         )
     }
 
@@ -150,15 +166,11 @@ class GenerateParticipantExecutionPlanDecisionComponent(
             runtimeEngineImageDigest = configuration.runtimeEngineImageDigest,
         )
 
-    private fun previousRoundSnapshot(command: GenerateParticipantExecutionPlanCommand, exactRound: Boolean): BaseModelSnapshot? {
-        if (command.roundNumber <= 1) {
-            return null
-        }
-
+    private fun previousRoundSnapshot(command: GenerateParticipantExecutionPlanCommand): BaseModelSnapshot? {
         val criteria = TrainingRoundProgressReadModelCriteria().apply {
             trainingJobId = command.trainingJobId.asStringFilter()
             roundNumber = IntegerFilter().apply {
-                if (exactRound) equals = command.roundNumber - 1 else lessThan = command.roundNumber
+                equals = command.roundNumber - 1
             }
             aggregatedModelId = StringFilter().apply { specified = true }
         }

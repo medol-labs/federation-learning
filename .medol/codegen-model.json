@@ -941,6 +941,18 @@
           "name": "RoundSubmissionLedger",
           "title": "Round Submission Ledger",
           "kind": "object"
+        },
+        {
+          "id": "type-3361d9c1",
+          "name": "GlobalEvaluationMetric",
+          "title": "Global Evaluation Metric",
+          "kind": "object"
+        },
+        {
+          "id": "type-9509b336",
+          "name": "GlobalEvaluationMetrics",
+          "title": "Global Evaluation Metrics",
+          "kind": "object"
         }
       ],
       "aggregates": [],
@@ -972,7 +984,8 @@
             "Running",
             "Paused",
             "Canceled",
-            "Completed"
+            "Completed",
+            "Failed"
           ]
         },
         {
@@ -1093,6 +1106,16 @@
           "title": "Complete Training Job"
         },
         {
+          "id": "slice-2e96b1fb",
+          "name": "SelectTrainingJobCheckpoint",
+          "title": "Select Training Job Checkpoint"
+        },
+        {
+          "id": "slice-c3082160",
+          "name": "RejectTrainingJobForQuality",
+          "title": "Reject Training Job For Quality"
+        },
+        {
           "id": "slice-093e2668",
           "name": "SelectTrainingRoundParticipants",
           "title": "Select Training Round Participants"
@@ -1151,6 +1174,11 @@
           "id": "slice-129ead8e",
           "name": "SubmitGlobalModelEvaluation",
           "title": "Submit Global Model Evaluation"
+        },
+        {
+          "id": "slice-7817af58",
+          "name": "RetryGlobalModelEvaluation",
+          "title": "Retry Global Model Evaluation"
         },
         {
           "id": "slice-4a16b8df",
@@ -2871,6 +2899,72 @@
       ]
     },
     {
+      "id": "type-3361d9c1",
+      "name": "GlobalEvaluationMetric",
+      "title": "Global Evaluation Metric",
+      "context": "TrainingOrchestration",
+      "baseType": "GlobalEvaluationMetric",
+      "kind": "object",
+      "constraints": [],
+      "values": [],
+      "fields": [
+        {
+          "name": "metricCode",
+          "type": "String",
+          "cardinality": "Single",
+          "optional": false,
+          "idAttribute": false,
+          "generated": false,
+          "technicalAttribute": false,
+          "query": false,
+          "display": false,
+          "uploadFile": false,
+          "file": false,
+          "portOutput": false
+        },
+        {
+          "name": "metricValue",
+          "type": "Decimal",
+          "cardinality": "Single",
+          "optional": true,
+          "idAttribute": false,
+          "generated": false,
+          "technicalAttribute": false,
+          "query": false,
+          "display": false,
+          "uploadFile": false,
+          "file": false,
+          "portOutput": false
+        }
+      ]
+    },
+    {
+      "id": "type-9509b336",
+      "name": "GlobalEvaluationMetrics",
+      "title": "Global Evaluation Metrics",
+      "context": "TrainingOrchestration",
+      "baseType": "GlobalEvaluationMetrics",
+      "kind": "object",
+      "constraints": [],
+      "values": [],
+      "fields": [
+        {
+          "name": "observations",
+          "type": "GlobalEvaluationMetric",
+          "cardinality": "Multiple",
+          "optional": false,
+          "idAttribute": false,
+          "generated": false,
+          "technicalAttribute": false,
+          "query": false,
+          "display": false,
+          "uploadFile": false,
+          "file": false,
+          "portOutput": false
+        }
+      ]
+    },
+    {
       "id": "type-170acd89",
       "name": "FeatureDefinition",
       "title": "Feature Definition",
@@ -3727,7 +3821,8 @@
         "Running",
         "Paused",
         "Canceled",
-        "Completed"
+        "Completed",
+        "Failed"
       ],
       "slices": [
         {
@@ -3764,6 +3859,16 @@
           "id": "slice-44fd29f8",
           "name": "CompleteTrainingJob",
           "title": "Complete Training Job"
+        },
+        {
+          "id": "slice-2e96b1fb",
+          "name": "SelectTrainingJobCheckpoint",
+          "title": "Select Training Job Checkpoint"
+        },
+        {
+          "id": "slice-c3082160",
+          "name": "RejectTrainingJobForQuality",
+          "title": "Reject Training Job For Quality"
         },
         {
           "id": "slice-b90f5d7f",
@@ -3857,6 +3962,11 @@
           "id": "slice-129ead8e",
           "name": "SubmitGlobalModelEvaluation",
           "title": "Submit Global Model Evaluation"
+        },
+        {
+          "id": "slice-7817af58",
+          "name": "RetryGlobalModelEvaluation",
+          "title": "Retry Global Model Evaluation"
         },
         {
           "id": "slice-4a16b8df",
@@ -6434,6 +6544,28 @@
         "title": "Training Round Completed"
       },
       "to": "Completed",
+      "startsLifecycle": false
+    },
+    {
+      "id": "transition-c22502d7",
+      "context": "TrainingOrchestration",
+      "owner": {
+        "id": "concept-ae922ba3",
+        "type": "concept",
+        "name": "TrainingJob",
+        "title": "Training Job"
+      },
+      "slice": {
+        "id": "slice-c3082160",
+        "name": "RejectTrainingJobForQuality",
+        "title": "Reject Training Job For Quality"
+      },
+      "event": {
+        "id": "event-ac85f008",
+        "name": "TrainingJobQualityRejected",
+        "title": "Training Job Quality Rejected"
+      },
+      "to": "Failed",
       "startsLifecycle": false
     },
     {
@@ -29361,6 +29493,188 @@
               "portOutput": false
             },
             {
+              "name": "trainingRunConfigurationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "featureSchemaId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "featureSchemaVersion",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundNumber",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingSnapshot",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "evaluationTaskType",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "evaluationSummary",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "validationDatasetVersion",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "validationDatasetDigest",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "evaluatedSampleCount",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "globalAccuracy",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "selectedForJob",
+              "type": "Boolean",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "state",
               "type": "ModelArtifact.State",
               "cardinality": "Single",
@@ -29406,6 +29720,18 @@
               "id": "event-8c827c51",
               "direction": "INBOUND",
               "title": "Personalized Model Artifact Registered",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "event-09a309cd",
+              "direction": "INBOUND",
+              "title": "Global Model Evaluation Submitted",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "event-eb2a050e",
+              "direction": "INBOUND",
+              "title": "Training Job Completed",
               "elementType": "EVENT"
             }
           ],
@@ -30180,6 +30506,66 @@
                   "GlobalModelUpdated.roundId"
                 ]
               }
+            },
+            {
+              "name": "trainingRunConfigurationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.trainingRunConfigurationId"
+                ]
+              }
+            },
+            {
+              "name": "featureSchemaId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.featureSchemaId"
+                ]
+              }
+            },
+            {
+              "name": "roundNumber",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.roundNumber"
+                ]
+              }
             }
           ],
           "dependencies": [
@@ -30432,6 +30818,104 @@
               "uploadFile": false,
               "file": false,
               "portOutput": false
+            },
+            {
+              "name": "baseGlobalModelId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingRunConfigurationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "featureSchemaId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "featureSchemaVersion",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundNumber",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingSnapshot",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
             }
           ],
           "dependencies": [
@@ -30495,7 +30979,7 @@
           "sliceName": "Register Federated Model Artifact",
           "title": "Register Aggregated Round Model",
           "specification": "Federated Round Model Is Registered From Managed Storage",
-          "rule": "A global model produced by the aggregation runtime is uploaded through the shared FileUpload storage boundary before GlobalModelUpdated is emitted. ModelArtifact registration records that file URI together with digest, format, size, producing training job, and round; it does not create a second storage area. The generated modelId is reused as both the upload record identifier and ModelArtifact identity for traceability.",
+          "rule": "Freeze the training configuration, input mapping, feature schema version and actual base checkpoint at registration. Attach validation results by aggregated model identity and mark the winning artifact by the completed job's final model identity.\nA global model produced by the aggregation runtime is uploaded through the shared FileUpload storage boundary before GlobalModelUpdated is emitted. ModelArtifact registration records that file URI together with digest, format, size, producing training job, and round; it does not create a second storage area. The generated modelId is reused as both the upload record identifier and ModelArtifact identity for traceability.",
           "expressions": [],
           "validates": [],
           "given": [],
@@ -30552,6 +31036,15 @@
                 },
                 {
                   "name": "roundId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundNumber"
                 }
               ]
             }
@@ -30609,6 +31102,27 @@
                 },
                 {
                   "name": "roundId"
+                },
+                {
+                  "name": "baseGlobalModelId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "featureSchemaVersion"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "modelInputConfig"
+                },
+                {
+                  "name": "trainingSnapshot"
                 }
               ]
             }
@@ -30968,6 +31482,66 @@
                 "kind": "direct",
                 "from": [
                   "PersonalizedModelResultRecorded.roundId"
+                ]
+              }
+            },
+            {
+              "name": "trainingRunConfigurationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "PersonalizedModelResultRecorded.trainingRunConfigurationId"
+                ]
+              }
+            },
+            {
+              "name": "featureSchemaId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "PersonalizedModelResultRecorded.featureSchemaId"
+                ]
+              }
+            },
+            {
+              "name": "roundNumber",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "PersonalizedModelResultRecorded.roundNumber"
                 ]
               }
             },
@@ -31425,6 +31999,90 @@
               "uploadFile": false,
               "file": false,
               "portOutput": false
+            },
+            {
+              "name": "trainingRunConfigurationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "featureSchemaId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "featureSchemaVersion",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundNumber",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "modelInputConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingSnapshot",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
             }
           ],
           "dependencies": [
@@ -31554,6 +32212,15 @@
                   "name": "roundId"
                 },
                 {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
                   "name": "personalizationMode"
                 },
                 {
@@ -31646,6 +32313,24 @@
                 },
                 {
                   "name": "baseGlobalModelId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "featureSchemaVersion"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "modelInputConfig"
+                },
+                {
+                  "name": "trainingSnapshot"
                 }
               ]
             }
@@ -33326,6 +34011,62 @@
               "portOutput": false
             },
             {
+              "name": "evaluationConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "selectionMetric",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "targetScore",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "patienceRounds",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "gradientClippingNorm",
               "type": "Decimal",
               "cardinality": "Single",
@@ -34025,6 +34766,62 @@
               "portOutput": false
             },
             {
+              "name": "evaluationConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "selectionMetric",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "targetScore",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "patienceRounds",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "gradientClippingNorm",
               "type": "Decimal",
               "cardinality": "Single",
@@ -34267,6 +35064,18 @@
                   "name": "modelInputConfig"
                 },
                 {
+                  "name": "evaluationConfig"
+                },
+                {
+                  "name": "selectionMetric"
+                },
+                {
+                  "name": "targetScore"
+                },
+                {
+                  "name": "patienceRounds"
+                },
+                {
                   "name": "gradientClippingNorm"
                 },
                 {
@@ -34424,6 +35233,18 @@
                   "name": "modelInputConfig"
                 },
                 {
+                  "name": "evaluationConfig"
+                },
+                {
+                  "name": "selectionMetric"
+                },
+                {
+                  "name": "targetScore"
+                },
+                {
+                  "name": "patienceRounds"
+                },
+                {
                   "name": "gradientClippingNorm"
                 },
                 {
@@ -34575,6 +35396,18 @@
                 },
                 {
                   "name": "modelInputConfig"
+                },
+                {
+                  "name": "evaluationConfig"
+                },
+                {
+                  "name": "selectionMetric"
+                },
+                {
+                  "name": "targetScore"
+                },
+                {
+                  "name": "patienceRounds"
                 },
                 {
                   "name": "gradientClippingNorm"
@@ -35242,6 +36075,62 @@
             {
               "name": "modelInputConfig",
               "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "evaluationConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "selectionMetric",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "targetScore",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "patienceRounds",
+              "type": "Int",
               "cardinality": "Single",
               "optional": true,
               "idAttribute": false,
@@ -35966,6 +36855,62 @@
               "portOutput": false
             },
             {
+              "name": "evaluationConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "selectionMetric",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "targetScore",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "patienceRounds",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "gradientClippingNorm",
               "type": "Decimal",
               "cardinality": "Single",
@@ -36205,6 +37150,18 @@
                   "name": "modelInputConfig"
                 },
                 {
+                  "name": "evaluationConfig"
+                },
+                {
+                  "name": "selectionMetric"
+                },
+                {
+                  "name": "targetScore"
+                },
+                {
+                  "name": "patienceRounds"
+                },
+                {
                   "name": "gradientClippingNorm"
                 },
                 {
@@ -36342,6 +37299,18 @@
                 },
                 {
                   "name": "modelInputConfig"
+                },
+                {
+                  "name": "evaluationConfig"
+                },
+                {
+                  "name": "selectionMetric"
+                },
+                {
+                  "name": "targetScore"
+                },
+                {
+                  "name": "patienceRounds"
                 },
                 {
                   "name": "gradientClippingNorm"
@@ -36502,6 +37471,18 @@
                 },
                 {
                   "name": "modelInputConfig"
+                },
+                {
+                  "name": "evaluationConfig"
+                },
+                {
+                  "name": "selectionMetric"
+                },
+                {
+                  "name": "targetScore"
+                },
+                {
+                  "name": "patienceRounds"
                 },
                 {
                   "name": "gradientClippingNorm"
@@ -36673,6 +37654,18 @@
                 },
                 {
                   "name": "modelInputConfig"
+                },
+                {
+                  "name": "evaluationConfig"
+                },
+                {
+                  "name": "selectionMetric"
+                },
+                {
+                  "name": "targetScore"
+                },
+                {
+                  "name": "patienceRounds"
                 },
                 {
                   "name": "gradientClippingNorm"
@@ -37455,6 +38448,62 @@
               "portOutput": false
             },
             {
+              "name": "evaluationConfig",
+              "type": "Text",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "selectionMetric",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "targetScore",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "patienceRounds",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "gradientClippingNorm",
               "type": "Decimal",
               "cardinality": "Single",
@@ -38187,6 +39236,18 @@
                 },
                 {
                   "name": "modelInputConfig"
+                },
+                {
+                  "name": "evaluationConfig"
+                },
+                {
+                  "name": "selectionMetric"
+                },
+                {
+                  "name": "targetScore"
+                },
+                {
+                  "name": "patienceRounds"
                 },
                 {
                   "name": "gradientClippingNorm"
@@ -39378,6 +40439,48 @@
               "portOutput": false
             },
             {
+              "name": "bestIteration",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "selectionMetric",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestScore",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "personalizedModelCount",
               "type": "Int",
               "cardinality": "Single",
@@ -39489,6 +40592,12 @@
               "id": "event-45b81c49",
               "direction": "INBOUND",
               "title": "Training Job Canceled",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "event-ac85f008",
+              "direction": "INBOUND",
+              "title": "Training Job Quality Rejected",
               "elementType": "EVENT"
             },
             {
@@ -40625,7 +41734,7 @@
           "metadata": {
             "on": "TrainingRoundCompleted",
             "onKind": "event",
-            "condition": "roundNumber < maxRounds",
+            "condition": "trainingStopped == false",
             "emits": "SelectTrainingRoundParticipants"
           }
         }
@@ -40704,7 +41813,7 @@
               "source": {
                 "kind": "direct",
                 "from": [
-                  "TrainingRoundCompleted.aggregatedModelId"
+                  "TrainingRoundCompleted.bestModelId"
                 ]
               }
             },
@@ -40724,7 +41833,7 @@
               "source": {
                 "kind": "direct",
                 "from": [
-                  "TrainingRoundCompleted.modelArtifactDigest"
+                  "TrainingRoundCompleted.bestCheckpointDigest"
                 ]
               }
             },
@@ -40744,7 +41853,7 @@
               "source": {
                 "kind": "direct",
                 "from": [
-                  "TrainingRoundCompleted.globalAccuracy"
+                  "TrainingRoundCompleted.bestAccuracy"
                 ]
               }
             },
@@ -40764,7 +41873,7 @@
               "source": {
                 "kind": "direct",
                 "from": [
-                  "TrainingRoundCompleted.roundId"
+                  "TrainingRoundCompleted.bestEvaluationId"
                 ]
               }
             },
@@ -40794,13 +41903,19 @@
               "cardinality": "Single",
               "optional": false,
               "idAttribute": false,
-              "generated": true,
-              "technicalAttribute": true,
+              "generated": false,
+              "technicalAttribute": false,
               "query": false,
               "display": false,
               "uploadFile": false,
               "file": false,
-              "portOutput": false
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "TrainingRoundCompleted.stopReason"
+                ]
+              }
             }
           ],
           "dependencies": [
@@ -40943,6 +42058,12 @@
           ],
           "dependencies": [
             {
+              "id": "readmodel-a5834dad",
+              "direction": "OUTBOUND",
+              "title": "Model Artifact Catalog",
+              "elementType": "READMODEL"
+            },
+            {
               "id": "readmodel-37cc6ebd",
               "direction": "OUTBOUND",
               "title": "Training Job Dashboard",
@@ -40985,7 +42106,7 @@
           "metadata": {
             "on": "TrainingRoundCompleted",
             "onKind": "event",
-            "condition": "roundNumber >= maxRounds",
+            "condition": "trainingStopped == true",
             "emits": "CompleteTrainingJob"
           }
         }
@@ -41000,8 +42121,252 @@
       }
     },
     {
-      "id": "slice-093e2668",
+      "id": "slice-2e96b1fb",
       "index": 67,
+      "name": "SelectTrainingJobCheckpoint",
+      "title": "Select Training Job Checkpoint",
+      "chapter": "TrainingOrchestration",
+      "context": "TrainingOrchestration",
+      "tags": [],
+      "concepts": [
+        "TrainingJob"
+      ],
+      "commands": [],
+      "events": [
+        {
+          "id": "event-ccd2f1e5",
+          "name": "TrainingJobCheckpointSelected",
+          "title": "Training Job Checkpoint Selected",
+          "type": "EVENT",
+          "modelContext": "TrainingOrchestration",
+          "slice": "Select Training Job Checkpoint",
+          "fields": [
+            {
+              "name": "trainingJobId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "finalRoundId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "finalModelId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "finalModelArtifactDigest",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "finalGlobalAccuracy",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "finalEvaluationReportId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingJobObjective",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "stopReason",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            }
+          ],
+          "dependencies": []
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "processors": [],
+      "specifications": [],
+      "actors": [],
+      "hotspots": []
+    },
+    {
+      "id": "slice-c3082160",
+      "index": 68,
+      "name": "RejectTrainingJobForQuality",
+      "title": "Reject Training Job For Quality",
+      "chapter": "TrainingOrchestration",
+      "context": "TrainingOrchestration",
+      "tags": [],
+      "concepts": [
+        "TrainingJob"
+      ],
+      "commands": [],
+      "events": [
+        {
+          "id": "event-ac85f008",
+          "name": "TrainingJobQualityRejected",
+          "title": "Training Job Quality Rejected",
+          "type": "EVENT",
+          "modelContext": "TrainingOrchestration",
+          "slice": "Reject Training Job For Quality",
+          "fields": [
+            {
+              "name": "trainingJobId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "stopReason",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "blockedReason",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "readmodel-37cc6ebd",
+              "direction": "OUTBOUND",
+              "title": "Training Job Dashboard",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "processors": [],
+      "specifications": [],
+      "actors": [],
+      "hotspots": [],
+      "stateChange": {
+        "event": "TrainingJobQualityRejected",
+        "eventId": "event-ac85f008",
+        "to": "Failed"
+      }
+    },
+    {
+      "id": "slice-093e2668",
+      "index": 69,
       "name": "SelectTrainingRoundParticipants",
       "title": "Select Training Round Participants",
       "chapter": "TrainingOrchestration",
@@ -43108,7 +44473,7 @@
     },
     {
       "id": "slice-3afb3435",
-      "index": 68,
+      "index": 70,
       "name": "RetryTrainingRoundParticipantSelection",
       "title": "Retry Training Round Participant Selection",
       "chapter": "TrainingOrchestration",
@@ -43643,7 +45008,7 @@
     },
     {
       "id": "slice-6a16fc72",
-      "index": 69,
+      "index": 71,
       "name": "StartTrainingRound",
       "title": "Start Training Round",
       "chapter": "TrainingOrchestration",
@@ -45822,7 +47187,7 @@
     },
     {
       "id": "slice-fabbea45",
-      "index": 70,
+      "index": 72,
       "name": "GenerateParticipantExecutionPlan",
       "title": "Generate Participant Execution Plan",
       "chapter": "TrainingOrchestration",
@@ -47946,6 +49311,33 @@
                 },
                 {
                   "name": "globalAccuracy"
+                },
+                {
+                  "name": "trainingStopped"
+                },
+                {
+                  "name": "stopReason"
+                },
+                {
+                  "name": "selectionMetric"
+                },
+                {
+                  "name": "bestScore"
+                },
+                {
+                  "name": "bestIteration"
+                },
+                {
+                  "name": "bestEvaluationId"
+                },
+                {
+                  "name": "bestModelId"
+                },
+                {
+                  "name": "bestCheckpointDigest"
+                },
+                {
+                  "name": "bestAccuracy"
                 }
               ]
             }
@@ -48256,7 +49648,7 @@
     },
     {
       "id": "slice-04a9daf0",
-      "index": 71,
+      "index": 73,
       "name": "DispatchParticipantExecutionPlan",
       "title": "Dispatch Participant Execution Plan",
       "chapter": "TrainingOrchestration",
@@ -49776,7 +51168,7 @@
     },
     {
       "id": "slice-ff26cad0",
-      "index": 72,
+      "index": 74,
       "name": "SubmitModelUpdateSubmission",
       "title": "Submit Model Update Submission",
       "chapter": "TrainingOrchestration",
@@ -51020,7 +52412,7 @@
     },
     {
       "id": "slice-fc1ff76d",
-      "index": 73,
+      "index": 75,
       "name": "EvaluateModelUpdateSubmission",
       "title": "Evaluate Model Update Submission",
       "chapter": "TrainingOrchestration",
@@ -53516,7 +54908,7 @@
     },
     {
       "id": "slice-7c327b31",
-      "index": 74,
+      "index": 76,
       "name": "RecordPersonalizedModelResult",
       "title": "Record Personalized Model Result",
       "chapter": "TrainingOrchestration",
@@ -54777,7 +56169,7 @@
     },
     {
       "id": "slice-1a9b72f8",
-      "index": 75,
+      "index": 77,
       "name": "AggregatePlainModelUpdates",
       "title": "Aggregate Plain Model Updates",
       "chapter": "TrainingOrchestration",
@@ -56133,7 +57525,7 @@
     },
     {
       "id": "slice-a46e905e",
-      "index": 76,
+      "index": 78,
       "name": "RequestSecureAggregation",
       "title": "Request Secure Aggregation",
       "chapter": "TrainingOrchestration",
@@ -57127,7 +58519,7 @@
     },
     {
       "id": "slice-4b6bcf1e",
-      "index": 77,
+      "index": 79,
       "name": "CompleteModelAggregation",
       "title": "Complete Model Aggregation",
       "chapter": "TrainingOrchestration",
@@ -58032,7 +59424,7 @@
     },
     {
       "id": "slice-129ead8e",
-      "index": 78,
+      "index": 80,
       "name": "SubmitGlobalModelEvaluation",
       "title": "Submit Global Model Evaluation",
       "chapter": "TrainingOrchestration",
@@ -58334,6 +59726,18 @@
               "direction": "OUTBOUND",
               "title": "Global Model Evaluation Submitted",
               "elementType": "EVENT"
+            },
+            {
+              "id": "automation-20e01342",
+              "direction": "INBOUND",
+              "title": "Evaluate Global Model When Retry Requested",
+              "elementType": "PROCESSOR"
+            },
+            {
+              "id": "event-a057935d",
+              "direction": "OUTBOUND",
+              "title": "Global Model Evaluation Failed",
+              "elementType": "EVENT"
             }
           ],
           "port": true
@@ -58630,10 +60034,38 @@
               "portOutput": true
             },
             {
+              "name": "evaluationTaskType",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": true
+            },
+            {
+              "name": "evaluationMetrics",
+              "type": "GlobalEvaluationMetrics",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": true
+            },
+            {
               "name": "truePositiveCount",
               "type": "Int",
               "cardinality": "Single",
-              "optional": false,
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -58647,7 +60079,7 @@
               "name": "trueNegativeCount",
               "type": "Int",
               "cardinality": "Single",
-              "optional": false,
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -58661,7 +60093,7 @@
               "name": "falsePositiveCount",
               "type": "Int",
               "cardinality": "Single",
-              "optional": false,
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -58675,7 +60107,7 @@
               "name": "falseNegativeCount",
               "type": "Int",
               "cardinality": "Single",
-              "optional": false,
+              "optional": true,
               "idAttribute": false,
               "generated": false,
               "technicalAttribute": false,
@@ -58687,6 +60119,12 @@
             }
           ],
           "dependencies": [
+            {
+              "id": "readmodel-a5834dad",
+              "direction": "OUTBOUND",
+              "title": "Model Artifact Catalog",
+              "elementType": "READMODEL"
+            },
             {
               "id": "command-92322789",
               "direction": "INBOUND",
@@ -58704,6 +60142,106 @@
               "direction": "OUTBOUND",
               "title": "Training Round Progress",
               "elementType": "READMODEL"
+            }
+          ]
+        },
+        {
+          "id": "event-a057935d",
+          "name": "GlobalModelEvaluationFailed",
+          "title": "Global Model Evaluation Failed",
+          "type": "EVENT",
+          "modelContext": "TrainingOrchestration",
+          "slice": "Submit Global Model Evaluation",
+          "fields": [
+            {
+              "name": "trainingJobId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "evaluationFailures",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "evaluationRetryAllowed",
+              "type": "Boolean",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "failureReason",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": true
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "command-7c823d8b",
+              "direction": "OUTBOUND",
+              "title": "Retry Global Model Evaluation",
+              "elementType": "COMMAND"
+            },
+            {
+              "id": "readmodel-b866abe9",
+              "direction": "OUTBOUND",
+              "title": "Training Round Progress",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "command-92322789",
+              "direction": "INBOUND",
+              "title": "Submit Global Model Evaluation",
+              "elementType": "COMMAND"
             }
           ]
         }
@@ -58740,13 +60278,868 @@
           }
         }
       ],
-      "specifications": [],
+      "specifications": [
+        {
+          "id": "gwt-3ca143ed",
+          "chapter": "TrainingOrchestration",
+          "sliceName": "Submit Global Model Evaluation",
+          "title": "Evaluation succeeded",
+          "specification": "Evaluate an immutable global checkpoint",
+          "rule": "An evaluator error is not a model score. Record the error and allow at most two operator retries.\nAfter three failures fail the round and job without selecting a final artifact.",
+          "expressions": [],
+          "validates": [],
+          "given": [
+            {
+              "title": "Global Model Updated",
+              "id": "event-45b8c5f5",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "trainingJobObjective"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "maxRounds"
+                },
+                {
+                  "name": "minimumAccuracy"
+                },
+                {
+                  "name": "secureAggregationSessionId"
+                },
+                {
+                  "name": "modelPlugin"
+                },
+                {
+                  "name": "aggregatedModelId"
+                },
+                {
+                  "name": "aggregatedModelName"
+                },
+                {
+                  "name": "aggregatedModelVersion"
+                },
+                {
+                  "name": "aggregatedModelDescription"
+                },
+                {
+                  "name": "modelSourceType"
+                },
+                {
+                  "name": "aggregatedModelArtifactUri"
+                },
+                {
+                  "name": "aggregatedModelRegistryRef"
+                },
+                {
+                  "name": "modelFormat"
+                },
+                {
+                  "name": "modelArtifactDigest"
+                },
+                {
+                  "name": "aggregatedModelSignatureUri"
+                },
+                {
+                  "name": "aggregatedModelSizeBytes"
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "title": "Submit Global Model Evaluation",
+              "id": "command-92322789",
+              "type": "COMMAND",
+              "fields": [
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "trainingJobObjective"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "maxRounds"
+                },
+                {
+                  "name": "minimumAccuracy"
+                },
+                {
+                  "name": "aggregatedModelId"
+                },
+                {
+                  "name": "modelPlugin"
+                },
+                {
+                  "name": "aggregatedModelArtifactUri"
+                },
+                {
+                  "name": "aggregatedModelRegistryRef"
+                },
+                {
+                  "name": "modelFormat"
+                },
+                {
+                  "name": "modelArtifactDigest"
+                },
+                {
+                  "name": "aggregatedModelSignatureUri"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "title": "Global Model Evaluation Submitted",
+              "id": "event-09a309cd",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "trainingJobObjective"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "maxRounds"
+                },
+                {
+                  "name": "minimumAccuracy"
+                },
+                {
+                  "name": "aggregatedModelId"
+                },
+                {
+                  "name": "modelPlugin"
+                },
+                {
+                  "name": "aggregatedModelArtifactUri"
+                },
+                {
+                  "name": "aggregatedModelRegistryRef"
+                },
+                {
+                  "name": "modelFormat"
+                },
+                {
+                  "name": "modelArtifactDigest"
+                },
+                {
+                  "name": "aggregatedModelSignatureUri"
+                },
+                {
+                  "name": "globalAccuracy"
+                },
+                {
+                  "name": "globalFairnessScore"
+                },
+                {
+                  "name": "validationDatasetVersion"
+                },
+                {
+                  "name": "validationDatasetDigest"
+                },
+                {
+                  "name": "evaluatedSampleCount"
+                },
+                {
+                  "name": "evaluationTaskType"
+                },
+                {
+                  "name": "evaluationMetrics"
+                },
+                {
+                  "name": "truePositiveCount"
+                },
+                {
+                  "name": "trueNegativeCount"
+                },
+                {
+                  "name": "falsePositiveCount"
+                },
+                {
+                  "name": "falseNegativeCount"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gwt-b05fbe3a",
+          "chapter": "TrainingOrchestration",
+          "sliceName": "Submit Global Model Evaluation",
+          "title": "Evaluation unavailable",
+          "specification": "Evaluate an immutable global checkpoint",
+          "rule": "An evaluator error is not a model score. Record the error and allow at most two operator retries.\nAfter three failures fail the round and job without selecting a final artifact.",
+          "expressions": [],
+          "validates": [],
+          "given": [
+            {
+              "title": "Global Model Updated",
+              "id": "event-45b8c5f5",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "trainingJobObjective"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "maxRounds"
+                },
+                {
+                  "name": "minimumAccuracy"
+                },
+                {
+                  "name": "secureAggregationSessionId"
+                },
+                {
+                  "name": "modelPlugin"
+                },
+                {
+                  "name": "aggregatedModelId"
+                },
+                {
+                  "name": "aggregatedModelName"
+                },
+                {
+                  "name": "aggregatedModelVersion"
+                },
+                {
+                  "name": "aggregatedModelDescription"
+                },
+                {
+                  "name": "modelSourceType"
+                },
+                {
+                  "name": "aggregatedModelArtifactUri"
+                },
+                {
+                  "name": "aggregatedModelRegistryRef"
+                },
+                {
+                  "name": "modelFormat"
+                },
+                {
+                  "name": "modelArtifactDigest"
+                },
+                {
+                  "name": "aggregatedModelSignatureUri"
+                },
+                {
+                  "name": "aggregatedModelSizeBytes"
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "title": "Submit Global Model Evaluation",
+              "id": "command-92322789",
+              "type": "COMMAND",
+              "fields": [
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "trainingRunConfigurationId"
+                },
+                {
+                  "name": "trainingJobObjective"
+                },
+                {
+                  "name": "featureSchemaId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "roundNumber"
+                },
+                {
+                  "name": "maxRounds"
+                },
+                {
+                  "name": "minimumAccuracy"
+                },
+                {
+                  "name": "aggregatedModelId"
+                },
+                {
+                  "name": "modelPlugin"
+                },
+                {
+                  "name": "aggregatedModelArtifactUri"
+                },
+                {
+                  "name": "aggregatedModelRegistryRef"
+                },
+                {
+                  "name": "modelFormat"
+                },
+                {
+                  "name": "modelArtifactDigest"
+                },
+                {
+                  "name": "aggregatedModelSignatureUri"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "title": "Global Model Evaluation Failed",
+              "id": "event-a057935d",
+              "type": "EVENT",
+              "fields": [
+                {
+                  "name": "trainingJobId"
+                },
+                {
+                  "name": "roundId"
+                },
+                {
+                  "name": "evaluationFailures"
+                },
+                {
+                  "name": "evaluationRetryAllowed"
+                },
+                {
+                  "name": "failureReason"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "actors": [],
       "hotspots": []
     },
     {
+      "id": "slice-7817af58",
+      "index": 81,
+      "name": "RetryGlobalModelEvaluation",
+      "title": "Retry Global Model Evaluation",
+      "chapter": "TrainingOrchestration",
+      "context": "TrainingOrchestration",
+      "tags": [],
+      "concepts": [
+        "TrainingRound"
+      ],
+      "commands": [
+        {
+          "id": "command-7c823d8b",
+          "name": "RetryGlobalModelEvaluation",
+          "title": "Retry Global Model Evaluation",
+          "type": "COMMAND",
+          "modelContext": "TrainingOrchestration",
+          "slice": "Retry Global Model Evaluation",
+          "fields": [
+            {
+              "name": "trainingJobId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "event-a057935d",
+              "direction": "INBOUND",
+              "title": "Global Model Evaluation Failed",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "screen-80e484cb",
+              "direction": "INBOUND",
+              "title": "Training Round Progress",
+              "elementType": "SCREEN"
+            },
+            {
+              "id": "event-b8cae784",
+              "direction": "OUTBOUND",
+              "title": "Global Model Evaluation Retry Requested",
+              "elementType": "EVENT"
+            }
+          ],
+          "ui": {
+            "type": "confirm"
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "event-b8cae784",
+          "name": "GlobalModelEvaluationRetryRequested",
+          "title": "Global Model Evaluation Retry Requested",
+          "type": "EVENT",
+          "modelContext": "TrainingOrchestration",
+          "slice": "Retry Global Model Evaluation",
+          "fields": [
+            {
+              "name": "trainingJobId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": true,
+              "generated": false,
+              "technicalAttribute": true,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "roundId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "evaluationRetryAllowed",
+              "type": "Boolean",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingRunConfigurationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.trainingRunConfigurationId"
+                ]
+              }
+            },
+            {
+              "name": "trainingJobObjective",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.trainingJobObjective"
+                ]
+              }
+            },
+            {
+              "name": "featureSchemaId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.featureSchemaId"
+                ]
+              }
+            },
+            {
+              "name": "roundNumber",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.roundNumber"
+                ]
+              }
+            },
+            {
+              "name": "maxRounds",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.maxRounds"
+                ]
+              }
+            },
+            {
+              "name": "minimumAccuracy",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.minimumAccuracy"
+                ]
+              }
+            },
+            {
+              "name": "aggregatedModelId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.aggregatedModelId"
+                ]
+              }
+            },
+            {
+              "name": "modelPlugin",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.modelPlugin"
+                ]
+              }
+            },
+            {
+              "name": "aggregatedModelArtifactUri",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.aggregatedModelArtifactUri"
+                ]
+              }
+            },
+            {
+              "name": "aggregatedModelRegistryRef",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.aggregatedModelRegistryRef"
+                ]
+              }
+            },
+            {
+              "name": "modelFormat",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.modelFormat"
+                ]
+              }
+            },
+            {
+              "name": "modelArtifactDigest",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.modelArtifactDigest"
+                ]
+              }
+            },
+            {
+              "name": "aggregatedModelSignatureUri",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false,
+              "source": {
+                "kind": "direct",
+                "from": [
+                  "GlobalModelUpdated.aggregatedModelSignatureUri"
+                ]
+              }
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "automation-20e01342",
+              "direction": "OUTBOUND",
+              "title": "Evaluate Global Model When Retry Requested",
+              "elementType": "PROCESSOR"
+            },
+            {
+              "id": "command-7c823d8b",
+              "direction": "INBOUND",
+              "title": "Retry Global Model Evaluation",
+              "elementType": "COMMAND"
+            },
+            {
+              "id": "readmodel-b866abe9",
+              "direction": "OUTBOUND",
+              "title": "Training Round Progress",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [
+        {
+          "id": "screen-80e484cb",
+          "name": "TrainingRoundProgress",
+          "title": "Training Round Progress",
+          "type": "SCREEN",
+          "modelContext": "TrainingOrchestration",
+          "slice": "Retry Global Model Evaluation",
+          "fields": [],
+          "dependencies": [
+            {
+              "id": "command-7c823d8b",
+              "direction": "OUTBOUND",
+              "title": "Retry Global Model Evaluation",
+              "elementType": "COMMAND"
+            }
+          ],
+          "ui": {
+            "type": "confirm"
+          }
+        }
+      ],
+      "processors": [
+        {
+          "id": "automation-20e01342",
+          "name": "EvaluateGlobalModelWhenRetryRequested",
+          "title": "Evaluate Global Model When Retry Requested",
+          "type": "PROCESSOR",
+          "modelContext": "TrainingOrchestration",
+          "slice": "Retry Global Model Evaluation",
+          "fields": [],
+          "dependencies": [
+            {
+              "id": "event-b8cae784",
+              "direction": "INBOUND",
+              "title": "Global Model Evaluation Retry Requested",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "command-92322789",
+              "direction": "OUTBOUND",
+              "title": "Submit Global Model Evaluation",
+              "elementType": "COMMAND"
+            }
+          ],
+          "metadata": {
+            "on": "GlobalModelEvaluationRetryRequested",
+            "onKind": "event",
+            "emits": "SubmitGlobalModelEvaluation"
+          }
+        }
+      ],
+      "specifications": [],
+      "actors": [
+        {
+          "id": "actor-fbb712c9",
+          "name": "TrainingOperator",
+          "title": "Training Operator"
+        }
+      ],
+      "hotspots": []
+    },
+    {
       "id": "slice-4a16b8df",
-      "index": 79,
+      "index": 82,
       "name": "CompleteTrainingRound",
       "title": "Complete Training Round",
       "chapter": "TrainingOrchestration",
@@ -59326,6 +61719,132 @@
               "uploadFile": false,
               "file": false,
               "portOutput": false
+            },
+            {
+              "name": "trainingStopped",
+              "type": "Boolean",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "stopReason",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "selectionMetric",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": false,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestScore",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestIteration",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestEvaluationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestModelId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestCheckpointDigest",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestAccuracy",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
             }
           ],
           "dependencies": [
@@ -59401,7 +61920,7 @@
           "sliceName": "Complete Training Round",
           "title": "Complete Round After Global Evaluation",
           "specification": "Training Round Completion Requires Global Evaluation",
-          "rule": "A training round can be completed only after the aggregated global model has been evaluated.\nCompleting the same round again must not emit another completion or allocate another successor.\nThe completed event retains federationId from the TrainingRound state so the next round selects participants from the same federation.",
+          "rule": "A training round can be completed only after the aggregated global model has been evaluated.\nCompleting the same round again must not emit another completion or allocate another successor.\nThe completed event retains federationId from the TrainingRound state so the next round selects participants from the same federation.\nCompare the configured validation metric on the same validation set and retain the earliest eligible maximum.\nA binary checkpoint needs both classes in the validation set and correct predictions for both classes.\nAll tasks must pass their non-degeneracy checks and evaluationConfig.qualityGate.minimumMetrics.\nOnly an eligible winner may produce TrainingJobCheckpointSelected. CompleteTrainingJob must match that receipt.\nA missing selection metric or degenerate prediction cannot satisfy a target or become the best checkpoint.\nContinue from the latest weights while rounds remain. If no checkpoint qualifies at the limit,\nemit TrainingRoundFailed and TrainingJobQualityRejected instead of completing the job.\nStop at the target, exhausted patience or round limit. Resume from the latest model but publish the best checkpoint.",
           "expressions": [],
           "validates": [],
           "given": [
@@ -59567,6 +62086,12 @@
                   "name": "evaluatedSampleCount"
                 },
                 {
+                  "name": "evaluationTaskType"
+                },
+                {
+                  "name": "evaluationMetrics"
+                },
+                {
                   "name": "truePositiveCount"
                 },
                 {
@@ -59707,6 +62232,33 @@
                 {
                   "name": "globalAccuracy",
                   "example": "0.91"
+                },
+                {
+                  "name": "trainingStopped"
+                },
+                {
+                  "name": "stopReason"
+                },
+                {
+                  "name": "selectionMetric"
+                },
+                {
+                  "name": "bestScore"
+                },
+                {
+                  "name": "bestIteration"
+                },
+                {
+                  "name": "bestEvaluationId"
+                },
+                {
+                  "name": "bestModelId"
+                },
+                {
+                  "name": "bestCheckpointDigest"
+                },
+                {
+                  "name": "bestAccuracy"
                 }
               ]
             }
@@ -59718,7 +62270,7 @@
           "sliceName": "Complete Training Round",
           "title": "Reject Round Completion Without Global Evaluation",
           "specification": "Training Round Completion Requires Global Evaluation",
-          "rule": "A training round can be completed only after the aggregated global model has been evaluated.\nCompleting the same round again must not emit another completion or allocate another successor.\nThe completed event retains federationId from the TrainingRound state so the next round selects participants from the same federation.",
+          "rule": "A training round can be completed only after the aggregated global model has been evaluated.\nCompleting the same round again must not emit another completion or allocate another successor.\nThe completed event retains federationId from the TrainingRound state so the next round selects participants from the same federation.\nCompare the configured validation metric on the same validation set and retain the earliest eligible maximum.\nA binary checkpoint needs both classes in the validation set and correct predictions for both classes.\nAll tasks must pass their non-degeneracy checks and evaluationConfig.qualityGate.minimumMetrics.\nOnly an eligible winner may produce TrainingJobCheckpointSelected. CompleteTrainingJob must match that receipt.\nA missing selection metric or degenerate prediction cannot satisfy a target or become the best checkpoint.\nContinue from the latest weights while rounds remain. If no checkpoint qualifies at the limit,\nemit TrainingRoundFailed and TrainingJobQualityRejected instead of completing the job.\nStop at the target, exhausted patience or round limit. Resume from the latest model but publish the best checkpoint.",
           "expressions": [],
           "validates": [],
           "given": [
@@ -59876,7 +62428,7 @@
     },
     {
       "id": "slice-d39fe7e6",
-      "index": 80,
+      "index": 83,
       "name": "RecordParticipantExecutionStatus",
       "title": "Record Participant Execution Status",
       "chapter": "TrainingOrchestration",
@@ -60436,7 +62988,7 @@
     },
     {
       "id": "slice-8107a71a",
-      "index": 81,
+      "index": 84,
       "name": "FailTrainingRound",
       "title": "Fail Training Round",
       "chapter": "TrainingOrchestration",
@@ -60749,7 +63301,7 @@
     },
     {
       "id": "slice-158bd8b1",
-      "index": 82,
+      "index": 85,
       "name": "TrainingRoundProgress",
       "title": "Training Round Progress",
       "chapter": "TrainingOrchestration",
@@ -61498,6 +64050,160 @@
               "portOutput": false
             },
             {
+              "name": "evaluationTaskType",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "evaluationMetrics",
+              "type": "GlobalEvaluationMetrics",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "selectionMetric",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestScore",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestIteration",
+              "type": "Int",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestEvaluationId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestModelId",
+              "type": "UUID",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestCheckpointDigest",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "bestAccuracy",
+              "type": "Decimal",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "trainingStopped",
+              "type": "Boolean",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
+              "name": "stopReason",
+              "type": "String",
+              "cardinality": "Single",
+              "optional": true,
+              "idAttribute": false,
+              "generated": false,
+              "technicalAttribute": false,
+              "query": false,
+              "display": false,
+              "uploadFile": false,
+              "file": false,
+              "portOutput": false
+            },
+            {
               "name": "truePositiveCount",
               "type": "Int",
               "cardinality": "Single",
@@ -61666,6 +64372,18 @@
               "elementType": "EVENT"
             },
             {
+              "id": "event-a057935d",
+              "direction": "INBOUND",
+              "title": "Global Model Evaluation Failed",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "event-b8cae784",
+              "direction": "INBOUND",
+              "title": "Global Model Evaluation Retry Requested",
+              "elementType": "EVENT"
+            },
+            {
               "id": "event-81791a42",
               "direction": "INBOUND",
               "title": "Training Round Completed",
@@ -61689,7 +64407,7 @@
     },
     {
       "id": "slice-d3e8d49e",
-      "index": 83,
+      "index": 86,
       "name": "RecoverHistoricalTrainingRound",
       "title": "Recover Historical Training Round",
       "chapter": "TrainingOrchestration",
@@ -62075,7 +64793,7 @@
     },
     {
       "id": "slice-97531d57",
-      "index": 84,
+      "index": 87,
       "name": "RuntimeTelemetryLatest",
       "title": "Runtime Telemetry Latest",
       "chapter": "RuntimeMonitoring",
@@ -62465,7 +65183,7 @@
     },
     {
       "id": "slice-e2404d65",
-      "index": 85,
+      "index": 88,
       "name": "RecordRuntimeTelemetry",
       "title": "Record Runtime Telemetry",
       "chapter": "RuntimeMonitoring",
@@ -63258,7 +65976,7 @@
     },
     {
       "id": "slice-d498ecb8",
-      "index": 86,
+      "index": 89,
       "name": "DetectRuntimeAgentOffline",
       "title": "Detect Runtime Agent Offline",
       "chapter": "RuntimeMonitoring",
@@ -63688,7 +66406,7 @@
     },
     {
       "id": "slice-fd282504",
-      "index": 87,
+      "index": 90,
       "name": "MarkRuntimeAgentRecovered",
       "title": "Mark Runtime Agent Recovered",
       "chapter": "RuntimeMonitoring",
@@ -64117,7 +66835,7 @@
     },
     {
       "id": "slice-7aeba98f",
-      "index": 88,
+      "index": 91,
       "name": "DetectRuntimeNodeResourcePressure",
       "title": "Detect Runtime Node Resource Pressure",
       "chapter": "RuntimeMonitoring",
@@ -64671,7 +67389,7 @@
     },
     {
       "id": "slice-3f7c280e",
-      "index": 89,
+      "index": 92,
       "name": "RecordRuntimeNodeInventory",
       "title": "Record Runtime Node Inventory",
       "chapter": "RuntimeMonitoring",
@@ -65326,7 +68044,7 @@
     },
     {
       "id": "slice-79929d9e",
-      "index": 90,
+      "index": 93,
       "name": "RuntimeNodeInventoryView",
       "title": "Runtime Node Inventory View",
       "chapter": "RuntimeMonitoring",
@@ -65621,7 +68339,7 @@
     },
     {
       "id": "slice-c5ab698a",
-      "index": 91,
+      "index": 94,
       "name": "RuntimeNodeResourceLatest",
       "title": "Runtime Node Resource Latest",
       "chapter": "RuntimeMonitoring",
@@ -65927,7 +68645,7 @@
     },
     {
       "id": "slice-c3869f79",
-      "index": 92,
+      "index": 95,
       "name": "RecordRuntimeNodeResourceTelemetry",
       "title": "Record Runtime Node Resource Telemetry",
       "chapter": "RuntimeMonitoring",
@@ -66535,7 +69253,7 @@
     },
     {
       "id": "slice-dc4e224d",
-      "index": 93,
+      "index": 96,
       "name": "RuntimeHealthDashboard",
       "title": "Runtime Health Dashboard",
       "chapter": "RuntimeMonitoring",
@@ -66880,7 +69598,7 @@
     },
     {
       "id": "slice-f43e8d0f",
-      "index": 94,
+      "index": 97,
       "name": "RaiseTrainingAlert",
       "title": "Raise Training Alert",
       "chapter": "RuntimeMonitoring",
@@ -67229,7 +69947,7 @@
     },
     {
       "id": "slice-102e6798",
-      "index": 95,
+      "index": 98,
       "name": "TrainingAlertCatalog",
       "title": "Training Alert Catalog",
       "chapter": "RuntimeMonitoring",
@@ -67466,7 +70184,7 @@
     },
     {
       "id": "slice-63ac1487",
-      "index": 96,
+      "index": 99,
       "name": "AcknowledgeTrainingAlert",
       "title": "Acknowledge Training Alert",
       "chapter": "RuntimeMonitoring",
@@ -67633,7 +70351,7 @@
     },
     {
       "id": "slice-c3edeeef",
-      "index": 97,
+      "index": 100,
       "name": "ResolveTrainingAlert",
       "title": "Resolve Training Alert",
       "chapter": "RuntimeMonitoring",
@@ -67794,7 +70512,7 @@
     },
     {
       "id": "slice-6883883e",
-      "index": 98,
+      "index": 101,
       "name": "ActivateRuntimeIdentity",
       "title": "Activate Runtime Identity",
       "chapter": "RuntimeGovernance",
@@ -68188,7 +70906,7 @@
     },
     {
       "id": "slice-6949bdab",
-      "index": 99,
+      "index": 102,
       "name": "RevokeRuntimeIdentity",
       "title": "Revoke Runtime Identity",
       "chapter": "RuntimeGovernance",
@@ -68367,7 +71085,7 @@
     },
     {
       "id": "slice-267be0b4",
-      "index": 100,
+      "index": 103,
       "name": "DetectRuntimeCapabilities",
       "title": "Detect Runtime Capabilities",
       "chapter": "RuntimeGovernance",
@@ -68544,7 +71262,7 @@
     },
     {
       "id": "slice-53705008",
-      "index": 101,
+      "index": 104,
       "name": "RuntimeIdentityCatalog",
       "title": "Runtime Identity Catalog",
       "chapter": "RuntimeGovernance",
@@ -68722,7 +71440,7 @@
     },
     {
       "id": "slice-a09f6b28",
-      "index": 102,
+      "index": 105,
       "name": "RuntimeCapabilityCatalog",
       "title": "Runtime Capability Catalog",
       "chapter": "RuntimeGovernance",
@@ -68819,7 +71537,7 @@
     },
     {
       "id": "slice-0df6c6b1",
-      "index": 103,
+      "index": 106,
       "name": "CreateSecureAggregationSession",
       "title": "Create Secure Aggregation Session",
       "chapter": "SecureAggregation",
@@ -69852,7 +72570,7 @@
     },
     {
       "id": "slice-af59eab5",
-      "index": 104,
+      "index": 107,
       "name": "SelectSecureAggregationParticipants",
       "title": "Select Secure Aggregation Participants",
       "chapter": "SecureAggregation",
@@ -70846,7 +73564,7 @@
     },
     {
       "id": "slice-a903d2aa",
-      "index": 105,
+      "index": 108,
       "name": "PrepareHomomorphicEncryptionContext",
       "title": "Prepare Homomorphic Encryption Context",
       "chapter": "SecureAggregation",
@@ -71902,7 +74620,7 @@
     },
     {
       "id": "slice-5d843deb",
-      "index": 106,
+      "index": 109,
       "name": "RecordEncryptedModelUpdate",
       "title": "Record Encrypted Model Update",
       "chapter": "SecureAggregation",
@@ -72645,7 +75363,7 @@
     },
     {
       "id": "slice-74fb7a88",
-      "index": 107,
+      "index": 110,
       "name": "CompleteHomomorphicAggregationSession",
       "title": "Complete Homomorphic Aggregation Session",
       "chapter": "SecureAggregation",
@@ -73630,7 +76348,7 @@
     },
     {
       "id": "slice-5c7bd7e5",
-      "index": 108,
+      "index": 111,
       "name": "FailSecureAggregationSession",
       "title": "Fail Secure Aggregation Session",
       "chapter": "SecureAggregation",
@@ -73773,7 +76491,7 @@
     },
     {
       "id": "slice-ae5b24d8",
-      "index": 109,
+      "index": 112,
       "name": "SecureAggregationSessionCatalog",
       "title": "Secure Aggregation Session Catalog",
       "chapter": "SecureAggregation",
@@ -74250,7 +76968,7 @@
     },
     {
       "id": "slice-33df9783",
-      "index": 110,
+      "index": 113,
       "name": "AgentOrganizationDirectory",
       "title": "Agent Organization Directory",
       "chapter": "RuntimeAgentOperations",
@@ -74383,7 +77101,7 @@
     },
     {
       "id": "slice-f3bd320b",
-      "index": 111,
+      "index": 114,
       "name": "AgentFeatureSchemaCatalog",
       "title": "Agent Feature Schema Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -74510,7 +77228,7 @@
     },
     {
       "id": "slice-368c3f63",
-      "index": 112,
+      "index": 115,
       "name": "AgentDictionaryValueCatalog",
       "title": "Agent Dictionary Value Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -74732,7 +77450,7 @@
     },
     {
       "id": "slice-c77ee2ba",
-      "index": 113,
+      "index": 116,
       "name": "AgentDictionaryValueTranslationCatalog",
       "title": "Agent Dictionary Value Translation Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -74933,7 +77651,7 @@
     },
     {
       "id": "slice-06111262",
-      "index": 114,
+      "index": 117,
       "name": "AgentRuntimeIdentityCatalog",
       "title": "Agent Runtime Identity Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -75166,7 +77884,7 @@
     },
     {
       "id": "slice-725195cc",
-      "index": 115,
+      "index": 118,
       "name": "DeclareDataset",
       "title": "Declare Dataset",
       "chapter": "RuntimeAgentOperations",
@@ -75760,7 +78478,7 @@
     },
     {
       "id": "slice-5a2194a7",
-      "index": 116,
+      "index": 119,
       "name": "ConfigureRuntimeDatasetBinding",
       "title": "Configure Runtime Dataset Binding",
       "chapter": "RuntimeAgentOperations",
@@ -76435,7 +79153,7 @@
     },
     {
       "id": "slice-358d4122",
-      "index": 117,
+      "index": 120,
       "name": "RuntimeDatasetBindingCatalog",
       "title": "Runtime Dataset Binding Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -76664,7 +79382,7 @@
     },
     {
       "id": "slice-c31ba9a1",
-      "index": 118,
+      "index": 121,
       "name": "ValidateAgentDatasetAccess",
       "title": "Validate Agent Dataset Access",
       "chapter": "RuntimeAgentOperations",
@@ -77542,7 +80260,7 @@
     },
     {
       "id": "slice-b5e1f859",
-      "index": 119,
+      "index": 122,
       "name": "RecordAgentDatasetAccessValidationFailure",
       "title": "Record Agent Dataset Access Validation Failure",
       "chapter": "RuntimeAgentOperations",
@@ -77826,7 +80544,7 @@
     },
     {
       "id": "slice-aa47e014",
-      "index": 120,
+      "index": 123,
       "name": "RevalidateAgentDatasetAccess",
       "title": "Revalidate Agent Dataset Access",
       "chapter": "RuntimeAgentOperations",
@@ -78754,7 +81472,7 @@
     },
     {
       "id": "slice-ba3dc29b",
-      "index": 121,
+      "index": 124,
       "name": "AgentDatasetAccessValidationCatalog",
       "title": "Agent Dataset Access Validation Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -79056,7 +81774,7 @@
     },
     {
       "id": "slice-f44b66bc",
-      "index": 122,
+      "index": 125,
       "name": "ProfileAgentDataset",
       "title": "Profile Agent Dataset",
       "chapter": "RuntimeAgentOperations",
@@ -80024,7 +82742,7 @@
     },
     {
       "id": "slice-3c637400",
-      "index": 123,
+      "index": 126,
       "name": "RecordAgentDatasetProfilingFailure",
       "title": "Record Agent Dataset Profiling Failure",
       "chapter": "RuntimeAgentOperations",
@@ -80314,7 +83032,7 @@
     },
     {
       "id": "slice-d6f2a3cf",
-      "index": 124,
+      "index": 127,
       "name": "ReprofileAgentDataset",
       "title": "Reprofile Agent Dataset",
       "chapter": "RuntimeAgentOperations",
@@ -81348,7 +84066,7 @@
     },
     {
       "id": "slice-2529cf36",
-      "index": 125,
+      "index": 128,
       "name": "ValidateDatasetContract",
       "title": "Validate Dataset Contract",
       "chapter": "RuntimeAgentOperations",
@@ -81804,7 +84522,7 @@
     },
     {
       "id": "slice-0564d6a6",
-      "index": 126,
+      "index": 129,
       "name": "RecordDatasetContractValidationFailure",
       "title": "Record Dataset Contract Validation Failure",
       "chapter": "RuntimeAgentOperations",
@@ -81978,7 +84696,7 @@
     },
     {
       "id": "slice-2e18bcb1",
-      "index": 127,
+      "index": 130,
       "name": "RetryDatasetContractValidation",
       "title": "Retry Dataset Contract Validation",
       "chapter": "RuntimeAgentOperations",
@@ -82569,7 +85287,7 @@
     },
     {
       "id": "slice-d28aff88",
-      "index": 128,
+      "index": 131,
       "name": "RejectDatasetForTraining",
       "title": "Reject Dataset For Training",
       "chapter": "RuntimeAgentOperations",
@@ -82736,7 +85454,7 @@
     },
     {
       "id": "slice-284a72da",
-      "index": 129,
+      "index": 132,
       "name": "ApproveDatasetForTraining",
       "title": "Approve Dataset For Training",
       "chapter": "RuntimeAgentOperations",
@@ -83006,7 +85724,7 @@
     },
     {
       "id": "slice-847c2855",
-      "index": 130,
+      "index": 133,
       "name": "RevokeDatasetTrainingApproval",
       "title": "Revoke Dataset Training Approval",
       "chapter": "RuntimeAgentOperations",
@@ -83173,7 +85891,7 @@
     },
     {
       "id": "slice-30869f70",
-      "index": 131,
+      "index": 134,
       "name": "DatasetCapability",
       "title": "Dataset Capability",
       "chapter": "RuntimeAgentOperations",
@@ -83613,7 +86331,7 @@
     },
     {
       "id": "slice-ff9e2f26",
-      "index": 132,
+      "index": 135,
       "name": "DatasetReadiness",
       "title": "Dataset Readiness",
       "chapter": "RuntimeAgentOperations",
@@ -84291,7 +87009,7 @@
     },
     {
       "id": "slice-5bf739cd",
-      "index": 133,
+      "index": 136,
       "name": "ReceiveParticipantExecutionPlan",
       "title": "Receive Participant Execution Plan",
       "chapter": "RuntimeAgentOperations",
@@ -85838,7 +88556,7 @@
     },
     {
       "id": "slice-64faaa9b",
-      "index": 134,
+      "index": 137,
       "name": "AcceptExecutionPlan",
       "title": "Accept Execution Plan",
       "chapter": "RuntimeAgentOperations",
@@ -89138,7 +91856,7 @@
     },
     {
       "id": "slice-4d4016d0",
-      "index": 135,
+      "index": 138,
       "name": "StartRoundExecution",
       "title": "Start Round Execution",
       "chapter": "RuntimeAgentOperations",
@@ -91600,7 +94318,7 @@
     },
     {
       "id": "slice-5fadb4df",
-      "index": 136,
+      "index": 139,
       "name": "RecordRoundExecutionStartFailure",
       "title": "Record Round Execution Start Failure",
       "chapter": "RuntimeAgentOperations",
@@ -92286,7 +95004,7 @@
     },
     {
       "id": "slice-0cecfd3f",
-      "index": 137,
+      "index": 140,
       "name": "ObserveRuntimeEngineJob",
       "title": "Observe Runtime Engine Job",
       "chapter": "RuntimeAgentOperations",
@@ -94621,7 +97339,7 @@
     },
     {
       "id": "slice-b1a48287",
-      "index": 138,
+      "index": 141,
       "name": "CompleteRoundExecution",
       "title": "Complete Round Execution",
       "chapter": "RuntimeAgentOperations",
@@ -96065,7 +98783,7 @@
     },
     {
       "id": "slice-45c663e8",
-      "index": 139,
+      "index": 142,
       "name": "FailRoundExecution",
       "title": "Fail Round Execution",
       "chapter": "RuntimeAgentOperations",
@@ -96590,7 +99308,7 @@
     },
     {
       "id": "slice-ff352882",
-      "index": 140,
+      "index": 143,
       "name": "RetryRoundExecutionAfterStartFailure",
       "title": "Retry Round Execution After Start Failure",
       "chapter": "RuntimeAgentOperations",
@@ -97669,7 +100387,7 @@
     },
     {
       "id": "slice-c039e21f",
-      "index": 141,
+      "index": 144,
       "name": "RecordRoundExecutionStartRetryFailure",
       "title": "Record Round Execution Start Retry Failure",
       "chapter": "RuntimeAgentOperations",
@@ -97935,7 +100653,7 @@
     },
     {
       "id": "slice-2cb34062",
-      "index": 142,
+      "index": 145,
       "name": "RetryRoundExecutionAfterRuntimeFailure",
       "title": "Retry Round Execution After Runtime Failure",
       "chapter": "RuntimeAgentOperations",
@@ -98953,7 +101671,7 @@
     },
     {
       "id": "slice-c062297b",
-      "index": 143,
+      "index": 146,
       "name": "RecordRoundExecutionRuntimeRetryFailure",
       "title": "Record Round Execution Runtime Retry Failure",
       "chapter": "RuntimeAgentOperations",
@@ -99219,7 +101937,7 @@
     },
     {
       "id": "slice-d54dcc12",
-      "index": 144,
+      "index": 147,
       "name": "SubmitAgentLocalModelUpdate",
       "title": "Submit Agent Local Model Update",
       "chapter": "RuntimeAgentOperations",
@@ -100568,7 +103286,7 @@
     },
     {
       "id": "slice-6485fdce",
-      "index": 145,
+      "index": 148,
       "name": "ReleaseRuntimeEngineJobAfterCompletion",
       "title": "Release Runtime Engine Job After Completion",
       "chapter": "RuntimeAgentOperations",
@@ -100742,7 +103460,7 @@
     },
     {
       "id": "slice-ef8420f2",
-      "index": 146,
+      "index": 149,
       "name": "ReleaseRuntimeEngineJobAfterFailure",
       "title": "Release Runtime Engine Job After Failure",
       "chapter": "RuntimeAgentOperations",
@@ -100925,7 +103643,7 @@
     },
     {
       "id": "slice-30156076",
-      "index": 147,
+      "index": 150,
       "name": "ReleaseRuntimeEngineJobAfterStartFailure",
       "title": "Release Runtime Engine Job After Start Failure",
       "chapter": "RuntimeAgentOperations",
@@ -101108,7 +103826,7 @@
     },
     {
       "id": "slice-5d7a0380",
-      "index": 148,
+      "index": 151,
       "name": "ReleaseRuntimeEngineJobAfterRetryFailure",
       "title": "Release Runtime Engine Job After Retry Failure",
       "chapter": "RuntimeAgentOperations",
@@ -101291,7 +104009,7 @@
     },
     {
       "id": "slice-bc1eac14",
-      "index": 149,
+      "index": 152,
       "name": "ReleaseRuntimeEngineJobAfterRuntimeRetryFailure",
       "title": "Release Runtime Engine Job After Runtime Retry Failure",
       "chapter": "RuntimeAgentOperations",
@@ -101474,7 +104192,7 @@
     },
     {
       "id": "slice-eb00f5f7",
-      "index": 150,
+      "index": 153,
       "name": "RoundExecutionCatalog",
       "title": "Round Execution Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -102281,7 +104999,7 @@
     },
     {
       "id": "slice-d248addb",
-      "index": 151,
+      "index": 154,
       "name": "LoadRuntimeAgentBootstrapConfiguration",
       "title": "Load Runtime Agent Bootstrap Configuration",
       "chapter": "RuntimeAgentOperations",
@@ -102658,7 +105376,7 @@
     },
     {
       "id": "slice-c7d2df46",
-      "index": 152,
+      "index": 155,
       "name": "ReportRuntimeAgentStarted",
       "title": "Report Runtime Agent Started",
       "chapter": "RuntimeAgentOperations",
@@ -102946,7 +105664,7 @@
     },
     {
       "id": "slice-75635ed7",
-      "index": 153,
+      "index": 156,
       "name": "ReportRuntimeInstanceSelfCheckPassed",
       "title": "Report Runtime Instance Self Check Passed",
       "chapter": "RuntimeAgentOperations",
@@ -103453,7 +106171,7 @@
     },
     {
       "id": "slice-574f1d44",
-      "index": 154,
+      "index": 157,
       "name": "RuntimeAgentLifecycleCatalog",
       "title": "Runtime Agent Lifecycle Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -103778,7 +106496,7 @@
     },
     {
       "id": "slice-e5b0caa2",
-      "index": 155,
+      "index": 158,
       "name": "ReportRuntimeInstanceConnected",
       "title": "Report Runtime Instance Connected",
       "chapter": "RuntimeAgentOperations",
@@ -104618,7 +107336,7 @@
     },
     {
       "id": "slice-8d5d066d",
-      "index": 156,
+      "index": 159,
       "name": "AgentRuntimeInfrastructureConnectionCatalog",
       "title": "Agent Runtime Infrastructure Connection Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -104818,7 +107536,7 @@
     },
     {
       "id": "slice-ff0c55e7",
-      "index": 157,
+      "index": 160,
       "name": "AgentRuntimeTelemetryLatest",
       "title": "Agent Runtime Telemetry Latest",
       "chapter": "RuntimeAgentOperations",
@@ -104998,7 +107716,7 @@
     },
     {
       "id": "slice-ae0c7e4a",
-      "index": 158,
+      "index": 161,
       "name": "ReportAgentRuntimeTelemetry",
       "title": "Report Agent Runtime Telemetry",
       "chapter": "RuntimeAgentOperations",
@@ -105348,7 +108066,7 @@
     },
     {
       "id": "slice-d8eaacb9",
-      "index": 159,
+      "index": 162,
       "name": "ReportAgentRuntimeNodeInventory",
       "title": "Report Agent Runtime Node Inventory",
       "chapter": "RuntimeAgentOperations",
@@ -105900,7 +108618,7 @@
     },
     {
       "id": "slice-6a815e36",
-      "index": 160,
+      "index": 163,
       "name": "AgentRuntimeNodeInventoryCatalog",
       "title": "Agent Runtime Node Inventory Catalog",
       "chapter": "RuntimeAgentOperations",
@@ -106170,7 +108888,7 @@
     },
     {
       "id": "slice-a56419ba",
-      "index": 161,
+      "index": 164,
       "name": "AgentRuntimeNodeResourceLatest",
       "title": "Agent Runtime Node Resource Latest",
       "chapter": "RuntimeAgentOperations",
@@ -106462,7 +109180,7 @@
     },
     {
       "id": "slice-973cdae6",
-      "index": 162,
+      "index": 165,
       "name": "ReportAgentRuntimeNodeResourceTelemetry",
       "title": "Report Agent Runtime Node Resource Telemetry",
       "chapter": "RuntimeAgentOperations",
@@ -107036,7 +109754,7 @@
     },
     {
       "id": "slice-314f81ac",
-      "index": 163,
+      "index": 166,
       "name": "PublishSystemNotification",
       "title": "Publish System Notification",
       "chapter": "SystemNotification",
@@ -107614,7 +110332,7 @@
     },
     {
       "id": "slice-2fbf1194",
-      "index": 164,
+      "index": 167,
       "name": "MarkSystemNotificationRead",
       "title": "Mark System Notification Read",
       "chapter": "SystemNotification",
@@ -107785,7 +110503,7 @@
     },
     {
       "id": "slice-2d5b5cec",
-      "index": 165,
+      "index": 168,
       "name": "MarkAllSystemNotificationsRead",
       "title": "Mark All System Notifications Read",
       "chapter": "SystemNotification",
@@ -107911,7 +110629,7 @@
     },
     {
       "id": "slice-e7e1379c",
-      "index": 166,
+      "index": 169,
       "name": "SystemNotificationCatalog",
       "title": "System Notification Catalog",
       "chapter": "SystemNotification",
@@ -108394,7 +111112,7 @@
     },
     {
       "id": "slice-44017ae3",
-      "index": 167,
+      "index": 170,
       "name": "DataImportJob",
       "title": "Data Import Job",
       "chapter": "DataExchange",
@@ -109129,7 +111847,7 @@
     },
     {
       "id": "slice-b502b08a",
-      "index": 168,
+      "index": 171,
       "name": "MarkDataImportProcessing",
       "title": "Mark Data Import Processing",
       "chapter": "DataExchange",
@@ -109346,7 +112064,7 @@
     },
     {
       "id": "slice-796e7b6b",
-      "index": 169,
+      "index": 172,
       "name": "CompleteDataImport",
       "title": "Complete Data Import",
       "chapter": "DataExchange",
@@ -109651,7 +112369,7 @@
     },
     {
       "id": "slice-38c04448",
-      "index": 170,
+      "index": 173,
       "name": "FailDataImport",
       "title": "Fail Data Import",
       "chapter": "DataExchange",
@@ -109870,7 +112588,7 @@
     },
     {
       "id": "slice-c6e982a6",
-      "index": 171,
+      "index": 174,
       "name": "DataExportJob",
       "title": "Data Export Job",
       "chapter": "DataExchange",
@@ -110703,7 +113421,7 @@
     },
     {
       "id": "slice-2bd143c9",
-      "index": 172,
+      "index": 175,
       "name": "MarkDataExportProcessing",
       "title": "Mark Data Export Processing",
       "chapter": "DataExchange",
@@ -110889,7 +113607,7 @@
     },
     {
       "id": "slice-223b52ec",
-      "index": 173,
+      "index": 176,
       "name": "CompleteDataExport",
       "title": "Complete Data Export",
       "chapter": "DataExchange",
@@ -111200,7 +113918,7 @@
     },
     {
       "id": "slice-5d5eeba7",
-      "index": 174,
+      "index": 177,
       "name": "FailDataExport",
       "title": "Fail Data Export",
       "chapter": "DataExchange",
@@ -111419,7 +114137,7 @@
     },
     {
       "id": "slice-9af02ded",
-      "index": 175,
+      "index": 178,
       "name": "DownloadDataExportFile",
       "title": "Download Data Export File",
       "chapter": "DataExchange",
@@ -111628,7 +114346,7 @@
     },
     {
       "id": "slice-16b3a1ce",
-      "index": 176,
+      "index": 179,
       "name": "UploadFile",
       "title": "Upload File",
       "chapter": "FileUpload",
@@ -112088,7 +114806,7 @@
     },
     {
       "id": "slice-06708c39",
-      "index": 177,
+      "index": 180,
       "name": "MarkFileReferenced",
       "title": "Mark File Referenced",
       "chapter": "FileUpload",
@@ -112386,7 +115104,7 @@
     },
     {
       "id": "slice-3075787b",
-      "index": 178,
+      "index": 181,
       "name": "DownloadFile",
       "title": "Download File",
       "chapter": "FileUpload",
@@ -112727,7 +115445,7 @@
     },
     {
       "id": "slice-d252b143",
-      "index": 179,
+      "index": 182,
       "name": "DiscardFile",
       "title": "Discard File",
       "chapter": "FileUpload",
@@ -113027,7 +115745,7 @@
     },
     {
       "id": "slice-3c9cf498",
-      "index": 180,
+      "index": 183,
       "name": "ExpireFile",
       "title": "Expire File",
       "chapter": "FileUpload",
@@ -113381,7 +116099,7 @@
     },
     {
       "id": "slice-f1733462",
-      "index": 181,
+      "index": 184,
       "name": "UploadedFileCatalog",
       "title": "Uploaded File Catalog",
       "chapter": "FileUpload",
@@ -113790,7 +116508,7 @@
     },
     {
       "id": "slice-b0b0ac18",
-      "index": 182,
+      "index": 185,
       "name": "RegisterDictionary",
       "title": "Register Dictionary",
       "chapter": "DictionaryMaintenance",
@@ -114089,7 +116807,7 @@
     },
     {
       "id": "slice-76eb436c",
-      "index": 183,
+      "index": 186,
       "name": "UpdateDictionary",
       "title": "Update Dictionary",
       "chapter": "DictionaryMaintenance",
@@ -114279,7 +116997,7 @@
     },
     {
       "id": "slice-03e241b1",
-      "index": 184,
+      "index": 187,
       "name": "ArchiveDictionary",
       "title": "Archive Dictionary",
       "chapter": "DictionaryMaintenance",
@@ -114452,7 +117170,7 @@
     },
     {
       "id": "slice-6907b784",
-      "index": 185,
+      "index": 188,
       "name": "DictionaryCatalog",
       "title": "Dictionary Catalog",
       "chapter": "DictionaryMaintenance",
@@ -114694,7 +117412,7 @@
     },
     {
       "id": "slice-70522cbd",
-      "index": 186,
+      "index": 189,
       "name": "AddDictionaryValue",
       "title": "Add Dictionary Value",
       "chapter": "DictionaryMaintenance",
@@ -115204,7 +117922,7 @@
     },
     {
       "id": "slice-bd12ce54",
-      "index": 187,
+      "index": 190,
       "name": "DisableDictionaryValue",
       "title": "Disable Dictionary Value",
       "chapter": "DictionaryMaintenance",
@@ -115383,7 +118101,7 @@
     },
     {
       "id": "slice-15905637",
-      "index": 188,
+      "index": 191,
       "name": "EnableDictionaryValue",
       "title": "Enable Dictionary Value",
       "chapter": "DictionaryMaintenance",
@@ -115550,7 +118268,7 @@
     },
     {
       "id": "slice-ef299d7d",
-      "index": 189,
+      "index": 192,
       "name": "DictionaryValueCatalog",
       "title": "Dictionary Value Catalog",
       "chapter": "DictionaryMaintenance",
@@ -115882,7 +118600,7 @@
     },
     {
       "id": "slice-23aa6f37",
-      "index": 190,
+      "index": 193,
       "name": "SetDictionaryValueTranslation",
       "title": "Set Dictionary Value Translation",
       "chapter": "DictionaryMaintenance",
@@ -116287,7 +119005,7 @@
     },
     {
       "id": "slice-1e01826c",
-      "index": 191,
+      "index": 194,
       "name": "UpdateDictionaryValueTranslation",
       "title": "Update Dictionary Value Translation",
       "chapter": "DictionaryMaintenance",
@@ -116589,7 +119307,7 @@
     },
     {
       "id": "slice-de89db54",
-      "index": 192,
+      "index": 195,
       "name": "DictionaryValueTranslationCatalog",
       "title": "Dictionary Value Translation Catalog",
       "chapter": "DictionaryMaintenance",
@@ -116820,7 +119538,7 @@
     },
     {
       "id": "slice-4fcce762",
-      "index": 193,
+      "index": 196,
       "name": "RegisterUserAccount",
       "title": "Register User Account",
       "chapter": "IdentityAccessManagement",
@@ -117131,7 +119849,7 @@
     },
     {
       "id": "slice-2f4abaeb",
-      "index": 194,
+      "index": 197,
       "name": "DeactivateUserAccount",
       "title": "Deactivate User Account",
       "chapter": "IdentityAccessManagement",
@@ -117286,7 +120004,7 @@
     },
     {
       "id": "slice-49157835",
-      "index": 195,
+      "index": 198,
       "name": "ReactivateUserAccount",
       "title": "Reactivate User Account",
       "chapter": "IdentityAccessManagement",
@@ -117441,7 +120159,7 @@
     },
     {
       "id": "slice-5da5f728",
-      "index": 196,
+      "index": 199,
       "name": "GenerateUserAccountLoginPassword",
       "title": "Generate User Account Login Password",
       "chapter": "IdentityAccessManagement",
@@ -117611,7 +120329,7 @@
     },
     {
       "id": "slice-5a21ceb7",
-      "index": 197,
+      "index": 200,
       "name": "MaintainOwnAccount",
       "title": "Maintain Own Account",
       "chapter": "IdentityAccessManagement",
@@ -117752,7 +120470,7 @@
     },
     {
       "id": "slice-7b54b84c",
-      "index": 198,
+      "index": 201,
       "name": "RegisterRole",
       "title": "Register Role",
       "chapter": "IdentityAccessManagement",
@@ -117981,7 +120699,7 @@
     },
     {
       "id": "slice-1bda8ebb",
-      "index": 199,
+      "index": 202,
       "name": "RegisterPermission",
       "title": "Register Permission",
       "chapter": "IdentityAccessManagement",
@@ -118238,7 +120956,7 @@
     },
     {
       "id": "slice-1d773a87",
-      "index": 200,
+      "index": 203,
       "name": "GrantPermissionToRole",
       "title": "Grant Permission To Role",
       "chapter": "IdentityAccessManagement",
@@ -118498,7 +121216,7 @@
     },
     {
       "id": "slice-0766b926",
-      "index": 201,
+      "index": 204,
       "name": "AssignRoleToUser",
       "title": "Assign Role To User",
       "chapter": "IdentityAccessManagement",
@@ -118705,7 +121423,7 @@
     },
     {
       "id": "slice-b263007b",
-      "index": 202,
+      "index": 205,
       "name": "IssueServiceAccountApiToken",
       "title": "Issue Service Account Api Token",
       "chapter": "IdentityAccessManagement",
@@ -119239,7 +121957,7 @@
     },
     {
       "id": "slice-425842d5",
-      "index": 203,
+      "index": 206,
       "name": "UserAccountCatalogs",
       "title": "User Account Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -119482,7 +122200,7 @@
     },
     {
       "id": "slice-10714181",
-      "index": 204,
+      "index": 207,
       "name": "RoleCatalogs",
       "title": "Role Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -119573,7 +122291,7 @@
     },
     {
       "id": "slice-9f1bec7a",
-      "index": 205,
+      "index": 208,
       "name": "PermissionCatalogs",
       "title": "Permission Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -119678,7 +122396,7 @@
     },
     {
       "id": "slice-33855446",
-      "index": 206,
+      "index": 209,
       "name": "UserRoleAssignmentCatalog",
       "title": "User Role Assignment Catalog",
       "chapter": "IdentityAccessManagement",
@@ -119809,7 +122527,7 @@
     },
     {
       "id": "slice-4d6e3a7f",
-      "index": 207,
+      "index": 210,
       "name": "RolePermissionGrantCatalog",
       "title": "Role Permission Grant Catalog",
       "chapter": "IdentityAccessManagement",
@@ -119967,7 +122685,7 @@
     },
     {
       "id": "slice-6047e82e",
-      "index": 208,
+      "index": 211,
       "name": "ServiceAccountApiTokenCatalogs",
       "title": "Service Account Api Token Catalogs",
       "chapter": "IdentityAccessManagement",
@@ -120219,8 +122937,7 @@
     "schemaVersion": 1,
     "medolVersion": "0.1.0",
     "source": {
-      "sha256": "6a937d5646198d3864da61a85dad9baf8d1ea2f31b62417c99bad4828a0b1366",
-      "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
+      "sha256": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9"
     }
   }
 }

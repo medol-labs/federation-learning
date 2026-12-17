@@ -50,6 +50,9 @@ class TrainingJobDashboardReadModelCriteria {
     var roundProgressPercent: IntegerFilter? = null
     var globalAccuracy: BigDecimalFilter? = null
     var finalModelId: StringFilter? = null
+    var bestIteration: IntegerFilter? = null
+    var selectionMetric: StringFilter? = null
+    var bestScore: BigDecimalFilter? = null
     var personalizedModelCount: IntegerFilter? = null
     var meanPersonalizedAccuracy: BigDecimalFilter? = null
     var worstPersonalizedAccuracy: BigDecimalFilter? = null
@@ -93,6 +96,9 @@ class TrainingJobDashboardReadModelProjection : MetadataProjection {
     var roundProgressPercent: Int? = null
     var globalAccuracy: BigDecimal? = null
     var finalModelId: UUID? = null
+    var bestIteration: Int? = null
+    var selectionMetric: String? = null
+    var bestScore: BigDecimal? = null
     var personalizedModelCount: Int? = null
     var meanPersonalizedAccuracy: BigDecimal? = null
     var worstPersonalizedAccuracy: BigDecimal? = null
@@ -152,6 +158,9 @@ fun TrainingJobDashboardReadModelProjection.toReadModel(): TrainingJobDashboardR
     roundProgressPercent = roundProgressPercent,
     globalAccuracy = globalAccuracy,
     finalModelId = finalModelId,
+    bestIteration = bestIteration,
+    selectionMetric = selectionMetric,
+    bestScore = bestScore,
     personalizedModelCount = personalizedModelCount,
     meanPersonalizedAccuracy = meanPersonalizedAccuracy,
     worstPersonalizedAccuracy = worstPersonalizedAccuracy,
@@ -209,6 +218,9 @@ data class TrainingJobDashboardReadModel(
     val roundProgressPercent: Int?,
     val globalAccuracy: BigDecimal?,
     val finalModelId: UUID?,
+    val bestIteration: Int?,
+    val selectionMetric: String?,
+    val bestScore: BigDecimal?,
     val personalizedModelCount: Int?,
     val meanPersonalizedAccuracy: BigDecimal?,
     val worstPersonalizedAccuracy: BigDecimal?,

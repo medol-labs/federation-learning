@@ -38,7 +38,8 @@ class PersonalizedModelRegistrationInterceptor(
 
     internal fun resolve(command: RegisterPersonalizedModelArtifactCommand): RegisterPersonalizedModelArtifactCommand {
         val job = requireNotNull(jobs.findProjectionById(command.trainingJobId)) { "Personalized model training job was not found." }
-        val configuration = requireNotNull(configurations.findProjectionById(requireNotNull(job.trainingRunConfigurationId))) {
+        require(job.trainingRunConfigurationId == command.trainingRunConfigurationId)
+        val configuration = requireNotNull(configurations.findProjectionById(command.trainingRunConfigurationId)) {
             "Personalized model training configuration was not found."
         }
         val round = requireNotNull(rounds.findProjectionById(TrainingRoundProgressReadModelKey(command.trainingJobId, command.roundId))) {
@@ -47,7 +48,7 @@ class PersonalizedModelRegistrationInterceptor(
         val target = requireNotNull(command.personalizationTargetId) { "Personalized model target is required." }
         return command.copy(
             modelName = "personalized-${requireNotNull(command.personalizationTargetType).lowercase()}-$target",
-            modelVersion = "round-${round.roundNumber}-${command.modelId}",
+            modelVersion = "round-${command.roundNumber}-${command.modelId}",
             modelPlugin = requireNotNull(configuration.initialModelPlugin),
             modelFormat = requireNotNull(configuration.initialModelFormat),
             sourceType = "FEDERATED_TRAINING",

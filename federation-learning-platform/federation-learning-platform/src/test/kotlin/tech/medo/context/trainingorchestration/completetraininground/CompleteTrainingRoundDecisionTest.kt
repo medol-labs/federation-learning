@@ -11,6 +11,7 @@ import tech.medo.trainingorchestration.traininground.TrainingRoundState
 import java.util.UUID
 import java.math.BigDecimal
 import tech.medo.trainingorchestration.domain.types.TrainingRoundParticipant
+import tech.medo.trainingorchestration.domain.types.GlobalEvaluationMetrics
 
 class CompleteTrainingRoundDecisionTest {
     @Test
@@ -69,10 +70,12 @@ class CompleteTrainingRoundDecisionTest {
             validationDatasetVersion = "",
             validationDatasetDigest = "",
             evaluatedSampleCount = 0,
-            truePositiveCount = 0,
-            trueNegativeCount = 0,
-            falsePositiveCount = 0,
-            falseNegativeCount = 0
+            evaluationTaskType = null,
+            evaluationMetrics = null,
+            truePositiveCount = null,
+            trueNegativeCount = null,
+            falsePositiveCount = null,
+            falseNegativeCount = null
             )
         )
 

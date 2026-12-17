@@ -122,11 +122,26 @@ class RoundProgressUpdater(
         refresh(event.trainingJobId, event.roundId)
     }
 
+    override fun update(event: GlobalModelEvaluationFailedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId) {
+            if (event.evaluationRetryAllowed) state = tech.medo.trainingorchestration.domain.states.TrainingRoundStateEnum.EvaluatingGlobalModel
+            evaluationComplete = false
+            failureReason = event.failureReason
+        }
+    }
+
+    override fun update(event: GlobalModelEvaluationRetryRequestedEvent, message: EventMessage) {
+        super.update(event, message)
+        refresh(event.trainingJobId, event.roundId) { failureReason = null }
+    }
+
     override fun update(event: GlobalModelEvaluationSubmittedEvent, message: EventMessage) {
         super.update(event, message)
         refresh(event.trainingJobId, event.roundId) {
             val time = LocalDateTime.ofInstant(message.timestamp(), ZoneOffset.UTC)
             evaluationSubmittedAt = time
+            failureReason = null
             evaluationComplete = true
         }
     }
@@ -190,11 +205,11 @@ internal fun TrainingRoundProgressReadModelProjection.summarize(facts: List<Roun
     quorumStatus = quorumMet?.let { if (it) "Met" else "Pending" }
     val target = selectedRuntimeCount ?: 0
     currentPhase = state?.name
-    blockedReason = if (currentPhase == "Failed") failureReason else null
+    blockedReason = if (currentPhase in setOf("Failed", "EvaluatingGlobalModel")) failureReason else null
     nextAction = when (currentPhase) {
         "ParticipantsSelected" -> "StartTrainingRound"
         "Running" -> if (aggregationReady == true) "AggregateUpdates" else "CollectUpdates"
-        "EvaluatingGlobalModel" -> "EvaluateGlobalModel"
+        "EvaluatingGlobalModel" -> if (failureReason != null) "RetryGlobalModelEvaluation" else "EvaluateGlobalModel"
         else -> null
     }
     progressPercent = when {

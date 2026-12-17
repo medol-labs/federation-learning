@@ -5,6 +5,10 @@ from gemifl.runtime.plugins.legacy_model import LegacyModelPlugin
 
 
 class BertPlugin(LegacyModelPlugin):
+    def evaluation_network(self, model_path, classes):
+        from gemifl.algorithms.models_python.algos.HomoBertClassifier import BertClassifier
+        return BertClassifier(str(model_path), n_classes=classes)
+
     code = "PYTORCH_BERT_CLASSIFIER"
     aliases = ("BERT", "HOMO_BERT", "HomoBertClassifier")
     supported_formats = ("PYTORCH_STATE_DICT", "PICKLE")

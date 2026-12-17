@@ -14,6 +14,8 @@ import tech.medo.shared.application.metadata.ProjectionMetadata
 import tech.medo.modelrepository.events.ModelArtifactRegisteredEvent
 import tech.medo.modelrepository.events.FederatedModelArtifactRegisteredEvent
 import tech.medo.modelrepository.events.PersonalizedModelArtifactRegisteredEvent
+import tech.medo.trainingorchestration.events.TrainingJobCompletedEvent
+import tech.medo.trainingorchestration.events.GlobalModelEvaluationSubmittedEvent
 import tech.medo.modelrepository.domain.states.ModelArtifactStateEnum
 import java.time.LocalDateTime
 import java.time.ZoneOffset
@@ -32,6 +34,16 @@ interface ModelArtifactCatalogReadModelProjectionUpdater {
 
     fun update(
         event: PersonalizedModelArtifactRegisteredEvent,
+        message: EventMessage
+    )
+
+    fun update(
+        event: TrainingJobCompletedEvent,
+        message: EventMessage
+    )
+
+    fun update(
+        event: GlobalModelEvaluationSubmittedEvent,
         message: EventMessage
     )
 }
@@ -93,8 +105,14 @@ open class DefaultModelArtifactCatalogReadModelProjectionUpdater(
             entity.trainingJobId = event.trainingJobId
             entity.roundId = event.roundId
             entity.trainingJobObjective = event.trainingJobObjective
+            event.baseGlobalModelId?.let { entity.baseGlobalModelId = it }
+            event.trainingRunConfigurationId?.let { entity.trainingRunConfigurationId = it }
+            event.featureSchemaId?.let { entity.featureSchemaId = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
+            event.roundNumber?.let { entity.roundNumber = it }
+            event.modelInputConfig?.let { entity.modelInputConfig = it }
+            event.trainingSnapshot?.let { entity.trainingSnapshot = it }
             entity.state = ModelArtifactStateEnum.Registered
-            entity.baseGlobalModelId = event.modelId
             entity.registeredAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
@@ -133,11 +151,31 @@ open class DefaultModelArtifactCatalogReadModelProjectionUpdater(
             event.personalizationTargetId?.let { entity.personalizationTargetId = it }
             event.personalizationCohortId?.let { entity.personalizationCohortId = it }
             event.baseGlobalModelId?.let { entity.baseGlobalModelId = it }
+            event.trainingRunConfigurationId?.let { entity.trainingRunConfigurationId = it }
+            event.featureSchemaId?.let { entity.featureSchemaId = it }
+            event.featureSchemaVersion?.let { entity.featureSchemaVersion = it }
+            event.roundNumber?.let { entity.roundNumber = it }
+            event.modelInputConfig?.let { entity.modelInputConfig = it }
+            event.trainingSnapshot?.let { entity.trainingSnapshot = it }
             entity.state = ModelArtifactStateEnum.Registered
             entity.registeredAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
+    }
+
+    open override fun update(
+        event: TrainingJobCompletedEvent,
+        message: EventMessage
+    ) {
+        // Skipped: TrainingJobCompletedEvent does not provide enough key fields to locate ModelArtifactCatalogReadModelProjection.
+    }
+
+    open override fun update(
+        event: GlobalModelEvaluationSubmittedEvent,
+        message: EventMessage
+    ) {
+        // Skipped: GlobalModelEvaluationSubmittedEvent does not provide enough key fields to locate ModelArtifactCatalogReadModelProjection.
     }
 
     private fun eventTime(message: EventMessage): LocalDateTime =
@@ -179,6 +217,22 @@ class ModelArtifactCatalogReadModelProjector(
     @EventHandler
     fun on(
         event: PersonalizedModelArtifactRegisteredEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
+        event: TrainingJobCompletedEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
+        event: GlobalModelEvaluationSubmittedEvent,
         message: EventMessage
     ) {
         updater.update(event, message)

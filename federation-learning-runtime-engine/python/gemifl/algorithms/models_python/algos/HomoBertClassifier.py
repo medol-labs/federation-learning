@@ -187,7 +187,8 @@ class HomoBertClassifier:
                     self.optimizer.step()
             if phase == 'train':
                 self.scheduler.step()
-            torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1.0)
+            if "gradientClippingNorm" not in self.config.model_parameter:
+                torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1.0)
 
             # We want variables to hold the loss statistics
             current_loss += loss.item() * inputs.size(0)

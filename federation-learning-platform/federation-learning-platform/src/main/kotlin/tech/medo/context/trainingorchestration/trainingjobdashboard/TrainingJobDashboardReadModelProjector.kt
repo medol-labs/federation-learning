@@ -19,6 +19,7 @@ import tech.medo.trainingorchestration.events.TrainingJobPausedEvent
 import tech.medo.trainingorchestration.events.TrainingJobResumedEvent
 import tech.medo.trainingorchestration.events.TrainingJobCanceledEvent
 import tech.medo.trainingorchestration.events.TrainingJobCompletedEvent
+import tech.medo.trainingorchestration.events.TrainingJobQualityRejectedEvent
 import tech.medo.trainingorchestration.events.TrainingRoundStartedEvent
 import tech.medo.trainingorchestration.events.TrainingRoundCompletedEvent
 import tech.medo.trainingorchestration.events.ParticipantExecutionStatusRecordedEvent
@@ -63,6 +64,11 @@ interface TrainingJobDashboardReadModelProjectionUpdater {
 
     fun update(
         event: TrainingJobCompletedEvent,
+        message: EventMessage
+    )
+
+    fun update(
+        event: TrainingJobQualityRejectedEvent,
         message: EventMessage
     )
 
@@ -213,6 +219,24 @@ open class DefaultTrainingJobDashboardReadModelProjectionUpdater(
 
     @Transactional
     open override fun update(
+        event: TrainingJobQualityRejectedEvent,
+        message: EventMessage
+    ) {
+
+        val entity = repository.findProjectionById(event.trainingJobId) ?: TrainingJobDashboardReadModelProjection().apply {
+                this.trainingJobId = event.trainingJobId
+        }
+            entity.trainingJobId = event.trainingJobId
+            entity.blockedReason = event.blockedReason
+            entity.stopReason = event.stopReason
+            entity.state = TrainingJobStateEnum.Failed
+            ProjectionMetadata.assign(entity, message)
+        repository.save(entity)
+
+    }
+
+    @Transactional
+    open override fun update(
         event: TrainingRoundStartedEvent,
         message: EventMessage
     ) {
@@ -255,6 +279,10 @@ open class DefaultTrainingJobDashboardReadModelProjectionUpdater(
             entity.featureSchemaId = event.featureSchemaId
             entity.maxRounds = event.maxRounds
             entity.globalAccuracy = event.globalAccuracy
+            event.bestIteration?.let { entity.bestIteration = it }
+            entity.selectionMetric = event.selectionMetric
+            event.bestScore?.let { entity.bestScore = it }
+            entity.stopReason = event.stopReason
             entity.currentRoundNumber = event.roundNumber
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
@@ -353,6 +381,14 @@ class TrainingJobDashboardReadModelProjector(
     @EventHandler
     fun on(
         event: TrainingJobCompletedEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
+        event: TrainingJobQualityRejectedEvent,
         message: EventMessage
     ) {
         updater.update(event, message)

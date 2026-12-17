@@ -335,6 +335,61 @@ export const TrainingRoundProgressShow = () => {
             </div>
             <Separator />
             <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.evaluationTaskType.label", "Evaluation Task Type")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:evaluationTaskType", { value: record?.evaluationTaskType, record, resource: "training-round-progress", field: "evaluationTaskType", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.evaluationTaskType, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.evaluationMetrics.label", "Evaluation Metrics")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:evaluationMetrics", { value: record?.evaluationMetrics, record, resource: "training-round-progress", field: "evaluationMetrics", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.evaluationMetrics, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.selectionMetric.label", "Selection Metric")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:selectionMetric", { value: record?.selectionMetric, record, resource: "training-round-progress", field: "selectionMetric", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.selectionMetric, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.bestScore.label", "Best Score")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:bestScore", { value: record?.bestScore, record, resource: "training-round-progress", field: "bestScore", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.bestScore, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.bestIteration.label", "Best Iteration")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:bestIteration", { value: record?.bestIteration, record, resource: "training-round-progress", field: "bestIteration", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.bestIteration, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.bestEvaluationId.label", "Best Evaluation Id")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:bestEvaluationId", { value: record?.bestEvaluationId, record, resource: "training-round-progress", field: "bestEvaluationId", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.bestEvaluationId, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.bestModelId.label", "Best Model Id")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:bestModelId", { value: record?.bestModelId, record, resource: "training-round-progress", field: "bestModelId", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.bestModelId, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.bestCheckpointDigest.label", "Best Checkpoint Digest")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:bestCheckpointDigest", { value: record?.bestCheckpointDigest, record, resource: "training-round-progress", field: "bestCheckpointDigest", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.bestCheckpointDigest, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.bestAccuracy.label", "Best Accuracy")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:bestAccuracy", { value: record?.bestAccuracy, record, resource: "training-round-progress", field: "bestAccuracy", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.bestAccuracy, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.trainingStopped.label", "Training Stopped")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:trainingStopped", { value: record?.trainingStopped, record, resource: "training-round-progress", field: "trainingStopped", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.trainingStopped, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
+              <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.stopReason.label", "Stop Reason")}</h4>
+              {renderFieldOverride(frontendComposition, "field:training-round-progress:display:stopReason", { value: record?.stopReason, record, resource: "training-round-progress", field: "stopReason", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.stopReason, t, dictionaryLabel, undefined)}</p>}
+            </div>
+            <Separator />
+            <div>
               <h4 className="mb-2 text-sm font-medium">{t("resources.training_round_progress.fields.falsePositiveCount.label", "False Positive Count")}</h4>
               {renderFieldOverride(frontendComposition, "field:training-round-progress:display:falsePositiveCount", { value: record?.falsePositiveCount, record, resource: "training-round-progress", field: "falsePositiveCount", view: "display" }) ?? <p className="text-sm text-muted-foreground">{formatValue(record?.falsePositiveCount, t, dictionaryLabel, undefined)}</p>}
             </div>

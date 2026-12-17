@@ -26,6 +26,8 @@ import tech.medo.trainingorchestration.events.PlainModelAggregationFailedEvent
 import tech.medo.trainingorchestration.events.SecureAggregationRequestedEvent
 import tech.medo.trainingorchestration.events.GlobalModelUpdatedEvent
 import tech.medo.trainingorchestration.events.GlobalModelEvaluationSubmittedEvent
+import tech.medo.trainingorchestration.events.GlobalModelEvaluationFailedEvent
+import tech.medo.trainingorchestration.events.GlobalModelEvaluationRetryRequestedEvent
 import tech.medo.trainingorchestration.events.TrainingRoundCompletedEvent
 import tech.medo.trainingorchestration.events.ParticipantExecutionStatusRecordedEvent
 import tech.medo.trainingorchestration.events.TrainingRoundFailedEvent
@@ -107,6 +109,16 @@ interface TrainingRoundProgressReadModelProjectionUpdater {
 
     fun update(
         event: GlobalModelEvaluationSubmittedEvent,
+        message: EventMessage
+    )
+
+    fun update(
+        event: GlobalModelEvaluationFailedEvent,
+        message: EventMessage
+    )
+
+    fun update(
+        event: GlobalModelEvaluationRetryRequestedEvent,
         message: EventMessage
     )
 
@@ -485,10 +497,53 @@ open class DefaultTrainingRoundProgressReadModelProjectionUpdater(
             entity.validationDatasetVersion = event.validationDatasetVersion
             entity.validationDatasetDigest = event.validationDatasetDigest
             entity.evaluatedSampleCount = event.evaluatedSampleCount
-            entity.truePositiveCount = event.truePositiveCount
-            entity.trueNegativeCount = event.trueNegativeCount
-            entity.falsePositiveCount = event.falsePositiveCount
-            entity.falseNegativeCount = event.falseNegativeCount
+            event.evaluationTaskType?.let { entity.evaluationTaskType = it }
+            event.evaluationMetrics?.let { entity.evaluationMetrics = it }
+            event.truePositiveCount?.let { entity.truePositiveCount = it }
+            event.trueNegativeCount?.let { entity.trueNegativeCount = it }
+            event.falsePositiveCount?.let { entity.falsePositiveCount = it }
+            event.falseNegativeCount?.let { entity.falseNegativeCount = it }
+            ProjectionMetadata.assign(entity, message)
+        repository.save(entity)
+
+    }
+
+    @Transactional
+    open override fun update(
+        event: GlobalModelEvaluationFailedEvent,
+        message: EventMessage
+    ) {
+
+        val entity = repository.findProjectionById(TrainingRoundProgressReadModelKey(trainingJobId = event.trainingJobId, roundId = event.roundId)) ?: TrainingRoundProgressReadModelProjection().apply {
+                this.trainingJobId = event.trainingJobId
+                this.roundId = event.roundId
+        }
+            entity.trainingJobId = event.trainingJobId
+            entity.roundId = event.roundId
+            entity.failureReason = event.failureReason
+            entity.state = TrainingRoundStateEnum.Failed
+            ProjectionMetadata.assign(entity, message)
+        repository.save(entity)
+
+    }
+
+    @Transactional
+    open override fun update(
+        event: GlobalModelEvaluationRetryRequestedEvent,
+        message: EventMessage
+    ) {
+
+        val entity = repository.findProjectionById(TrainingRoundProgressReadModelKey(trainingJobId = event.trainingJobId, roundId = event.roundId)) ?: TrainingRoundProgressReadModelProjection().apply {
+                this.trainingJobId = event.trainingJobId
+                this.roundId = event.roundId
+        }
+            entity.trainingJobId = event.trainingJobId
+            entity.trainingRunConfigurationId = event.trainingRunConfigurationId
+            entity.featureSchemaId = event.featureSchemaId
+            entity.roundId = event.roundId
+            entity.trainingJobObjective = event.trainingJobObjective
+            entity.roundNumber = event.roundNumber
+            entity.aggregatedModelId = event.aggregatedModelId
             ProjectionMetadata.assign(entity, message)
         repository.save(entity)
 
@@ -512,6 +567,15 @@ open class DefaultTrainingRoundProgressReadModelProjectionUpdater(
             entity.roundNumber = event.roundNumber
             entity.aggregatedModelId = event.aggregatedModelId
             entity.globalAccuracy = event.globalAccuracy
+            entity.selectionMetric = event.selectionMetric
+            event.bestScore?.let { entity.bestScore = it }
+            event.bestIteration?.let { entity.bestIteration = it }
+            event.bestEvaluationId?.let { entity.bestEvaluationId = it }
+            event.bestModelId?.let { entity.bestModelId = it }
+            event.bestCheckpointDigest?.let { entity.bestCheckpointDigest = it }
+            event.bestAccuracy?.let { entity.bestAccuracy = it }
+            entity.trainingStopped = event.trainingStopped
+            entity.stopReason = event.stopReason
             entity.state = TrainingRoundStateEnum.Completed
             entity.completedAt = eventTime(message)
             ProjectionMetadata.assign(entity, message)
@@ -698,6 +762,22 @@ class TrainingRoundProgressReadModelProjector(
     @EventHandler
     fun on(
         event: GlobalModelEvaluationSubmittedEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
+        event: GlobalModelEvaluationFailedEvent,
+        message: EventMessage
+    ) {
+        updater.update(event, message)
+    }
+
+    @EventHandler
+    fun on(
+        event: GlobalModelEvaluationRetryRequestedEvent,
         message: EventMessage
     ) {
         updater.update(event, message)

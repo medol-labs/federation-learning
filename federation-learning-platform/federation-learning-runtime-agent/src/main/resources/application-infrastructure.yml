@@ -1,4 +1,6 @@
 runtime-agent:
+  evaluation:
+    endpoint: ${RUNTIME_AGENT_EVALUATION_ENDPOINT:}
   bootstrap:
     enabled: ${RUNTIME_AGENT_BOOTSTRAP_ENABLED:true}
     runtime-agent-id: ${RUNTIME_AGENT_ID:}
@@ -28,6 +30,7 @@ runtime-agent:
     support-url: ${FEDERATION_LEARNING_SUPPORT_URL:http://localhost:8080}
     internal-token: ${MEDOL_SECURITY_INTERNAL_TOKEN:local-dev-internal-token}
   local-runtime-engine:
+    support-url: ${RUNTIME_AGENT_ENGINE_SUPPORT_URL:${FEDERATION_LEARNING_SUPPORT_URL:http://localhost:8080}}
     enabled: ${RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_ENABLED:true}
     mode: ${RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_MODE:docker-compose}
     prestarted-image: ${RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_PRESTARTED_IMAGE:}

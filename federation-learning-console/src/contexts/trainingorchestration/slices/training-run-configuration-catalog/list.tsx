@@ -59,6 +59,10 @@ type TrainingRunConfigurationCatalogRecord = {
   optimizer: string;
   lossFunction: string;
   modelInputConfig?: string;
+  evaluationConfig?: string;
+  selectionMetric?: string;
+  targetScore?: string;
+  patienceRounds?: number;
   gradientClippingNorm?: string;
   secureAggregationRequired: boolean;
   minimumAccuracy: string;
@@ -1099,6 +1103,109 @@ export const TrainingRunConfigurationCatalogList = () => {
             },
           ) ?? <CopyableText value={getValue()} compact />,
       }),
+      columnHelper.accessor("evaluationConfig", {
+        id: "evaluationConfig",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_run_configuration_catalog.fields.evaluationConfig.label", "Evaluation Config")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_run_configuration_catalog.fields.evaluationConfig.label", "Evaluation Config"),
+          variant: "text",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRunConfigurationCatalogRecord>(
+            frontendComposition,
+            "field:training-run-configuration-catalog:display:evaluationConfig",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-run-configuration-catalog",
+              field: "evaluationConfig",
+              view: "display",
+              compact: true,
+            },
+          ) ?? <CopyableText value={getValue()} compact />,
+      }),
+      columnHelper.accessor("selectionMetric", {
+        id: "selectionMetric",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_run_configuration_catalog.fields.selectionMetric.label", "Selection Metric")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_run_configuration_catalog.fields.selectionMetric.label", "Selection Metric"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRunConfigurationCatalogRecord>(
+            frontendComposition,
+            "field:training-run-configuration-catalog:display:selectionMetric",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-run-configuration-catalog",
+              field: "selectionMetric",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("targetScore", {
+        id: "targetScore",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_run_configuration_catalog.fields.targetScore.label", "Target Score")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_run_configuration_catalog.fields.targetScore.label", "Target Score"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRunConfigurationCatalogRecord>(
+            frontendComposition,
+            "field:training-run-configuration-catalog:display:targetScore",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-run-configuration-catalog",
+              field: "targetScore",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("patienceRounds", {
+        id: "patienceRounds",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.training_run_configuration_catalog.fields.patienceRounds.label", "Patience Rounds")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.training_run_configuration_catalog.fields.patienceRounds.label", "Patience Rounds"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<TrainingRunConfigurationCatalogRecord>(
+            frontendComposition,
+            "field:training-run-configuration-catalog:display:patienceRounds",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "training-run-configuration-catalog",
+              field: "patienceRounds",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
       columnHelper.accessor("gradientClippingNorm", {
         id: "gradientClippingNorm",
         header: ({ column }) => (
@@ -1327,6 +1434,10 @@ export const TrainingRunConfigurationCatalogList = () => {
                       optimizer: row.original.optimizer,
                       lossFunction: row.original.lossFunction,
                       modelInputConfig: row.original.modelInputConfig,
+                      evaluationConfig: row.original.evaluationConfig,
+                      selectionMetric: row.original.selectionMetric,
+                      targetScore: row.original.targetScore,
+                      patienceRounds: row.original.patienceRounds,
                       gradientClippingNorm: row.original.gradientClippingNorm,
                       secureAggregationRequired: row.original.secureAggregationRequired,
                       minimumAccuracy: row.original.minimumAccuracy,
@@ -1376,7 +1487,7 @@ export const TrainingRunConfigurationCatalogList = () => {
         tableName: "training_run_configuration_catalog_read_model_entity",
         idField: "trainingRunConfigurationId",
         idFields: ["trainingRunConfigurationId"],
-        queryFields: ["trainingRunConfigurationId","configurationName","federationId","featureSchemaId","initialModelId","initialModelName","initialModelPlugin","initialModelVersion","federationName","featureDomain","featureSchemaVersion","initialModelArtifactUri","initialModelRegistryRef","initialModelFormat","initialModelArtifactDigest","initialModelSignatureUri","runtimeEngineProfileId","runtimeEngineProfileName","runtimeEnginePluginProfile","runtimeEngineImage","runtimeEngineImageDigest","strategyName","aggregationAlgorithm","personalizationMode","personalizationScope","personalizedArtifactPolicy","personalizationMetric","minimumPersonalizationLift","maxRounds","minimumNodesPerRound","roundTimeoutSeconds","nodeResponseTimeoutSeconds","localEpochs","batchSize","learningRate","optimizer","lossFunction","modelInputConfig","gradientClippingNorm","secureAggregationRequired","minimumAccuracy","minimumFairnessScore","updateReason","lockedByTrainingJobId","state"],
+        queryFields: ["trainingRunConfigurationId","configurationName","federationId","featureSchemaId","initialModelId","initialModelName","initialModelPlugin","initialModelVersion","federationName","featureDomain","featureSchemaVersion","initialModelArtifactUri","initialModelRegistryRef","initialModelFormat","initialModelArtifactDigest","initialModelSignatureUri","runtimeEngineProfileId","runtimeEngineProfileName","runtimeEnginePluginProfile","runtimeEngineImage","runtimeEngineImageDigest","strategyName","aggregationAlgorithm","personalizationMode","personalizationScope","personalizedArtifactPolicy","personalizationMetric","minimumPersonalizationLift","maxRounds","minimumNodesPerRound","roundTimeoutSeconds","nodeResponseTimeoutSeconds","localEpochs","batchSize","learningRate","optimizer","lossFunction","modelInputConfig","evaluationConfig","selectionMetric","targetScore","patienceRounds","gradientClippingNorm","secureAggregationRequired","minimumAccuracy","minimumFairnessScore","updateReason","lockedByTrainingJobId","state"],
         label: t("resources.training_run_configuration_catalog.label", "Training Run Configuration Catalog"),
         aggregateRoute: "trainingrunconfiguration",
         queryRoute: "trainingrunconfigurationcatalog",

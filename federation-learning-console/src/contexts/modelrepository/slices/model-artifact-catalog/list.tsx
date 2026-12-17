@@ -18,6 +18,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { useDictionaryTranslation } from "@/lib/dictionary-i18n";
 import { renderFieldOverride, renderSlotExtensions } from "@/platform/composition";
+import { CopyableText } from "@/components/refine-ui/fields/copyable-text";
 
 type ModelArtifactCatalogRecord = {
   modelId: string;
@@ -43,6 +44,19 @@ type ModelArtifactCatalogRecord = {
   personalizationTargetId?: string;
   personalizationCohortId?: string;
   baseGlobalModelId?: string;
+  trainingRunConfigurationId?: string;
+  featureSchemaId?: string;
+  featureSchemaVersion?: string;
+  roundNumber?: number;
+  modelInputConfig?: string;
+  trainingSnapshot?: string;
+  evaluationTaskType?: string;
+  evaluationSummary?: string;
+  validationDatasetVersion?: string;
+  validationDatasetDigest?: string;
+  evaluatedSampleCount?: number;
+  globalAccuracy?: string;
+  selectedForJob?: boolean;
   state: "Registered";
   registeredAt?: string;
 };
@@ -692,6 +706,338 @@ export const ModelArtifactCatalogList = () => {
             },
           ) ?? String(getValue() ?? "-"),
       }),
+      columnHelper.accessor("trainingRunConfigurationId", {
+        id: "trainingRunConfigurationId",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.trainingRunConfigurationId.label", "Training Run Configuration Id")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.trainingRunConfigurationId.label", "Training Run Configuration Id"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:trainingRunConfigurationId",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "trainingRunConfigurationId",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("featureSchemaId", {
+        id: "featureSchemaId",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.featureSchemaId.label", "Feature Schema Id")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.featureSchemaId.label", "Feature Schema Id"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:featureSchemaId",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "featureSchemaId",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("featureSchemaVersion", {
+        id: "featureSchemaVersion",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.featureSchemaVersion.label", "Feature Schema Version")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.featureSchemaVersion.label", "Feature Schema Version"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:featureSchemaVersion",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "featureSchemaVersion",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("roundNumber", {
+        id: "roundNumber",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.roundNumber.label", "Round Number")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.roundNumber.label", "Round Number"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:roundNumber",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "roundNumber",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("modelInputConfig", {
+        id: "modelInputConfig",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.modelInputConfig.label", "Model Input Config")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.modelInputConfig.label", "Model Input Config"),
+          variant: "text",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:modelInputConfig",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "modelInputConfig",
+              view: "display",
+              compact: true,
+            },
+          ) ?? <CopyableText value={getValue()} compact />,
+      }),
+      columnHelper.accessor("trainingSnapshot", {
+        id: "trainingSnapshot",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.trainingSnapshot.label", "Training Snapshot")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.trainingSnapshot.label", "Training Snapshot"),
+          variant: "text",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:trainingSnapshot",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "trainingSnapshot",
+              view: "display",
+              compact: true,
+            },
+          ) ?? <CopyableText value={getValue()} compact />,
+      }),
+      columnHelper.accessor("evaluationTaskType", {
+        id: "evaluationTaskType",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.evaluationTaskType.label", "Evaluation Task Type")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.evaluationTaskType.label", "Evaluation Task Type"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:evaluationTaskType",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "evaluationTaskType",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("evaluationSummary", {
+        id: "evaluationSummary",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.evaluationSummary.label", "Evaluation Summary")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.evaluationSummary.label", "Evaluation Summary"),
+          variant: "text",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:evaluationSummary",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "evaluationSummary",
+              view: "display",
+              compact: true,
+            },
+          ) ?? <CopyableText value={getValue()} compact />,
+      }),
+      columnHelper.accessor("validationDatasetVersion", {
+        id: "validationDatasetVersion",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.validationDatasetVersion.label", "Validation Dataset Version")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.validationDatasetVersion.label", "Validation Dataset Version"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:validationDatasetVersion",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "validationDatasetVersion",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("validationDatasetDigest", {
+        id: "validationDatasetDigest",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.validationDatasetDigest.label", "Validation Dataset Digest")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.validationDatasetDigest.label", "Validation Dataset Digest"),
+          variant: "text",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:validationDatasetDigest",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "validationDatasetDigest",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("evaluatedSampleCount", {
+        id: "evaluatedSampleCount",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.evaluatedSampleCount.label", "Evaluated Sample Count")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.evaluatedSampleCount.label", "Evaluated Sample Count"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:evaluatedSampleCount",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "evaluatedSampleCount",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("globalAccuracy", {
+        id: "globalAccuracy",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.globalAccuracy.label", "Global Accuracy")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.globalAccuracy.label", "Global Accuracy"),
+          variant: "number",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:globalAccuracy",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "globalAccuracy",
+              view: "display",
+              compact: true,
+            },
+          ) ?? String(getValue() ?? "-"),
+      }),
+      columnHelper.accessor("selectedForJob", {
+        id: "selectedForJob",
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} label={t("resources.model_artifact_catalog.fields.selectedForJob.label", "Selected For Job")} />
+        ),
+        enableSorting: true,
+        enableColumnFilter: true,
+        meta: {
+          label: t("resources.model_artifact_catalog.fields.selectedForJob.label", "Selected For Job"),
+          variant: "boolean",
+          filterOperator: "eq",
+        },
+        cell: ({ getValue, row }) =>
+          renderFieldOverride<ModelArtifactCatalogRecord>(
+            frontendComposition,
+            "field:model-artifact-catalog:display:selectedForJob",
+            {
+              value: getValue(),
+              record: row.original,
+              resource: "model-artifact-catalog",
+              field: "selectedForJob",
+              view: "display",
+              compact: true,
+            },
+          ) ?? formatValue(getValue(), t, dictionaryLabel),
+      }),
       columnHelper.accessor("state", {
         id: "state",
         header: ({ column }) => (
@@ -780,6 +1126,10 @@ export const ModelArtifactCatalogList = () => {
                       personalizationTargetId: row.original.personalizationTargetId,
                       personalizationCohortId: row.original.personalizationCohortId,
                       baseGlobalModelId: row.original.baseGlobalModelId,
+                      trainingRunConfigurationId: row.original.trainingRunConfigurationId,
+                      featureSchemaId: row.original.featureSchemaId,
+                      featureSchemaVersion: row.original.featureSchemaVersion,
+                      validationDatasetVersion: row.original.validationDatasetVersion,
                     }}
                   />
                 )}
@@ -812,7 +1162,7 @@ export const ModelArtifactCatalogList = () => {
         tableName: "model_artifact_catalog_read_model_entity",
         idField: "modelId",
         idFields: ["modelId"],
-        queryFields: ["modelId","modelName","modelPlugin","modelVersion","modelDescription","sourceType","modelScope","modelArtifactUri","modelRegistryRef","modelFormat","modelArtifactDigest","modelSignatureUri","modelSizeBytes","personalizedModelStorageLocation","platformManagedArtifactRef","trainingJobId","roundId","trainingJobObjective","personalizationMode","personalizationTargetType","personalizationTargetId","personalizationCohortId","baseGlobalModelId","state","registeredAt"],
+        queryFields: ["modelId","modelName","modelPlugin","modelVersion","modelDescription","sourceType","modelScope","modelArtifactUri","modelRegistryRef","modelFormat","modelArtifactDigest","modelSignatureUri","modelSizeBytes","personalizedModelStorageLocation","platformManagedArtifactRef","trainingJobId","roundId","trainingJobObjective","personalizationMode","personalizationTargetType","personalizationTargetId","personalizationCohortId","baseGlobalModelId","trainingRunConfigurationId","featureSchemaId","featureSchemaVersion","roundNumber","modelInputConfig","trainingSnapshot","evaluationTaskType","evaluationSummary","validationDatasetVersion","validationDatasetDigest","evaluatedSampleCount","globalAccuracy","selectedForJob","state","registeredAt"],
         label: t("resources.model_artifact_catalog.label", "Model Artifact Catalog"),
         aggregateRoute: "modelartifact",
         queryRoute: "modelartifactcatalog",

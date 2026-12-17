@@ -54,6 +54,10 @@ class UpdateTrainingRunConfigurationDecisionTest {
             optimizer = "",
             lossFunction = "",
             modelInputConfig = null,
+            evaluationConfig = null,
+            selectionMetric = null,
+            targetScore = null,
+            patienceRounds = null,
             gradientClippingNorm = null,
             secureAggregationRequired = false,
             minimumAccuracy = java.math.BigDecimal.ZERO,
@@ -95,6 +99,10 @@ class UpdateTrainingRunConfigurationDecisionTest {
             optimizer = "SGD",
             lossFunction = "CROSS_ENTROPY",
             modelInputConfig = null,
+            evaluationConfig = null,
+            selectionMetric = null,
+            targetScore = null,
+            patienceRounds = null,
             gradientClippingNorm = null,
             secureAggregationRequired = true,
             minimumAccuracy = java.math.BigDecimal("0.9"),
@@ -141,6 +149,10 @@ class UpdateTrainingRunConfigurationDecisionTest {
         assertEquals("SGD", event.optimizer)
         assertEquals("CROSS_ENTROPY", event.lossFunction)
         assertEquals(command.modelInputConfig, event.modelInputConfig)
+        assertEquals(command.evaluationConfig, event.evaluationConfig)
+        assertEquals(command.selectionMetric, event.selectionMetric)
+        assertEquals(command.targetScore, event.targetScore)
+        assertEquals(command.patienceRounds, event.patienceRounds)
         assertEquals(command.gradientClippingNorm, event.gradientClippingNorm)
         assertEquals(true, event.secureAggregationRequired)
         assertEquals(java.math.BigDecimal("0.9"), event.minimumAccuracy)
