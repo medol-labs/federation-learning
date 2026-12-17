@@ -1,68 +1,78 @@
 {
   "schemaVersion": 1,
-  "builtAt": "2026-11-17T09:32:48.914Z",
-  "imageVersion": "simulation-20261117-artifact-url",
-  "buildIdentity": "eb64a1d5220867496d93d05bb239a5764c512eeb24fd49a1584e69ae7713d02e",
-  "codeSha256": "02975ac9f67994fef7acdcc77ab63929a8d5bc36bc98d9222933e11cd0eb274b",
+  "builtAt": "2026-12-17T01:38:17.254Z",
+  "imageVersion": "0.0.1-SNAPSHOT",
+  "buildIdentity": "a6da58f4c0d25f0b06bac3d80d6404b6ff3374d59e403fdecdda8948f5923db6",
+  "codeSha256": "844386b2a17f2426e2d0766cf12d7c788125cb1f4cf9b78ee3a1e639a9167086",
   "buildOptionsSha256": "b177f7b27e3fac344f7f7de866c4270e035501f757ed461775637cd6f4049b82",
   "git": {
-    "revision": "837c2252c58e12357cb9f52048e668c1b8a40e85",
-    "dirty": true
+    "revision": "d1b3c321c9b5a5b09a297f945c35666e320e6708",
+    "dirty": false
   },
   "generation": {
     "schemaVersion": 1,
     "target": "axon5",
-    "scope": "partial",
+    "scope": "application",
     "selection": {
-      "generatorType": "slices",
-      "sliceNames": [
-        "Schedule Next Training Round",
-        "Complete Training Round"
-      ],
-      "slices": "CompleteTrainingRound,ScheduleNextTrainingRound"
+      "generatorType": "all"
     },
-    "generatedAt": "2026-11-17T06:46:23.921Z",
+    "generatedAt": "2026-12-15T14:16:32.303Z",
     "generator": {
       "name": "medol-codegen",
       "version": "1.0.0",
-      "sha256": "52e710326512724eeab1a7b282d132d00b784e37df00d024a180d1a96763ae80"
+      "sha256": "5509283156641b532c5df8c3e08ecd9e256d2fd7baaffad9090b0c85b3a11293"
     },
     "model": {
-      "sha256": "94a3bf1dc9a912bfac254249032426eb24593b438dcab96a3d99c6a0c9c959cc",
+      "sha256": "2c128ea3e584aa04c1f3fe6dff9eedd17d331bc23dbcd36166de94e80e5fdf4d",
       "metadata": {
         "schemaVersion": 1,
         "medolVersion": "0.1.0",
         "source": {
-          "sha256": "a2032e84c22147e05a033baf58d713e0e0bd1036feff9ccc589f21a5dcde6bd1"
+          "sha256": "6a937d5646198d3864da61a85dad9baf8d1ea2f31b62417c99bad4828a0b1366",
+          "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
         }
       }
     },
     "config": {
-      "sha256": "84dc4875c27365a7c7f413a0c20c02664c8f56a5dedd1ea5e0fb968cbcb1af26"
+      "sha256": "b008d137bf98ca0981280d3967ba0e1350d5a157a03ce80a604ca614cf65513c"
     },
     "inputs": [
       {
         "path": "../.medol/codegen-model.json",
-        "sha256": "94a3bf1dc9a912bfac254249032426eb24593b438dcab96a3d99c6a0c9c959cc"
+        "sha256": "2c128ea3e584aa04c1f3fe6dff9eedd17d331bc23dbcd36166de94e80e5fdf4d"
       },
       {
         "path": "../.medol/medol.yml",
-        "sha256": "f3f72759925093d87a4a6841a1a58fbd9d91a6d07660e72443e3bff369aa864e"
+        "sha256": "2ab1ffb9a57de6621cfc83c7f44698bb199af06df7ba6b54238ec588033e739f"
       },
       {
-        "path": "../.medol/source.medol",
-        "sha256": "a2032e84c22147e05a033baf58d713e0e0bd1036feff9ccc589f21a5dcde6bd1"
+        "path": "../.medol/model-translations.json",
+        "sha256": "31eb30b83153a7c73eb01e44e1b966747d5f1b1504a1c66963593014222bb325"
+      },
+      {
+        "path": "../.medol/translations.json",
+        "sha256": "13bf3657227c1d57925628014edfdf17ae3adbcae8898d9d08416e0b6830f1c3"
       },
       {
         "path": "../dictionary-init/dictionaries.json",
-        "sha256": "efb7481cb7be3b7145a33032af8647729c3400e92725a6add352b30aee4428bc"
+        "sha256": "0cc14d4c24a1ee8682270a72e87deb396dc99db0df207654bcf27a1f87c2c91a"
       }
     ]
   },
   "images": [
     {
-      "name": "192.168.50.2:5000/fl/federation-learning-runtime-agent:simulation-20261117-artifact-url",
-      "id": "sha256:571cc4164ed1524dd1cb6724b70e7b0a4d5ecae95fcd859ee9e20c03c30dcd5c",
+      "name": "fl/federation-learning-platform:0.0.1-SNAPSHOT",
+      "id": "sha256:24c97daf2cfc5a3f9710a4a1c416aed6533c40aa9af44b83e7e48b1b92268e4a",
+      "repoDigests": []
+    },
+    {
+      "name": "fl/federation-learning-runtime-agent:0.0.1-SNAPSHOT",
+      "id": "sha256:f85a665766f1b7a9c4bd732544ee8bba948a0987822d410e5c2e2e1aef3d8913",
+      "repoDigests": []
+    },
+    {
+      "name": "fl/federation-learning-support:0.0.1-SNAPSHOT",
+      "id": "sha256:5456149fefbc350504c32f258063ae93900574af03d5012c62444e7c998e2021",
       "repoDigests": []
     }
   ]

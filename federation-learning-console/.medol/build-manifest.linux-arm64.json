@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "builtAt": "2026-11-16T06:35:44.156Z",
-  "imageVersion": "simulation-20261116",
-  "buildIdentity": "8253ae97c36882fb992757cc4756ff24713c0289bf58b9d9458e12364892371c",
-  "codeSha256": "183928ab0adadb2700b2d0981579b0294e3301e25b0fddacb097d5e4471adcb8",
+  "builtAt": "2026-12-17T01:38:57.192Z",
+  "imageVersion": "0.0.1-SNAPSHOT",
+  "buildIdentity": "f68bbf1fb841f56f57111986bc2490204132bff4d0c045ad1b77dcf1436083b4",
+  "codeSha256": "e570951b4ac3212a23ae62f0e943fe910a648f23239039656bd07d3d15ff9c8a",
   "buildOptionsSha256": "75f598b834313256bead025d89babbe8672a627bbc6c58498fc6902dd3bdc61b",
   "git": {
-    "revision": "1531721555679fad72f0c7c663c428aa601c913a",
-    "dirty": true
+    "revision": "d1b3c321c9b5a5b09a297f945c35666e320e6708",
+    "dirty": false
   },
   "generation": {
     "schemaVersion": 1,
@@ -18,48 +18,53 @@
       "frontendApp": "FederationLearningConsole",
       "allCommands": true
     },
-    "generatedAt": "2026-11-16T06:30:47.882Z",
+    "generatedAt": "2026-12-15T14:17:03.462Z",
     "generator": {
       "name": "medol-codegen",
       "version": "1.0.0",
-      "sha256": "c4a839f6ce41b58b84a089ca7c0c146cbe70ed4228b026b9671a651db937b7fd"
+      "sha256": "5509283156641b532c5df8c3e08ecd9e256d2fd7baaffad9090b0c85b3a11293"
     },
     "model": {
-      "sha256": "62beacce90781b992d80f21331913daf0f323f157b18d248c3b9c5fc9c4aa038",
+      "sha256": "2c128ea3e584aa04c1f3fe6dff9eedd17d331bc23dbcd36166de94e80e5fdf4d",
       "metadata": {
         "schemaVersion": 1,
         "medolVersion": "0.1.0",
         "source": {
-          "sha256": "1ae1a6e903a6676221858415e7a470e3e52d249b9127ad08214fc8a04d96b3df"
+          "sha256": "6a937d5646198d3864da61a85dad9baf8d1ea2f31b62417c99bad4828a0b1366",
+          "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
         }
       }
     },
     "config": {
-      "sha256": "ed41b56bb6c4d7fd390f091f90c990414845e2a846349fd48295d9cfdd6e817b"
+      "sha256": "76ef316bdfd4b6adf15513a5af1639b3c1acccaa2260d3ffd71940fc58ffa8e6"
     },
     "inputs": [
       {
         "path": "../.medol/codegen-model.json",
-        "sha256": "62beacce90781b992d80f21331913daf0f323f157b18d248c3b9c5fc9c4aa038"
+        "sha256": "2c128ea3e584aa04c1f3fe6dff9eedd17d331bc23dbcd36166de94e80e5fdf4d"
       },
       {
         "path": "../.medol/medol.yml",
-        "sha256": "f3f72759925093d87a4a6841a1a58fbd9d91a6d07660e72443e3bff369aa864e"
+        "sha256": "2ab1ffb9a57de6621cfc83c7f44698bb199af06df7ba6b54238ec588033e739f"
       },
       {
-        "path": "../.medol/source.medol",
-        "sha256": "1ae1a6e903a6676221858415e7a470e3e52d249b9127ad08214fc8a04d96b3df"
+        "path": "../.medol/model-translations.json",
+        "sha256": "31eb30b83153a7c73eb01e44e1b966747d5f1b1504a1c66963593014222bb325"
+      },
+      {
+        "path": "../.medol/translations.json",
+        "sha256": "13bf3657227c1d57925628014edfdf17ae3adbcae8898d9d08416e0b6830f1c3"
       },
       {
         "path": "../dictionary-init/dictionaries.json",
-        "sha256": "efb7481cb7be3b7145a33032af8647729c3400e92725a6add352b30aee4428bc"
+        "sha256": "0cc14d4c24a1ee8682270a72e87deb396dc99db0df207654bcf27a1f87c2c91a"
       }
     ]
   },
   "images": [
     {
-      "name": "fl/federation-learning-console:simulation-20261116",
-      "id": "sha256:4c6fd18789b655153792ca4adaea26c2e3d5814173036ed3e2cbb709cc45a313",
+      "name": "fl/federation-learning-console:0.0.1-SNAPSHOT",
+      "id": "sha256:77f75d6e5d5b8cab28f755f43ab8d81fdcc7cff0ccbba7e579d1cf88c3843084",
       "repoDigests": []
     }
   ]
