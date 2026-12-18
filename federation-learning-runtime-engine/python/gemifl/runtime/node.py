@@ -160,6 +160,20 @@ class RuntimeHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
+        if parsed.path == "/training/preflight":
+            try:
+                from .preflight import check
+                self.respond(200, check(self.read_json()))
+            except Exception as error:
+                self.respond(422, {"error": str(error)})
+            return
+        if parsed.path == "/initial-models/validate":
+            try:
+                from gemifl.runtime.initialization import validate_checkpoint
+                self.respond(200, validate_checkpoint(self.read_json()))
+            except Exception as error:
+                self.respond(422, {"error": str(error)})
+            return
         if parsed.path == "/initial-models":
             try:
                 from gemifl.runtime.initialization import initialize
@@ -173,6 +187,18 @@ class RuntimeHandler(BaseHTTPRequestHandler):
             self.send_header("content-length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            return
+        if parsed.path == "/evaluations/test":
+            from gemifl.runtime.evaluation import evaluate_holdout
+            try:
+                request = self.read_json()
+                plan = request.pop("evaluationConfig")
+                if plan.get("mode") != "CENTRAL_VALIDATION":
+                    raise ValueError("Independent testing requires pinned central holdouts")
+                self.respond(200, evaluate_holdout(request, plan))
+            except Exception as error:
+                log.exception("Independent test failed")
+                self.respond(422, {"error": str(error)})
             return
         if parsed.path in ("/evaluations", "/evaluations/participant", "/evaluations/merge"):
             from gemifl.runtime.evaluation import evaluate, participant_report
@@ -188,6 +214,9 @@ class RuntimeHandler(BaseHTTPRequestHandler):
         if parsed.path == "/jobs":
             try:
                 payload = self.read_json()
+                if payload.get("operation") == "train" and (payload.get("modelParameter") or {}).get("modelPlugin"):
+                    from .plugins.registry import get_model_plugin
+                    get_model_plugin(payload["modelParameter"]["modelPlugin"])
                 log.info("POST /jobs keys=%s jobId=%s", sorted(payload.keys()), payload.get("jobId"))
                 self.respond(202, self.state.start_job(payload))
             except Exception as error:

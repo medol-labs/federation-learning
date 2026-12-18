@@ -23,6 +23,22 @@ const plugins = new Map(Object.entries(contracts.plugins));
 const losses = new Map<string, Record<string, string>>(Object.entries(contracts.losses));
 const optimizers = new Map(Object.entries(contracts.optimizers));
 
+export function compatibleOptions(plugin: string, secure: boolean, mode?: string) {
+  const model = contracts.models.find(m => m.code === plugin || (m.aliases as string[]).includes(plugin));
+  if (!model) return;
+  const algorithms = new Set(contracts.algorithms.filter(a =>
+    a.formats.some(f => model.formats.includes(f)) &&
+    a.requires.every(r => r !== "phasedTraining" && (model.provides as string[]).includes(r)) &&
+    (!secure || (a.code === "FED_AVG_PYTORCH_STATE_DICT" && (!mode || mode === "GLOBAL_ONLY"))) &&
+    (!mode || mode === "GLOBAL_ONLY" || (mode === "LOCAL_ADAPTATION" && model.localAdaptation)) &&
+    (!a.participantCheckpoints || !mode || mode === "GLOBAL_ONLY")
+  ).flatMap(a => [a.code, ...a.aliases]));
+  return { algorithms, profile(value: string) {
+    const key = value.trim().toLowerCase();
+    return model.profiles.includes((contracts.profileAliases as Record<string, string>)[key] ?? key);
+  }};
+}
+
 export function requiredOptimizer(plugin: string) {
   return optimizers.get(plugin);
 }

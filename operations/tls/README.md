@@ -1,5 +1,7 @@
 # 各站点 HTTPS 与内部 CA
 
+> 下文的 site-https 和 443 适用于旧 Nginx 方案。生产示例已改为 [同集群 Rancher 与 Traefik](../k3s/STANDALONE-RANCHER.md)，沿用证书和 CA 信任步骤，不再部署此代理。
+
 平台和参与方各运行一个站点 Nginx TLS 代理，通过节点 TCP 443 提供页面及 API。平台的同一个代理按域名同时提供 Rancher 和 Zot 的 HTTPS 入口。代理由 Kubernetes Deployment 管理，证书通过 Kubernetes TLS Secret 挂载，后续可从 Rancher 更新配置和证书。
 
 | 外部域名 | TLS 代理后端 |

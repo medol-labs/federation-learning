@@ -4,6 +4,8 @@ from types import SimpleNamespace
 
 import pandas as pd
 
+from .input_layouts import IMAGE_LAYOUTS
+
 
 def labeled_table(path, spec):
     frame = pd.read_csv(path, sep=spec.get("delimiter", ","))
@@ -97,11 +99,24 @@ def graph_data(path, spec):
 def configure_legacy(params, layout):
     spec = params["modelInputConfig"]
     net = params["net_config"] = dict(params.get("net_config", {}))
-    if layout == "image-v1":
+    if layout in IMAGE_LAYOUTS:
         net["num_classes"] = len(spec["classes"])
+        cfg = spec.get("modelArchitectureConfig", {})
+        if layout == "resnet-image-v1":
+            net["blocks_num"] = [cfg.get(f"stage{i}Blocks", 2) for i in range(1, 5)]
+        elif layout == "densenet-image-v1":
+            net.update(block_config=[cfg.get(f"block{i}Layers", 16) for i in range(1, 4)],
+                       growth_rate=cfg.get("growthRate", 12), compression=cfg.get("compression", .5),
+                       num_init_features=cfg.get("initialFeatures", 24), small_inputs=cfg.get("smallInputs", False),
+                       drop_rate=cfg.get("dropout", 0))
     elif layout == "tabnet-v1":
         net["seed"] = int(params.get("initialSeed", 711))
         net.update(input_dim=len(spec["features"]), output_dim=spec["classCount"])
+        architecture = spec.get("modelArchitectureConfig", {})
+        for field, param in (("decisionWidth", "n_d"), ("attentionWidth", "n_a"),
+                             ("decisionSteps", "n_steps"), ("relaxationFactor", "gamma")):
+            if field in architecture:
+                net[param] = architecture[field]
     elif layout == "text-v1":
         if "num_class" in params:
             params.update(num_class=spec["classCount"], task_type="multiclass_onehot")
@@ -172,7 +187,7 @@ def mapped_trainer(base, layout):
                     continue
                 if layout == "text-v1":
                     dataset = text_dataset(path, spec, tokenizer, "num_class" in params)
-                elif layout == "image-v1":
+                elif layout in IMAGE_LAYOUTS:
                     dataset = image_dataset(path, spec, training)
                 else:
                     dataset = mask_dataset(path, spec, 2 if layout == "segmentation-2d-v1" else 3)

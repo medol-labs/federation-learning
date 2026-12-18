@@ -11,13 +11,13 @@ Configure operations/config/common.yml and operations/config/<environment>.yml, 
 Requires Helm and kubectl. Bring your own HTTPS certificate. Version is pinned in configuration.json; Helm uses the official stable chart repository. Select the management cluster explicitly:
 
 ```bash
-node rancher.mjs install --context MANAGEMENT_CONTEXT --ca-file /secure/ca.crt --dry-run
+node rancher.mjs install --context MANAGEMENT_CONTEXT --ca-file /secure/ca.crt --cert-file /secure/fullchain.pem --key-file /secure/tls.key --dry-run
 # Remove --dry-run after reviewing the selected context and certificate paths.
 ```
 
 The script creates cattle-system and the required TLS/CA Secrets from runtime files using stdin; no private values are generated into the repository. Repeat install for upgrades using the same context, version and reviewed values.yaml.
 
-TLS terminates at an external proxy. Use nginx.conf.example with actual certificate paths and node IP; apply service.nodeport.yaml only if the proxy needs NodePort. A proxy inside the management cluster can use rancher.cattle-system.svc.cluster.local:80 directly. Allow NodePort only from the proxy.
+TLS terminates at the Rancher Ingress with tls-rancher-ingress. An HTTPS-capable Ingress controller is required; cert-manager is not needed for the supplied secret.
 
 privateCA: true and agentTLSMode: strict are generated. tls-ca contains the trusted CA chain, not a private key.
 

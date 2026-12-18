@@ -4,12 +4,20 @@ import { useOne } from "@refinedev/core";
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import examples from "./model-input-examples.json";
+import { compatibleOptions } from "./model-input-validation";
+
+type Parameter = { type: string; minimum?: number; maximum?: number; default?: number | boolean };
+type OptionsSchema = { properties?: Record<string, { properties?: Record<string, Parameter> }> };
 import { editableMapping, inputError, inputLayout, missingPolicies, normalizationFields, requiredOptimizer, taskOptions, type FeatureSchema } from "./model-input-validation";
 
 export default function ModelInputConfigField() {
   const form = useFormContext();
   const [plugin, schemaId, raw, loss] = useWatch({ control: form.control, name: ["initialModelPlugin", "featureSchemaId", "modelInputConfig", "lossFunction"] });
   const layout = inputLayout(plugin);
+  const [profile, algorithm, secure, mode] = useWatch({control: form.control, name: [
+    "runtimeEnginePluginProfile", "aggregationAlgorithm", "secureAggregationRequired", "personalizationMode",
+  ]});
+  const allowed = compatibleOptions(plugin, secure, mode);
   const optimizer = useWatch({ control: form.control, name: "optimizer" });
   const expectedOptimizer = requiredOptimizer(plugin);
   const example = (examples as Record<string, unknown>)[plugin];
@@ -43,6 +51,8 @@ export default function ModelInputConfigField() {
   const params = mapping?.preprocessing as { mean?: number[]; std?: number[]; missing?: string } | undefined;
   const task = typeof mapping?.taskType === "string" ? mapping.taskType : "";
   const issue = inputError(layout, raw ?? "", schema) ||
+    (allowed && profile && !allowed.profile(profile) ? "Select a compatible runtime engine profile." : "") ||
+    (allowed && algorithm && !allowed.algorithms.has(algorithm) ? "Select a compatible aggregation algorithm." : "") ||
     (expectedOptimizer && expectedOptimizer !== optimizer ? "Required optimizer: " + expectedOptimizer : "") ||
     (task && options[task] !== loss ? "Required loss function: " + options[task] : "");
   const message = issue || (raw?.trim() && layout.rules.features && schemaId && !schema
@@ -67,6 +77,28 @@ export default function ModelInputConfigField() {
           {Object.keys(options).map(code => <option key={code} value={code}>{code.replaceAll("_", " ")}</option>)}
         </select>
       </label>
+      {mapping && raw?.trim() && ["modelArchitectureConfig", "trainingOptions"].map(group => {
+        const fields = (layout.schema as OptionsSchema).properties?.[group]?.properties;
+        if (!fields) return null;
+        const values = (mapping[group] ?? {}) as Record<string, number | boolean>;
+        function change(key: string, value?: number | boolean) {
+          const next = { ...values, [key]: value };
+          if (value === undefined) delete next[key];
+          field.onChange(JSON.stringify({ ...mapping, [group]: Object.keys(next).length ? next : undefined }, null, 2));
+        }
+        return <fieldset key={group} className="grid gap-3 sm:grid-cols-3">
+          <legend className="mb-2 text-sm font-medium">{group === "trainingOptions" ? "Training options" : "Model architecture"}</legend>
+          {Object.entries(fields).map(([key, spec]) => <label key={key} className="grid gap-1 text-sm capitalize">
+            {key.replace(/[A-Z]/g, s => " " + s.toLowerCase())}
+            {spec.type === "boolean"
+              ? <input type="checkbox" checked={Boolean(values[key] ?? spec.default)} onChange={e => change(key, e.target.checked)} />
+              : <input type="number" className="h-9 min-w-0 rounded-md border border-input bg-background px-3"
+                  min={spec.minimum} max={spec.maximum} step={spec.type === "integer" ? 1 : "any"}
+                  placeholder={String(spec.default ?? "")} value={String(values[key] ?? "")}
+                  onChange={e => change(key, e.target.value === "" ? undefined : e.target.valueAsNumber)} />}
+          </label>)}
+        </fieldset>;
+      })}
       {layout.rules.normalizationAxes && mapping && <>
         <label className="grid gap-2 text-sm font-medium">
           Preprocessing

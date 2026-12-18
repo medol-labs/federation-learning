@@ -1,5 +1,7 @@
 """Versioned input contracts shared by plugins, the platform and the console."""
 
+from copy import deepcopy
+
 NAME = {"type": "string", "pattern": r"\S"}
 NAMES = {"type": "array", "items": NAME, "uniqueItems": True}
 NONEMPTY = {**NAMES, "minItems": 1}
@@ -132,7 +134,18 @@ INPUT_LAYOUTS.update({
 })
 
 # One fixed transform per input feature, or per channel followed by static fields.
-INPUT_LAYOUTS["sequence-classifier-v1"]["schema"]["properties"]["binaryOptions"] = {
+sequence_options = INPUT_LAYOUTS["sequence-classifier-v1"]["schema"]["properties"]
+sequence_options["modelArchitectureConfig"] = {
+    "type": "object", "additionalProperties": False,
+    "properties": {
+        "hiddenSize": {"type": "integer", "minimum": 1, "maximum": 512, "default": 32},
+        "numLayers": {"type": "integer", "minimum": 1, "maximum": 6, "default": 1},
+        "headSize": {"type": "integer", "minimum": 1, "maximum": 1024, "default": 32},
+        "dropout": {"type": "number", "minimum": 0, "exclusiveMaximum": 1, "default": 0.12},
+        "bidirectional": {"type": "boolean", "default": False},
+    },
+}
+sequence_options["binaryOptions"] = {
     "type": "object", "additionalProperties": False, "minProperties": 1,
     "properties": {
         "positiveWeight": {"type": "number", "exclusiveMinimum": 0, "maximum": 10000},
@@ -141,6 +154,28 @@ INPUT_LAYOUTS["sequence-classifier-v1"]["schema"]["properties"]["binaryOptions"]
         "randomSeed": {"type": "integer", "minimum": 0, "maximum": 2147483647},
     },
 }
+
+INPUT_LAYOUTS["tabnet-v1"]["schema"]["properties"]["modelArchitectureConfig"] = {
+    "type": "object", "additionalProperties": False,
+    "properties": {
+        "decisionWidth": {"type": "integer", "minimum": 1, "maximum": 256, "default": 8},
+        "attentionWidth": {"type": "integer", "minimum": 1, "maximum": 256, "default": 8},
+        "decisionSteps": {"type": "integer", "minimum": 1, "maximum": 32, "default": 3},
+        "relaxationFactor": {"type": "number", "minimum": 1, "maximum": 2, "default": 1.3},
+    },
+}
+
+for key in ("sequence-classifier-v1", "bilstm-v1", "event-sequence-v1", "time-grid-v1", "tabnet-v1"):
+    INPUT_LAYOUTS[key]["schema"]["properties"]["trainingOptions"] = {
+        "type": "object", "additionalProperties": False,
+        "properties": {
+            "weightDecay": {"type": "number", "minimum": 0, "maximum": 1,
+                            "default": .002 if key == "sequence-classifier-v1" else 0},
+            "lrStepSize": {"type": "integer", "minimum": 1, "maximum": 100000},
+            "lrGamma": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        },
+        "dependencies": {"lrStepSize": ["lrGamma"], "lrGamma": ["lrStepSize"]},
+    }
 
 for key in ("sequence-classifier-v1", "tabular-v1", "mlp-v1", "tabnet-v1"):
     contract = INPUT_LAYOUTS[key]
@@ -201,6 +236,33 @@ declare_tasks("bilstm-v1", MULTI)
 for key in ("mlp-v1", "text-v1", "tabnet-v1"):
     declare_tasks(key, BINARY, MULTI, count_field="classCount")
 declare_tasks("image-v1", BINARY, MULTI, count_field="classes")
+
+# Share the image mapping, but only offer settings implemented by each network.
+IMAGE_LAYOUTS = ("image-v1", "resnet-image-v1", "densenet-image-v1")
+for key in IMAGE_LAYOUTS[1:]:
+    INPUT_LAYOUTS[key] = deepcopy(INPUT_LAYOUTS["image-v1"])
+    DATASET_FORMATS[key] = DATASET_FORMATS["image-v1"]
+
+
+def image_options(key, **options):
+    INPUT_LAYOUTS[key]["schema"]["properties"]["modelArchitectureConfig"] = {
+        "type": "object", "additionalProperties": False, "properties": options,
+    }
+
+
+dropout = {"type": "number", "minimum": 0, "exclusiveMaximum": 1, "default": 0}
+image_options("image-v1", dropout=dropout)
+image_options("resnet-image-v1", **{
+    f"stage{i}Blocks": {"type": "integer", "minimum": 1, "maximum": 8, "default": 2}
+    for i in range(1, 5)
+})
+image_options("densenet-image-v1",
+              growthRate={"type": "integer", "minimum": 4, "maximum": 48, "default": 12},
+              initialFeatures={"type": "integer", "minimum": 8, "maximum": 128, "default": 24},
+              compression={"type": "number", "minimum": .25, "maximum": 1, "default": .5},
+              smallInputs={"type": "boolean", "default": False}, dropout=dropout,
+              **{f"block{i}Layers": {"type": "integer", "minimum": 1, "maximum": 32, "default": 16}
+                 for i in range(1, 4)})
 declare_tasks("graph-v1", MULTILABEL)
 for key in ("segmentation-2d-v1", "segmentation-3d-v1"):
     declare_tasks(key, SEGMENTATION)

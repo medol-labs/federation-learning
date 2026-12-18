@@ -7,9 +7,14 @@ import tech.medo.trainingorchestration.submittrainingjob.SubmitTrainingJobComman
 import tech.medo.trainingorchestration.trainingjob.TrainingJobState
 import tech.medo.trainingorchestration.submittrainingjob.SubmitTrainingJobDecision
 
+fun interface TrainingPreflight {
+    fun verify(configurationId: java.util.UUID, schemaId: java.util.UUID, jobId: java.util.UUID)
+}
+
 @Component
 class SubmitTrainingJobDecisionComponent(
-    private val schemas: FeatureSchemaCatalogReadModelRepository
+    private val schemas: FeatureSchemaCatalogReadModelRepository,
+    private val preflight: TrainingPreflight,
 ) : SubmitTrainingJobDecision {
     override fun decide(command: SubmitTrainingJobCommand, state: TrainingJobState): List<Any> {
         val events = super.decide(command, state)
@@ -22,6 +27,7 @@ class SubmitTrainingJobDecisionComponent(
                 message = "Feature schema $schemaId must be Published before submitting a training job."
             )
         }
+        preflight.verify(requireNotNull(state.trainingRunConfigurationId), schemaId, command.trainingJobId)
         return events
     }
 }

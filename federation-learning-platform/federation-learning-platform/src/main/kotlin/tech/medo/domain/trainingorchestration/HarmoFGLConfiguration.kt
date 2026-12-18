@@ -16,6 +16,24 @@ internal fun validateTrainingParameters(epochs: Int, batch: Int, rate: java.math
     require(clip == null || clip.signum() > 0) { "Gradient clipping norm must be positive." }
 }
 
+internal fun modelArtifactFormat(plugin: String?, requested: String?): String {
+    val model = requireNotNull(contract("models", plugin)) { "Unknown model plugin: $plugin" }
+    val formats = model.required("formats").map { it.asText() }
+    val format = requested?.trim()?.uppercase()?.takeIf(String::isNotEmpty)
+        ?: requireNotNull(formats.singleOrNull()) { "Select a format for $plugin: $formats" }
+    require(format in formats) { "$plugin does not support $format; expected $formats" }
+    return format
+}
+
+internal fun validateRuntimeProfile(plugin: String?, profile: String?) {
+    val model = requireNotNull(contract("models", plugin)) { "Unknown model plugin: $plugin" }
+    val name = profile.orEmpty().trim().lowercase()
+    val canonical = contracts.path("profileAliases").path(name).asText(name)
+    require(model.path("profiles").any { it.asText() == canonical }) {
+        "$plugin requires one of ${model.path("profiles")}; received $profile"
+    }
+}
+
 internal fun validateTrainingOptions(modelPlugin: String?, optimizer: String?, lossFunction: String?) {
     val model = contract("models", modelPlugin) ?: return
     for ((field, selected) in listOf("optimizer" to optimizer, "lossFunction" to lossFunction)) {
@@ -27,8 +45,10 @@ internal fun validateTrainingOptions(modelPlugin: String?, optimizer: String?, l
 internal fun taskLoss(plugin: String?, task: String): String? =
     contract("models", plugin)?.path("taskLosses")?.get(task)?.asText()
 
+internal fun inputLayoutName(plugin: String?): String? = contract("models", plugin)?.get("inputLayout")?.asText()
+
 internal fun inputLayout(plugin: String?): JsonNode? {
-    val name = contract("models", plugin)?.get("inputLayout")?.asText() ?: return null
+    val name = inputLayoutName(plugin) ?: return null
     return checkNotNull(contracts.path("inputLayouts").get(name)) { "Missing input contract: $name" }
 }
 
@@ -40,8 +60,11 @@ internal fun validatePluginCombination(algorithm: String?, format: String?, secu
         format == "PYTORCH_STATE_DICT" && (mode == null || mode == "GLOBAL_ONLY"))) {
         "Secure training requires enabled Paillier custody and floating-point PyTorch FedAvg without personalization."
     }
-    val aggregation = contract("algorithms", algorithm) ?: return // Other platform-side aggregation implementations
+    val aggregation = requireNotNull(contract("algorithms", algorithm)) { "Unknown aggregation algorithm: $algorithm" }
     val model = requireNotNull(contract("models", modelPlugin)) { "Unknown runtime model plugin: $modelPlugin" }
+    require(mode == null || mode == "GLOBAL_ONLY" || (mode == "LOCAL_ADAPTATION" && model.path("localAdaptation").asBoolean())) {
+        "$modelPlugin does not support personalization mode $mode"
+    }
     require(aggregation.path("formats").any { it.asText() == format } && model.path("formats").any { it.asText() == format }) {
         "$modelPlugin and $algorithm do not support the selected format $format."
     }

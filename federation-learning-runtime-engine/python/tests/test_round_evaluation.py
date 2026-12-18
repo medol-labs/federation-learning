@@ -14,6 +14,49 @@ from gemifl.runtime.node import RuntimeHandler
 
 
 class RoundEvaluationTest(unittest.TestCase):
+    def test_pinned_holdouts(self):
+        from gemifl.runtime.evaluation import evaluate_holdout
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            datasets, plan = {}, {}
+            for role, value in (("test", 60), ("validation", 10)):
+                raw = f"a,b,c,y\n{value},0,0,1\n".encode()
+                pin = dict(id=role, version="v1", sha256=hashlib.sha256(raw).hexdigest())
+                plan[role + "Dataset"] = pin
+                (root / role).write_bytes(raw)
+                manifest = role + ".json"
+                datasets[role] = dict(role=role, manifest=manifest)
+                (root / manifest).write_text(json.dumps(dict(pin, featureSchemaId="s", file=role,
+                                                             features=["a","b","c"], label="y")))
+            (root / "index").write_text(json.dumps(dict(datasets=datasets)))
+            with patch.dict("os.environ", RUNTIME_ENGINE_EVALUATION_CONFIG=str(root / "index")):
+                request = dict(self.request(), featureSchemaId="s", modelScope="GLOBAL", selectedForJob=True)
+                self.assertEqual(evaluate(dict(request, validationDataset=plan["validationDataset"]))["truePositiveCount"], 0)
+                self.assertEqual(evaluate_holdout(request, plan)["truePositiveCount"], 1)
+                with ThreadingHTTPServer(("127.0.0.1", 0), RuntimeHandler) as server:
+                    thread = Thread(target=server.handle_request, daemon=True)
+                    thread.start()
+                    payload = dict(request, evaluationConfig=dict(plan, mode="CENTRAL_VALIDATION"))
+                    post = Request(f"http://127.0.0.1:{server.server_port}/evaluations/test",
+                                   data=json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
+                    with urlopen(post, timeout=5) as response:
+                        report = json.load(response)
+                    thread.join(timeout=5)
+                    self.assertEqual(report["testDatasetDigest"], plan["testDataset"]["sha256"])
+                    self.assertNotIn("validationDatasetDigest", report)
+                with self.assertRaisesRegex(ValueError, "Unknown validation"):
+                    evaluate(dict(request, validationDataset=plan["testDataset"]))
+                with self.assertRaisesRegex(ValueError, "must differ"):
+                    evaluate_holdout(request, dict(plan, testDataset=plan["validationDataset"]))
+                with self.assertRaisesRegex(ValueError, "selected global"):
+                    evaluate_holdout(dict(request, selectedForJob=False), plan)
+                parts = [dict(file=name, sha256=plan[name + "Dataset"]["sha256"]) for name in ("validation", "test")]
+                (root / "test.json").write_text(json.dumps(dict(shards=parts, featureSchemaId="s", version="v1")))
+                plan["testDataset"]["sha256"] = hashlib.sha256(
+                    b"".join(bytes.fromhex(part["sha256"]) for part in parts)).hexdigest()
+                with self.assertRaisesRegex(ValueError, "share a shard"):
+                    evaluate_holdout(request, plan)
+
     def test_participant_reports_and_merge_over_http(self):
         from gemifl.runtime.federated_evaluation import merge
         spec = dict(taskType="BINARY_CLASSIFICATION", features=["a", "b", "c"], label="y")

@@ -1,7 +1,48 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import examples from "../src/domain/model-input-examples.json" with { type: "json" };
-import { inputError, inputLayout, taskOptions, normalizationFields, missingPolicies } from "../src/domain/model-input-validation.ts";
+import { compatibleOptions, inputError, inputLayout, taskOptions, normalizationFields, missingPolicies } from "../src/domain/model-input-validation.ts";
+
+test("training selectors filter deployment profiles and aggregation capabilities", () => {
+  const plugin = "PYTORCH_LSTM_CLASSIFIER";
+  const plain = compatibleOptions(plugin, false);
+  assert.ok(plain.profile("tabular"));
+  assert.ok(!plain.profile("pytorch-vision"));
+  assert.ok(plain.algorithms.has("FEDAMP"));
+  assert.ok(!plain.algorithms.has("FEDREP"));
+  assert.ok(!plain.algorithms.has("FED_AVG_JSON"));
+  assert.ok(!compatibleOptions(plugin, true).algorithms.has("FEDAMP"));
+  assert.equal(compatibleOptions("SKLEARN_LOGISTIC_REGRESSION", true).algorithms.size, 0);
+});
+
+test("architecture and training options enforce bounds and coupled schedule fields", () => {
+  const code = "PYTORCH_GRU_CLASSIFIER";
+  const check = options => inputError(inputLayout(code), JSON.stringify({...examples[code], ...options}));
+  assert.equal(check({modelArchitectureConfig:{hiddenSize:16}, trainingOptions:{lrStepSize:2,lrGamma:.5}}), "");
+  assert.ok(check({modelArchitectureConfig:{numLayers:0}}));
+  assert.ok(check({trainingOptions:{lrStepSize:2}}));
+});
+
+test("image architectures only expose settings implemented by the selected plugin", () => {
+  function check(code, modelArchitectureConfig) {
+    return inputError(inputLayout(code), JSON.stringify({ ...examples[code], modelArchitectureConfig }));
+  }
+  assert.equal(check("RESNET", {stage1Blocks: 1, stage4Blocks: 3}), "");
+  assert.ok(check("RESNET", {stage1Blocks: 0}));
+  assert.equal(check("DENSENET", {growthRate: 12, block2Layers: 5, smallInputs: true}), "");
+  assert.ok(check("DENSENET", {stage1Blocks: 3}));
+  assert.equal(check("DENSENET121", {dropout: .2}), "");
+  assert.ok(check("DENSENET121", {growthRate: 8}));
+});
+
+test("TabNet contract accepts decision widths but not sequence parameters", () => {
+  const code = "PYTORCH_TABNET_CLASSIFIER";
+  const check = modelArchitectureConfig => inputError(inputLayout(code),
+    JSON.stringify({ ...examples[code], modelArchitectureConfig }));
+  assert.equal(check({ decisionWidth: 12, attentionWidth: 10, decisionSteps: 4, relaxationFactor: 1.5 }), "");
+  assert.ok(check({ decisionSteps: 0 }));
+  assert.ok(check({ hiddenSize: 64 }));
+});
 
 test("fixed statistics cover each channel once, followed by static inputs", () => {
   const layout = inputLayout("PYTORCH_GRU_CLASSIFIER");

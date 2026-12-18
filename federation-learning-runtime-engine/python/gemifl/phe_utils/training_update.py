@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 from uuid import UUID
 
@@ -10,6 +11,22 @@ import torch
 from phe import paillier
 
 from .state_dict_sum import encrypt_state
+
+
+def _exchange(send, url, **options):
+    # PUT is idempotent only for the same session, runtime and ciphertext bytes.
+    for attempt in range(3):
+        try:
+            response = send(url, **options)
+            if response.status_code not in (408, 429, 502, 503, 504) or attempt == 2:
+                return response
+            response.close()
+        except requests.exceptions.SSLError:
+            raise
+        except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
 
 
 def protect(config):
@@ -22,7 +39,7 @@ def protect(config):
     if not base.startswith("https://") or owner != enrolled:
         raise ValueError("Trusted custody endpoint and enrolled runtime identity required")
     url = f"{base}/sessions/{sid}"
-    response = requests.get(url + "/public-key", timeout=20, allow_redirects=False, verify=ca)
+    response = _exchange(requests.get, url + "/public-key", timeout=20, allow_redirects=False, verify=ca)
     response.raise_for_status()
     key = response.json()
     n = int(key["modulus"])
@@ -43,7 +60,7 @@ def protect(config):
         tmp.replace(target)
     raw = target.read_bytes()
     token = Path(os.getenv("PAILLIER_RUNTIME_TOKEN_FILE") or enrollment/"token").read_text().strip()
-    response = requests.put(f"{url}/updates/{owner}", data=raw, timeout=180, allow_redirects=False, verify=ca,
+    response = _exchange(requests.put, f"{url}/updates/{owner}", data=raw, timeout=180, allow_redirects=False, verify=ca,
                             headers={"Content-Type":"application/json", "Authorization":"Bearer "+token})
     if response.status_code != 200 or response.json()["sha256"] != hashlib.sha256(raw).hexdigest():
         raise ValueError("Aggregation engine did not accept this encrypted update")

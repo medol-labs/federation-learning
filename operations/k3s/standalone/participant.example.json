@@ -4,9 +4,9 @@
   "instance": "participant-a",
   "node": "participant-a-01",
   "datasetDir": "/data/federation-learning/datasets",
-  "platformUrl": "https://platform.example.com/api/federation-learning-platform",
-  "supportUrl": "https://platform.example.com/api/federation-learning-support",
-  "agentEndpoint": "https://participant-a.example.com/api/federation-learning-runtime-agent",
+  "platformUrl": "https://platform.example.com:{httpsPort}/api/federation-learning-platform",
+  "supportUrl": "https://platform.example.com:{httpsPort}/api/federation-learning-support",
+  "agentEndpoint": "https://participant-a.example.com:{httpsPort}/api/federation-learning-runtime-agent",
   "runtimeAgentId": "11111111-1111-4111-8111-111111111111",
   "runtimeInfrastructureId": "22222222-2222-4222-8222-222222222222",
   "organizationId": "33333333-3333-4333-8333-333333333333",
@@ -14,34 +14,41 @@
   "images": [
     {
       "name": "fl/federation-learning-participant-console",
-      "newName": "zot.example.com/fl/federation-learning-participant-console",
+      "newName": "{registry}/fl/federation-learning-participant-console",
       "newTag": "0.0.1-SNAPSHOT"
     },
     {
       "name": "fl/federation-learning-runtime-agent",
-      "newName": "zot.example.com/fl/federation-learning-runtime-agent",
+      "newName": "{registry}/fl/federation-learning-runtime-agent",
       "newTag": "0.0.1-SNAPSHOT"
     },
     {
       "name": "postgres",
-      "newName": "zot.example.com/fl/library/postgres",
+      "newName": "{registry}/fl/library/postgres",
       "newTag": "16"
     },
     {
       "name": "umadb/umadb",
-      "newName": "zot.example.com/fl/umadb/umadb",
+      "newName": "{registry}/fl/umadb/umadb",
       "newTag": "0.7.8"
     },
     {
       "name": "apache/apisix",
-      "newName": "zot.example.com/fl/apache/apisix",
+      "newName": "{registry}/fl/apache/apisix",
       "newTag": "3.13.0-debian"
     }
   ],
   "workDir": "/data/federation-learning/training-work",
   "tls": {
-    "image": "zot.example.com/fl/library/nginx:stable-alpine",
     "secretName": "site-tls",
-    "domain": "participant-a.example.com"
+    "domain": "participant-a.example.com",
+    "provider": "auto",
+    "zotDomain": "zot.example.com",
+    "direct": {
+      "registry": "zot.example.com:5000",
+      "platformUrl": "http://platform.example.com:30080/api/federation-learning-platform",
+      "supportUrl": "http://platform.example.com:30080/api/federation-learning-support",
+      "agentEndpoint": "http://participant-a.example.com:30080/api/federation-learning-runtime-agent"
+    }
   }
 }

@@ -32,7 +32,19 @@ internal fun evaluationConfig(raw: String?, mapping: JsonNode?): JsonNode {
     }
     val extra = if (gate == null) 0 else 1
     when (config.path("mode").textValue()) {
-        "CENTRAL_VALIDATION" -> require(config.size() == 1 + extra) { "Unexpected central validation settings" }
+        "CENTRAL_VALIDATION" -> {
+            val pins = listOfNotNull(config.get("validationDataset"), config.get("testDataset"))
+            require(config.size() == 1 + extra + pins.size) { "Unexpected central validation settings" }
+            require(!config.has("testDataset") || config.has("validationDataset")) { "Pin validation before test" }
+            for (pin in pins) {
+                require(pin.size() == 3 && pin.path("id").textValue().orEmpty().matches(Regex("[a-zA-Z0-9_-]{1,128}")) &&
+                    !pin.path("version").textValue().isNullOrBlank() && pin.path("sha256").textValue().orEmpty().matches(Regex("[a-f0-9]{64}"))) {
+                    "Dataset requires id, version and SHA-256"
+                }
+            }
+            require(pins.map { it.get("id") }.distinct().size == pins.size &&
+                pins.map { it.get("sha256") }.distinct().size == pins.size) { "Test and validation sets must differ" }
+        }
         "FEDERATED_VALIDATION" -> {
             require(!mapping?.path("taskType")?.textValue().isNullOrBlank()) { "Federated validation requires taskType" }
             val datasets = config.path("validationDatasets")

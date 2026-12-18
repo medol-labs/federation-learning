@@ -14,6 +14,10 @@ test('renders isolated Rancher-managed K3s sites with business-selected dynamic 
         mkdirSync(join(root, 'scripts'), {recursive: true});
         const script = join(root, 'scripts/prepare-k3s-site.mjs');
         cpSync(join(project, 'scripts/prepare-k3s-site.mjs'), script);
+        for (const file of ['operations/k3s/scripts/site-ingress.mjs', 'operations/rancher/prod/configuration.json']) {
+            mkdirSync(dirname(join(root, file)), {recursive: true});
+            cpSync(join(project, file), join(root, file));
+        }
         for (const env of ['prod', 'test']) {
             cpSync(join(project, `operations/k3s/environments/${env}/sites`), join(root, `operations/k3s/environments/${env}/sites`), {recursive: true});
             mkdirSync(join(root, `operations/model/${env}`), {recursive: true});
@@ -41,18 +45,28 @@ test('renders isolated Rancher-managed K3s sites with business-selected dynamic 
         assert.match(central.yaml, /path: \/data\/federation-learning\/uploads/);
         const platformResources = JSON.parse(readFileSync(join(central.output, 'site-resources.yaml'))).items;
         assert.deepEqual(platformResources.find(item => item.kind === 'Role').rules.flatMap(rule => rule.resources).sort(), ['jobs', 'services']);
-        assert.match(central.yaml, /zot.example.com\/fl\/library\/postgres:16/);
-        assert.match(central.yaml, /hostPort: 443/);
-        assert.match(central.yaml, /server_name rancher.example.com/);
-        assert.match(central.yaml, /server_name zot.example.com/);
-        assert.match(central.yaml, /proxy_request_buffering off/);
-        assert.match(central.yaml, /name: FILE_UPLOAD_PUBLIC_BASE_URL\s+value: https:\/\/platform.example.com\/api\/federation-learning-support/);
+        assert.match(central.yaml, /zot.example.com:8443\/fl\/library\/postgres:16/);
+        assert.doesNotMatch(central.yaml, /hostPort:|nodePort:|site-https|rancher.example.com|HelmChartConfig/);
+        assert.match(central.yaml, /host: zot.example.com/);
+        assert.match(central.yaml, /kind: EndpointSlice/);
+        assert.match(central.yaml, /host: platform.example.com/);
+        const chart = JSON.parse(readFileSync(join(central.output, 'traefik-config.yaml')));
+        const bootstrap = JSON.parse(readFileSync(join(central.output, 'registry-bootstrap.yaml')));
+        assert.deepEqual(bootstrap.items.map(i => i.kind), ['Service', 'EndpointSlice', 'Ingress']);
+        assert.ok(bootstrap.items.every(i => i.metadata.namespace === 'federation-learning-platform'));
+        const {ports} = JSON.parse(chart.spec.valuesContent);
+        assert.equal(ports.web.expose.default, false);
+        assert.equal(ports.websecure.exposedPort, 8443);
+        assert.match(central.yaml, /name: FILE_UPLOAD_PUBLIC_BASE_URL\s+value: https:\/\/platform.example.com:8443\/api\/federation-learning-support/);
+        assert.match(run({...platform, tls: {...platform.tls, provider: 'traefik', httpsPort: 9443}}).stderr, /same Traefik/);
         assert.doesNotMatch(central.yaml, /name: (training-engine|aggregation-engine)/);
         const participant = JSON.parse(readFileSync(join(project, 'operations/k3s/standalone/participant.example.json')));
         const first = render({...participant, imagePullSecret: 'registry-pull', javaTrustStoreSecret: 'java-ca', engineCaSecret: 'service-ca'});
         assert.match(first.yaml, /name: RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_MODE\s+value: kubernetes/);
-        assert.match(first.yaml, /name: RUNTIME_AGENT_ENDPOINT\s+value: https:\/\/participant-a.example.com\/api\/federation-learning-runtime-agent/);
-        assert.match(first.yaml, /name: FEDERATION_LEARNING_SUPPORT_URL\s+value: https:\/\/platform.example.com\/api\/federation-learning-support/);
+        assert.match(first.yaml, /name: RUNTIME_AGENT_ENDPOINT\s+value: https:\/\/participant-a.example.com:8443\/api\/federation-learning-runtime-agent/);
+        assert.match(first.yaml, /name: FEDERATION_LEARNING_SUPPORT_URL\s+value: https:\/\/platform.example.com:8443\/api\/federation-learning-support/);
+        assert.match(first.yaml, /host: participant-a.example.com/);
+        assert.doesNotMatch(first.yaml, /nodePort:|kind: EndpointSlice|site-https/);
         assert.match(first.yaml, /automountServiceAccountToken: true/);
         assert.match(first.yaml, /kind: RoleBinding/);
         assert.doesNotMatch(first.yaml, /kind: ClusterRole|name: training-engine|prestarted|fl\/federation-learning-runtime-engine:/);
@@ -67,7 +81,7 @@ test('renders isolated Rancher-managed K3s sites with business-selected dynamic 
         assert.deepEqual(role.rules.flatMap(rule => rule.resources).sort(), ['deployments', 'pods', 'services']);
         const second = render({...participant, instance: 'participant-b', node: 'participant-b-01',
             tls: {...participant.tls, domain: 'participant-b.example.com'},
-            agentEndpoint: 'https://participant-b.example.com/api/federation-learning-runtime-agent',
+            agentEndpoint: 'https://participant-b.example.com:8443/api/federation-learning-runtime-agent',
             runtimeAgentId: '44444444-4444-4444-8444-444444444444'});
         assert.notEqual(second.output, first.output);
         assert.match(second.yaml, /participant-b-01/);
@@ -75,11 +89,30 @@ test('renders isolated Rancher-managed K3s sites with business-selected dynamic 
         const rerendered = spawnSync('kubectl', ['kustomize', first.output], {encoding: 'utf8'});
         assert.equal(rerendered.stdout, first.yaml);
         assert.match(render({...participant, environment: 'test'}).yaml, /federation-learning-runtime-agent-test-config/);
-        const withoutTls = render({...participant, instance: 'external-proxy', tls: undefined});
+        const withoutTls = render({...participant, ...participant.tls.direct, instance: 'external-proxy', tls: undefined, images: []});
         assert.doesNotMatch(withoutTls.yaml, /hostPort: 443/);
+        const legacy = render({...participant, ...participant.tls.direct, images: [], instance: 'legacy', tls: {
+            image: 'nginx:stable-alpine', domain: 'participant-a.example.com', secretName: 'site-tls'
+        }, agentEndpoint: 'https://participant-a.example.com/api/federation-learning-runtime-agent'});
+        assert.match(legacy.yaml, /hostPort: 443/);
+        assert.match(run({...participant, ...participant.tls.direct, tls: {...participant.tls, provider: 'traefik', httpsPort: 0}}).stderr, /Invalid ingress/);
         const invalid = run({...participant, platformUrl: 'file:///tmp/platform'});
         assert.notEqual(invalid.status, 0);
         assert.match(invalid.stderr, /platformUrl must be an HTTP/);
+        const modelPath = join(root, 'operations/model/prod/operations-model.json');
+        const model = JSON.parse(readFileSync(modelPath));
+        model.environments.find(e => e.name === 'prod').traefik.enabled = false;
+        writeFileSync(modelPath, JSON.stringify(model));
+        for (const site of [platform, participant]) {
+            const direct = render(site);
+            assert.match(direct.yaml, /nodePort: 30080/);
+            assert.match(direct.yaml, /zot.example.com:5000\/fl/);
+            assert.match(direct.yaml, /http:\/\/platform.example.com:30080\/api/);
+            assert.doesNotMatch(direct.yaml, /kind: Ingress|site-https|EndpointSlice|:8443|\{registry\}/);
+            for (const f of ['traefik-config.yaml', 'registry-bootstrap.yaml']) {
+                assert.throws(() => readFileSync(join(direct.output, f)), {code: 'ENOENT'});
+            }
+        }
     } finally {
         rmSync(root, {recursive: true, force: true});
     }

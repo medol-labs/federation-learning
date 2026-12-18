@@ -68,12 +68,13 @@ class HomoTabNetClassifer:
         net_config["optimizer_fn"] = optim.Adam
         if "gradientClippingNorm" in self.config.model_parameter:
             net_config["clip_value"] = self.config.get_model_parameter("gradientClippingNorm")
-        net_config["optimizer_params"] = {"lr":self.lr}
+        options = (self.config.model_parameter.get("modelInputConfig") or {}).get("trainingOptions", {})
+        net_config["optimizer_params"] = {"lr": self.lr, "weight_decay": options.get("weightDecay", 0)}
         # Decay LR
         net_config["scheduler_fn"] = optim.lr_scheduler.StepLR
         net_config["scheduler_params"] = {
-            "step_size": 50,  # how to use learning rate scheduler
-            "gamma": 0.9
+            "step_size": options.get("lrStepSize", 50),
+            "gamma": options.get("lrGamma", 0.9)
         }
         self.model = TabNetClassifier(**net_config)
         if self.config.get_model_parameter("modelInputConfig"):
@@ -110,6 +111,10 @@ class HomoTabNetClassifer:
             self.set_weights(self.best_model_wts)
 
     def train_one_epoch(self):
+        self.train_epochs(1)
+
+    def train_epochs(self, epochs):
+        # Each fit creates a fresh optimizer and scheduler, even with warm_start.
         train_x, train_y = self.dataloaders["train"]
         if self.best_model_wts:
             self.warm_start = True
@@ -118,14 +123,15 @@ class HomoTabNetClassifer:
                        eval_metric=['balanced_accuracy'],
                        batch_size=self.train_batch_size,
                        warm_start=self.warm_start,
-                       max_epochs=1)
+                       max_epochs=epochs)
 
-        current_loss = np.mean(self.model.history['loss'])
+        current_loss = self.model.history['loss'][-1]
 
         self.__train_eval(current_loss)
 
     def __train_eval(self, current_loss):
-        epoch_loss = current_loss / self.data_sizes["train"]
+        # TabNet history already contains a sample-weighted mean for the epoch.
+        epoch_loss = current_loss
         #epoch_acc = current_corrects.double() / self.data_sizes[phase]
         if epoch_loss < self.best_loss:
             self.best_loss = epoch_loss

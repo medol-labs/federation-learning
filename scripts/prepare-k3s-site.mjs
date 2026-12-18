@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {traefikConfig, siteIngress, externalHttpService} from '../operations/k3s/scripts/site-ingress.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 if (process.argv.length !== 4 || process.argv[2] !== '--config') {
@@ -18,6 +19,30 @@ if (!existsSync(join(source, 'kustomization.yaml'))) throw new Error(`Generate t
 const model = JSON.parse(readFileSync(join(root, 'operations/model', environment, 'operations-model.json'), 'utf8'));
 const namespace = model.name;
 const participant = site === 'participant';
+const access = model.environments.find(e => e.name === environment)?.traefik;
+if (config.tls?.provider === 'auto') {
+    const {direct} = config.tls;
+    if (access?.enabled) {
+        config.tls.provider = 'traefik';
+        config.tls.httpsPort = access.httpsPort;
+        for (const key of ['platformUrl', 'supportUrl', 'agentEndpoint', 'supportPublicUrl']) {
+            if (config[key]) config[key] = config[key].replace('{httpsPort}', String(access.httpsPort));
+        }
+    } else {
+        if (!direct?.registry) throw new Error('Configure tls.direct.registry for deployments without Traefik');
+        for (const key of participant ? ['platformUrl', 'supportUrl', 'agentEndpoint'] : ['supportPublicUrl']) {
+            if (!direct[key]) throw new Error(`Configure tls.direct.${key} for deployments without Traefik`);
+            config[key] = direct[key];
+        }
+        delete config.tls;
+    }
+    const registry = access?.enabled ? config.tls.zotDomain + ':' + access.httpsPort : direct.registry;
+    for (const image of config.images ?? []) {
+        if (image.newName?.startsWith('{registry}/')) image.newName = image.newName.replace('{registry}', registry);
+    }
+} else if (access && config.tls?.provider === 'traefik' && !access.enabled) {
+    throw new Error('Traefik is disabled; migrate the site to tls.provider=auto with direct endpoints');
+}
 const app = participant ? 'federation-learning-runtime-agent' : 'federation-learning-platform';
 const appEnv = {PLATFORM_RUNTIME_K3S_ENABLED: 'false', SERVER_FORWARD_HEADERS_STRATEGY: 'framework'};
 const resources = [];
@@ -111,7 +136,33 @@ if (participant) {
             roleRef: {apiGroup: 'rbac.authorization.k8s.io', kind: 'Role', name: evaluationAccount}}
     );
 }
-if (config.tls) {
+let controller;
+let siteOrigin;
+if (config.tls?.provider === 'traefik') {
+    const tls = config.tls;
+    const port = tls.httpsPort ?? access?.httpsPort ?? 8443;
+    controller = traefikConfig(port);
+    siteOrigin = new URL(`https://${tls.domain}:${port}`).origin;
+    resources.push(siteIngress({domain: tls.domain, secretName: tls.secretName, name: 'site-api', service: 'apisix', port: 9080}));
+    patches.push({target: {kind: 'Service', name: 'apisix'}, patch: JSON.stringify([
+        {op: 'replace', path: '/spec/type', value: 'ClusterIP'},
+        {op: 'remove', path: '/spec/ports/0/nodePort'}
+    ])});
+    if (participant) {
+        if (new URL(config.agentEndpoint).origin !== siteOrigin) throw new Error('agentEndpoint must match the site HTTPS origin');
+    } else {
+        const rancher = JSON.parse(readFileSync(join(root, 'operations/rancher', environment, 'configuration.json')));
+        if (rancher.mode !== 'helm' || rancher.site !== site || rancher.tlsTermination !== 'ingress' ||
+            rancher.ingressClassName !== 'traefik' || rancher.httpsPort !== port) {
+            throw new Error('Platform Rancher must use the same Traefik ingress and httpsPort');
+        }
+        if (new Set([tls.domain, tls.zotDomain, rancher.hostname]).size !== 3) throw new Error('Use distinct ingress domains');
+        const [registry, endpoints] = externalHttpService('site-registry', tls.zotUpstream);
+        resources.push(registry, endpoints, siteIngress({domain: tls.zotDomain, secretName: tls.secretName,
+            name: 'site-registry', service: registry.metadata.name, port: registry.spec.ports[0].port}));
+    }
+} else if (config.tls) {
+    if (config.tls.provider && config.tls.provider !== 'nginx') throw new Error('Unsupported TLS provider');
     const tls = config.tls;
     const domains = [tls.domain, ...(site === 'platform' ? [tls.rancherDomain, tls.zotDomain] : [])];
     if (!tls.image || !tls.secretName || domains.some(domain => !/^[a-zA-Z0-9.-]+$/.test(domain ?? ''))) {
@@ -166,7 +217,7 @@ ${routes.map(route => `server {
     );
 }
 for (const backend of participant ? [app] : [app, 'federation-learning-support']) {
-    const publicSupportUrl = config.supportPublicUrl ?? (config.tls ? `https://${config.tls.domain}/api/federation-learning-support` : undefined);
+    const publicSupportUrl = config.supportPublicUrl ?? (config.tls ? `${siteOrigin ?? 'https://' + config.tls.domain}/api/federation-learning-support` : undefined);
     const support = backend === 'federation-learning-support';
     const backendVolumes = [
         ...(config.javaTrustStoreSecret ? [{name: 'java-truststore', secret: {secretName: config.javaTrustStoreSecret}}] : []),
@@ -197,6 +248,18 @@ if (imagePullSecret) patches.push({target: {kind: 'Deployment'}, patch: JSON.str
 const output = join(root, 'operations/k3s/overlays/standalone', environment, site, instance);
 mkdirSync(output, {recursive: true});
 const write = (name, object) => writeFileSync(join(output, name), JSON.stringify(object, null, 2) + '\n');
+if (!controller) {
+    for (const file of ['traefik-config.yaml', 'registry-bootstrap.yaml']) rmSync(join(output, file), {force: true});
+}
+if (controller) {
+    write('traefik-config.yaml', controller);
+    if (!participant) {
+        // Bootstrap the registry before pulling workloads through its public hostname.
+        write('registry-bootstrap.yaml', {apiVersion: 'v1', kind: 'List', items: resources.filter(
+            item => item.metadata.name === 'site-registry' || item.metadata.name === 'site-registry-external'
+        ).map(item => ({...item, metadata: {...item.metadata, namespace}}))});
+    }
+}
 write('application.yaml', {apiVersion: 'apps/v1', kind: 'Deployment', metadata: {name: app}, spec: {
     replicas: 1,
     ...(participant ? {strategy: {type: 'Recreate', rollingUpdate: null}} : {}),

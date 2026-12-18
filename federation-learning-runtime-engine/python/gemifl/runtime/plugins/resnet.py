@@ -10,7 +10,7 @@ class ResNetPlugin(LegacyModelPlugin):
 
     def build_network(self, spec):
         from gemifl.algorithms.models_python.algos.HomoResNet import ResNet, BasicBlock
-        return ResNet(BasicBlock, **self.initial_network_config(spec, "image-v1"))
+        return ResNet(BasicBlock, **self.initial_network_config(spec, "resnet-image-v1"))
 
     code = "PYTORCH_RESNET_CLASSIFIER"
     aliases = ("RESNET", "HOMO_RESNET", "HomoResNet")

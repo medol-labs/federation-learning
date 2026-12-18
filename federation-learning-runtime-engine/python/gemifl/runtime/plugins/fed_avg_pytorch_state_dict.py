@@ -46,7 +46,7 @@ class FedAvgPytorchStateDictAggregationPlugin:
             if weighted_state is None:
                 weighted_state = self._empty_weighted_state(state_dict)
                 reference_state = state_dict
-            self._accumulate(weighted_state, state_dict, train_size, update_path)
+            self._accumulate(weighted_state, reference_state, state_dict, train_size, update_path)
             total_size += train_size
 
         if total_size == 0:
@@ -115,20 +115,22 @@ class FedAvgPytorchStateDictAggregationPlugin:
 
     def _empty_weighted_state(self, state_dict: dict) -> dict:
         return {
-            key: torch.zeros_like(value, dtype=torch.float64)
+            key: torch.zeros_like(value, dtype=torch.complex128 if value.is_complex() else torch.float64)
             for key, value in state_dict.items()
             if torch.is_tensor(value) and (value.is_floating_point() or value.is_complex())
         }
 
-    def _accumulate(self, weighted_state: dict, state_dict: dict, train_size: int, artifact_path: str) -> None:
-        missing_keys = set(weighted_state.keys()) - set(state_dict.keys())
-        if missing_keys:
-            raise ValueError(f"PyTorch state_dict is missing keys {sorted(missing_keys)}: {artifact_path}")
-        for key in weighted_state:
+    def _accumulate(self, weighted_state, reference, state_dict, train_size, artifact_path):
+        if not weighted_state or reference.keys() != state_dict.keys():
+            raise ValueError(f"Empty or mismatched PyTorch state_dict keys: {artifact_path}")
+        for key, expected in reference.items():
             value = state_dict[key]
-            if not torch.is_tensor(value):
-                raise ValueError(f"PyTorch state_dict key is not a tensor: {key}")
-            weighted_state[key] += value.to(dtype=torch.float64) * train_size
+            if not torch.is_tensor(value) or value.shape != expected.shape or value.dtype != expected.dtype:
+                raise ValueError(f"Incompatible PyTorch parameter {key}: {artifact_path}")
+            if key in weighted_state:
+                if not torch.isfinite(value).all():
+                    raise ValueError(f"Non-finite PyTorch parameter {key}: {artifact_path}")
+                weighted_state[key] += value.to(dtype=weighted_state[key].dtype) * train_size
 
     def _finalize(self, weighted_state: dict, reference_state: dict, total_size: int) -> dict:
         aggregated_state = {}

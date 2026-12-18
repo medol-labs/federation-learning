@@ -1,0 +1,8 @@
+environments:
+  prod:
+    # Independent TLS endpoint when the shared controller is disabled.
+    rancher:
+      httpsPort: 9443
+    traefik:
+      enabled: true
+      httpsPort: 8443

@@ -29,6 +29,8 @@ class ArtifactTrainingMetadata(
         val metadata = with(config) {
             mapOf(
                 "schemaVersion" to 1, "initialModelId" to initialModelId,
+                "evaluationConfig" to evaluationConfig?.takeIf(String::isNotBlank)?.let { mapper.readTree(it) }
+                    ?.takeIf { it.has("testDataset") },
                 "initialModelVersion" to initialModelVersion, "initialModelArtifactDigest" to initialModelArtifactDigest,
                 "runtimeEngineProfileId" to runtimeEngineProfileId, "runtimeEnginePluginProfile" to runtimeEnginePluginProfile,
                 "runtimeEngineImage" to runtimeEngineImage, "runtimeEngineImageDigest" to runtimeEngineImageDigest,

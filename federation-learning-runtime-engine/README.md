@@ -6,6 +6,140 @@ state, model versioning, and model-parameter transport. This project only runs a
 single platform-dispatched training or aggregation step inside one runtime
 container.
 
+## Training preflight and pinned holdouts
+
+Deploy the engine before upgrading the platform. The platform calls
+`POST /training/preflight` for initialization and aggregation before submission;
+an older engine without this route cannot accept new training submissions.
+The initializer checks built-in initialization or an uploaded checkpoint and
+reads the pinned central evaluation manifests. Agent jobs check the enabled
+model plugin on their actual engine at submission.
+
+Prepare a new directory per evaluation release. Each manifest must specify
+`featureSchemaId`, `version`, and `file` plus `sha256` (or multiple `shards`).
+Include the feature/label and model-specific fields required by the scorer.
+Run where the evaluation files are stored:
+
+```sh
+PYTHONPATH=python python -m gemifl.runtime.holdout_catalog /evaluation/release-1 \
+  --schema-id "$FEATURE_SCHEMA_ID" --validation val1 validation.json --test test1 test.json
+```
+
+Mount the directory read-only, set `RUNTIME_ENGINE_EVALUATION_CONFIG` to its
+`index.json` and use the printed JSON as `evaluationConfig`. For Kubernetes
+evaluation jobs use the configured per-schema manifest path for the index.
+Optional repeated `--training PATH` arguments compare file digests locally;
+never transfer participant data for this check. Separate subjects before
+export: digest checks cannot detect overlapping subjects in different files.
+
+## Training configuration and checkpoint validation
+
+The plugin contract declares optional settings inside `modelInputConfig`.
+For example, extend a mapped LSTM/GRU classifier input with:
+
+```json
+{
+  "modelArchitectureConfig": {
+    "hiddenSize": 24, "numLayers": 2, "headSize": 16,
+    "dropout": 0.1, "bidirectional": true
+  },
+  "trainingOptions": {"weightDecay": 0.001, "lrStepSize": 4, "lrGamma": 0.8}
+}
+```
+
+The head dropout and dimensions apply to sequence classifiers only. Training
+options also apply to the BiLSTM, event GRU, GRU-D and TabNet layouts. The scheduler
+steps after local epochs and restarts each round; supply both schedule fields
+or neither. Omitted settings preserve previous defaults.
+
+For TabNet, use the following optional fields inside the existing input mapping.
+Feature count and output dimensions still come from `features` and `classCount`.
+The relaxation factor is independent of the learning-rate multiplier.
+
+```json
+{
+  "modelArchitectureConfig": {
+    "decisionWidth": 12, "attentionWidth": 10,
+    "decisionSteps": 4, "relaxationFactor": 1.5
+  },
+  "trainingOptions": {"weightDecay": 0.001, "lrStepSize": 10, "lrGamma": 0.8}
+}
+```
+
+For Support uploads the platform verifies the catalog SHA-256 and calls
+`POST /initial-models/validate` before dispatching the first round. Register
+older uploads again if their catalog digest was calculated from the URI
+instead of the file contents, then select the new version in the run config.
+Validation accepts logistic JSON or PyTorch state dictionaries, not arbitrary
+pickle objects. Text models need a local `pretrainedDirectory` in the engine
+evaluation manifest (or the per-configuration manifest). Raw tensors cannot
+prove feature semantics; preserve the original column order and normalization.
+
+### Image classifiers
+
+Choose one architecture mapping inside `modelInputConfig.modelArchitectureConfig`.
+Class order, input size and RGB normalization remain in the image mapping.
+
+| Plugin | Example architecture settings |
+| --- | --- |
+| RESNET (BasicBlock) | `{"stage1Blocks":3,"stage2Blocks":4,"stage3Blocks":6,"stage4Blocks":3}` |
+| DENSENET | `{"growthRate":12,"initialFeatures":24,"block1Layers":8,"block2Layers":12,"block3Layers":16,"compression":0.5,"smallInputs":false,"dropout":0.1}` |
+| DENSENET121 (torchvision) | `{"dropout":0.1}` |
+
+The torchvision topology is fixed. The other two plugins derive their network
+dimensions from the same mapping for initialization, training and evaluation.
+Changing stage depth requires compatible initial weights or a new built-in initialization.
+
+## Independent holdouts
+
+For central evaluation, set `RUNTIME_ENGINE_EVALUATION_CONFIG` to a trusted
+engine-side JSON index. Paths are relative to this index, not supplied by users:
+
+```json
+{"datasets":{
+  "val01":{"role":"validation","manifest":"validation/manifest.json"},
+  "test01":{"role":"test","manifest":"test/manifest.json"}
+}}
+```
+
+Each manifest uses the existing evaluation format with a matching
+`featureSchemaId`, `version`, file or shards, SHA-256 and input mapping.
+Pin the two datasets in the training configuration's `evaluationConfig`:
+
+```json
+{
+  "mode":"CENTRAL_VALIDATION",
+  "validationDataset":{"id":"val01","version":"v1","sha256":"<validation digest>"},
+  "testDataset":{"id":"test01","version":"v1","sha256":"<test digest>"}
+}
+```
+
+Replace the placeholders with lowercase 64-character evaluation digests.
+Only validation is used for round selection. Keep independent subjects in
+each split. The offline evaluator rejects shared shard hashes, but distinct
+file hashes do not establish subject independence.
+For new training jobs the platform snapshots the evaluation plan during model
+registration. After job completion, the selected global model is automatically
+queued once its validation metrics arrive. The worker uses the evaluation
+runtime and calls `POST /evaluations/test` with the checkpoint, model metadata
+and pinned plan. The model catalog records `evaluationSummary.independentTest`
+separately from validation and selection. Failed calls retry after 30 and 60
+seconds. Interrupted workers release their claim after 20 minutes.
+No test is scheduled for validation-only configurations or older snapshots
+without an independent test pin. Deploy the updated engine image before enabling
+this feature, with both datasets available under the evaluation mount.
+
+For manual verification on the engine with the same index:
+
+```bash
+PYTHONPATH=python python3 scripts/evaluate-holdout.py selected.pt selected.json
+```
+
+The JSON must include `selectedForJob: true`, `modelScope: "GLOBAL"`,
+`modelPlugin`, `modelArtifactDigest`, `featureSchemaId`, `modelInputConfig`,
+the pinned `evaluationConfig` and, if required, `trainingRunConfigurationId`.
+The command prints metrics to stdout; it does not update platform model selection.
+
 ## Runtime Boundary
 
 The Federation Learning platform handles:

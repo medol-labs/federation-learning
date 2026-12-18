@@ -10,7 +10,7 @@ def sequence_scores(plugin, raw, config, data, rows):
     import torch
     from .plugins.registry import get_model_plugin
     implementation = get_model_plugin(plugin)
-    contract = config["sequenceContract"]
+    contract = dict(config["sequenceContract"], architecture=config["modelInputConfig"].get("modelArchitectureConfig"))
     if "eventsField" in contract:
         ordered = [contract["eventsField"], *contract["staticFields"]]
         if contract["label"] != label:

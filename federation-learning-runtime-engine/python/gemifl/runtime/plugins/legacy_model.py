@@ -59,11 +59,18 @@ class LegacyModelPlugin:
         epochs = int(legacy_config["model_parameter"].get("epochs", 1))
         task_type = legacy_config["model_parameter"].get("task_type", "multiclass")
 
-        for _ in range(epochs):
-            model.train_one_epoch()
+        if hasattr(model, "train_epochs"):
+            model.train_epochs(epochs)
+        else:
+            for _ in range(epochs):
+                model.train_one_epoch()
 
-        metrics = model.evaluate(task_type) if getattr(model, "val_data_source", None) else {}
         model.set_best_weight()
+        metrics = model.evaluate(task_type) if getattr(model, "val_data_source", None) else {}
+        if "loss" not in metrics and getattr(model, "best_loss", None) is not None:
+            import math
+            if math.isfinite(model.best_loss):
+                metrics["loss"] = float(model.best_loss)
         model.dumpfile()
         if self.code == "PYTORCH_TABNET_CLASSIFIER":
             params["model_save"] += ".zip"

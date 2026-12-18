@@ -37,7 +37,7 @@ class FedPerPlugin(FedAvgPytorchStateDictAggregationPlugin):
                 or v.is_complex() or not torch.isfinite(v).all() for k, v in state.items()
             ):
                 raise ValueError("Incompatible participant labels or parameter schema")
-            self._accumulate(sums, state, count, str(ref))
+            self._accumulate(sums, reference, state, count, str(ref))
             heads[owner] = {k: v for k, v in state.items() if k.startswith(head + ".") or not v.is_floating_point()}
             total += count
         if not total:

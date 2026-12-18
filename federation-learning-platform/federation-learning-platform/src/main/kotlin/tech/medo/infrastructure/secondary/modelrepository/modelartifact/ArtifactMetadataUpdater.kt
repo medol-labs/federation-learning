@@ -32,9 +32,16 @@ class ArtifactMetadataInbox(
     var selected: Boolean = false
     @Column(columnDefinition = "text")
     var pendingEvaluation: String? = null
+    var testDueAt: java.time.Instant? = null
+    var testAttempts: Int? = null
+    var testStatus: String? = null
+    @Column(columnDefinition = "text")
+    var testReport: String? = null
 }
 
-interface ArtifactMetadataInboxes : JpaRepository<ArtifactMetadataInbox, UUID>
+interface ArtifactMetadataInboxes : JpaRepository<ArtifactMetadataInbox, UUID> {
+    fun findFirstByTestDueAtLessThanEqualOrderByTestDueAtAsc(now: java.time.Instant): ArtifactMetadataInbox?
+}
 
 @Primary
 @Component
@@ -100,6 +107,12 @@ class ArtifactMetadataUpdater(
                 inbox.pendingEvaluation = null
             }
             // Evaluation must not replace registration ownership or tenant metadata.
+            if (row.selectedForJob == true && row.modelScope == "GLOBAL" && row.validationDatasetDigest != null &&
+                inbox.testReport == null && inbox.testDueAt == null &&
+                row.trainingSnapshot?.let { mapper.readTree(it).path("evaluationConfig").hasNonNull("testDataset") } == true) {
+                inbox.testDueAt = java.time.Instant.now()
+            }
+            if (inbox.testDueAt != null || inbox.testReport != null) row.attachTest(mapper, inbox)
             row.projectionUpdatedAt = java.time.LocalDateTime.ofInstant(message.timestamp(), java.time.ZoneOffset.UTC)
             rows.save(row)
         }

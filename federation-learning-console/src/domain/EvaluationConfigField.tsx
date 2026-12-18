@@ -20,6 +20,44 @@ function modeOf(value?: string) {
   }
 }
 
+type Pin = { id?: string; version?: string; sha256?: string };
+function pinError(plan: {validationDataset?: Pin; testDataset?: Pin}) {
+  const {validationDataset: validation, testDataset: test} = plan;
+  if (test && !validation) return "Pin a validation dataset first.";
+  for (const pin of [validation, test]) {
+    if (pin !== undefined && (!/^[A-Za-z0-9_-]{1,128}$/.test(pin.id ?? "") ||
+        !pin.version?.trim() || !/^[a-f0-9]{64}$/.test(pin.sha256 ?? ""))) return "Enter dataset ID, version and SHA-256.";
+  }
+  return test && validation && (test.id === validation.id || test.sha256 === validation.sha256)
+    ? "Test and validation datasets must differ." : "";
+}
+
+function HoldoutFields({raw, change}: {raw?: string; change: (value: string) => void}) {
+  let plan;
+  try { plan = JSON.parse(raw?.trim() || '{"mode":"CENTRAL_VALIDATION"}'); } catch { return null; }
+  if (plan?.mode !== central) return null;
+  return <>
+    {(["validationDataset", "testDataset"] as const).map(key => {
+      const pin = plan[key];
+      const set = (value?: Pin) => change(JSON.stringify({ ...plan, [key]: value }, null, 2));
+      return <fieldset key={key} className="grid gap-2 sm:grid-cols-2">
+        <label className="col-span-full flex items-center gap-2 text-sm font-medium">
+          <input type="checkbox" checked={!!pin} disabled={!pin && key === "testDataset" && !plan.validationDataset}
+            onChange={e => set(e.target.checked ? {} : undefined)} />
+          {key === "testDataset" ? "Independent test dataset" : "Pinned validation dataset"}
+        </label>
+        {pin && ["id", "version", "sha256"].map(field => <label key={field}
+          className={field === "sha256" ? "col-span-full grid gap-1 text-sm" : "grid gap-1 text-sm"}>
+          {field === "sha256" ? "SHA-256" : field === "id" ? "Dataset ID" : "Version"}
+          <input required className="h-9 min-w-0 rounded-md border border-input bg-background px-3"
+            value={pin[field] ?? ""} onChange={e => set({...pin, [field]: e.target.value})} />
+        </label>)}
+      </fieldset>;
+    })}
+    {pinError(plan) && <p className="text-sm text-destructive">{pinError(plan)}</p>}
+  </>;
+}
+
 export default function EvaluationConfigField() {
   const { control } = useFormContext();
   const [selected, select] = useState<string>();
@@ -39,6 +77,7 @@ export default function EvaluationConfigField() {
           <option value={federated}>Federated validation</option>
         </select>
       </label>
+      <HoldoutFields raw={field.value} change={field.onChange} />
       <>
         <FormLabel>Validation &amp; quality gate (JSON)</FormLabel>
         <FormControl><Textarea {...field} value={field.value ?? ""} rows={6} className="font-mono" spellCheck={false}
@@ -54,7 +93,7 @@ export default function EvaluationConfigField() {
               const gateValid = !("qualityGate" in config) || (limits && Object.keys(limits).length &&
                 Object.values(limits).every(v => typeof v === "number" && v >= 0 && v <= 1));
               element.setCustomValidity(!valid ? "Invalid validation configuration." :
-                !gateValid ? "Expected minimumMetrics values between 0 and 1." : "");
+                !gateValid ? "Expected minimumMetrics values between 0 and 1." : pinError(config));
             } catch {
               element.setCustomValidity("Enter a valid validation configuration.");
             }

@@ -38,8 +38,29 @@ class GlobalModelEvaluationRuntime(
     fun <T> withEndpoint(input: SubmitGlobalModelEvaluationInput, action: (String) -> T): T =
         runEngine(input.trainingRunConfigurationId, input.featureSchemaId, input.roundId, true, action)
 
+    fun <T> withTestEndpoint(configurationId: UUID, schemaId: UUID, modelId: UUID, action: (String) -> T): T =
+        runEngine(configurationId, schemaId, modelId, true, action)
+
     fun <T> withInitializer(configurationId: UUID, schemaId: UUID, jobId: UUID, action: (String) -> T): T =
         runEngine(configurationId, schemaId, jobId, false, action)
+
+    fun preflight(configurationId: UUID, schemaId: UUID, jobId: UUID,
+                  action: (tech.medo.trainingorchestration.trainingrunconfigurationcatalog.TrainingRunConfigurationCatalogReadModelProjection, String) -> Unit) {
+        val config = requireNotNull(configurations.findProjectionById(configurationId)) { "Training configuration unavailable" }
+        require(config.featureSchemaId == schemaId) { "Training schema mismatch" }
+        val profile = requireNotNull(profiles.findProjectionById(requireNotNull(config.runtimeEngineProfileId))) {
+            "Runtime engine profile unavailable"
+        }
+        require(config.runtimeEnginePluginProfile == profile.pluginProfile &&
+            config.runtimeEngineImage == profile.runtimeEngineImage &&
+            config.runtimeEngineImageDigest.orEmpty() == profile.imageDigest.orEmpty()) {
+            "Engine profile differs from the training configuration; review the configuration before submission"
+        }
+        val pinned = config.evaluationConfig?.takeIf(String::isNotBlank)?.let {
+            com.fasterxml.jackson.databind.ObjectMapper().readTree(it).has("validationDataset")
+        } == true
+        runEngine(configurationId, schemaId, jobId, pinned) { action(config, it) }
+    }
 
     private fun <T> runEngine(configurationId: UUID, schemaId: UUID, id: UUID, evaluation: Boolean, action: (String) -> T): T {
         if (properties.mode.equals("remote", ignoreCase = true)) return action(aggregation.requireRuntimeEngineEndpoint())
@@ -58,6 +79,8 @@ class GlobalModelEvaluationRuntime(
         val pluginProfile = requireNotNull(configuration.runtimeEnginePluginProfile?.takeIf(String::isNotBlank) ?: profile?.pluginProfile) {
             "Evaluation requires a runtime engine plugin profile."
         }
+        val needsManifest = evaluation ||
+            tech.medo.domain.trainingorchestration.inputLayoutName(configuration.initialModelPlugin) == "text-v1"
         val prefix = if (evaluation) "global-eval" else "initial-model"
         val name = "$prefix-${id.toString().replace("-", "")}-${UUID.randomUUID().toString().take(8)}"
         val label = if (evaluation) "medol.dev/evaluation-round-id" else "medol.dev/initialization-job-id"
@@ -78,7 +101,7 @@ class GlobalModelEvaluationRuntime(
             .addNewEnv().withName("RUNTIME_ENGINE_PORT").withValue("8080").endEnv()
             .addNewEnv().withName("RUNTIME_ENGINE_PLUGIN_PROFILE").withValue(pluginProfile).endEnv()
             .apply {
-                if (evaluation) {
+                if (needsManifest) {
                     addNewEnv().withName("RUNTIME_ENGINE_EVALUATION_CONFIG").withValue("/workspace/evaluation/$schemaId/manifest.json").endEnv()
                     addNewVolumeMount().withName("evaluation-data").withMountPath("/workspace/evaluation").withReadOnly(true).endVolumeMount()
                 }
@@ -87,7 +110,7 @@ class GlobalModelEvaluationRuntime(
             .withPeriodSeconds(2).withTimeoutSeconds(2).endReadinessProbe()
             .endContainer()
             .apply {
-                if (evaluation) addNewVolume().withName("evaluation-data").withNewHostPath().withPath(properties.datasetHostPath).withType("Directory").endHostPath().endVolume()
+                if (needsManifest) addNewVolume().withName("evaluation-data").withNewHostPath().withPath(properties.datasetHostPath).withType("Directory").endHostPath().endVolume()
             }
             .endSpec().endTemplate().endSpec().build()
         try {

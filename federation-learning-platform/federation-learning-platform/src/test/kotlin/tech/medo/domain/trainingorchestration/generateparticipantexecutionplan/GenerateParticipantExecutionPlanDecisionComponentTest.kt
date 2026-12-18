@@ -188,6 +188,30 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
     }
 
     @Test
+    fun uploadedWeightsMustPassEnginePreflight() {
+        val builder = RestClient.builder()
+        val server = MockRestServiceServer.bindTo(builder).build()
+        val bytes = """{"weights":[0.0],"bias":0.0}""".toByteArray()
+        val digest = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes))
+        val id = UUID.randomUUID()
+        val config = configuration().apply {
+            initialModelArtifactUri = "file://$id"
+            initialModelArtifactDigest = "sha256:$digest"
+            modelInputConfig = """{"features":["x"],"label":"y"}"""
+        }
+        val properties = AggregationRuntimeProperties(runtimeEngineEndpoint = "http://engine", supportEndpoint = "http://support")
+        val runtime = GlobalModelEvaluationRuntime(GlobalModelEvaluationProperties(mode = "remote"), properties,
+            Mockito.mock(io.fabric8.kubernetes.client.KubernetesClient::class.java), configurationRepository(config),
+            Mockito.mock(tech.medo.trainingorchestration.runtimeengineprofilecatalog.RuntimeEngineProfileCatalogReadModelRepository::class.java))
+        val service = RuntimeEngineInitialWeights(builder, ObjectMapper(), runtime, RestClientAggregatedModelFileUploadClient(builder), properties)
+        server.expect(requestTo("http://support/api/files/$id/content")).andRespond(withSuccess(bytes, MediaType.APPLICATION_OCTET_STREAM))
+        server.expect(requestTo("http://engine/initial-models/validate")).andRespond(withSuccess("""{"sha256":"$digest"}""", MediaType.APPLICATION_JSON))
+        val event = decision(config, initialWeights = service).decide(command()).single() as ParticipantExecutionPlanGeneratedEvent
+        assertEquals("sha256:$digest", event.baseModelArtifactDigest)
+        server.verify()
+    }
+
+    @Test
     fun twoParticipantsReuseOneVerifiedInitialArtifact() {
         val builder = RestClient.builder()
         val server = MockRestServiceServer.bindTo(builder).build()
@@ -287,6 +311,39 @@ class GenerateParticipantExecutionPlanDecisionComponentTest {
             publicKeyRef = "local://secure-aggregation/public-keys/local-dev-v1",
             encryptedParameterScale = 1000000,
         )
+
+    @Test
+    fun verifiesBothEnginesAndRejectsProfileDriftBeforeSubmission() {
+        val config = configuration().apply {
+            initialModelArtifactUri = "builtin://runtime-engine/model/test:1"
+            aggregationAlgorithm = "FED_AVG_JSON"
+            modelInputConfig = """{"features":["x"],"label":"y"}"""
+        }
+        val profiles = Mockito.mock(tech.medo.trainingorchestration.runtimeengineprofilecatalog.RuntimeEngineProfileCatalogReadModelRepository::class.java)
+        val profile = tech.medo.trainingorchestration.runtimeengineprofilecatalog.RuntimeEngineProfileCatalogReadModelProjection().apply {
+            pluginProfile = config.runtimeEnginePluginProfile
+            runtimeEngineImage = config.runtimeEngineImage
+            imageDigest = config.runtimeEngineImageDigest
+        }
+        Mockito.`when`(profiles.findProjectionById(requireNotNull(config.runtimeEngineProfileId))).thenReturn(profile)
+        val properties = AggregationRuntimeProperties(runtimeEngineEndpoint = "http://engine", supportEndpoint = "http://support")
+        val runtime = GlobalModelEvaluationRuntime(GlobalModelEvaluationProperties(mode = "remote"), properties,
+            Mockito.mock(io.fabric8.kubernetes.client.KubernetesClient::class.java), configurationRepository(config), profiles)
+        val builder = org.springframework.web.client.RestClient.builder()
+        val server = MockRestServiceServer.bindTo(builder).build()
+        val service = RuntimeEngineInitialWeights(builder, ObjectMapper(), runtime, RestClientAggregatedModelFileUploadClient(builder), properties)
+        for (role in listOf("initialization", "aggregation")) {
+            server.expect(requestTo("http://engine/training/preflight"))
+                .andExpect(org.springframework.test.web.client.match.MockRestRequestMatchers.jsonPath("$.role").value(role))
+                .andRespond(withSuccess("""{"ready":true}""", MediaType.APPLICATION_JSON))
+        }
+        service.verify(trainingRunConfigurationId, featureSchemaId, trainingJobId)
+        profile.imageDigest = "different"
+        org.junit.jupiter.api.assertThrows<IllegalArgumentException> {
+            service.verify(trainingRunConfigurationId, featureSchemaId, trainingJobId)
+        }
+        server.verify()
+    }
 
     private fun configuration(): TrainingRunConfigurationCatalogReadModelProjection =
         TrainingRunConfigurationCatalogReadModelProjection().apply {

@@ -29,18 +29,24 @@ class MedicalLSTM(nn.Module):
 
 
 class SequenceClassifier(nn.Module):
-    def __init__(self, kind, static_count, channel_count):
+    def __init__(self, kind, static_count, channel_count, architecture=None):
         super().__init__()
-        self.encoder = (nn.LSTM if kind == "LSTM" else nn.GRU)(2 * channel_count, 32, batch_first=True)
-        self.head = nn.Sequential(nn.Linear(32 + 2 * static_count, 32), nn.ReLU(),
-                                  nn.Dropout(0.12), nn.Linear(32, 1))
+        cfg = architecture or {}
+        width, head = cfg.get("hiddenSize", 32), cfg.get("headSize", 32)
+        self.directions = 2 if cfg.get("bidirectional") else 1
+        self.encoder = (nn.LSTM if kind == "LSTM" else nn.GRU)(
+            2 * channel_count, width, num_layers=cfg.get("numLayers", 1),
+            batch_first=True, bidirectional=self.directions == 2)
+        self.head = nn.Sequential(nn.Linear(width * self.directions + 2 * static_count, head), nn.ReLU(),
+                                  nn.Dropout(cfg.get("dropout", .12)), nn.Linear(head, 1))
 
     def forward(self, sequence, static, lengths):
         packed = pack_padded_sequence(sequence, lengths.cpu(), batch_first=True, enforce_sorted=False)
         _, hidden = self.encoder(packed)
         if isinstance(hidden, tuple):
             hidden = hidden[0]
-        return self.head(torch.cat((hidden[-1], static), dim=1)).squeeze(1)
+        last = hidden[-self.directions:].transpose(0, 1).flatten(1)
+        return self.head(torch.cat((last, static), dim=1)).squeeze(1)
 
 
 def columns(frame, names):
@@ -74,7 +80,8 @@ class ClinicalPlugin:
         frame = pd.read_csv(path)
         if mapping is not None:
             keys = {"channels", "staticFields", "label"} if self.kind else {"channels", "label"}
-            if not isinstance(mapping, dict) or set(mapping) - {"taskType", "preprocessing", "binaryOptions"} != keys:
+            if not isinstance(mapping, dict) or set(mapping) - {"taskType", "preprocessing", "binaryOptions",
+                                                              "trainingOptions", "modelArchitectureConfig"} != keys:
                 raise ValueError("Unsupported modelInputConfig")
             channels, static, label = mapping["channels"], mapping.get("staticFields", []), mapping["label"]
             if (not isinstance(channels, list) or not channels
@@ -86,7 +93,7 @@ class ClinicalPlugin:
                 raise ValueError("Mapped columns must be distinct nonempty names")
             if self.kind and static != contract["staticFeatures"]:
                 raise ValueError("Static field order differs from the dataset normalization contract")
-            contract = {**contract, "mappedChannels": channels}
+            contract = {**contract, "mappedChannels": channels, "architecture": mapping.get("modelArchitectureConfig")}
         else:
             if self.kind:
                 raise ValueError("Sequence classifiers require modelInputConfig")
@@ -135,8 +142,11 @@ class ClinicalPlugin:
         loss_fn.to(device)
         use_adamw = self.kind in ("LSTM", "GRU")
         optimizer_cls = torch.optim.AdamW if use_adamw else torch.optim.Adam
+        training = (params.get("modelInputConfig") or {}).get("trainingOptions", {})
         optimizer = optimizer_cls(model.parameters(), lr=float(params.get("learningRate", .002 if self.kind else .001)),
-                                  weight_decay=.002 if use_adamw else 0)
+                                  weight_decay=training.get("weightDecay", .002 if use_adamw else 0))
+        scheduler = (torch.optim.lr_scheduler.StepLR(optimizer, training["lrStepSize"], gamma=training["lrGamma"])
+                     if "lrStepSize" in training else None)
         generator = None
         if "randomSeed" in options:
             seed = int(options["randomSeed"])
@@ -165,6 +175,8 @@ class ClinicalPlugin:
                 clip_gradients(model, params)
                 optimizer.step()
                 loss_sum += loss.item() * len(target)
+            if scheduler:
+                scheduler.step()
         output = config.get("output", {})
 
         def destination(key, filename):
@@ -206,7 +218,8 @@ class ElectrolytePlugin(ClinicalPlugin):
 
 class LstmClassifierPlugin(ClinicalPlugin):
     def initial_state(self, spec):
-        return SequenceClassifier(self.kind, len(spec["staticFields"]), len(spec["channels"])).state_dict()
+        return SequenceClassifier(self.kind, len(spec["staticFields"]), len(spec["channels"]),
+                                  spec.get("modelArchitectureConfig")).state_dict()
 
     code = "PYTORCH_LSTM_CLASSIFIER"
     kind = "LSTM"
@@ -236,7 +249,8 @@ class LstmClassifierPlugin(ClinicalPlugin):
         # pack_padded_sequence expects valid observations first, in chronological order.
         indices = (torch.arange(steps)[None, :] + steps - lengths[:, None]).clamp_max(steps - 1)
         seq = seq.gather(1, indices.unsqueeze(-1).expand_as(seq))
-        return SequenceClassifier(self.kind, len(names), len(channels)), (seq, encode(static, tm, td), lengths), nn.BCEWithLogitsLoss()
+        model = SequenceClassifier(self.kind, len(names), len(channels), contract.get("architecture"))
+        return model, (seq, encode(static, tm, td), lengths), nn.BCEWithLogitsLoss()
 
 
 class GruClassifierPlugin(LstmClassifierPlugin):

@@ -39,6 +39,8 @@ class ArtifactMetadataUpdaterTest {
             featureSchemaId = schema
             featureSchemaVersion = "v1"
             localEpochs = 3
+            evaluationConfig = """{"mode":"CENTRAL_VALIDATION","validationDataset":{"version":"holdout-v1","sha256":"hash"},
+                "testDataset":{"id":"test","version":"v2","sha256":"${"a".repeat(64)}"}}"""
             modelInputConfig = """{"features":["x"]}"""
             userId = "not-for-export"
         }
@@ -100,6 +102,13 @@ class ArtifactMetadataUpdaterTest {
             assertEquals(parent, row?.baseGlobalModelId)
             assertEquals("v1", row?.featureSchemaVersion)
             assertNull(inbox?.pendingEvaluation)
+            assertNotNull(inbox?.testDueAt)
+            inbox!!.testDueAt = null
+            inbox!!.testReport = """{"status":"SUCCEEDED","globalAccuracy":0.25}"""
+            updater.update(evaluation, message(evaluation))
+            assertNull(inbox?.testDueAt)
+            assertEquals(accuracy, row?.globalAccuracy)
+            assertEquals(0.25, mapper.readTree(row!!.evaluationSummary).at("/independentTest/globalAccuracy").asDouble())
             assertThrows(IllegalArgumentException::class.java) {
                 updater.update(winner.copy(finalModelArtifactDigest = "wrong"), message(winner))
             }

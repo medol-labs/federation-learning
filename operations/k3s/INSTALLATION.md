@@ -1,5 +1,9 @@
 # Native K3s Installation: v1.33.5+k3s1
 
+> For the production [shared Rancher and platform cluster](STANDALONE-RANCHER.md), omit the
+> `disable: [traefik]` setting below on **every** site. Prepare the Traefik HelmChartConfig
+> before first boot and keep ServiceLB enabled. The disabled configuration is for external proxies.
+
 For the project's platform and per-participant independent single-node deployments
 managed through Rancher, install one server per site and continue with
 [Standalone K3s with Rancher](STANDALONE-RANCHER.md).

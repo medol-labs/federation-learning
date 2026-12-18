@@ -26,6 +26,7 @@ class UpdateTrainingRunConfigurationDecisionComponent(
         val model = modelArtifactCatalog.findProjectionById(command.initialModelId)
             ?: error("Initial model ${command.initialModelId} is required to update a training run configuration.")
 
+        tech.medo.domain.trainingorchestration.validateRuntimeProfile(model.modelPlugin, command.runtimeEnginePluginProfile)
         validateTrainingOptions(model.modelPlugin, command.optimizer, command.lossFunction)
         val policy = stoppingPolicy(command.selectionMetric, command.targetScore, command.patienceRounds,
             command.minimumAccuracy, command.maxRounds, command.modelInputConfig)

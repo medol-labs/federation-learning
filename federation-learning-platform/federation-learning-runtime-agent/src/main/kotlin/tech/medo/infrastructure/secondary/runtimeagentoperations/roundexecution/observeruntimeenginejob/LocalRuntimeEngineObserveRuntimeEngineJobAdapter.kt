@@ -119,7 +119,9 @@ class LocalRuntimeEngineObserveRuntimeEngineJobAdapter(
                     modelUpdateArtifactDigest = modelUpdate.artifactDigest,
                     updateProtectionType = modelUpdate.protectionType,
                     metricsArtifactRef = metricsArtifactRef,
-                    trainingLoss = readTrainingLoss(metricsArtifactRef),
+                    trainingLoss = requireNotNull(readTrainingLoss(metricsArtifactRef)) {
+                        "Completed job requires a finite numeric loss in metrics.json"
+                    },
                     personalizedArtifactAvailable = personalized != null,
                     personalizedModelId = personalized?.modelId,
                     personalizedModelArtifactRef = personalized?.artifactRef,
@@ -268,7 +270,7 @@ class LocalRuntimeEngineObserveRuntimeEngineJobAdapter(
         }
         return runCatching {
             val node = objectMapper.readTree(metricsPath.toFile())
-            node.get("loss")?.decimalValue()
+            node.get("loss")?.takeIf { it.isNumber && it.asDouble().isFinite() }?.decimalValue()
         }.onFailure { ex ->
             log.warn("Failed to read runtime engine metrics. metricsArtifactRef={}, resolvedPath={}", metricsArtifactRef, metricsPath, ex)
         }.getOrNull()

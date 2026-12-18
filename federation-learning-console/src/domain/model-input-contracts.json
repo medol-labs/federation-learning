@@ -1,4 +1,504 @@
 {
+  "algorithms": [
+    {
+      "code": "FEDPER",
+      "aliases": [],
+      "requires": [
+        "parameterGroups"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ],
+      "participantCheckpoints": true
+    },
+    {
+      "code": "FEDREP",
+      "aliases": [],
+      "requires": [
+        "parameterGroups",
+        "phasedTraining"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ],
+      "participantCheckpoints": true
+    },
+    {
+      "code": "FEDAMP",
+      "aliases": [],
+      "requires": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ],
+      "participantCheckpoints": true
+    },
+    {
+      "code": "HARMOFGL_V2",
+      "aliases": [],
+      "requires": [
+        "probeRepresentation"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ],
+      "participantCheckpoints": true
+    },
+    {
+      "code": "FED_AVG_JSON",
+      "aliases": [
+        "FED_AVG",
+        "FEDERATED_AVERAGING",
+        "WEIGHTED_FED_AVG"
+      ],
+      "requires": [],
+      "formats": [
+        "JSON"
+      ],
+      "participantCheckpoints": false
+    },
+    {
+      "code": "FED_AVG_PYTORCH_STATE_DICT",
+      "aliases": [
+        "PYTORCH_STATE_DICT_FED_AVG",
+        "FED_AVG_TORCH_STATE_DICT",
+        "WEIGHTED_FED_AVG_PYTORCH_STATE_DICT"
+      ],
+      "requires": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ],
+      "participantCheckpoints": false
+    }
+  ],
+  "models": [
+    {
+      "code": "PYTORCH_EVENT_GRU_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "event-sequence-v1",
+      "lossFunction": "BINARY_CROSS_ENTROPY",
+      "aliases": [],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "PYTORCH_GRUD_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "time-grid-v1",
+      "lossFunction": "BINARY_CROSS_ENTROPY",
+      "aliases": [],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "PYTORCH_ELECTROLYTE_BILSTM",
+      "optimizer": "ADAM",
+      "inputLayout": "bilstm-v1",
+      "lossFunction": "CROSS_ENTROPY",
+      "aliases": [],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "PYTORCH_LSTM_CLASSIFIER",
+      "optimizer": "ADAMW",
+      "inputLayout": "sequence-classifier-v1",
+      "lossFunction": "BINARY_CROSS_ENTROPY",
+      "aliases": [
+        "PYTORCH_AKI_LSTM"
+      ],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "PYTORCH_GRU_CLASSIFIER",
+      "optimizer": "ADAMW",
+      "inputLayout": "sequence-classifier-v1",
+      "lossFunction": "BINARY_CROSS_ENTROPY",
+      "aliases": [
+        "PYTORCH_AKI_GRU"
+      ],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "HARMOFGL_MLP",
+      "optimizer": "ADAM",
+      "inputLayout": "mlp-v1",
+      "aliases": [],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
+      "provides": [
+        "probeRepresentation"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "SKLEARN_LOGISTIC_REGRESSION",
+      "optimizer": "SGD",
+      "inputLayout": "tabular-v1",
+      "aliases": [
+        "linear.LogisticRegression",
+        "SKLEARN_LOGISTIC_REGRESSION"
+      ],
+      "profiles": [
+        "sklearn",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "JSON"
+      ]
+    },
+    {
+      "code": "PYTORCH_DENSENET_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "densenet-image-v1",
+      "aliases": [
+        "DENSENET",
+        "HOMO_DENSENET",
+        "HomoDenseNet"
+      ],
+      "profiles": [
+        "pytorch-vision",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "image-v1",
+      "aliases": [
+        "TORCHVISION_DENSENET121",
+        "DENSENET121",
+        "PYTORCH_DENSENET121_CLASSIFIER"
+      ],
+      "profiles": [
+        "pytorch-vision",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": true,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
+      "provides": [
+        "parameterGroups",
+        "probeRepresentation",
+        "phasedTraining"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT"
+      ]
+    },
+    {
+      "code": "PYTORCH_RESNET_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "resnet-image-v1",
+      "aliases": [
+        "RESNET",
+        "HOMO_RESNET",
+        "HomoResNet"
+      ],
+      "profiles": [
+        "pytorch-vision",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
+      "provides": [
+        "parameterGroups",
+        "probeRepresentation"
+      ],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_TABNET_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "tabnet-v1",
+      "aliases": [
+        "TABNET",
+        "HOMO_TABNET",
+        "HomoTabNetClassifer"
+      ],
+      "profiles": [
+        "pytorch-tabular",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_UNET_2D_SEGMENTER",
+      "optimizer": "ADAM",
+      "inputLayout": "segmentation-2d-v1",
+      "aliases": [
+        "UNET",
+        "UNET_2D",
+        "HOMO_UNET_2D",
+        "HomoUNet2d"
+      ],
+      "profiles": [
+        "pytorch-vision",
+        "full"
+      ],
+      "supportedTasks": [
+        "SEGMENTATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "SEGMENTATION": "BCE_DICE"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_UNET_3D_SEGMENTER",
+      "optimizer": "ADAM",
+      "inputLayout": "segmentation-3d-v1",
+      "aliases": [
+        "UNET_3D",
+        "HOMO_UNET_3D",
+        "HomoUNet3d"
+      ],
+      "profiles": [
+        "pytorch-vision",
+        "full"
+      ],
+      "supportedTasks": [
+        "SEGMENTATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "SEGMENTATION": "BCE_DICE"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_BERT_CLASSIFIER",
+      "optimizer": "ADAMW",
+      "inputLayout": "text-v1",
+      "aliases": [
+        "BERT",
+        "HOMO_BERT",
+        "HomoBertClassifier"
+      ],
+      "profiles": [
+        "pytorch-nlp",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "BINARY_CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_CLINICAL_BERT_CLASSIFIER",
+      "optimizer": "ADAMW",
+      "inputLayout": "text-v1",
+      "aliases": [
+        "CLINICAL_BERT",
+        "CLINICALBERT",
+        "HOMO_CLINICAL_BERT",
+        "HomoClinicalBert"
+      ],
+      "profiles": [
+        "pytorch-nlp",
+        "full"
+      ],
+      "supportedTasks": [
+        "BINARY_CLASSIFICATION",
+        "MULTICLASS_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "BINARY_CLASSIFICATION": "CROSS_ENTROPY",
+        "MULTICLASS_CLASSIFICATION": "CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    },
+    {
+      "code": "PYTORCH_GCN_CLASSIFIER",
+      "optimizer": "ADAM",
+      "inputLayout": "graph-v1",
+      "aliases": [
+        "GCN",
+        "HOMO_GCN",
+        "HomoGcn"
+      ],
+      "profiles": [
+        "pytorch-graph",
+        "full"
+      ],
+      "supportedTasks": [
+        "MULTILABEL_CLASSIFICATION"
+      ],
+      "localAdaptation": false,
+      "taskLosses": {
+        "MULTILABEL_CLASSIFICATION": "BINARY_CROSS_ENTROPY"
+      },
+      "provides": [],
+      "formats": [
+        "PYTORCH_STATE_DICT",
+        "PICKLE"
+      ]
+    }
+  ],
+  "profileAliases": {
+    "all": "full",
+    "base": "core",
+    "pytorch": "full",
+    "torchvision": "pytorch-vision",
+    "vision": "pytorch-vision",
+    "tabular": "pytorch-tabular",
+    "nlp": "pytorch-nlp",
+    "graph": "pytorch-graph"
+  },
   "layouts": {
     "event-sequence-v1": {
       "schema": {
@@ -65,6 +565,36 @@
                 "pattern": "\\S"
               },
               "uniqueItems": true
+            }
+          },
+          "trainingOptions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "weightDecay": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0
+              },
+              "lrStepSize": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "lrGamma": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            },
+            "dependencies": {
+              "lrStepSize": [
+                "lrGamma"
+              ],
+              "lrGamma": [
+                "lrStepSize"
+              ]
             }
           },
           "taskType": {
@@ -181,6 +711,36 @@
             "minimum": 1,
             "maximum": 2147483647
           },
+          "trainingOptions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "weightDecay": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0
+              },
+              "lrStepSize": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "lrGamma": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            },
+            "dependencies": {
+              "lrStepSize": [
+                "lrGamma"
+              ],
+              "lrGamma": [
+                "lrStepSize"
+              ]
+            }
+          },
           "taskType": {
             "type": "string",
             "enum": [
@@ -268,6 +828,36 @@
             "type": "string",
             "pattern": "\\S"
           },
+          "trainingOptions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "weightDecay": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0
+              },
+              "lrStepSize": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "lrGamma": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            },
+            "dependencies": {
+              "lrStepSize": [
+                "lrGamma"
+              ],
+              "lrGamma": [
+                "lrStepSize"
+              ]
+            }
+          },
           "taskType": {
             "type": "string",
             "enum": [
@@ -334,6 +924,40 @@
             "type": "string",
             "pattern": "\\S"
           },
+          "modelArchitectureConfig": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hiddenSize": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512,
+                "default": 32
+              },
+              "numLayers": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6,
+                "default": 1
+              },
+              "headSize": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1024,
+                "default": 32
+              },
+              "dropout": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 1,
+                "default": 0.12
+              },
+              "bidirectional": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          },
           "binaryOptions": {
             "type": "object",
             "additionalProperties": false,
@@ -360,6 +984,36 @@
                 "minimum": 0,
                 "maximum": 2147483647
               }
+            }
+          },
+          "trainingOptions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "weightDecay": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.002
+              },
+              "lrStepSize": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "lrGamma": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            },
+            "dependencies": {
+              "lrStepSize": [
+                "lrGamma"
+              ],
+              "lrGamma": [
+                "lrStepSize"
+              ]
             }
           },
           "preprocessing": {
@@ -665,6 +1319,156 @@
         "CSV"
       ]
     },
+    "densenet-image-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "imageSize": {
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 4096
+          },
+          "mean": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "std": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 2
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "BINARY_CLASSIFICATION",
+              "MULTICLASS_CLASSIFICATION"
+            ]
+          },
+          "modelArchitectureConfig": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "growthRate": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 48,
+                "default": 12
+              },
+              "initialFeatures": {
+                "type": "integer",
+                "minimum": 8,
+                "maximum": 128,
+                "default": 24
+              },
+              "compression": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 1,
+                "default": 0.5
+              },
+              "smallInputs": {
+                "type": "boolean",
+                "default": false
+              },
+              "dropout": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 1,
+                "default": 0
+              },
+              "block1Layers": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 32,
+                "default": 16
+              },
+              "block2Layers": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 32,
+                "default": 16
+              },
+              "block3Layers": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 32,
+                "default": 16
+              }
+            }
+          }
+        },
+        "required": [
+          "imageSize",
+          "mean",
+          "std",
+          "classes"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "BINARY_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classes": {
+                  "maxItems": 2
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "MULTICLASS_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classes": {
+                  "minItems": 3
+                }
+              }
+            }
+          }
+        ]
+      },
+      "rules": {},
+      "optional": true,
+      "datasetFormats": [
+        "IMAGE_FOLDER"
+      ]
+    },
     "image-v1": {
       "schema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -707,6 +1511,146 @@
               "BINARY_CLASSIFICATION",
               "MULTICLASS_CLASSIFICATION"
             ]
+          },
+          "modelArchitectureConfig": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "dropout": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 1,
+                "default": 0
+              }
+            }
+          }
+        },
+        "required": [
+          "imageSize",
+          "mean",
+          "std",
+          "classes"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "BINARY_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classes": {
+                  "maxItems": 2
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "taskType"
+              ],
+              "properties": {
+                "taskType": {
+                  "const": "MULTICLASS_CLASSIFICATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "classes": {
+                  "minItems": 3
+                }
+              }
+            }
+          }
+        ]
+      },
+      "rules": {},
+      "optional": true,
+      "datasetFormats": [
+        "IMAGE_FOLDER"
+      ]
+    },
+    "resnet-image-v1": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "imageSize": {
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 4096
+          },
+          "mean": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "std": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 2
+          },
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "BINARY_CLASSIFICATION",
+              "MULTICLASS_CLASSIFICATION"
+            ]
+          },
+          "modelArchitectureConfig": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "stage1Blocks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8,
+                "default": 2
+              },
+              "stage2Blocks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8,
+                "default": 2
+              },
+              "stage3Blocks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8,
+                "default": 2
+              },
+              "stage4Blocks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8,
+                "default": 2
+              }
+            }
           }
         },
         "required": [
@@ -785,6 +1729,66 @@
             "type": "integer",
             "minimum": 2,
             "maximum": 10000
+          },
+          "modelArchitectureConfig": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "decisionWidth": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 256,
+                "default": 8
+              },
+              "attentionWidth": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 256,
+                "default": 8
+              },
+              "decisionSteps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 32,
+                "default": 3
+              },
+              "relaxationFactor": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 2,
+                "default": 1.3
+              }
+            }
+          },
+          "trainingOptions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "weightDecay": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0
+              },
+              "lrStepSize": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "lrGamma": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            },
+            "dependencies": {
+              "lrStepSize": [
+                "lrGamma"
+              ],
+              "lrGamma": [
+                "lrStepSize"
+              ]
+            }
           },
           "preprocessing": {
             "type": "object",
@@ -1398,18 +2402,18 @@
     "HARMOFGL_MLP": "mlp-v1",
     "SKLEARN_LOGISTIC_REGRESSION": "tabular-v1",
     "linear.LogisticRegression": "tabular-v1",
-    "PYTORCH_DENSENET_CLASSIFIER": "image-v1",
-    "DENSENET": "image-v1",
-    "HOMO_DENSENET": "image-v1",
-    "HomoDenseNet": "image-v1",
+    "PYTORCH_DENSENET_CLASSIFIER": "densenet-image-v1",
+    "DENSENET": "densenet-image-v1",
+    "HOMO_DENSENET": "densenet-image-v1",
+    "HomoDenseNet": "densenet-image-v1",
     "PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER": "image-v1",
     "TORCHVISION_DENSENET121": "image-v1",
     "DENSENET121": "image-v1",
     "PYTORCH_DENSENET121_CLASSIFIER": "image-v1",
-    "PYTORCH_RESNET_CLASSIFIER": "image-v1",
-    "RESNET": "image-v1",
-    "HOMO_RESNET": "image-v1",
-    "HomoResNet": "image-v1",
+    "PYTORCH_RESNET_CLASSIFIER": "resnet-image-v1",
+    "RESNET": "resnet-image-v1",
+    "HOMO_RESNET": "resnet-image-v1",
+    "HomoResNet": "resnet-image-v1",
     "PYTORCH_TABNET_CLASSIFIER": "tabnet-v1",
     "TABNET": "tabnet-v1",
     "HOMO_TABNET": "tabnet-v1",

@@ -1031,7 +1031,22 @@
         "umadb": {
           "exposePorts": false
         }
+      },
+      "traefik": {
+        "enabled": true,
+        "httpsPort": 8443
+      },
+      "rancher": {
+        "httpsPort": 9443
       }
     }
-  ]
+  ],
+  "rancher": {
+    "enabled": true,
+    "site": "platform",
+    "version": "v2.13.1",
+    "hostname": "rancher.example.com",
+    "privateCA": true,
+    "tlsTermination": "external"
+  }
 }

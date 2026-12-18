@@ -63,6 +63,7 @@ class Statistics:
 def evaluate_network(entry, task, spec, raw, config, root):
     import torch
     from .plugins.registry import get_model_plugin
+    from .plugins.input_layouts import IMAGE_LAYOUTS
     from .plugins.mapped_inputs import image_dataset, labeled_table, mask_dataset, graph_data
     from torch.utils.data import DataLoader
 
@@ -110,7 +111,7 @@ def evaluate_network(entry, task, spec, raw, config, root):
                 for ids, mask, labels in DataLoader(text_dataset(path, spec, tokenizer, False), batch_size=8):
                     output = model(ids, mask)
                     stats.add(getattr(output, "logits", output), labels)
-            elif layout == "image-v1":
+            elif layout in IMAGE_LAYOUTS:
                 for x, y in DataLoader(image_dataset(path, spec, False), batch_size=8):
                     stats.add(model(x), y)
             elif layout.startswith("segmentation-"):

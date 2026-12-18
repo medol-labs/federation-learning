@@ -11,8 +11,9 @@ class TabNetPlugin(LegacyModelPlugin):
     def build_network(self, spec):
         import torch
         from pytorch_tabnet.tab_network import TabNet
-        size = len(spec["features"])
-        return TabNet(input_dim=size, output_dim=spec["classCount"], group_attention_matrix=torch.eye(size))
+        network = self.initial_network_config(spec, "tabnet-v1")
+        network.pop("seed")
+        return TabNet(**network, group_attention_matrix=torch.eye(network["input_dim"]))
 
     code = "PYTORCH_TABNET_CLASSIFIER"
     aliases = ("TABNET", "HOMO_TABNET", "HomoTabNetClassifer")

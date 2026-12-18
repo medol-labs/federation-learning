@@ -48,6 +48,9 @@ if __name__ == "__main__":
         for contract in contracts.values():
             del contract["example"]
         snapshot = json.dumps({
+            "algorithms": json.loads(render())["algorithms"],
+            "models": json.loads(render())["models"],
+            "profileAliases": PROFILE_ALIASES,
             "layouts": contracts,
             "optimizers": {code: p.optimizer for p in MODEL_PLUGIN_REGISTRY for code in (p.code, *p.aliases)},
             "losses": {code: p.task_losses for p in MODEL_PLUGIN_REGISTRY for code in (p.code, *p.aliases)},

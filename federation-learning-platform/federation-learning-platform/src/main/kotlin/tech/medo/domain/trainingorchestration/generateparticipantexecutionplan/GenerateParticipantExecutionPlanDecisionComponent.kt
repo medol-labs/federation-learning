@@ -142,7 +142,9 @@ class GenerateParticipantExecutionPlanDecisionComponent(
                 ?: error("TrainingRunConfiguration ${command.trainingRunConfigurationId} does not provide initialModelArtifactDigest."),
             baseModelSignatureUri = configuration.initialModelSignatureUri,
         )
-        if (!initial.baseModelArtifactUri.startsWith("builtin://")) return initial
+        if (!initial.baseModelArtifactUri.startsWith("builtin://") &&
+            !initial.baseModelArtifactUri.matches(Regex("file://[0-9a-fA-F-]{36}")) &&
+            !initial.baseModelArtifactUri.matches(Regex("https?://[^/]+/api/files/[0-9a-fA-F-]{36}/content"))) return initial
         val weights = initialWeights.prepare(command, configuration)
         return initial.copy(
             baseModelArtifactUri = weights.artifactUri,

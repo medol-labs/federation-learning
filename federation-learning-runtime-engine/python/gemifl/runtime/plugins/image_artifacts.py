@@ -7,14 +7,18 @@ import torch
 from .parameter_groups import head_name
 
 
-def densenet121(classes):
+def densenet121(classes, state):
     from torchvision.models import densenet121
     return densenet121(weights=None, num_classes=classes)
 
 
-def resnet18(classes):
-    from gemifl.algorithms.models_python.algos.HomoResNet import resnet18
-    return resnet18(num_classes=classes)
+def resnet(classes, state):
+    from gemifl.algorithms.models_python.algos.HomoResNet import ResNet, BasicBlock
+    depths = [sum(key.startswith(f"layer{i}.") and key.endswith(".conv1.weight") for key in state)
+              for i in range(1, 5)]
+    if not all(1 <= depth <= 8 for depth in depths):
+        raise ValueError("Invalid ResNet stage depth")
+    return ResNet(BasicBlock, depths, num_classes=classes)
 
 
 @dataclass(frozen=True)
@@ -30,7 +34,7 @@ class ClassifierArtifact:
             isinstance(label, str) for label in classes
         ) or len(set(classes)) != len(classes):
             raise ValueError("Expected ordered, distinct class labels matching the classifier")
-        model = self.build(len(classes)).eval()
+        model = self.build(len(classes), state).eval()
         model.load_state_dict(state, strict=True)
         # Synthetic public probes: never read a participant's dataset on the server.
         probes = torch.randn((8, 3, 64, 64), generator=torch.Generator().manual_seed(2026))
@@ -44,5 +48,5 @@ class ClassifierArtifact:
 IMAGE_ARTIFACTS = {
     code: ClassifierArtifact(factory, head_name(code))
     for code, factory in (("PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER", densenet121),
-                          ("PYTORCH_RESNET_CLASSIFIER", resnet18))
+                          ("PYTORCH_RESNET_CLASSIFIER", resnet))
 }

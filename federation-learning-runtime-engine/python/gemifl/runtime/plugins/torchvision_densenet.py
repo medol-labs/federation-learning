@@ -24,7 +24,7 @@ class TorchvisionDenseNet121ClassifierPlugin:
         return self.build_network(spec).state_dict()
 
     def build_network(self, spec):
-        return self._create_model({"initialSeed": torch.initial_seed()}, len(spec["classes"]))
+        return self._create_model({"initialSeed": torch.initial_seed(), "modelInputConfig": spec}, len(spec["classes"]))
 
     code = "PYTORCH_TORCHVISION_DENSENET121_CLASSIFIER"
     aliases = ("TORCHVISION_DENSENET121", "DENSENET121", "PYTORCH_DENSENET121_CLASSIFIER")
@@ -234,7 +234,8 @@ class TorchvisionDenseNet121ClassifierPlugin:
                 raise ValueError(f"Unsupported DenseNet121 pretrainedWeights: {weights_name}")
         import torch
         torch.manual_seed(int(model_parameter.get("initialSeed", 711)))
-        model = models.densenet121(weights=weights)
+        cfg = (model_parameter.get("modelInputConfig") or {}).get("modelArchitectureConfig", {})
+        model = models.densenet121(weights=weights, drop_rate=cfg.get("dropout", 0))
         model.classifier = nn.Linear(model.classifier.in_features, class_count)
         return model
 

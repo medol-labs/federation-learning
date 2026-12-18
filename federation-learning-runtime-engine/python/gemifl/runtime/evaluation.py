@@ -13,7 +13,29 @@ from uuid import UUID
 
 
 def evaluate(request):
-    return _evaluate(request, participant=False)
+    result = _evaluate(request, participant=False)
+    _check_pin(request.get("validationDataset"), result)
+    return result
+
+
+def _check_pin(pin, result):
+    if pin is not None and (result["validationDatasetVersion"] != pin["version"]
+                            or result["validationDatasetDigest"] != pin["sha256"]):
+        raise ValueError("Evaluation dataset version or digest mismatch")
+
+
+def evaluate_holdout(request, plan):
+    """Evaluate the selected artifact, never used in round selection."""
+    if request.get("selectedForJob") is not True or request.get("modelScope") != "GLOBAL":
+        raise ValueError("A selected global checkpoint is required")
+    validation, test = plan["validationDataset"], plan["testDataset"]
+    if validation["id"] == test["id"] or validation["sha256"] == test["sha256"]:
+        raise ValueError("Test dataset must differ from validation")
+    result = _evaluate(dict(request, validationDataset=test), participant=False, validation_pin=validation)
+    _check_pin(test, result)
+    result["testDatasetDigest"] = result.pop("validationDatasetDigest")
+    result["testDatasetVersion"] = result.pop("validationDatasetVersion")
+    return result
 
 
 def participant_report(request):
@@ -26,7 +48,29 @@ def participant_report(request):
                 statistics=result["statistics"])
 
 
-def _evaluate(request, participant):
+def _pinned_manifest(index, root, pin, role, request, binary):
+    item = index.get("datasets", {}).get(pin["id"])
+    if not item or item["role"] != role:
+        raise ValueError(f"Unknown {role} dataset")
+    path = root / item["manifest"]
+    config = json.loads(path.read_text())
+    if not config.get("featureSchemaId") or config["featureSchemaId"] != request.get("featureSchemaId"):
+        raise ValueError("Expected a holdout matching the feature schema")
+    if config.get("trainingRunConfigurationId") and config["trainingRunConfigurationId"] != request.get("trainingRunConfigurationId"):
+        raise ValueError("Holdout belongs to another training configuration")
+    digests = [part["sha256"] for part in config.get("shards", [config])]
+    if not digests or len(set(digests)) != len(digests):
+        raise ValueError("Expected distinct holdout shards")
+    # Binary CSV aggregation hashes the ordered shard list even for one explicit shard.
+    digest = digests[0]
+    if len(digests) > 1 or (binary and "shards" in config):
+        digest = hashlib.sha256(b"".join(bytes.fromhex(d) for d in digests)).hexdigest()
+    if config.get("version") != pin["version"] or digest != pin["sha256"]:
+        raise ValueError(f"{role} manifest version or digest mismatch")
+    return path, config, set(digests)
+
+
+def _evaluate(request, participant, validation_pin=None):
     spec = request.get("modelInputConfig") or {}
     plugin = request.get("modelPlugin")
     from .plugins.registry import MODEL_PLUGIN_REGISTRY
@@ -54,7 +98,17 @@ def _evaluate(request, participant):
         raise ValueError("RUNTIME_ENGINE_EVALUATION_CONFIG must identify a fixed validation manifest")
     config_path = Path(configured)
     config = json.loads(config_path.read_text())
-    if "configurations" in config:
+    if not participant and request.get("validationDataset") is not None:
+        pin = request["validationDataset"]
+        index, root = config, config_path.parent
+        binary = task == "BINARY_CLASSIFICATION" and bool(entry.binary_scorer)
+        role = "test" if validation_pin is not None else "validation"
+        config_path, config, shards = _pinned_manifest(index, root, pin, role, request, binary)
+        if validation_pin is not None:
+            _, _, previous = _pinned_manifest(index, root, validation_pin, "validation", request, binary)
+            if shards & previous:
+                raise ValueError("Test and validation datasets share a shard")
+    elif "configurations" in config:
         key = str(UUID(str(request.get("trainingRunConfigurationId"))))
         if key not in config["configurations"]:
             raise ValueError("No validation manifest for training configuration")
@@ -98,7 +152,8 @@ def _evaluate(request, participant):
             inputs = contract
         if not Draft7Validator(entry.input_contract["schema"]).is_valid(inputs):
             raise ValueError("Incompatible sequence holdout input layout")
-        if spec and any(inputs.get(key) != value for key, value in spec.items() if key not in ("taskType", "preprocessing", "binaryOptions")):
+        if spec and any(inputs.get(key) != value for key, value in spec.items()
+                        if key not in ("taskType", "preprocessing", "binaryOptions", "modelArchitectureConfig", "trainingOptions")):
             raise ValueError("Validation sequence order differs from training")
     if "shards" not in config:
         result = _evaluate_shard(request, raw, digest, config_path, config)

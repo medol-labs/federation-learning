@@ -63,9 +63,14 @@ class LocalSubmitGlobalModelEvaluationAdapter(
                 ))
             }
         } else {
-            engines.withEndpoint(input) { endpoint -> post("$endpoint/evaluations", request) }
+            val validation = plan.get("validationDataset")?.let { request + ("validationDataset" to it) } ?: request
+            engines.withEndpoint(input) { endpoint -> post("$endpoint/evaluations", validation) }
         }
         require(result.required("modelArtifactDigest").asText() == input.modelArtifactDigest.lowercase().removePrefix("sha256:"))
+        plan.get("validationDataset")?.let {
+            require(result.required("validationDatasetDigest") == it.required("sha256") &&
+                result.required("validationDatasetVersion") == it.required("version")) { "Unexpected validation dataset" }
+        }
         return evaluationResult(result, mapping?.get("taskType")?.asText())
     }
 }

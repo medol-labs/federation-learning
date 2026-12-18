@@ -31,6 +31,7 @@ class LocalRuntimeEngineObserveRuntimeEngineJobAdapterTest {
             personalizationTargetId = UUID.randomUUID(), secureAggregationRequired = false
         )
         val client = RecordingClient(RuntimeEngineJobResponse(jobId = "job-1", status = "completed", output = mapOf(
+            "metrics" to Files.writeString(tempDir.resolve("metrics.json"), """{"loss":0.25}""").toString(),
             "personalizedModel" to modelPath.toString(), "personalizedMetrics" to metricsPath.toString()
         )))
         val service = adapter(client)
@@ -96,6 +97,12 @@ class LocalRuntimeEngineObserveRuntimeEngineJobAdapterTest {
         assertEquals("/workspace/tmp/runtime-engine/job-1/local-runtime/local_update.json", result.localUpdateArtifactRef)
         assertEquals("/workspace/tmp/runtime-engine/job-1/local-runtime/metrics.json", result.metricsArtifactRef)
         assertEquals(BigDecimal("0.125"), result.trainingLoss)
+        for (invalid in listOf("""{"accuracy":0.5}""", """{"loss":"bad"}""", """{"loss":null}""")) {
+            Files.writeString(metricsPath, invalid)
+            val missing = adapter.execute(input("job-1").copy(secureAggregationRequired = false)) as ObserveRuntimeEngineJobResult.Succeeded
+            assertEquals("FAILED", missing.observedStatus)
+            assertEquals(true, missing.failureReason?.contains("numeric loss"))
+        }
     }
 
     @Test
