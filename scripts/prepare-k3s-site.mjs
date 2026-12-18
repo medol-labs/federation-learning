@@ -248,6 +248,29 @@ if (imagePullSecret) patches.push({target: {kind: 'Deployment'}, patch: JSON.str
 const output = join(root, 'operations/k3s/overlays/standalone', environment, site, instance);
 mkdirSync(output, {recursive: true});
 const write = (name, object) => writeFileSync(join(output, name), JSON.stringify(object, null, 2) + '\n');
+const components = [];
+const extraResources = [];
+if (config.secureAggregation?.enabled === true) {
+    components.push(relative(output, join(root, 'operations/extensions/secure-aggregation', site)));
+    if (!participant) {
+        const image = config.secureAggregation.image;
+        if (!image || !/(:[^/:]+|@sha256:[a-f0-9]{64})$/.test(image) || image.endsWith(':latest'))
+            throw Error('secureAggregation.image must specify the aggregation image version or digest');
+        const engine = 'federation-learning-aggregation-runtime-engine';
+        const template = readFileSync(join(root, 'operations/extensions/platform-runtime/platform-aggregation-runtime-engine.yaml'), 'utf8');
+        writeFileSync(join(output, 'aggregation.yaml'), template.replaceAll('{{environment}}', environment));
+        extraResources.push('aggregation.yaml');
+        patches.push({target: {kind: 'Deployment', name: engine}, patch: JSON.stringify({
+            apiVersion: 'apps/v1', kind: 'Deployment', metadata: {name: engine},
+            spec: {template: {spec: {
+                nodeSelector: {'$patch': 'replace', 'kubernetes.io/hostname': node},
+                containers: [{name: 'runtime-engine', image}]
+            }}}
+        })});
+        appEnv.FL_AGGREGATION_RUNTIME_ENGINE_ENDPOINT = 'http://' + engine + ':8080';
+        appEnv.FL_AGGREGATION_MODE = 'runtime-engine';
+    }
+}
 if (!controller) {
     for (const file of ['traefik-config.yaml', 'registry-bootstrap.yaml']) rmSync(join(output, file), {force: true});
 }
@@ -274,7 +297,8 @@ write('application.yaml', {apiVersion: 'apps/v1', kind: 'Deployment', metadata: 
 }});
 if (resources.length) write('site-resources.yaml', {apiVersion: 'v1', kind: 'List', items: resources});
 write('kustomization.yaml', {apiVersion: 'kustomize.config.k8s.io/v1beta1', kind: 'Kustomization', namespace,
-    resources: [relative(output, source), ...(resources.length ? ['site-resources.yaml'] : [])], patches,
+    resources: [relative(output, source), ...extraResources, ...(resources.length ? ['site-resources.yaml'] : [])], patches,
+    ...(components.length ? {components} : {}),
     ...(config.images ? {images: config.images} : {})});
 console.log(`Prepared ${relative(root, output)}. Render with kubectl kustomize and apply through the matching Rancher cluster context.`);
 if (participant) console.log(`Label node ${node} with medol.dev/node-role=runtime and medol.dev/runtime-infrastructure-id=${config.runtimeInfrastructureId}.`);

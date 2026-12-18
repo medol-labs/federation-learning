@@ -1,5 +1,8 @@
 # Project Deployment Packages
 
+See [secure aggregation](secure-aggregation/README.md) for optional Paillier
+configuration in Kubernetes and Compose.
+
 This directory contains hand-maintained deployment inputs. Keep concrete project
 service names, routes, port mappings, Secret references and scheduling rules here,
 not in the Simulation generator. These files contain no secret values.

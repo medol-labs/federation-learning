@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: federation-learning-platform
+spec:
+  template:
+    spec:
+      containers:
+        - name: federation-learning-platform
+          env:
+            - {name: SECURE_AGGREGATION_PAILLIER_ENABLED, value: "true"}
+            - {name: SECURE_AGGREGATION_FINALIZED_MODEL_DIRECTORY, value: /finalized}
+            - name: SECURE_AGGREGATION_KEY_SERVICE_URL
+              valueFrom:
+                secretKeyRef: {name: aggregation-platform, key: endpoint}
+            - name: SECURE_AGGREGATION_KEY_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef: {name: aggregation-platform, key: token}
+          volumeMounts:
+            - {name: finalized, mountPath: /finalized, readOnly: true}
+      volumes:
+        - name: finalized
+          persistentVolumeClaim: {claimName: aggregation-finalized, readOnly: true}

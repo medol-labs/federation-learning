@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: federation-learning-aggregation-runtime-engine
+spec:
+  template:
+    spec:
+      containers:
+        - name: runtime-engine
+          command: [python, -m, gemifl.runtime.secure_aggregator]
+          securityContext:
+            runAsUser: 0
+          ports:
+            - name: custody
+              containerPort: 18110
+          env:
+            - name: PAILLIER_DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: aggregation-custody, key: url}
+            - {name: PAILLIER_WRAPPING_KEY_FILE, value: /custody/wrapping-key}
+            - {name: PAILLIER_IDENTITIES_FILE, value: /custody/identities.json}
+            - {name: PAILLIER_FINALIZED_DIR, value: /finalized}
+          volumeMounts:
+            - {name: custody, mountPath: /custody, readOnly: true}
+            - {name: finalized, mountPath: /finalized}
+      volumes:
+        - name: custody
+          secret:
+            secretName: aggregation-custody
+            defaultMode: 256
+            items:
+              - {key: tls.key, path: tls.key}
+              - {key: tls.crt, path: tls.crt}
+              - {key: identities.json, path: identities.json}
+              - {key: wrapping-key, path: wrapping-key}
+        - name: finalized
+          persistentVolumeClaim: {claimName: aggregation-finalized}

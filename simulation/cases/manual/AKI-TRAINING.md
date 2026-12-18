@@ -4,6 +4,60 @@ Case ID: `aki-lstm-two-centers`. Select the same snapshot for Compose or K3d.
 The deployment supplies the image reference, architecture, endpoints and credentials.
 Its engines must support `PYTORCH_LSTM_CLASSIFIER` and `FED_AVG_PYTORCH_STATE_DICT`.
 
+## Isolated K3d verification on fl-test
+
+Use a separate worker directory with published ARM64 images and the standard
+Simulation test environment credentials. The verification environment reserves
+31680-31682 and API port 6557. Prepare a deployment JSON from
+`simulation/pipelines/deployment.json-example` with clusterName `fl-simulation-verify`,
+kubeconfigFile `simulation/reports/verify.kubeconfig`, gatewayUrl
+`http://192.168.50.2:31680`, participantAccess.hostPortStart 31681 and capacity 2.
+Set bindings.artifactPublicBaseUrl to the gateway URL plus
+`/api/federation-learning-support`, imageVersion to the published version and
+images.federation-learning-aggregation-runtime-engine to the LSTM-capable engine.
+Set FL_RUNTIME_ENGINE_IMAGE to the corresponding participant engine reference
+when not using the default pytorch-tabular tag convention.
+
+Run from the worker project root, with a fresh run ID. Skip completed stages on resume.
+
+```sh
+export MEDOL_PIPELINE_RUN_ID=sim-verify1
+export MEDOL_DEPLOYMENT_CONFIG=simulation/reports/deployment-verification.json
+export MEDOL_CASE_SELECTION=simulation/pipelines/case-selection-aki.json
+node simulation/src/prepare-environment.mjs simulation/pipelines/environment-verification.json
+node simulation/src/task.mjs simulation/pipelines/tasks.json deploy
+node simulation/src/task.mjs simulation/pipelines/tasks.json select-cases
+node simulation/src/task.mjs simulation/pipelines/tasks.json prepare-baseline
+node simulation/src/task.mjs simulation/pipelines/tasks.json prepare-case
+node simulation/src/task.mjs simulation/pipelines/tasks.json test
+```
+
+The K3d case preparation enrolls the participants, provisions per-worker synthetic
+CSVs and schemas and mounts validation/test fixtures on the isolated aggregation
+engine. The approved case checks training and artifacts; separately confirm
+`evaluationSummary.independentTest.status` on the selected model after completion.
+
+### Regression variants
+
+Run one case per isolated deployment, with a fresh run ID. Set the selection
+before select-cases and retain it through test. The profile must include
+the listed model and aggregation plugins in the actual deployed images.
+
+| MEDOL_CASE_SELECTION under simulation/pipelines | FL_SIMULATION_CSV_MODEL | Expected |
+| --- | --- | --- |
+| case-selection-aki.json | unset | LSTM, two FedAvg rounds |
+| case-selection-aki-secure.json | unset | LSTM, Paillier enabled |
+| case-selection-aki-fedamp.json | unset | LSTM, participant checkpoints |
+| case-selection.json | GRU | GRU, one round |
+| case-selection.json | TABNET | TabNet, one round |
+| case-selection.json | LOGISTIC | Logistic regression, one round |
+
+The last three use the generic approved two-participant CSV case. Check the
+selected plugin in the configuration; generic assertions do not verify its name.
+Image models require an ImageFolder workflow, not this CSV case.
+
+## Standalone fixture generation
+
 From the federation-learning root:
 
 ```sh

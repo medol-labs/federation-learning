@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: federation-learning-platform
+spec:
+  template:
+    spec:
+      # Both workloads use the same RWO volume on a runtime worker.
+      tolerations:
+        - {key: medol.dev/runtime-only, operator: Equal, value: "true", effect: NoSchedule}
+      nodeSelector:
+        medol.dev/node-role: runtime
+      volumes:
+        - name: aggregation-trust
+          secret:
+            secretName: aggregation-platform
+            items:
+              - {key: truststore.p12, path: truststore.p12}
+      containers:
+        - name: federation-learning-platform
+          volumeMounts:
+            - {name: aggregation-trust, mountPath: /etc/aggregation, readOnly: true}
+          env:
+            - name: JDK_JAVA_OPTIONS
+              value: "-Djavax.net.ssl.trustStore=/etc/aggregation/truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit"

@@ -24,16 +24,7 @@ Keep the base deployment template first: Compose resolves bind mounts relative
 to that file. The second file selects the scenario's local engine image and
 dataset label. It does not submit a training job or verify aggregation.
 
-For the Paillier overlay, build the two engine roles separately from the
-runtime-engine repository root:
-
-```sh
-docker build -f ../simulation/compose/Dockerfile.local-training-engine -t fl-local/aki-training:task-key .
-docker build -f docker/aggregation/Dockerfile --build-arg ENGINE_IMAGE=fl-local/aki-training:task-key -t fl-local/aki-aggregation:task-key .
-```
-
-`engine1` and `engine2` run the training image. They receive only their own
-enrollment and encrypt their own updates. Only `aggregation-engine` serves
-the TLS key API and mounts the wrapping key. For previously prepared
-participant enrollment directories rename `custodian-url` to `aggregation-url`;
-its value is the same aggregation-engine HTTPS endpoint.
+For secure training, first deploy the appropriate [Operations package](../../operations/extensions/secure-aggregation/README.md).
+Select `simulation/pipelines/case-selection-aki-secure.json` and use the same
+prepare-case and test tasks as for ordinary training. No cluster changes or
+key generation are part of this case.

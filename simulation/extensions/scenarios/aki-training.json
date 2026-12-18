@@ -1,0 +1,15 @@
+{
+  "fixture": "aki-lstm",
+  "arguments": ["--scenario","csv","--participant-count","2","--max-rounds","2","--runtime-engine-plugin-profile","pytorch-tabular","--timeout","600000"],
+  "dataRequirements": {
+    "participants":["prepare-participants","check-participants"],
+    "csv":["prepare-participants","check-participants"]
+  },
+  "dataPlan": {
+    "steps":[
+      {"id":"prepare-participants","kind":"command","operation":"PrepareParticipants","timeoutMs":1200000},
+      {"id":"check-participants","kind":"wait","operation":"CheckParticipantData","expect":{"path":"ready","equals":true}}
+    ],
+    "exports":{"$ref":"steps.check-participants.response.snapshot"}
+  }
+}

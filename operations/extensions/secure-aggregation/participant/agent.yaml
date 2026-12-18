@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: federation-learning-runtime-agent
+spec:
+  template:
+    spec:
+      containers:
+        - name: federation-learning-runtime-agent
+          env:
+            - {name: SECURE_AGGREGATION_RUNTIME_CREDENTIAL_SECRET, value: aggregation-enrollment}
+            - {name: RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_JOB_OBSERVATION_TIMEOUT, value: PT30M}

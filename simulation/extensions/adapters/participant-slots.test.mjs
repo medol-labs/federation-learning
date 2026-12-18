@@ -38,6 +38,13 @@ test('operations-based participant overlay renders without a cluster or business
         const result = spawnSync('kubectl', ['kustomize', dir, '--load-restrictor', 'LoadRestrictionsNone'], {encoding: 'utf8'});
         assert.equal(result.status, 0, result.stderr);
         assert.match(result.stdout, /namespace: fl-p1/);
+        const encrypted = participantOverlay({root, environment:'local', namespace:'fl', slot:1,
+            imagePrefix:'registry/fl', imageVersion:'test', secureAggregation:{enabled:true}});
+        writeFileSync(resolve(dir, 'kustomization.yaml'), JSON.stringify(encrypted));
+        const secure = spawnSync('kubectl', ['kustomize', dir, '--load-restrictor', 'LoadRestrictionsNone'], {encoding:'utf8'});
+        assert.equal(secure.status, 0, secure.stderr);
+        assert.match(secure.stdout, /value: aggregation-enrollment/);
+        assert.doesNotMatch(secure.stdout, /wrapping-key|aggregation-custody/);
         assert.match(result.stdout, /registry\/fl\/federation-learning-runtime-agent:test/);
         assert.match(result.stdout, /MANUAL_GUIDED/);
         assert.match(result.stdout, /participant-enrollment/);

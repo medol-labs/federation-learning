@@ -5,6 +5,7 @@ import {createKubernetesDeployment} from '../../src/runtime/kubernetes-deploymen
 import {createParticipantSlots, participantSlot} from './participant-slots.mjs';
 import {deploymentCatalog} from './service-catalog.mjs';
 import {resolveImageConfig} from '../../../operations/images/image-config.mjs';
+import {platformPackage} from '../../../operations/extensions/secure-aggregation/packages.mjs';
 
 export function createPlatformDeployment(config, dependencies = {}) {
     const root = dependencies.root || fileURLToPath(new URL('../../../', import.meta.url));
@@ -22,10 +23,11 @@ export function createPlatformDeployment(config, dependencies = {}) {
     }
     const settings = {...config, environment, namespace, imageVersion: imageConfig.version,
         bindings: {...config.bindings, browserAllowedOrigins: [...new Set(origins)].join(',')}};
-    const adapter = createKubernetesDeployment(bundle, settings, {root, catalog: deploymentCatalog(), ...dependencies});
+    const adapter = createKubernetesDeployment(platformPackage(bundle, settings), settings, {root, catalog: deploymentCatalog(), ...dependencies});
     const slots = createParticipantSlots({root, environment, namespace: settings.namespace,
         kubeconfigFile: resolve(root, config.kubeconfigFile), count: config.participantSlots || 0,
         access: config.participantAccess, imagePrefix: config.imagePrefix, imageVersion: settings.imageVersion,
+        secureAggregation: config.secureAggregation,
         timeoutMs: config.timeoutMs || 600000,
         ...(dependencies.execute ? {execute: (args, input) => dependencies.execute('kubectl', ['--kubeconfig', resolve(root, config.kubeconfigFile), ...args], input)} : {})});
     return {...adapter,

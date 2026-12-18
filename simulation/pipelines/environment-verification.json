@@ -1,0 +1,12 @@
+{
+  "environment":"local",
+  "target":"kubernetes",
+  "provisioner":"k3d",
+  "clusterName":"fl-simulation-verify",
+  "clusterConfig":"simulation/extensions/fixtures/k3d-verification.yaml",
+  "registryConfig":"operations/k3s/cluster/registries.yaml",
+  "workerNodes":2,
+  "kubeconfigFile":"simulation/reports/verify.kubeconfig",
+  "output":"simulation/reports/environment-verification.json",
+  "timeoutMs":300000
+}

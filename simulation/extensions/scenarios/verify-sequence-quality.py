@@ -25,6 +25,10 @@ def run(root, architecture, balanced, signal):
         method="STANDARDIZE_V1", missing="MASK", mean=[0]*5, std=[1]*5),
         binaryOptions=dict(randomSeed=711, samplingStrategy="BALANCED" if balanced else "SHUFFLE",
                            positiveWeight=1.0 if balanced else 2.0, decisionThreshold=.5))
+    if signal:
+        spec.update(modelArchitectureConfig=dict(hiddenSize=24, headSize=16, numLayers=2,
+                                                bidirectional=True, dropout=.1),
+                    trainingOptions=dict(weightDecay=.001, lrStepSize=4, lrGamma=.8))
     plugin = "PYTORCH_" + architecture + "_CLASSIFIER"
     params = dict(modelPlugin=plugin, modelInputConfig=spec, device="cpu", batchSize=8,
                   learningRate=.005 if signal else .001, epochs=6 if signal else 2,

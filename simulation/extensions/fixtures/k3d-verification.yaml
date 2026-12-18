@@ -1,0 +1,23 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: fl-simulation-verify
+image: rancher/k3s:v1.33.5-k3s1
+servers: 1
+agents: 2
+kubeAPI:
+  hostIP: 127.0.0.1
+  hostPort: '6557'
+ports:
+  - port: '192.168.50.2:31680-31682:30080-30082'
+    nodeFilters: ['loadbalancer']
+options:
+  kubeconfig:
+    updateDefaultKubeconfig: false
+    switchCurrentContext: false
+  k3s:
+    extraArgs:
+      - arg: --disable=traefik
+        nodeFilters: ['server:*']
+      - arg: --disable=metrics-server
+        nodeFilters: ['server:*']

@@ -45,6 +45,14 @@ test('platform deploy renders Operations assets without training or K3d scripts'
         assert.doesNotMatch(rendered, /name: federation-learning-runtime-agent\n/);
         assert.ok(calls.every(call => ['docker', 'kubectl'].includes(call[0])));
         assert.ok(adapter.deploymentSnapshot().images.length > 0);
+        assert.doesNotMatch(rendered, /aggregation-custody/);
+        const secure = createPlatformDeployment({...config, secureAggregation:{enabled:true}},
+            {root, execute, fetchImpl: async () => ({ok:true})});
+        await secure.validateConnection(); await secure.prepareImages(); await secure.deploy();
+        assert.match(rendered, /secretName: aggregation-custody/);
+        assert.match(rendered, /SECURE_AGGREGATION_PAILLIER_ENABLED/);
+        assert.match(rendered, /claimName: aggregation-finalized/);
+        assert.match(rendered, /port: 18110/);
         assert.doesNotMatch(readFileSync(new URL('../runtime/deploy.mjs', import.meta.url), 'utf8'), /training-environment|skip-cluster|runK3d/);
     } finally { rmSync(root, {recursive: true, force: true}); }
 });

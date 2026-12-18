@@ -1,4 +1,7 @@
 {
+  "aki-lstm-two-centers": "simulation/extensions/scenarios/aki-training.json",
+  "aki-lstm-two-centers-secure": "simulation/extensions/scenarios/aki-training.json",
+  "aki-lstm-two-centers-fedamp": "simulation/extensions/scenarios/aki-training.json",
   "participants-complete-training": "simulation/extensions/scenarios/two-participant-training.json",
   "twenty-participants-complete-training": "simulation/extensions/scenarios/twenty-participant-training.json",
   "third-party-22-global": "simulation/extensions/scenarios/third-party-22-global.json",

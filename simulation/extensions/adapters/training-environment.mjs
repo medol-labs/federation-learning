@@ -428,6 +428,7 @@ async function prepareParticipant(slot, registrationOnly = false) {
     const participantRuntimeAgentUrl = configuredRuntimeAgentUrlForSlot(slot) ?? runtimeAgentUrlForSlot(slot);
     console.log(`[k3d-flow] prepare participant slot=${slot} key=${participantKey}`);
     const platformSeed = await runInitTraining(registrationOnly ? 'participant-registration' : 'platform', {
+        slot,
         createJob: false,
         registerRuntimeInfrastructure: true,
         runtimeAgentUrl: participantRuntimeAgentUrl,
@@ -462,6 +463,7 @@ async function prepareParticipant(slot, registrationOnly = false) {
 
     if (!registrationOnly && !skipRuntimeAgentData) {
         await runInitTraining('runtime-agent', {
+            slot,
             createJob: false,
             registerRuntimeInfrastructure: false,
             runtimeAgentUrl: accessibleRuntimeAgentUrl,
@@ -688,6 +690,10 @@ async function runInitTraining(target, options) {
         '--scenario', scenario,
         '--federation-mode', federationMode,
         ...(args['seed-inputs'] ? ['--seed-inputs', args['seed-inputs']] : []),
+        ...(args['participant-dataset'] ? [
+            '--dataset-path', args['participant-dataset'].replace('{slot}', String(options.slot)),
+            '--runtime-dataset-path', args['runtime-participant-dataset'].replace('{slot}', String(options.slot))
+        ] : []),
         '--minimum-nodes-per-round', String(participantCount),
         '--max-rounds', String(expectedRounds),
         ...(trainingRunKey ? ['--training-run-key', trainingRunKey] : []),

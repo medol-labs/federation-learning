@@ -14,6 +14,10 @@ test('renders isolated Rancher-managed K3s sites with business-selected dynamic 
         mkdirSync(join(root, 'scripts'), {recursive: true});
         const script = join(root, 'scripts/prepare-k3s-site.mjs');
         cpSync(join(project, 'scripts/prepare-k3s-site.mjs'), script);
+        for (const name of ['secure-aggregation', 'platform-runtime']) {
+            const path = 'operations/extensions/' + name;
+            cpSync(join(project, path), join(root, path), {recursive:true});
+        }
         for (const file of ['operations/k3s/scripts/site-ingress.mjs', 'operations/rancher/prod/configuration.json']) {
             mkdirSync(dirname(join(root, file)), {recursive: true});
             cpSync(join(project, file), join(root, file));
@@ -61,6 +65,18 @@ test('renders isolated Rancher-managed K3s sites with business-selected dynamic 
         assert.match(run({...platform, tls: {...platform.tls, provider: 'traefik', httpsPort: 9443}}).stderr, /same Traefik/);
         assert.doesNotMatch(central.yaml, /name: (training-engine|aggregation-engine)/);
         const participant = JSON.parse(readFileSync(join(project, 'operations/k3s/standalone/participant.example.json')));
+        assert.doesNotMatch(central.yaml, /PAILLIER|aggregation-finalized/);
+        assert.match(run({...platform, secureAggregation:{enabled:true}}).stderr, /secureAggregation.image/);
+        const secure = render({...platform, instance:'encrypted', secureAggregation:{enabled:true,image:'registry.example.com/fl/aggregate:1.2'}});
+        assert.match(secure.yaml, /image: registry.example.com\/fl\/aggregate:1.2/);
+        assert.match(secure.yaml, /SECURE_AGGREGATION_PAILLIER_ENABLED/);
+        assert.match(secure.yaml, /secretName: aggregation-custody/);
+        assert.match(secure.yaml, /port: 18110/);
+        assert.match(secure.yaml, /port: 8080/);
+        assert.doesNotMatch(secure.yaml, /medol.dev\/node-role: runtime|\{\{environment\}\}/);
+        const enrolled = render({...participant, instance:'enrolled', secureAggregation:{enabled:true}});
+        assert.match(enrolled.yaml, /value: aggregation-enrollment/);
+        assert.doesNotMatch(enrolled.yaml, /aggregation-custody|wrapping-key|PAILLIER_DATABASE_URL/);
         const first = render({...participant, imagePullSecret: 'registry-pull', javaTrustStoreSecret: 'java-ca', engineCaSecret: 'service-ca'});
         assert.match(first.yaml, /name: RUNTIME_AGENT_LOCAL_RUNTIME_ENGINE_MODE\s+value: kubernetes/);
         assert.match(first.yaml, /name: RUNTIME_AGENT_ENDPOINT\s+value: https:\/\/participant-a.example.com:8443\/api\/federation-learning-runtime-agent/);
