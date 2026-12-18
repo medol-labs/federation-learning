@@ -1,5 +1,5 @@
 {
-  "sourceHash": "6a937d5646198d3864da61a85dad9baf8d1ea2f31b62417c99bad4828a0b1366",
+  "sourceHash": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9",
   "locales": [
     "zh-CN"
   ],
@@ -876,7 +876,6 @@
       "Registered Model Artifact Resolves To Stored File Download": "已注册模型工件解析为存储文件下载",
       "Reject Missing Model Artifact Content": "拒绝缺失的模型工件内容",
       "Select Download Uri": "选择下载 URI",
-      "A global model produced by the aggregation runtime is uploaded through the shared FileUpload storage boundary before GlobalModelUpdated is emitted. ModelArtifact registration records that file URI together with digest, format, size, producing training job, and round; it does not create a second storage area. The generated modelId is reused as both the upload record identifier and ModelArtifact identity for traceability.": "由聚合运行时生成的全局模型会在发出 GlobalModelUpdated 事件之前，通过共享的 FileUpload 存储边界上传。ModelArtifact 注册会记录该文件的 URI 以及摘要、格式、大小、生成训练作业和轮次；该注册不会创建第二个存储区域。生成的 modelId 会同时作为上传记录标识符和 ModelArtifact 标识进行复用，以实现可追溯性。",
       "Federated Model Artifact Registered": "联邦模型工件已注册",
       "Federated Round Model Is Registered From Managed Storage": "联邦轮次模型已从受管存储注册",
       "Global Model Updated": "全局模型已更新",
@@ -3132,6 +3131,11 @@
       "Role Catalog": "角色目录",
       "Permission Catalog": "权限目录",
       "Service Account Api Token Catalog": "服务账户 API 令牌目录"
+    }
+  },
+  "obsolete": {
+    "zh-CN": {
+      "A global model produced by the aggregation runtime is uploaded through the shared FileUpload storage boundary before GlobalModelUpdated is emitted. ModelArtifact registration records that file URI together with digest, format, size, producing training job, and round; it does not create a second storage area. The generated modelId is reused as both the upload record identifier and ModelArtifact identity for traceability.": "由聚合运行时生成的全局模型会在发出 GlobalModelUpdated 事件之前，通过共享的 FileUpload 存储边界上传。ModelArtifact 注册会记录该文件的 URI 以及摘要、格式、大小、生成训练作业和轮次；该注册不会创建第二个存储区域。生成的 modelId 会同时作为上传记录标识符和 ModelArtifact 标识进行复用，以实现可追溯性。"
     }
   }
 }

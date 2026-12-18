@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "tools": {
+    "medol": "0.1.0",
+    "exporter": "1679d3d137280c76661a159dddbf8152ae57453f7d41046dcb4d116dcbdabb87",
+    "images": {
+      "editorImage": "medol-project:p0",
+      "exporterImage": "medol-export:p0",
+      "generatorImage": "medol-codegen:p0"
+    },
+    "schema": 1,
+    "generator": "1.0.0",
+    "sha256": "b18b4c9cdcd2e4660f6a71b7ed399075fe7bff506cab19150e21bb4c4b78c8a7"
+  },
+  "targets": [
+    "axon5",
+    "operations",
+    "refine"
+  ]
+}

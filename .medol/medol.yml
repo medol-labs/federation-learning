@@ -1,5 +1,10 @@
 name: Medol Generated System
 
+toolchain:
+  editorImage: medol-project:p0
+  exporterImage: medol-export:p0
+  generatorImage: medol-codegen:p0
+
 generators:
   axon5:
     output: federation-learning-platform

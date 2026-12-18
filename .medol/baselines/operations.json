@@ -1,0 +1,741 @@
+{
+  "version": 1,
+  "target": "operations",
+  "inputs": {
+    ".medol/codegen-model.json": "728b866f62ae3dd87774a27b0f62cfe3488dd245aec48823d9195824caef8b38",
+    ".medol/medol.yml": "c5871591d79a7919f39f590a5e1a5ad492d7d0b31a7d691ceda9d4116dcd824c",
+    ".medol/model-translations.json": "2e9dc865335943af60315af8138fab18617b1cff91ff50af8a5b81db518abf1d",
+    ".medol/source.medol": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9",
+    ".medol/translations.json": "13bf3657227c1d57925628014edfdf17ae3adbcae8898d9d08416e0b6830f1c3",
+    "operations/config/common.yml": "1f9dbf85738f969678597a00f445671d67de69233efacd23591e3221b7285b2c",
+    "operations/config/dev.private.yml": "aef0206d66e76afc38215f13e4b714d2498ec8d6451c2fd4fab50b0aa46d7559"
+  },
+  "files": {
+    ".medol/generation/operations.json": {
+      "kind": "keep",
+      "sha256": "0036fdafb699edf0f4249cc11e54282a741ea67917b17e2280d9ff291283f42f",
+      "generated": "cf3c0c6e154f3364373886ce281729efdc0bb8cf262a28b0a30214eff2ae9463"
+    },
+    "docs/document-support/README.md": {
+      "kind": "managed",
+      "sha256": "bdc98c0477d522aec623c3c5e2b50d1a1c0d5dc55f69a9dc804f50fcb79bdd0c"
+    },
+    "docs/document-support/collect-engineering-facts.mjs": {
+      "kind": "generated",
+      "sha256": "dcb2e02d35f6f669fa5b31b855965d38a4daa04f46c0410df26eb533ef0f4161"
+    },
+    "docs/document-support/config/engineering-facts-sources.json": {
+      "kind": "keep",
+      "sha256": "51553e197ea1eb76b5c394a0275040a35b25622c9b9b9cf3bbd1dbb8927466e9",
+      "generated": "356332fc3f16e5b6c4beacaf25836d85d880217726170fd41858be45684f04b1"
+    },
+    "docs/document-support/i18n.mjs": {
+      "kind": "generated",
+      "sha256": "750ee82790a4d935d7a2ac2e8aec31f0f6e67e13e8cc1af9f0aa7bba3f154156"
+    },
+    "docs/document-support/i18n/base.json": {
+      "kind": "generated",
+      "sha256": "27ae5c360f7416eb5dc52bcfc44ff29b34374cc9c28936111c38706856665a6a"
+    },
+    "docs/document-support/i18n/en-US.json": {
+      "kind": "generated",
+      "sha256": "f4e0be58b8ed45f9e01fd345934d63cb564c5b5ce19e0c023de0505c496a2b59"
+    },
+    "docs/document-support/i18n/zh-CN.json": {
+      "kind": "generated",
+      "sha256": "a86c172d0e13e1b38f6986dda9af140cebbf93af993ea6b75e2806898363bd74"
+    },
+    "operations/.gitignore": {
+      "kind": "generated",
+      "sha256": "50adc65f6d964763b351bd518ddda97c9394e68cb59dcad75b0a56cc89c2065e"
+    },
+    "operations/apisix/dev/README.md": {
+      "kind": "managed",
+      "sha256": "63485312ebf835d19425a86a78c216b32cb242ea905b7b19ce5fec2828b7bafe"
+    },
+    "operations/apisix/dev/apisix.yaml": {
+      "kind": "managed",
+      "sha256": "dc2978d1ed006870fc851fd0c2bf16a1a238702c08c7b18342345c7b9c164434"
+    },
+    "operations/apisix/dev/config.yaml": {
+      "kind": "managed",
+      "sha256": "c4d38063c51d13d185c665d971ca2e0da99c4ae3e076acb772ef84b0b967c4d0"
+    },
+    "operations/docker-compose/dev/.gitignore": {
+      "kind": "generated",
+      "sha256": "702f4637d3330edd2cdd0f3e6b019c9a572d04fcc93b70767a983c82382eb5b9"
+    },
+    "operations/docker-compose/dev/README.md": {
+      "kind": "managed",
+      "sha256": "cad891fe12ef5a10755c7172d7c465d7ed925afc0876169db1cde84c92746a8d"
+    },
+    "operations/docker-compose/dev/infrastructure/postgres/init/01-create-databases.sql": {
+      "kind": "generated",
+      "sha256": "7d66661a5e6cdce59efb3a873f65d400eff591e2e5cf63b2c145afd226c44810"
+    },
+    "operations/docker-compose/dev/sites/participant/.env-example": {
+      "kind": "generated",
+      "sha256": "76d23e8a2a022af59bdcd7afccbfb5fff435cf6b87de699b032542ca6ace89b1"
+    },
+    "operations/docker-compose/dev/sites/participant/.gitignore": {
+      "kind": "generated",
+      "sha256": "702f4637d3330edd2cdd0f3e6b019c9a572d04fcc93b70767a983c82382eb5b9"
+    },
+    "operations/docker-compose/dev/sites/participant/README.md": {
+      "kind": "managed",
+      "sha256": "324c5fcb718fc79b2ec1e9ce8afad13af84a9bbd01c0c84bcb4daaccb44520ad"
+    },
+    "operations/docker-compose/dev/sites/participant/docker-compose.yml": {
+      "kind": "managed",
+      "sha256": "96fbe5bf50c6efbed225e29e721d8682be9d9f7e830d33764008e5cd9ca47a89"
+    },
+    "operations/docker-compose/dev/sites/participant/gateway/apisix.yaml": {
+      "kind": "managed",
+      "sha256": "4d70ddcc54e611fa97896ee17669aaf0e996fe9851b4560f8c4897758c42c759"
+    },
+    "operations/docker-compose/dev/sites/participant/gateway/config.yaml": {
+      "kind": "managed",
+      "sha256": "c4d38063c51d13d185c665d971ca2e0da99c4ae3e076acb772ef84b0b967c4d0"
+    },
+    "operations/docker-compose/dev/sites/participant/infrastructure/postgres/init/01-create-databases.sql": {
+      "kind": "generated",
+      "sha256": "1fb4f03f97f9cca00beba963cf9e8ddd2a193c3d1a8476673da5aad1b31b9f5d"
+    },
+    "operations/docker-compose/dev/sites/platform/.env-example": {
+      "kind": "generated",
+      "sha256": "82e3479dd5bff66b146c562ed96d4e7b7d22c8c28025c7c47bd584566e84e259"
+    },
+    "operations/docker-compose/dev/sites/platform/.gitignore": {
+      "kind": "generated",
+      "sha256": "702f4637d3330edd2cdd0f3e6b019c9a572d04fcc93b70767a983c82382eb5b9"
+    },
+    "operations/docker-compose/dev/sites/platform/README.md": {
+      "kind": "managed",
+      "sha256": "c65285830f91818b4fc3c1f5f8c03b90f0f20e24e747b8044db1dc19a4fd25c7"
+    },
+    "operations/docker-compose/dev/sites/platform/docker-compose.yml": {
+      "kind": "managed",
+      "sha256": "9ba9e8647ab9d1052359d15b8c8d458334c6c9b371e6270c8f400a4193209a02"
+    },
+    "operations/docker-compose/dev/sites/platform/gateway/apisix.yaml": {
+      "kind": "managed",
+      "sha256": "31f3838073977e20975a2c6c1ce0e179cceb4718522ee55ef1e3db34139923d5"
+    },
+    "operations/docker-compose/dev/sites/platform/gateway/config.yaml": {
+      "kind": "managed",
+      "sha256": "c4d38063c51d13d185c665d971ca2e0da99c4ae3e076acb772ef84b0b967c4d0"
+    },
+    "operations/docker-compose/dev/sites/platform/infrastructure/postgres/init/01-create-databases.sql": {
+      "kind": "generated",
+      "sha256": "e38c41ff905eb1dacc482cce6717964e79cb53affe6c7d3d4bc7b54ae82ded5f"
+    },
+    "operations/harbor/dev/.env-example": {
+      "kind": "generated",
+      "sha256": "f879be8e7d40a76dec240d6dca1e0ee7aae515b61dfdab081ff26d2b1f35c242"
+    },
+    "operations/harbor/dev/README.md": {
+      "kind": "managed",
+      "sha256": "229fcfacdccd3de23e0734d6ce37dff59ec57acc641c2472ae8612ab7fb49061"
+    },
+    "operations/harbor/dev/harbor.yml-example": {
+      "kind": "generated",
+      "sha256": "5828fe6b4b6a2d6f8a0b9caf236bc2e597f18457703c6b1cc1ba89514c46ab00"
+    },
+    "operations/harbor/dev/install-harbor.mjs": {
+      "kind": "generated",
+      "sha256": "7827de18264cb62cf1cb270a45b2cdb5fd1df134ece5069906e29b7ae4a06f33"
+    },
+    "operations/images/image-archive-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "64a24c71f5286d7239ecd255a18d16bfaea81b7edb2795f041bc7ad428344fe2"
+    },
+    "operations/images/image-config.mjs": {
+      "kind": "generated",
+      "sha256": "feb85e366d70210b4701aae9f8f3e2f7e4c1fa443a0f03756b4754ddf4fa86c6"
+    },
+    "operations/images/image-platform-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "4f35902b315f70ad5cac7f59deca1412b4e4395cf9fe138f9f5da3a19c0ae5a7"
+    },
+    "operations/images/images.mjs": {
+      "kind": "generated",
+      "sha256": "11987b7b3eecb8a0a30724f04f239f51caa605d19938a82b86bec9d50887d7c9"
+    },
+    "operations/images/release-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "d4f5ec33dba018f70260db8e436d0cb2c42fd0ef0b429cf30339b84d5b57d7b2"
+    },
+    "operations/k3s/INSTALLATION.md": {
+      "kind": "keep",
+      "sha256": "736e289a80ca22b766776352fa5d63302c3ba5e67fc1a254d38ac13c8d9384c9",
+      "generated": "a40e78cfadc036b6f0371e6c15d0a3f65bce0486f118b8e4e8a3b0d40d57fce6"
+    },
+    "operations/k3s/README.md": {
+      "kind": "managed",
+      "sha256": "4750406dc9e7a57c5c6ab95a05ec302e197d989414ddc836463b0295346229b7"
+    },
+    "operations/k3s/base/apisix-config.yaml": {
+      "kind": "managed",
+      "sha256": "06a73dccf31209a129865ca9ffcb456489d7ba33e788675ed5512cad5a0dbdc4"
+    },
+    "operations/k3s/base/apisix.yaml": {
+      "kind": "managed",
+      "sha256": "fb304770a595755614b8e2bfe1f2ab1145cd2f00f666784bbd0ee0fde79e0bc6"
+    },
+    "operations/k3s/base/applications.yaml": {
+      "kind": "managed",
+      "sha256": "c5cf96898c3b3c349243726bb9e126ebf0d9e918af0bd5b6b8032a56beda6c3a"
+    },
+    "operations/k3s/base/infrastructure.yaml": {
+      "kind": "managed",
+      "sha256": "4b90b79e08d0ba073dc3fe3aa12cca8bb521fa31c7b35b952838cd5ce1fe7411"
+    },
+    "operations/k3s/base/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "3cf4b1b14930a9faed5e134cf4775579dee47114ea5599745ba0dede8f5615d0"
+    },
+    "operations/k3s/base/namespace.yaml": {
+      "kind": "managed",
+      "sha256": "2c69d094ec85e94a7fcde9abfb3112d261546bb5311ac677d71be09f65574d2a"
+    },
+    "operations/k3s/cluster/k3d-dev.yaml": {
+      "kind": "managed",
+      "sha256": "8a1db344c821dd41d3ddc4fc63dc67d3eb8b2ea90115ee8e6a3e6a8392fb919b"
+    },
+    "operations/k3s/cluster/registries.yaml": {
+      "kind": "managed",
+      "sha256": "10fa3f89aa41c7695e833607abd1f8b896c91564e568d8c9f68a797ce7b047a7"
+    },
+    "operations/k3s/environments/dev-registry/image-pull-policy.yaml": {
+      "kind": "managed",
+      "sha256": "5f2f469776df8b87ccc94fd52a8fd1d14bf6e065b3fa36c58d114ad1a6123a4d"
+    },
+    "operations/k3s/environments/dev-registry/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "e8eea120d3c255e0dd1aab2b064ebbf67e395eda66dc2d9bb2d633bb5aaff131"
+    },
+    "operations/k3s/environments/dev-registry/sites/participant/image-pull-policy.yaml": {
+      "kind": "managed",
+      "sha256": "5f2f469776df8b87ccc94fd52a8fd1d14bf6e065b3fa36c58d114ad1a6123a4d"
+    },
+    "operations/k3s/environments/dev-registry/sites/participant/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "449c89db16c89b2ff2bb4ae5aa39c4bb5bf98a9d6d7fb4e75b0e93db39789618"
+    },
+    "operations/k3s/environments/dev-registry/sites/platform/image-pull-policy.yaml": {
+      "kind": "managed",
+      "sha256": "5f2f469776df8b87ccc94fd52a8fd1d14bf6e065b3fa36c58d114ad1a6123a4d"
+    },
+    "operations/k3s/environments/dev-registry/sites/platform/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "4ced2a060124c379a607a79a475873f436b4f2948c19655b70a0e158c609591b"
+    },
+    "operations/k3s/environments/dev/configmap.yaml": {
+      "kind": "managed",
+      "sha256": "3e69c0831ec2f9d5d249bdf897f292a9f1c999116d6acfb286ddb39d9e95b959"
+    },
+    "operations/k3s/environments/dev/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "fae45140e6d02cd50d2d54f98232eafc9369dcc21c90897a536ae347e9978437"
+    },
+    "operations/k3s/environments/dev/patches/federation-learning-console-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "5c002ae6bea10f2de97cc22ce193ca47dde54e44a75a62ceff59d699d0135ee7"
+    },
+    "operations/k3s/environments/dev/patches/federation-learning-participant-console-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "2120e38eef0104e0499e5717fbf200da90b061d1ca3456c356d4985c4ded9563"
+    },
+    "operations/k3s/environments/dev/patches/federation-learning-platform-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "62cc1e5c84d236ebd9c4497416cdbe3982649613839dd9ad5d99db08cf512081"
+    },
+    "operations/k3s/environments/dev/patches/federation-learning-runtime-agent-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "50eeb6eb718be7c6a8dba0c59d060b275f13643f505aba59af065485f39a1975"
+    },
+    "operations/k3s/environments/dev/patches/federation-learning-support-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "822e0c7f9bf378b0755b5875d841b214d2dfd7b4c5ecbcfb8ada67b7dd110b6b"
+    },
+    "operations/k3s/environments/dev/secrets.example.yaml": {
+      "kind": "managed",
+      "sha256": "a32ffc25fe523e269eac74941bfcd314b19d3fb592572885d84e3d251add1543"
+    },
+    "operations/k3s/environments/dev/single-node/README.md": {
+      "kind": "managed",
+      "sha256": "9af86aa7857c2b82d0465892887afd325c8faad2dda4d5ceff4d0bf3c33c3233"
+    },
+    "operations/k3s/environments/dev/single-node/apisix-config.yaml": {
+      "kind": "managed",
+      "sha256": "06a73dccf31209a129865ca9ffcb456489d7ba33e788675ed5512cad5a0dbdc4"
+    },
+    "operations/k3s/environments/dev/single-node/apisix.yaml": {
+      "kind": "managed",
+      "sha256": "fb304770a595755614b8e2bfe1f2ab1145cd2f00f666784bbd0ee0fde79e0bc6"
+    },
+    "operations/k3s/environments/dev/single-node/applications.yaml": {
+      "kind": "managed",
+      "sha256": "c5cf96898c3b3c349243726bb9e126ebf0d9e918af0bd5b6b8032a56beda6c3a"
+    },
+    "operations/k3s/environments/dev/single-node/configmap.yaml": {
+      "kind": "managed",
+      "sha256": "3e69c0831ec2f9d5d249bdf897f292a9f1c999116d6acfb286ddb39d9e95b959"
+    },
+    "operations/k3s/environments/dev/single-node/infrastructure.yaml": {
+      "kind": "managed",
+      "sha256": "4b90b79e08d0ba073dc3fe3aa12cca8bb521fa31c7b35b952838cd5ce1fe7411"
+    },
+    "operations/k3s/environments/dev/single-node/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "055e6bf03f3d31d765ad80a1573893f12c06de85e0f3a493d2cad41c9b8bd728"
+    },
+    "operations/k3s/environments/dev/single-node/namespace.yaml": {
+      "kind": "managed",
+      "sha256": "2c69d094ec85e94a7fcde9abfb3112d261546bb5311ac677d71be09f65574d2a"
+    },
+    "operations/k3s/environments/dev/single-node/patches/federation-learning-console-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "5c002ae6bea10f2de97cc22ce193ca47dde54e44a75a62ceff59d699d0135ee7"
+    },
+    "operations/k3s/environments/dev/single-node/patches/federation-learning-participant-console-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "2120e38eef0104e0499e5717fbf200da90b061d1ca3456c356d4985c4ded9563"
+    },
+    "operations/k3s/environments/dev/single-node/patches/federation-learning-platform-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "62cc1e5c84d236ebd9c4497416cdbe3982649613839dd9ad5d99db08cf512081"
+    },
+    "operations/k3s/environments/dev/single-node/patches/federation-learning-runtime-agent-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "50eeb6eb718be7c6a8dba0c59d060b275f13643f505aba59af065485f39a1975"
+    },
+    "operations/k3s/environments/dev/single-node/patches/federation-learning-support-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "822e0c7f9bf378b0755b5875d841b214d2dfd7b4c5ecbcfb8ada67b7dd110b6b"
+    },
+    "operations/k3s/environments/dev/single-node/secrets.example.yaml": {
+      "kind": "managed",
+      "sha256": "a32ffc25fe523e269eac74941bfcd314b19d3fb592572885d84e3d251add1543"
+    },
+    "operations/k3s/environments/dev/sites/participant/apisix-config.yaml": {
+      "kind": "managed",
+      "sha256": "4f1f9fba49b3ad5c6ba71d29f5442b565cdfd7fa458042ba6b6d279ff99aeaa6"
+    },
+    "operations/k3s/environments/dev/sites/participant/apisix.yaml": {
+      "kind": "managed",
+      "sha256": "fb304770a595755614b8e2bfe1f2ab1145cd2f00f666784bbd0ee0fde79e0bc6"
+    },
+    "operations/k3s/environments/dev/sites/participant/applications.yaml": {
+      "kind": "managed",
+      "sha256": "672a2fe58ec471ef39ef655f310b3c1044a9d5dde864cbe946eb24810c224172"
+    },
+    "operations/k3s/environments/dev/sites/participant/configmap.yaml": {
+      "kind": "managed",
+      "sha256": "2c8a7146d0719b18e64829fa12a76b9d0351fa3d40d30150c895e96716500d78"
+    },
+    "operations/k3s/environments/dev/sites/participant/infrastructure.yaml": {
+      "kind": "managed",
+      "sha256": "78f8ff6e28c7af6293fe0a231348801d7429787bb67dc88a08b0c0493e25d75c"
+    },
+    "operations/k3s/environments/dev/sites/participant/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "d31fe34bb1766f3f7039ab60d71b9202b3b98249f25ca6c175465b654faba45c"
+    },
+    "operations/k3s/environments/dev/sites/participant/namespace.yaml": {
+      "kind": "managed",
+      "sha256": "2c69d094ec85e94a7fcde9abfb3112d261546bb5311ac677d71be09f65574d2a"
+    },
+    "operations/k3s/environments/dev/sites/participant/patches/federation-learning-participant-console-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "2120e38eef0104e0499e5717fbf200da90b061d1ca3456c356d4985c4ded9563"
+    },
+    "operations/k3s/environments/dev/sites/participant/patches/federation-learning-runtime-agent-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "50eeb6eb718be7c6a8dba0c59d060b275f13643f505aba59af065485f39a1975"
+    },
+    "operations/k3s/environments/dev/sites/participant/secrets.example.yaml": {
+      "kind": "managed",
+      "sha256": "ab5274e56a848a98124d847be54cd5feaec4a0773bdc6aa17709cc3a3efb1285"
+    },
+    "operations/k3s/environments/dev/sites/platform/apisix-config.yaml": {
+      "kind": "managed",
+      "sha256": "9a6e31c6f1a0add3c85a7fa64fa5eb03dedaa74f3243c8aeec181955a0312ec8"
+    },
+    "operations/k3s/environments/dev/sites/platform/apisix.yaml": {
+      "kind": "managed",
+      "sha256": "fb304770a595755614b8e2bfe1f2ab1145cd2f00f666784bbd0ee0fde79e0bc6"
+    },
+    "operations/k3s/environments/dev/sites/platform/applications.yaml": {
+      "kind": "managed",
+      "sha256": "01cd8fd0d53ff0bd2e3be8ccbe2e04b1667a7df6797d18e90946abe954423661"
+    },
+    "operations/k3s/environments/dev/sites/platform/configmap.yaml": {
+      "kind": "managed",
+      "sha256": "64c123819c46432bf130fa960e27f1312c25f1ddad9ab0cd4c508f6fe7f97d67"
+    },
+    "operations/k3s/environments/dev/sites/platform/infrastructure.yaml": {
+      "kind": "managed",
+      "sha256": "9aa16ccefba2fbc153ad45fd18db0406f93f2cebe5da8c38ff124fa5f0afeb24"
+    },
+    "operations/k3s/environments/dev/sites/platform/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "1051f2d9df2f178a637b10e2d4e2b1a37d1f5a23161d0032a334fd04f929345e"
+    },
+    "operations/k3s/environments/dev/sites/platform/namespace.yaml": {
+      "kind": "managed",
+      "sha256": "2c69d094ec85e94a7fcde9abfb3112d261546bb5311ac677d71be09f65574d2a"
+    },
+    "operations/k3s/environments/dev/sites/platform/patches/federation-learning-console-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "5c002ae6bea10f2de97cc22ce193ca47dde54e44a75a62ceff59d699d0135ee7"
+    },
+    "operations/k3s/environments/dev/sites/platform/patches/federation-learning-platform-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "62cc1e5c84d236ebd9c4497416cdbe3982649613839dd9ad5d99db08cf512081"
+    },
+    "operations/k3s/environments/dev/sites/platform/patches/federation-learning-support-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "822e0c7f9bf378b0755b5875d841b214d2dfd7b4c5ecbcfb8ada67b7dd110b6b"
+    },
+    "operations/k3s/environments/dev/sites/platform/secrets.example.yaml": {
+      "kind": "managed",
+      "sha256": "b8840ca5468908e2eb3aa521c6d30e6ca26fb29c1a36e51f73a13103f9a83403"
+    },
+    "operations/k3s/scripts/k3d-dev.sh": {
+      "kind": "generated",
+      "sha256": "fce215e3b9c673ff57a84fcf23ac41b00f5d4331d565f6d6785268b0a9bcfc01"
+    },
+    "operations/k3s/scripts/k3s-single-node.sh": {
+      "kind": "generated",
+      "sha256": "6952954c9a7665cc52126c30cd5cdd1f4c3c28ca5b463e0028462992c1d043f6"
+    },
+    "operations/k3s/scripts/site-ingress.mjs": {
+      "kind": "generated",
+      "sha256": "7318f81b6cad13e20a3da9357aee9ba86b79e15ce3a97b3edf4fcebfcf396a7a"
+    },
+    "operations/kubernetes/README.md": {
+      "kind": "managed",
+      "sha256": "88fae552f4f828e11795c9ddfc830dfb3e837618248b2bb468f4bf14d557276c"
+    },
+    "operations/kubernetes/base/apisix-config.yaml": {
+      "kind": "managed",
+      "sha256": "06a73dccf31209a129865ca9ffcb456489d7ba33e788675ed5512cad5a0dbdc4"
+    },
+    "operations/kubernetes/base/apisix.yaml": {
+      "kind": "managed",
+      "sha256": "6b733a63080fa74debfb22494c9fe2c3ed22d926d7d87cb7d0f29052b6c85ae1"
+    },
+    "operations/kubernetes/base/applications.yaml": {
+      "kind": "managed",
+      "sha256": "c5cf96898c3b3c349243726bb9e126ebf0d9e918af0bd5b6b8032a56beda6c3a"
+    },
+    "operations/kubernetes/base/infrastructure.yaml": {
+      "kind": "managed",
+      "sha256": "4b90b79e08d0ba073dc3fe3aa12cca8bb521fa31c7b35b952838cd5ce1fe7411"
+    },
+    "operations/kubernetes/base/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "3cf4b1b14930a9faed5e134cf4775579dee47114ea5599745ba0dede8f5615d0"
+    },
+    "operations/kubernetes/base/namespace.yaml": {
+      "kind": "managed",
+      "sha256": "2c69d094ec85e94a7fcde9abfb3112d261546bb5311ac677d71be09f65574d2a"
+    },
+    "operations/kubernetes/environments/dev-registry/image-pull-policy.yaml": {
+      "kind": "managed",
+      "sha256": "5f2f469776df8b87ccc94fd52a8fd1d14bf6e065b3fa36c58d114ad1a6123a4d"
+    },
+    "operations/kubernetes/environments/dev-registry/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "e8eea120d3c255e0dd1aab2b064ebbf67e395eda66dc2d9bb2d633bb5aaff131"
+    },
+    "operations/kubernetes/environments/dev-registry/sites/participant/image-pull-policy.yaml": {
+      "kind": "managed",
+      "sha256": "5f2f469776df8b87ccc94fd52a8fd1d14bf6e065b3fa36c58d114ad1a6123a4d"
+    },
+    "operations/kubernetes/environments/dev-registry/sites/participant/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "449c89db16c89b2ff2bb4ae5aa39c4bb5bf98a9d6d7fb4e75b0e93db39789618"
+    },
+    "operations/kubernetes/environments/dev-registry/sites/platform/image-pull-policy.yaml": {
+      "kind": "managed",
+      "sha256": "5f2f469776df8b87ccc94fd52a8fd1d14bf6e065b3fa36c58d114ad1a6123a4d"
+    },
+    "operations/kubernetes/environments/dev-registry/sites/platform/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "4ced2a060124c379a607a79a475873f436b4f2948c19655b70a0e158c609591b"
+    },
+    "operations/kubernetes/environments/dev/configmap.yaml": {
+      "kind": "managed",
+      "sha256": "b08309ec191f284e6ee3b89c5cdb5da125c00ebfc886acc409d86745f3410f07"
+    },
+    "operations/kubernetes/environments/dev/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "fae45140e6d02cd50d2d54f98232eafc9369dcc21c90897a536ae347e9978437"
+    },
+    "operations/kubernetes/environments/dev/patches/federation-learning-console-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "5c002ae6bea10f2de97cc22ce193ca47dde54e44a75a62ceff59d699d0135ee7"
+    },
+    "operations/kubernetes/environments/dev/patches/federation-learning-participant-console-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "2120e38eef0104e0499e5717fbf200da90b061d1ca3456c356d4985c4ded9563"
+    },
+    "operations/kubernetes/environments/dev/patches/federation-learning-platform-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "62cc1e5c84d236ebd9c4497416cdbe3982649613839dd9ad5d99db08cf512081"
+    },
+    "operations/kubernetes/environments/dev/patches/federation-learning-runtime-agent-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "50eeb6eb718be7c6a8dba0c59d060b275f13643f505aba59af065485f39a1975"
+    },
+    "operations/kubernetes/environments/dev/patches/federation-learning-support-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "822e0c7f9bf378b0755b5875d841b214d2dfd7b4c5ecbcfb8ada67b7dd110b6b"
+    },
+    "operations/kubernetes/environments/dev/secrets.example.yaml": {
+      "kind": "managed",
+      "sha256": "a32ffc25fe523e269eac74941bfcd314b19d3fb592572885d84e3d251add1543"
+    },
+    "operations/kubernetes/environments/dev/sites/participant/apisix-config.yaml": {
+      "kind": "managed",
+      "sha256": "4f1f9fba49b3ad5c6ba71d29f5442b565cdfd7fa458042ba6b6d279ff99aeaa6"
+    },
+    "operations/kubernetes/environments/dev/sites/participant/apisix.yaml": {
+      "kind": "managed",
+      "sha256": "6b733a63080fa74debfb22494c9fe2c3ed22d926d7d87cb7d0f29052b6c85ae1"
+    },
+    "operations/kubernetes/environments/dev/sites/participant/applications.yaml": {
+      "kind": "managed",
+      "sha256": "672a2fe58ec471ef39ef655f310b3c1044a9d5dde864cbe946eb24810c224172"
+    },
+    "operations/kubernetes/environments/dev/sites/participant/configmap.yaml": {
+      "kind": "managed",
+      "sha256": "30e3ffc28358ce41ba0a0d7367b2a9304c05d58d6ecff22d1fbe75b01bcd06c4"
+    },
+    "operations/kubernetes/environments/dev/sites/participant/infrastructure.yaml": {
+      "kind": "managed",
+      "sha256": "78f8ff6e28c7af6293fe0a231348801d7429787bb67dc88a08b0c0493e25d75c"
+    },
+    "operations/kubernetes/environments/dev/sites/participant/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "d31fe34bb1766f3f7039ab60d71b9202b3b98249f25ca6c175465b654faba45c"
+    },
+    "operations/kubernetes/environments/dev/sites/participant/namespace.yaml": {
+      "kind": "managed",
+      "sha256": "2c69d094ec85e94a7fcde9abfb3112d261546bb5311ac677d71be09f65574d2a"
+    },
+    "operations/kubernetes/environments/dev/sites/participant/patches/federation-learning-participant-console-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "2120e38eef0104e0499e5717fbf200da90b061d1ca3456c356d4985c4ded9563"
+    },
+    "operations/kubernetes/environments/dev/sites/participant/patches/federation-learning-runtime-agent-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "50eeb6eb718be7c6a8dba0c59d060b275f13643f505aba59af065485f39a1975"
+    },
+    "operations/kubernetes/environments/dev/sites/participant/secrets.example.yaml": {
+      "kind": "managed",
+      "sha256": "ab5274e56a848a98124d847be54cd5feaec4a0773bdc6aa17709cc3a3efb1285"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/apisix-config.yaml": {
+      "kind": "managed",
+      "sha256": "9a6e31c6f1a0add3c85a7fa64fa5eb03dedaa74f3243c8aeec181955a0312ec8"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/apisix.yaml": {
+      "kind": "managed",
+      "sha256": "6b733a63080fa74debfb22494c9fe2c3ed22d926d7d87cb7d0f29052b6c85ae1"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/applications.yaml": {
+      "kind": "managed",
+      "sha256": "01cd8fd0d53ff0bd2e3be8ccbe2e04b1667a7df6797d18e90946abe954423661"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/configmap.yaml": {
+      "kind": "managed",
+      "sha256": "a49fa8e89e23530aa48250f92152f1a1311f25f6efbcbfb0ba95a4e3521f2a96"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/infrastructure.yaml": {
+      "kind": "managed",
+      "sha256": "9aa16ccefba2fbc153ad45fd18db0406f93f2cebe5da8c38ff124fa5f0afeb24"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/kustomization.yaml": {
+      "kind": "managed",
+      "sha256": "1051f2d9df2f178a637b10e2d4e2b1a37d1f5a23161d0032a334fd04f929345e"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/namespace.yaml": {
+      "kind": "managed",
+      "sha256": "2c69d094ec85e94a7fcde9abfb3112d261546bb5311ac677d71be09f65574d2a"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/patches/federation-learning-console-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "5c002ae6bea10f2de97cc22ce193ca47dde54e44a75a62ceff59d699d0135ee7"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/patches/federation-learning-platform-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "62cc1e5c84d236ebd9c4497416cdbe3982649613839dd9ad5d99db08cf512081"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/patches/federation-learning-support-envfrom.yaml": {
+      "kind": "managed",
+      "sha256": "822e0c7f9bf378b0755b5875d841b214d2dfd7b4c5ecbcfb8ada67b7dd110b6b"
+    },
+    "operations/kubernetes/environments/dev/sites/platform/secrets.example.yaml": {
+      "kind": "managed",
+      "sha256": "b8840ca5468908e2eb3aa521c6d30e6ca26fb29c1a36e51f73a13103f9a83403"
+    },
+    "operations/model/dev/.gitignore": {
+      "kind": "generated",
+      "sha256": "321c988afb618edfdc64b95224d7a57dc78fe6656f78376c4482c85397260ed3"
+    },
+    "operations/model/dev/README.md": {
+      "kind": "managed",
+      "sha256": "c0f3143c34fe408962cd41df513440f385afeaaf34b8834020d04f09affd3889"
+    },
+    "operations/model/dev/network-topology.md": {
+      "kind": "generated",
+      "sha256": "00b9e15a9ad19f1ad4303db068f2a93498661f9e08c4983a26b3a10bcac0a6be"
+    },
+    "operations/model/dev/operations-model.json": {
+      "kind": "keep",
+      "sha256": "167c3b2a148d75d156f92f0d2582b8596f2696735317b6b9a4a16a709e8ff26f",
+      "generated": "e319efc9aeffb339bfa57a8d468f0eb3d61f3c3d6328c1959085c0286bdde9c1"
+    },
+    "operations/model/services.json": {
+      "kind": "generated",
+      "sha256": "2085ae8056563730dbadd6beb94082b22518de2a61a5c8395d36e88dcdf8d25a"
+    },
+    "operations/observability/dev/README.md": {
+      "kind": "managed",
+      "sha256": "d327fdd2729e1840430f2a5c4be695de8b75cbe8b8e07b0172e9bb8b1152742d"
+    },
+    "operations/observability/dev/configuration.json": {
+      "kind": "generated",
+      "sha256": "2e6b9bcd014561f0741076b5e0b8cb1b26d36f2e1c4dcf6ec5726b6bfdcd1efc"
+    },
+    "operations/observability/dev/reference/.env-example": {
+      "kind": "generated",
+      "sha256": "7ce834e6aae45d7b6a0dbe55829ba462be513d5be616572169ca8e7d0ce2cfc4"
+    },
+    "operations/observability/dev/reference/.gitignore": {
+      "kind": "generated",
+      "sha256": "702f4637d3330edd2cdd0f3e6b019c9a572d04fcc93b70767a983c82382eb5b9"
+    },
+    "operations/observability/dev/reference/README.md": {
+      "kind": "managed",
+      "sha256": "de5ddf9461f5a4422ef8248a57ab2fe0a66e37e3e6199ccdc7344aeca18e709a"
+    },
+    "operations/observability/dev/reference/alerts.yml": {
+      "kind": "managed",
+      "sha256": "c64ffb279c9b6ba6f4550c8a3b17311d96d21647fe99bff681da99028ba57728"
+    },
+    "operations/observability/dev/reference/collector.yml": {
+      "kind": "managed",
+      "sha256": "64e284105137c56670a177e24c399f8b72721dcf00b62438a700847938963e03"
+    },
+    "operations/observability/dev/reference/dashboards.yml": {
+      "kind": "managed",
+      "sha256": "8aa2af4ea701dcc1a2355fdd6ba64fbbdb6453a9ea99a0900d2cc8d9bd0b182e"
+    },
+    "operations/observability/dev/reference/datasources.yml": {
+      "kind": "managed",
+      "sha256": "152a083d310418729c5bfd5afea0dd107fe8af72d2f62a263ad21635560707c4"
+    },
+    "operations/observability/dev/reference/docker-compose.yml": {
+      "kind": "managed",
+      "sha256": "c3b03598a62312f39d4e280c250ac5563b85328f123f6be69ff15156ec12e645"
+    },
+    "operations/observability/dev/reference/images.json": {
+      "kind": "generated",
+      "sha256": "58de225b25766096a8fb9bbc1b1c035e471aab3b776fe215ada44804c1d245e1"
+    },
+    "operations/observability/dev/reference/loki.yml": {
+      "kind": "managed",
+      "sha256": "25b0fb09e4a2840ad3e3c54c520ffc355588a09a89e0a667f2b4e7691d67da55"
+    },
+    "operations/observability/dev/reference/overview.json": {
+      "kind": "generated",
+      "sha256": "b28ce961353e2834172fd8ae47ac47237890707deb5611f6f94b719f5b17312d"
+    },
+    "operations/observability/dev/reference/prometheus.yml": {
+      "kind": "managed",
+      "sha256": "a047b20d2b1f3f7636ac26b61bd1026ff5fe3d94e3f390f1eb4e5ad91f81ea66"
+    },
+    "operations/observability/dev/reference/tempo.yml": {
+      "kind": "managed",
+      "sha256": "3142b3a0600e8037706b5f49996ddf32d23d858c8278ef14a6a8715d2e8fc2d5"
+    },
+    "operations/rancher/dev/.gitignore": {
+      "kind": "generated",
+      "sha256": "01212eb98efa7619ebe6a76717cad1576e50662926b43212c4b47de9c1836ba1"
+    },
+    "operations/rancher/dev/README.md": {
+      "kind": "managed",
+      "sha256": "aea370ba5cd5e904e8a6d9cab5d777e584df38917143e3305363f0efe042a09d"
+    },
+    "operations/rancher/dev/configuration.json": {
+      "kind": "generated",
+      "sha256": "2b729eedd0a2cf5051c993cbb6428730c0133b0a19333d1ae8e89ab057e177f9"
+    },
+    "operations/rancher/dev/nginx.conf.example": {
+      "kind": "keep",
+      "sha256": "d560666a9858032759aa475f7286cc3a49736247e4cf3662c8e5467b5761c216",
+      "generated": "bf5d9bf7898a1c9cc47384fe7d6b85ad24d13cfb8f6e2eb2dcacecfa4c71add8"
+    },
+    "operations/rancher/dev/rancher.mjs": {
+      "kind": "keep",
+      "sha256": "a5b3ad092003b60a346c9829c36c488a51212d38991daa9db0cafc72e1438c29",
+      "generated": "99490c8f845015e0f179ba2868d7c2beabb1ab015e2d995bd1c29a8452ba9db1"
+    },
+    "operations/rancher/dev/service.nodeport.yaml": {
+      "kind": "managed",
+      "sha256": "1b7c51d5a50b0eae3d1b8c208e3fcc75e00ff9b92ce18929842a7b9b87b5c3f9"
+    },
+    "operations/rancher/dev/values.yaml": {
+      "kind": "managed",
+      "sha256": "65c45dcd89f1d65bb8884c519c8433da6e34c156427286e40ccba6e91266d2d3"
+    },
+    "operations/scripts/package-compose.mjs": {
+      "kind": "generated",
+      "sha256": "cd697acc5f1ba71a66bde2bd817715f81bcae43d594647da35754ba7157130af"
+    },
+    "operations/scripts/package-offline.mjs": {
+      "kind": "generated",
+      "sha256": "c910a79686bd9bd0896529e230c666efe25254cc02517f6f03e5bf954d159d7b"
+    },
+    "operations/scripts/prepare-registry.sh": {
+      "kind": "generated",
+      "sha256": "ca9564eb1c0c0344f73f1d06e06bea3a202ee9cdb4260a11523d4a05fa28ff3a"
+    },
+    "operations/zot/dev/.env-example": {
+      "kind": "generated",
+      "sha256": "c1d504a3b2e360d94999cbf9b2c1cdefac171628470760374ec95ce9933e037e"
+    },
+    "operations/zot/dev/README.md": {
+      "kind": "managed",
+      "sha256": "e7b5e07b4bdb8f30a5293edf90690c1d495fcb115526cd583477a2e950f5dfe3"
+    },
+    "operations/zot/dev/config.json": {
+      "kind": "generated",
+      "sha256": "ee54f78a4444ecd01c2c88847ce1af9e454b9b2e828e01d89fbe378f4b8cfd30"
+    },
+    "operations/zot/dev/docker-compose.yml": {
+      "kind": "managed",
+      "sha256": "3aa4106a038d43998c2e625137f530cdf534aee5827c475c4b3cbfd437454fc9"
+    },
+    "scripts/IMAGE-PLATFORMS.md": {
+      "kind": "generated",
+      "sha256": "d49fe7d1a283e3161e24b4fc48adfb81ab3ccc9941fa56342cb50220839a02de"
+    },
+    "scripts/image-archive-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "64a24c71f5286d7239ecd255a18d16bfaea81b7edb2795f041bc7ad428344fe2"
+    },
+    "scripts/image-platform-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "4f35902b315f70ad5cac7f59deca1412b4e4395cf9fe138f9f5da3a19c0ae5a7"
+    },
+    "scripts/release-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "d4f5ec33dba018f70260db8e436d0cb2c42fd0ef0b429cf30339b84d5b57d7b2"
+    }
+  }
+}

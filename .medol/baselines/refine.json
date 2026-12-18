@@ -1,0 +1,1742 @@
+{
+  "version": 1,
+  "target": "refine",
+  "inputs": {
+    ".medol/codegen-model.json": "728b866f62ae3dd87774a27b0f62cfe3488dd245aec48823d9195824caef8b38",
+    ".medol/medol.yml": "c5871591d79a7919f39f590a5e1a5ad492d7d0b31a7d691ceda9d4116dcd824c",
+    ".medol/model-translations.json": "2e9dc865335943af60315af8138fab18617b1cff91ff50af8a5b81db518abf1d",
+    ".medol/source.medol": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9",
+    ".medol/translations.json": "13bf3657227c1d57925628014edfdf17ae3adbcae8898d9d08416e0b6830f1c3",
+    "dictionary-init/dictionaries.json": "abbd36648dacad99678a2e5c600ef802122e27b0ab1cebd44f833727d7f650ae"
+  },
+  "files": {
+    "federation-learning-console/.medol/generated-app-css.sha256": {
+      "kind": "generated",
+      "sha256": "fdc2359835fa0092cf44ebbd7d5c50d4ad2db7133dc1b1418235a9c70deb2900"
+    },
+    "federation-learning-console/.medol/generation/refine.json": {
+      "kind": "keep",
+      "sha256": "07f52ad813028d41770891270d9e3665f0984d9455c6f9def6085c4674093f2c",
+      "generated": "7ff68899c68a4d34a516276fa73cb6017ed01dcac399fd4c1a8e75d0d7ab6525"
+    },
+    "federation-learning-console/EXTENSIONS.md": {
+      "kind": "keep",
+      "sha256": "201e3de9379c778647908e8518f7ed0a1da558fc0be2b4ad6539fee146f254ea",
+      "generated": "cf9fc4c09f066ce041c2b4c32fa57a06537113865eedf2d37327f330ed406048"
+    },
+    "federation-learning-console/docker-entrypoint.d/40-runtime-config.sh": {
+      "kind": "keep",
+      "sha256": "bdc636140adbadc892432682257627f5eeb744fcb79b42efc5293aaf29b7fdb1",
+      "generated": "69f1565c26b121da5fce4a5d820516b43a52a14d8b5a99336ba36a448d796e93"
+    },
+    "federation-learning-console/scripts/IMAGE-PLATFORMS.md": {
+      "kind": "generated",
+      "sha256": "d49fe7d1a283e3161e24b4fc48adfb81ab3ccc9941fa56342cb50220839a02de"
+    },
+    "federation-learning-console/scripts/image-archive-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "64a24c71f5286d7239ecd255a18d16bfaea81b7edb2795f041bc7ad428344fe2"
+    },
+    "federation-learning-console/scripts/image-platform-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "4f35902b315f70ad5cac7f59deca1412b4e4395cf9fe138f9f5da3a19c0ae5a7"
+    },
+    "federation-learning-console/scripts/release-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "d4f5ec33dba018f70260db8e436d0cb2c42fd0ef0b429cf30339b84d5b57d7b2"
+    },
+    "federation-learning-console/src/App.css": {
+      "kind": "generated",
+      "sha256": "2a3df2aa3d9f6b7405e2801df9705121edae0e6a4d5209ed84b6e57d9c80b502"
+    },
+    "federation-learning-console/src/app/composition/composition.generated.ts": {
+      "kind": "keep",
+      "sha256": "5d38641172a8e05abede729092af7c62afec94c8ba6f76245cfe9074c13012ee",
+      "generated": "22b646d50b5383e3f309693bb1325b5a9ef0e1d688086f59676faccbf99994dc"
+    },
+    "federation-learning-console/src/app/composition/composition.resolved.ts": {
+      "kind": "generated",
+      "sha256": "9d39310a34b017b5b3ac55b70cf96ca824b3f5b82467997ca0d5cff7cbfde12a"
+    },
+    "federation-learning-console/src/components/download/file-download.tsx": {
+      "kind": "generated",
+      "sha256": "c6b29c02385e744e246713f4a03022b50267fcd19b7173f3ec6a5cd33bb03718"
+    },
+    "federation-learning-console/src/components/refine-ui/buttons/command.tsx": {
+      "kind": "generated",
+      "sha256": "6143e166dc0b055e3449c0091c8acaa4fb5c2e0d33a40359dfb358b76eb23d0f"
+    },
+    "federation-learning-console/src/components/refine-ui/fields/copyable-text.tsx": {
+      "kind": "generated",
+      "sha256": "4cde29b752edfdcd44eebdd41bec01e9d333ff1ec0ba4fa22197671ca75ff9d1"
+    },
+    "federation-learning-console/src/components/refine-ui/form/admin-setup-form.tsx": {
+      "kind": "generated",
+      "sha256": "c0710728332c9fcce53ec9d37ec4d30f4d56987eb8325b2ff899f83f30bc1d4f"
+    },
+    "federation-learning-console/src/components/refine-ui/form/resource-select.tsx": {
+      "kind": "generated",
+      "sha256": "eeb73ac79d4908f99f92b596b48113f729990e0f4f77605896ef792951fb6673"
+    },
+    "federation-learning-console/src/components/refine-ui/layout/header.tsx": {
+      "kind": "generated",
+      "sha256": "041293b8a04cb0f52eba79fff99a451fccc8246b69384bedd2afadfec7b0bbdb"
+    },
+    "federation-learning-console/src/components/refine-ui/layout/layout.tsx": {
+      "kind": "keep",
+      "sha256": "a6d888184bb64becd547112981badb2767e813f9ac76b4aeaed8f63f4d2236b4",
+      "generated": "d57d88395dccbe4beca81daa7d0661fe53807d9026e105bd79fad03a3daf456d"
+    },
+    "federation-learning-console/src/components/refine-ui/theme/theme-provider.tsx": {
+      "kind": "keep",
+      "sha256": "fe79a3a159c6947d3d3b31bc7cc2adedc96573ab32b9c8cad3f67141ae76e5dd",
+      "generated": "9fd9f6c16e6bd802ede27148409e15f71ae89ccd81cb57d6223796146f1885d2"
+    },
+    "federation-learning-console/src/contexts/dataexchange/read-models/data-export-job-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "0e64e860631ed35befaa74167583488818f847b72eb12c019739c534dc3fbfe5"
+    },
+    "federation-learning-console/src/contexts/dataexchange/read-models/data-import-job-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "eee004c99880488165354292338c3f36e3108fb76ae8dffc14b81ef95c11de54"
+    },
+    "federation-learning-console/src/contexts/dataexchange/slices/data-export-job-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "b8e0b6dd23a5db541b09d1aaaba5d4fbe2ea15bb18ad67492891af60a838f9e0",
+      "generated": "f76476873384b15e1d36c48428915059b3f9282915cdc75598748419b0c91f11"
+    },
+    "federation-learning-console/src/contexts/dataexchange/slices/data-export-job-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "47d6984e686f647399604ec5d0bcd176fd565185c501e58e3086b728db7adefc",
+      "generated": "5b1f05c92da9c56a103eb0d429f6ded7a78cf0e97d6f65b06c2da4ab7c84f8bc"
+    },
+    "federation-learning-console/src/contexts/dataexchange/slices/data-export-job/request-data-export.tsx": {
+      "kind": "generated",
+      "sha256": "f0084378104e5d60531dda253240651d6ba05f5fcba79b20b6a87db9b6b1cfc9"
+    },
+    "federation-learning-console/src/contexts/dataexchange/slices/data-import-job-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "c627145072e5bbff910512847420195108e42dd0c9a1e974793d57998b7b8325",
+      "generated": "4bd0a44bf2a2609ee5178b9734e94ab62aea55a891e7cb0b7eac71ab17a9e1c8"
+    },
+    "federation-learning-console/src/contexts/dataexchange/slices/data-import-job-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "bfb3772db7ed13ad9ce6335045897edc9a9a3b03077246ab6cbaaba1d8645d16",
+      "generated": "8b066b416a959f87f94beb4e82b9235fef5d1f72ded9a7cf687efeb482515440"
+    },
+    "federation-learning-console/src/contexts/dataexchange/slices/data-import-job/request-data-import.tsx": {
+      "kind": "generated",
+      "sha256": "5c4530dc2791b2630df042bce25e79adedcfbe1477103270b0b4030ed66fd9c4"
+    },
+    "federation-learning-console/src/contexts/dataexchange/slices/download-data-export-file/download-data-export-file.tsx": {
+      "kind": "generated",
+      "sha256": "5db70e741e9f1e34814194edd83763c287f2adb2b6a44d107cc03903e797587a"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/read-models/current-recommended-feature-schema-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "0c04bd8a33d11aeeba619e70cbd596506b5e31a13ec45e90b41ab2dc40cb277b"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/read-models/feature-schema-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "9903865963bb5982a91a48caaa2344c6b4c4de8bb0167601326c9999a04bc905"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/read-models/runtime-dataset-metadata-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "0bf2c8d759a509d775c8c73258a7dd3804a0319cf28d403980cab0948d0adda5"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/current-recommended-feature-schema-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "809b03936756d4db3c6502db649de22850a561c2225a679d8b69c5311569314a",
+      "generated": "762375408f2b5c17c89ed18c4ee27a57a34d82debab2c313700285b5e87c1fbc"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/current-recommended-feature-schema-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "728f86e1fa5225b97c2eeb38d7813fe667f935418d3c7210906e85f9ed99d8c4",
+      "generated": "52957ff006e08c537cd3095c144495bf7b7641e41704ce8f0e8dd805dbb9abd9"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/define-feature-schema/define-feature-schema.tsx": {
+      "kind": "generated",
+      "sha256": "8cb98c40e58168f6bea4e00cecf1fea124b8b166c904ebf1570e6f55e31ae473"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/deprecate-feature-schema/deprecate-feature-schema.tsx": {
+      "kind": "generated",
+      "sha256": "7f37877da91440551e6603c5dec232ccf488854c97984d421095f9f6e269b124"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/feature-schema-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "1f23c1ce685e765d512ccabe2e4d288a20c20d5f79d4ef35dee7eb90ae590bed",
+      "generated": "b5bde756cf647bfb0ca4eaa61b8ce03c3fd4b92f569e5fb60d11df27d56a296f"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/feature-schema-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "1d353d9bbf0f0d00afb61710f9a3ab7b4f7ebc5ec3adaa52070ff17190a93fb0",
+      "generated": "9e282183fb0c7e0ade80f3b2d50831527fb2217ac4efdca48e6bde43558df649"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/mark-current-recommended-feature-schema-version/mark-current-recommended-feature-schema-version.tsx": {
+      "kind": "generated",
+      "sha256": "f4f50e65505f59cba1aeebc73c3cfc97504191e32f125313d6929ba43770afeb"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/publish-feature-schema/publish-feature-schema.tsx": {
+      "kind": "generated",
+      "sha256": "39b6e0110113108c12854f452217d623dce7aea069f014ebf8d5df740b70ea8e"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/record-runtime-dataset-approval/record-runtime-dataset-approval.tsx": {
+      "kind": "generated",
+      "sha256": "530b7ab37d9b40976ad8f70c242c9340d6098dcf7ef9e8d7819e2ff4e27681a3"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/retire-feature-schema/retire-feature-schema.tsx": {
+      "kind": "generated",
+      "sha256": "1eb799f89df57d1527480ca7b2ffbb83c9bca0b302f6d16f547f83a391c9b0d2"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/runtime-dataset-metadata-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "58888ddebd4c57d6c865d82d476a39edfcf276715327ca6e1b919e8d176c1850",
+      "generated": "ad5491c05c3864fe52d3807a1f23d0dcd6692a522c0c8e6a3c7e1fa6f39a5304"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/runtime-dataset-metadata-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "15ed48421bd0d06f4484c584a5798647d34738b418741e50e5046ad9c2c9fbee",
+      "generated": "979c0179e4b51485cf0868383b24de3a9a63f2de11462622f2b65aa4a717326e"
+    },
+    "federation-learning-console/src/contexts/datasetgovernance/slices/supersede-feature-schema-version/supersede-feature-schema-version.tsx": {
+      "kind": "generated",
+      "sha256": "494e8abc5bffb9eb72ee06e8df8b9006764c892d978819608f9dcc5d6cd38c21"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/read-models/dictionary-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "c000e9dae771f2f210d3bdae58f58d6ab23811fe7ad44d49301283a09122b448"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/read-models/dictionary-value-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "01a322ec8cd4d3e7d207961a66edb1ba19699e38fe89b9d2213b87ee3a6e3274"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/read-models/dictionary-value-translation-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "5d2bbadbc31800fe3cd2420d1b57e3314dca6a9f3356befd7a4e74827ebab7aa"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/add-dictionary-value/add-dictionary-value-dictionary-catalog.tsx": {
+      "kind": "generated",
+      "sha256": "ad6aba8d1053946b2a2cdae89b350ae0350ded37249f7cb087a420d6d27459ad"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/add-dictionary-value/add-dictionary-value-dictionary-value-catalog.tsx": {
+      "kind": "generated",
+      "sha256": "5c8d9cc5ea03227c9ae0d8407675aa29102e1c6d3422a69cd8cf55fa0cfca9b4"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/archive-dictionary/archive-dictionary.tsx": {
+      "kind": "generated",
+      "sha256": "753dc0963def691c78bc0d78f636b243cec8f7a09ac6f332ad7cd515987d69fb"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/dictionary-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "ed81df5f19c754608cdebc0c9558780c5280cc48d093e5969a16e16893010423",
+      "generated": "7a0774500f2a0193e2bd3d3d9bf802eb428972c352b53c3db33443d689094031"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/dictionary-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "06dca1c2ece6c1412a74430cc800064003d652a78a69e216098d886d49db57b4",
+      "generated": "1a2ec52772bf4704cacd86c716b4f0d6b96661571a78d4a4d4903b8e067281b3"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/dictionary-value-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "294976036c5899c245b3ca327f4731361827c2f0ef73293a22a1382bfeaffbad",
+      "generated": "9d51655cd9fc28d498865697d149a94110b77c3210c345738f8d76eff05e8ca6"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/dictionary-value-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "4fece084ca8d68d586e89214a3159bcd379a1380d6fe9c064e29e95e1f096ed4",
+      "generated": "33b5e342cf6ec9c5784f0d31fced5179cd5c98dc31266ec5e1e2669cdf7a435a"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/dictionary-value-translation-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "b7951cc07cb9e98af08c99b222dea1448c39e54504a9452bdcca716fd513b1b9",
+      "generated": "dfba72475515138b5b5d4f334d9dd05aaca94d2ae1660cf433f1ccecd375d6dd"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/dictionary-value-translation-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "2b46f7b765b7b89ce765a39d1bde38a784d61787a13083a2b6be3064864ff17e",
+      "generated": "b51e6fb2f6f0094254047383ea2e3150b2faf6ac87ee1652469b9f92bab32611"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/disable-dictionary-value/disable-dictionary-value.tsx": {
+      "kind": "generated",
+      "sha256": "dfb3532790476879ea8cbaefd48d17f238f53762e8197b2f066417ed768bf497"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/enable-dictionary-value/enable-dictionary-value.tsx": {
+      "kind": "generated",
+      "sha256": "95890c001998c9a49214744a4f261591a9407c2e714ec07724ddf40e5ec5fea6"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/register-dictionary/register-dictionary.tsx": {
+      "kind": "generated",
+      "sha256": "fc536e1c1cfc261110a293394e1945d17d2506f7c3df874d28b71f0d5f96e213"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/set-dictionary-value-translation/set-dictionary-value-translation.tsx": {
+      "kind": "generated",
+      "sha256": "885918079f40ac72688e36944408c3fd5c80c875eb611d0bb418edfe2ee7b378"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/update-dictionary-value-translation/update-dictionary-value-translation-dictionary-value-catalog.tsx": {
+      "kind": "generated",
+      "sha256": "39556a39c56e0fddddb27ac87ab6fa153da7855a6a59460d0720a016bce79728"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/update-dictionary-value-translation/update-dictionary-value-translation-dictionary-value-translation-catalog.tsx": {
+      "kind": "generated",
+      "sha256": "1330a2f2aa6df56ac00ff9a10943daff84c2f4fed2831d61bd10674e79453000"
+    },
+    "federation-learning-console/src/contexts/dictionarymaintenance/slices/update-dictionary/update-dictionary.tsx": {
+      "kind": "generated",
+      "sha256": "293c3e0d67061dae241e46cd5a8c86c79c844d9dc05223d66f0b045b895c222f"
+    },
+    "federation-learning-console/src/contexts/domain/query-permissions.ts": {
+      "kind": "generated",
+      "sha256": "335d719431b36c789427545af60aeded4ceb175db959c30f80c4ded51c02c617"
+    },
+    "federation-learning-console/src/contexts/domain/schemas.ts": {
+      "kind": "keep",
+      "sha256": "d4efa287176ffe6e72aa029b63cb1ff5b77d83c015dc43186b4627bf28bb1705",
+      "generated": "64baebf3153411965be9acb642dab0601e6883e51f9c20d06a7aa269c4720d29"
+    },
+    "federation-learning-console/src/contexts/domain/value-types.ts": {
+      "kind": "keep",
+      "sha256": "2329ed22168b4992cf4660aa51346b8a29044bfff7fa1499d2ca34c22c02ffd5",
+      "generated": "e03ebced319b334d4d8ccaf9695bd6e8591d67fd6f7fafe81d65b174e52d3f69"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/read-models/federation-membership-directory/index.ts": {
+      "kind": "generated",
+      "sha256": "f575d964a5f0def8b2a593e070563221fbd8df82c348479a6623b45ce878183a"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/read-models/federation-overview/index.ts": {
+      "kind": "generated",
+      "sha256": "bbce6575a5fba1e71fb38b5280be72fac5d0590182f820493d8d7312065bbe1e"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/activate-federation/activate-federation-federation-membership-directory.tsx": {
+      "kind": "generated",
+      "sha256": "f13c842706eff1c8451cc53f14678d4d71e930228fd27ed9c2838bc03df1904b"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/activate-federation/activate-federation-federation-overview.tsx": {
+      "kind": "generated",
+      "sha256": "795441dadd8f6983fbc8babe9a0988b9ffb35cce60a438cdfb3f966bb2d8fb9a"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/approve-participant/approve-participant-federation-membership-directory.tsx": {
+      "kind": "generated",
+      "sha256": "310f107a5eed454fb1e3bd3f7dcc728c297ea0f1454efb09424293b11db1c4a0"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/approve-participant/approve-participant-federation-overview.tsx": {
+      "kind": "generated",
+      "sha256": "dbf597632f389a12ae9677ef54c7745ba1c8c8a727818c391e7e5545ea010ca1"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/create-federation/create-federation.tsx": {
+      "kind": "generated",
+      "sha256": "f5c7bbb2bfb84f9ce23ddd2bf7871445f2fe0f8d68368f261611d238e148639a"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/federation-membership-directory/list.tsx": {
+      "kind": "keep",
+      "sha256": "e4eb98188dfed4c9859754304ae17dc8e56686cb5a70fd9f0e088650af2a9b1c",
+      "generated": "0fd6007c028a1984f5c7332255344336db1e1a37469cf2cc204f7e828740cd2a"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/federation-membership-directory/show.tsx": {
+      "kind": "keep",
+      "sha256": "660c33a1c0c07ca109a5b29a62bc99bac6dab949e3df88e5dca0dd2e36d117c8",
+      "generated": "7197be5694f274cb16970960eb3e61f2835009d234c74e57ebb68dd297b8042e"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/federation-overview/list.tsx": {
+      "kind": "keep",
+      "sha256": "93d7941e0c3ee4fa53d95b2975608bea97dfdc10a5a14d76e139a10c944bb4bd",
+      "generated": "e0c3837dc27de9ca3072a1c5b90cb8261a8b939bbdea1bd8c3890b080f3d120c"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/federation-overview/show.tsx": {
+      "kind": "keep",
+      "sha256": "04ed790639be8573e058772f24e2965b1527a8a8d4367ecbd96813b33b551c84",
+      "generated": "1dfa2f7c20e828aca1b00eef4852de7985dc41081ff8fda364fa817c18aede09"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/invite-participant/invite-participant-federation-membership-directory.tsx": {
+      "kind": "generated",
+      "sha256": "865e5a69840c1c7c46438dafd933c9cf48ea455b11a22811338154d42a54e07f"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/invite-participant/invite-participant-federation-overview.tsx": {
+      "kind": "generated",
+      "sha256": "92350f4b1aa38f8b4cc72d85d33964b6d25ff6a56a0ecdceea15d5f64ac8bca5"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/reactivate-federation/reactivate-federation.tsx": {
+      "kind": "generated",
+      "sha256": "e7872451998ed45c66e7c149b02f5016eb629487d7a9d48561df827553a7b5c1"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/reject-participant/reject-participant-federation-membership-directory.tsx": {
+      "kind": "generated",
+      "sha256": "6fafb5900e2aac1736ad58a17ce7d4408cf8e2ef868687f2372ff3de109f36d5"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/reject-participant/reject-participant-federation-overview.tsx": {
+      "kind": "generated",
+      "sha256": "eb02e38052c6906ca267cff82264cec7b83715bffb51fffb6d519645865b6b03"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/remove-participant/remove-participant-federation-membership-directory.tsx": {
+      "kind": "generated",
+      "sha256": "94c054b60ef98e06d51e427c55076f5b041b3bdde55926d78617e38e7244ce9d"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/remove-participant/remove-participant-federation-overview.tsx": {
+      "kind": "generated",
+      "sha256": "55505c7862efd1e9c1c063ae343da813f015bba2f9d56f1338c0e5255a9e8760"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/revoke-participant-invitation/revoke-participant-invitation-federation-membership-directory.tsx": {
+      "kind": "generated",
+      "sha256": "de1ab8a28459763d279d5a72dc0c240ba2406ad2f3680a291481ade4d5623a31"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/revoke-participant-invitation/revoke-participant-invitation-federation-overview.tsx": {
+      "kind": "generated",
+      "sha256": "6aae02a2dab3de8b87066b31456c43e16f3d4d090f5972d15f00bf702cae5edb"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/suspend-federation/suspend-federation.tsx": {
+      "kind": "generated",
+      "sha256": "0db931ec1a957a5d0e83ce1dc565c483aee28ed280104106a4124eef51a0a1b0"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/suspend-participant/suspend-participant-federation-membership-directory.tsx": {
+      "kind": "generated",
+      "sha256": "f1dafc096d3adc2c5e8803526e45aff55a465015b38f04ce3b66f98d2093d8a0"
+    },
+    "federation-learning-console/src/contexts/federationmanagement/slices/suspend-participant/suspend-participant-federation-overview.tsx": {
+      "kind": "generated",
+      "sha256": "17e2479be007c2eea3d8ee6ec453c8b03a746e8863292131bf86544e2b0baee7"
+    },
+    "federation-learning-console/src/contexts/fileupload/read-models/uploaded-file-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "ddb5fb1a57c7fbde89d59664e06265fd84a9fa946d340f87f070687e6e87acac"
+    },
+    "federation-learning-console/src/contexts/fileupload/slices/discard-file/discard-file.tsx": {
+      "kind": "generated",
+      "sha256": "86d9b89e08604116dab63d0b43e5bf1f04c5f94f3bca6d45d7d8dcdbf97a74e9"
+    },
+    "federation-learning-console/src/contexts/fileupload/slices/download-file/download-file.tsx": {
+      "kind": "generated",
+      "sha256": "cff453a1503dd5c1ec7b88c3f8c7f2cbea2ab51475181032a599d0ad4a9d5a0e"
+    },
+    "federation-learning-console/src/contexts/fileupload/slices/mark-file-referenced/mark-file-referenced.tsx": {
+      "kind": "generated",
+      "sha256": "a5d099cf36d76a8da220ba91d737d9564877826217ceb9557c9ee10d2072c570"
+    },
+    "federation-learning-console/src/contexts/fileupload/slices/upload-file/upload-file.tsx": {
+      "kind": "generated",
+      "sha256": "c423636f46eb10a2f70ecbe517dfe3e27ec724d194d112c567116b7bac7f861a"
+    },
+    "federation-learning-console/src/contexts/fileupload/slices/uploaded-file-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "a73df1cf9039a2128fa2a3d0de73a03b3cec732a49622c42e72a9f154634ab29",
+      "generated": "cae099b66f63209493b63458909312b9a520d9ce9c1ceb77f81a4620555ccab1"
+    },
+    "federation-learning-console/src/contexts/fileupload/slices/uploaded-file-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "5550c1d07ac2ba4d76b2e11cea85e5d500594d004b8e6fe57e6e3398d1c5333e",
+      "generated": "5c8685769603621e1daee5bd1ef7e75eec11b924f4a9c4f9c5e946700761ce48"
+    },
+    "federation-learning-console/src/contexts/i18n/messages.ts": {
+      "kind": "keep",
+      "sha256": "4e24c55d085334a5943c9b835fecf48ad1e34292e5709557e142a268c432623b",
+      "generated": "04f5d193215aabf9dba286e7bbd6e71ba2f8f58cc91a4f3e35ef33aed54544b1"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/read-models/permission-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "3568321e52389a9c4af2d7e05863ac7e5cfbd6b42c969fde65f4681a747732f1"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/read-models/role-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "c592e68109695ae6ee3fe98678ec87220e7a8eb43033f27297200757d1084289"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/read-models/role-permission-grant-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "52fa86ff2246a6c076b35a152b897a16ef309638befcbdbcf88f4792fece28e2"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/read-models/service-account-api-token-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "0725d1223beb8bc7915775c7d0a9caedecef2aad17423ba69fa60b917e153b28"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/read-models/user-account-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "84455f2e70b62e17356475ab5b61c6649af769a1587865a68a35404e121f5763"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/read-models/user-role-assignment-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "af9b9b326cf3c0585144fa58d1fc28cf5742a8d18a053e262214201c14beb107"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/assign-role-to-user/assign-role-to-user.tsx": {
+      "kind": "generated",
+      "sha256": "344e14e0bcf396682973df4dde302db6ca9235948cfa1e5dcf0ce0da618442fd"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/deactivate-user-account/deactivate-user-account.tsx": {
+      "kind": "generated",
+      "sha256": "b47a48a9fb434ffd2572d39f1512985a9ba3c998505766beff4be7a4d57f57bc"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/generate-user-account-login-password/generate-user-account-login-password.tsx": {
+      "kind": "generated",
+      "sha256": "a9e0337922177376aa5563d310db8a56418b5e1d9303491ac3562e7bb9d86e39"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/grant-permission-to-role/grant-permission-to-role.tsx": {
+      "kind": "generated",
+      "sha256": "ec18219de66a72e7bd35f26fbe9427fa923c3b19d2613699d2e302486b232932"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/issue-service-account-api-token/issue-service-account-api-token.tsx": {
+      "kind": "generated",
+      "sha256": "dedb07a24a03cc7ea1cee407e1f1b612c3d8f2d91c6bf53b3e9bd361f6489968"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/permission-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "7c83754fdfb48ebd05abc7aae2a24cc02ddcdf6081066e07bb735bfb59d57854",
+      "generated": "fbe998dc6742ae46c9fd7e1097e930462fb86d167e910f4174e459b5e2a0e11e"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/permission-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "abb8344da6624afb57bf3f815723765fe8b69741f26f324ffb0d20c7147d59de",
+      "generated": "11e6ff9e627943d1791639ddd16cf624ce24c472283f1c014780091ab9c7c588"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/reactivate-user-account/reactivate-user-account.tsx": {
+      "kind": "generated",
+      "sha256": "ead65858b8167b75d47dbb157051c77bf142050d9241426c6c27710232329d01"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/register-permission/register-permission.tsx": {
+      "kind": "generated",
+      "sha256": "d20b0b5ff392585aba816c874420d7c22b2d2ec7cab5eb83e1b3ff9fed1f5dc6"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/register-role/register-role.tsx": {
+      "kind": "generated",
+      "sha256": "473a71778495874bd53c4e9e7f3ae484edc27be94ae85ecfd892491c764eba19"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/register-user-account/register-user-account.tsx": {
+      "kind": "generated",
+      "sha256": "17c964c155b4a8056cd2ea2a1277c2bfaeb70cf206363e466b7dda364f664383"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/role-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "77b69a44eb1cb641c7b1c776267397c1014171fd38a98524d29805c369ab4a45",
+      "generated": "ff73bec89c5b0d7f0f4e0926d0001012f9673b9120dfc65319d1ea395045aee5"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/role-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "72363cc10f0789a178b7b2d274fddcf5e97d79cdcbe44dde67d57ff8f74fee95",
+      "generated": "3c5f819dd957cf868ec3727d604204dea7a3843c0d986a651427b47c3d883f85"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/role-permission-grant-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "f7f1ad41111be9f9c1d1462cdefe0efd28aa8675558f7a37c781ee8fabd8c21c",
+      "generated": "3f748fb829475b8889f715fd8053adb1cad454db801f66c1475d964243721c35"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/role-permission-grant-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "0419f0b99cd858ee1c5e90598c2e32cc76ea43431cb5dabe5645e246d51669c5",
+      "generated": "2905b02f545770da6d5039bad5e81d770f4a77d8c39084e7bc55215cab986bb7"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/service-account-api-token-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "f9d6b9d7b1e897abf44179902bd38bd38805f90a0168a1c9c85bca8b20460520",
+      "generated": "80b5330ea6327b81a958ed13c34050c30509fb31f10adc39c1d437bd92ff5fac"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/service-account-api-token-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "98d59f55a2de1a4f89aae6987e486dafa4a582fbf9b58f38cc52d4d59b10de79",
+      "generated": "f9e588f6b3398dff000f0e97608fb58cfa09094436134f510969b07f74aa1429"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/user-account-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "93c3f65924fb44826aac0d00a70d552132f191b7e18a819a47f9f79370f5dcee",
+      "generated": "5b7e55802146291aa716d23e6432a695f9281850053af64fc7e8919d3f1af936"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/user-account-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "84bde1a4cc67dad1ca41c2e4fbac91d60470c0ba634b5449172a40f39bc57d92",
+      "generated": "de4273f5765c51049893e3188361ebc2148ebe19c1012b84cea2c80af4f41f29"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/user-role-assignment-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "68e48ba069552891af2aff49b8c5fb567fd36b3587602be81b002f3b23f17038",
+      "generated": "8e9b09e6f9721d2f40021531c8d2dd1f92dd721e1dbfe9d51bbd40d27a5e334d"
+    },
+    "federation-learning-console/src/contexts/identityaccessmanagement/slices/user-role-assignment-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "4f79cbae7b285bc0043664e2fe30e51589b25a7ec3a50a8bab895797ab4f8cfe",
+      "generated": "aa15016e230c9b79bc680da4efbb2142c28f261bb4c6764014027c9e721a2b06"
+    },
+    "federation-learning-console/src/contexts/modelrepository/read-models/model-artifact-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "d0661123d16b20e9d2c58dcc7b44ce5f80bfa75a9260d8597f76afd31fd8ec61"
+    },
+    "federation-learning-console/src/contexts/modelrepository/read-models/personalized-model-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "d68ca2769adb1ef5077de9ae6d50a2e76b8e886289394f29c6400f9a14657c07"
+    },
+    "federation-learning-console/src/contexts/modelrepository/slices/model-artifact-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "38c736efdd8ece1135f917d0f43d4df7ef132fb18b1126d840071b4ff87fcc82",
+      "generated": "d0536c5d969246b1326c7fe9233e929e4deea50fedb5c0e8885af3f5f051e8f6"
+    },
+    "federation-learning-console/src/contexts/modelrepository/slices/model-artifact-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "8bf38814b2fc267ea6b3aa1695589beb150a32706890860c3f96fd5f0bc7475f",
+      "generated": "a3e0afecd8f4f03a41e341f8ba3431ba218d8f69c2fe2845e7c964d5f992e5d9"
+    },
+    "federation-learning-console/src/contexts/modelrepository/slices/personalized-model-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "2ccd94523e76268bd9e7df6718fd50d58d88027f79dd0022ef8a7dc9db62cf15",
+      "generated": "dacdac2a69dc7b2ca75f3d198f6a3778cb4622f525a553434b763100e8c96ef9"
+    },
+    "federation-learning-console/src/contexts/modelrepository/slices/personalized-model-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "d78d492f17fe5837f6c447b7238686ce047a38b229c43995a3cdf3c518e74241",
+      "generated": "a685e27b2dbf8c0eb8fb81cf8e86c7f57ae3dd07c1e6526bb682e8a19638c77d"
+    },
+    "federation-learning-console/src/contexts/modelrepository/slices/register-model-artifact/register-model-artifact.tsx": {
+      "kind": "generated",
+      "sha256": "41569860b1306a4136f8fbbab352c0ecbec9f1c847ec46f6f13995598950e495"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/read-models/organization-directory/index.ts": {
+      "kind": "keep",
+      "sha256": "98ede0fdfb36d5f2bfec7e377751913a88d974acea153bb87a34a9d33ee0ce56",
+      "generated": "cc546372089ea3ef1288e40a1c95e0f945072cdd6eec3d1f2285012c3948e117"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/read-models/user-organization-membership-directory/index.ts": {
+      "kind": "generated",
+      "sha256": "595511b338ad9bf852d2cbf04c8cd0a94d08d0595b2ddc4461b8dde065048010"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/slices/activate-organization/activate-organization.tsx": {
+      "kind": "generated",
+      "sha256": "4a85b3c8503df52a040fae94a9f7ec10b9bcfb785b48354d0cbed5b33db2299f"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/slices/bind-user-account-to-organization/bind-user-account-to-organization.tsx": {
+      "kind": "generated",
+      "sha256": "9c9158c311ab677e547f35f4443d763f8f0ffdd887e3cdb7c85ad18a03363315"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/slices/deactivate-organization/deactivate-organization.tsx": {
+      "kind": "generated",
+      "sha256": "5296d0687b5cdc05366b325398971c704abb5975231ebd16631b3a1ce59da8b0"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/slices/organization-directory/list.tsx": {
+      "kind": "keep",
+      "sha256": "160a227a75e96df5f35c0e0b8f631c8269e39fc7f6d7a1b949af738281c74a89",
+      "generated": "51225ba5429f0bd846ba1aecdc23f5c1f5650b1fb4437ab48aa1728cf98a1b67"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/slices/organization-directory/show.tsx": {
+      "kind": "keep",
+      "sha256": "029224fd4e1800b03da33f72d737b0a97418d790c0b160f07f45be37b165495f",
+      "generated": "d46ac30baa99c67e2a9d76f59134d811f3bc7dff20baad29c24ab19b07cb929f"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/slices/reactivate-organization/reactivate-organization.tsx": {
+      "kind": "generated",
+      "sha256": "51112788ecd1a20a2496f6b64248cd305d0bf82952ada81ee007b96964d8b87c"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/slices/register-organization/register-organization.tsx": {
+      "kind": "generated",
+      "sha256": "f7e1f1c387ff0edf0cac26cb6b1cdc598141a61f0811565fa1cd746775a36ae9"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/slices/user-organization-membership-directory/list.tsx": {
+      "kind": "keep",
+      "sha256": "497e4f39229033b19662997ac16552f5fef9839840927d4ae8257fef68454e1f",
+      "generated": "f4bca764ecdb14f09ea0b63afa8cf317aa579dba781ba5aea0366127feb6b398"
+    },
+    "federation-learning-console/src/contexts/organizationmanagement/slices/user-organization-membership-directory/show.tsx": {
+      "kind": "keep",
+      "sha256": "57115c78b38f9556d49545dd92ea2d911db407aee481aaec413e66b9c04f7e7a",
+      "generated": "68400cbbf410244e4af1b3d0a7822a6cb738543453bab5e7583defa17d5131af"
+    },
+    "federation-learning-console/src/contexts/resources.tsx": {
+      "kind": "keep",
+      "sha256": "1d432ce9aeeab4280d64297e10584a6b342281575a6c1785239e59b4a80d7307",
+      "generated": "5b13d01c9c00096aad404b0162b060e24f79e9a94931c4d11e6f8918beeb135d"
+    },
+    "federation-learning-console/src/contexts/routes.tsx": {
+      "kind": "keep",
+      "sha256": "8a3157be5bcd5f8fb07eed6550e3927ce7f97931d44d1fe2dfd01f1bda2a2788",
+      "generated": "4af350e66de1817e497b820e8f2689592f44a87613096925169cb42334d5cfb1"
+    },
+    "federation-learning-console/src/contexts/runtimegovernance/read-models/runtime-capability-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "d91049ba3fdac8a37618586e32616186810941d72c43bae69e5fa079912b5168"
+    },
+    "federation-learning-console/src/contexts/runtimegovernance/read-models/runtime-identity-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "8f33d41310abfed8ca81793f6b8cf6bd0015bd72ecc3a26b61bb62c1291399f5"
+    },
+    "federation-learning-console/src/contexts/runtimegovernance/slices/revoke-runtime-identity/revoke-runtime-identity.tsx": {
+      "kind": "generated",
+      "sha256": "31ef03265de65a22e99015e8daa75c095ab6c7b4592bacda556c0be3f9e87187"
+    },
+    "federation-learning-console/src/contexts/runtimegovernance/slices/runtime-capability-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "dbc47badfd54c9469ec58083558bf31d9d349aa91c757a9f3a6ed9ecc27d6099",
+      "generated": "2c7cbaeca46d16255b86c46011c5065ef2eacdca9f76aef428084af856534a2d"
+    },
+    "federation-learning-console/src/contexts/runtimegovernance/slices/runtime-capability-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "32549f7b38e7430ca89e653283ae294930a5a4287d2d0810b5ac5268974ab677",
+      "generated": "354c5ef19594cf0081fb8e94ae00878dbab8f226d85fa57990e45681e3555d91"
+    },
+    "federation-learning-console/src/contexts/runtimegovernance/slices/runtime-identity-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "e19f104dc9a281aba506f121897f839090d1f9a6ad8f6afa17513db8738c1c52",
+      "generated": "9782a864f07bc9284b5cf264b40ce865ffc32deaac2ff1cc95dc66273ec3c84f"
+    },
+    "federation-learning-console/src/contexts/runtimegovernance/slices/runtime-identity-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "2a69a019ee9408d10106848e38ac860c079ba9f700d41d798cee1b573c1f9149",
+      "generated": "7cf2e5538d57530bd20d5e2a950f85863dc01d5295fea1d05e4ea1df37ed4c75"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/read-models/runtime-health-dashboard/index.ts": {
+      "kind": "generated",
+      "sha256": "aacb1d110ec9c57a6203bf2ec269e8595e2861e955af507c71e28cb6dbb745b3"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/read-models/runtime-node-inventory-view/index.ts": {
+      "kind": "generated",
+      "sha256": "fa85b1ef8386cce12a6bc73bdc147adf365071fe4e6b8c2171bef55025b05f0a"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/read-models/runtime-node-resource-latest/index.ts": {
+      "kind": "generated",
+      "sha256": "1bf300b451e3b2752b2270c8f798687264dfb1c86453cab33297878ff9a459cf"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/read-models/runtime-telemetry-latest/index.ts": {
+      "kind": "generated",
+      "sha256": "add970c33e096ce6bc2eadab6314921fcc3597526403b4d92c67376db7147fa6"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/read-models/training-alert-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "a4b67cb251d59c611c75871c7cc551aba8141a9a271ca5ad83ed00414c5ac4ee"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/acknowledge-training-alert/acknowledge-training-alert.tsx": {
+      "kind": "generated",
+      "sha256": "c43f26b30365491eb44a3ed4e627a95b3e5f83140433c098d062bcdb25187059"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/record-runtime-node-resource-telemetry/record-runtime-node-resource-telemetry.tsx": {
+      "kind": "generated",
+      "sha256": "2be35bd3e6e79a0ebdfd7c1ebc9f438ffe4a925635cd99c62571627b72b019cf"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/record-runtime-telemetry/record-runtime-telemetry.tsx": {
+      "kind": "generated",
+      "sha256": "004f4431659b81cb9cc89c09f419eb2a7d0c1eb70f6ce1985783362ef76d3880"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/resolve-training-alert/resolve-training-alert.tsx": {
+      "kind": "generated",
+      "sha256": "79b549df2b22b2e3f50de398a063c6076fa25aa9123084429080a3e1f6f1236d"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/runtime-health-dashboard/list.tsx": {
+      "kind": "keep",
+      "sha256": "9bfa726dd499f5b56716b91127561e38edcad950a666f81acec230aa5868a983",
+      "generated": "693b8bfdc67710c066396fda7ba77610ecd45bbf6e4ad6029bcd92a5d6c158c5"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/runtime-health-dashboard/show.tsx": {
+      "kind": "keep",
+      "sha256": "eb032939d6e196bddcd8173af54cd256e76bcf21db2f446d9efcece7d54adbbc",
+      "generated": "933b3e13afa5363efa4834d0e4d92f7ef2ccf781f0386eed432772228c689cb9"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/runtime-node-inventory-view/list.tsx": {
+      "kind": "keep",
+      "sha256": "43fa915209b93ab22eaff0339759efb2c6b035307a7dde867476f6cbb8eb7109",
+      "generated": "f861fe993b42f7f17165cd3b8f3bee8f095a4f73030bc0f1a44ea277f590514c"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/runtime-node-inventory-view/show.tsx": {
+      "kind": "keep",
+      "sha256": "9bed36cde11e050571fd309a9d61ef2001bf8c4b6c827ab94f4ef2e9e96745c6",
+      "generated": "631c1d489c4167de1e66b38de8a6dda189054abe14091294d069b0facf656d08"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/runtime-node-resource-latest/list.tsx": {
+      "kind": "keep",
+      "sha256": "f91f1e5cd45c082c1bc5b3489f5180a27348a9bb5a5a90764e76ce7c42de4508",
+      "generated": "e47a8d43805cb40f28f46a0bbf679cd02fac180030f30757da31fd95f031ddb8"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/runtime-node-resource-latest/show.tsx": {
+      "kind": "keep",
+      "sha256": "9ad676fd356565e07101b2720b5afafdcb8849d14d4dc41f00494e4bec1de8a3",
+      "generated": "439eb3cb6356e19e74842586d6e54d9fddcbcdd0c1b39beb046ee1d827555065"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/runtime-telemetry-latest/list.tsx": {
+      "kind": "keep",
+      "sha256": "8c54faae42fedbafd66a9c5fb253740c10c1a88f347bb48d53ac9d4927553d63",
+      "generated": "9ac23fe46567dbf3d7e6ac863e6e5a6eaa3b0bbcb5b11ae0c2b5f37aac5ce640"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/runtime-telemetry-latest/show.tsx": {
+      "kind": "keep",
+      "sha256": "8024c54e6cf079006143fb34c934bdd82b89cc69ec6e86202cc4bf94c1a8289b",
+      "generated": "184e593a3c0a307a6d922dc9f708fadc7b7e52306d1ac03d091a6d9b032efb38"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/training-alert-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "b9c4cd42fec92f33859646298f620edbe165c4e367e4ec0743c8d0f035256007",
+      "generated": "17a13157ccf6bce10d058317d3a376e35e36802b457e71af3f9d4c5c6829a41f"
+    },
+    "federation-learning-console/src/contexts/runtimemonitoring/slices/training-alert-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "61f911e6c6c9a72d4fd11987c695d95eec3851121d90fcd5d66f7cd213fd49b5",
+      "generated": "bc9ffde8dc39837a5389401c5a2f7ed619fc3a78f8e22b076509cf069e26d49d"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/read-models/runtime-agent-endpoint-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "b3ffaf1a6892ce898f4f2dc22006b21e3b662e8e0a9f2c80435026b5243e9960"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/read-models/runtime-infrastructure-access-view/index.ts": {
+      "kind": "generated",
+      "sha256": "1f4d784cf611a91a5e486998b9da4202495cc7d1a70f3f9a8fcfe843f730eef6"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/read-models/runtime-infrastructure-package-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "a7274d38a4b7ba786a7ffb7197c58b5fbb6205e4f229cae36730e1d39a2d2f8e"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/read-models/runtime-installation-guide/index.ts": {
+      "kind": "generated",
+      "sha256": "47f2a9d82143e31418e2a19346d69c5ce0c64fd2b823330e6a34444b7a7c0e3d"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/read-models/runtime-installation-plan-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "e0df8a3d22818f34b42e20d2694f074b96ff514742241e74082035872c87d957"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/confirm-runtime-infrastructure-prepared/confirm-runtime-infrastructure-prepared-runtime-infrastructure-access-view.tsx": {
+      "kind": "generated",
+      "sha256": "26cc38bf7c8196d70f73a9ee73ac86dedf34bf094e05c23cc9feccead3e51836"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/confirm-runtime-infrastructure-prepared/confirm-runtime-infrastructure-prepared-runtime-installation-guide.tsx": {
+      "kind": "generated",
+      "sha256": "246e75d77c3ed96b45b8ef9058a90857f8171e3f3b30dd3d97fcac64096bad44"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/confirm-runtime-infrastructure-prepared/confirm-runtime-infrastructure-prepared-runtime-installation-plan-catalog.tsx": {
+      "kind": "generated",
+      "sha256": "cfd546c670f707213dbb3d7fc8bbb0698eb44195a1187dc2644572fdfeb3e732"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/create-runtime-installation-plan/create-runtime-installation-plan-organization-directory.tsx": {
+      "kind": "generated",
+      "sha256": "ffe8d457a59b8f69b54e795167708eed256e87edfa81b6c76d2ede479dae6fbf"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/create-runtime-installation-plan/create-runtime-installation-plan-runtime-installation-plan-catalog.tsx": {
+      "kind": "generated",
+      "sha256": "ad10ccd7a4a6a17a454d3c1305c70027a78e2085af0965786e8fafee4af11909"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/record-runtime-connection-established/record-runtime-connection-established.tsx": {
+      "kind": "generated",
+      "sha256": "347354597914238b55e848a869270f374180e0dc2914a7179113987482487698"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/register-runtime-infrastructure-package/register-runtime-infrastructure-package.tsx": {
+      "kind": "generated",
+      "sha256": "5c6007c9ff0d4b38dbd2a03bb46505874d1942a442bb15391869d24f6fe80b44"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/register-runtime-infrastructure/register-runtime-infrastructure-runtime-infrastructure-access-view.tsx": {
+      "kind": "generated",
+      "sha256": "fec1694315d2a629288d271de5c5cbdb6ad0d8ce0ec667827e787fa88e5cfcc8"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/register-runtime-infrastructure/register-runtime-infrastructure-runtime-installation-guide.tsx": {
+      "kind": "generated",
+      "sha256": "32d170c492844b48e9f46f6317577eb646983c1eb0373167f401a3fd1335ea07"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/register-runtime-infrastructure/register-runtime-infrastructure-runtime-installation-plan-catalog.tsx": {
+      "kind": "generated",
+      "sha256": "8362b4be8f45c28fcd37df0f510d110599db07bec65fa8784c7c6a94f75d969b"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/retry-runtime-agent-deployment/retry-runtime-agent-deployment.tsx": {
+      "kind": "generated",
+      "sha256": "a6c96c8986d6234902fad27955c2f607ee2be87d699021da49fc5ac338b2094c"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/retry-runtime-infrastructure-verification/retry-runtime-infrastructure-verification.tsx": {
+      "kind": "generated",
+      "sha256": "bdfcf7dd642a1266c95067b22f85d7b468c92a71574bbc3c98941f645e05763d"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/runtime-agent-endpoint-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "d6806637e03e9bc58a378eaccd11426f729b81e660185815b08f62fab4a3960f",
+      "generated": "136daca92f4dc0b3fe72dc3373ad9a48fdfea463320e1bc0f8cd5ce720a11382"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/runtime-agent-endpoint-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "a32367cdd955a15f736c6818e413b3d107564db0adeb3e10f32ec560be113659",
+      "generated": "bd76f5b4779390f53c1bac43e8f1080d689ba2336a46f65a590c56283ad12197"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/runtime-infrastructure-access-view/list.tsx": {
+      "kind": "keep",
+      "sha256": "5a3d0823519bb8ebc6b75bf6d5937ac2c7bd517e725952d92fca73104b272185",
+      "generated": "0a3c9dbdb4d5342c3b28b76fe40d829f6de18b87dc513513b29853ace21948a5"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/runtime-infrastructure-access-view/show.tsx": {
+      "kind": "keep",
+      "sha256": "0e6ee2295037be97a4aa76457567cb84ab53e9d9680320bba7030461ee7f3731",
+      "generated": "fac740a6b037ccba22ecc806ea0004ce81b5887a12edcec6d99867a0177b04e9"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/runtime-infrastructure-package-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "fe5c2359e7fea96aac97f562debf5042ecdf9f1b441bf5c0a0b14a52c8bbb0ee",
+      "generated": "510ebcbc2fdbb67f35c3a90b586f0d1e69e7374db350daeadb655d9308bd5ab2"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/runtime-infrastructure-package-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "746511421c7aa6d6e830a048497513562f1df6efb7c8e4bd0a7019b937bf7274",
+      "generated": "6d10f5ef2d10526506c343c03ec5045cdbe028ed63e4f70e293f71a2cce11f91"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/runtime-installation-guide/list.tsx": {
+      "kind": "keep",
+      "sha256": "3f4e7cd0e84bf8e0f8133f27c948201fedb5244cb3859bcdf432826ef3c318d0",
+      "generated": "f1e7e037ac044c5648bcfac96845aee99bade4e6d8f5e23aab70b1993fcbef05"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/runtime-installation-guide/show.tsx": {
+      "kind": "keep",
+      "sha256": "f587ab65f0e9b1c003013e6d59ee266383dabb407aa44e1382842fcc841bb4ff",
+      "generated": "a21f32a6647a92e29a432a183280f203d0df92c33d049bf224fe2c628aade3fe"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/runtime-installation-plan-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "b79a2d19c72a24eec75f75706767b1f11a6f5d45b12e18eefefb925320a9f30e",
+      "generated": "44eae357cf9118daf2aff97508984b924a6fff80d8b8d6537df46870f6af2d20"
+    },
+    "federation-learning-console/src/contexts/runtimeprovisioning/slices/runtime-installation-plan-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "14cb029184d69a33a40da92ab9e4e347cc9aa65738cd90483c22f04ff57a88f6",
+      "generated": "779cd2d6ec47f6546a0619806d4ff32e4900fc07366521eb614e1aa210f926c8"
+    },
+    "federation-learning-console/src/contexts/secureaggregation/read-models/secure-aggregation-session-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "bf31a0f0db03687657fa415ec9ba35d7ab4005c26cded025b85281cadc11aa17"
+    },
+    "federation-learning-console/src/contexts/secureaggregation/slices/fail-secure-aggregation-session/fail-secure-aggregation-session.tsx": {
+      "kind": "generated",
+      "sha256": "0196ae11915b6f2a158d249a9942af3a778b67dd35c7e9bf812cd0b73b56ea64"
+    },
+    "federation-learning-console/src/contexts/secureaggregation/slices/secure-aggregation-session-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "6730df71e0ba02e1fc95dd6d03c58aae6819a58acbc821d60297e6f1701c911c",
+      "generated": "77a497d198993ec829417883c61c2e02b6d7088df72387d99ec917d91bf5069a"
+    },
+    "federation-learning-console/src/contexts/secureaggregation/slices/secure-aggregation-session-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "0e14f5f34b7c4987d3658ff3fee045cd05553a0da8d9c7619a0cf40397d7d6d1",
+      "generated": "b3728590d995c181af32365359b11827549ef5c7fba1f03cceb3fc2b7db1583e"
+    },
+    "federation-learning-console/src/contexts/systemnotification/read-models/system-notification-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "05696d208adfaa8d8491c5b080febd5a8b6016f6752a32adb3a4a147d63822af"
+    },
+    "federation-learning-console/src/contexts/systemnotification/read-models/system-notification-summary/index.ts": {
+      "kind": "generated",
+      "sha256": "403cc44ee37db025271b8ffbbd0690b08387c5960084c1c04c01490ef571936b"
+    },
+    "federation-learning-console/src/contexts/systemnotification/slices/mark-all-system-notifications-read/mark-all-system-notifications-read.tsx": {
+      "kind": "generated",
+      "sha256": "dcce96f9adbc0493202b2ed324593a0370d8a015f7117e082453bc8829295cbf"
+    },
+    "federation-learning-console/src/contexts/systemnotification/slices/mark-system-notification-read/mark-system-notification-read-system-notification-catalog.tsx": {
+      "kind": "generated",
+      "sha256": "3155959be30eb609c5652ef9175a8e7542b9d821509a2f081b8e54655e865b84"
+    },
+    "federation-learning-console/src/contexts/systemnotification/slices/mark-system-notification-read/mark-system-notification-read-system-notification-summary.tsx": {
+      "kind": "generated",
+      "sha256": "4ef835b0bf70b56c9d104a1ef2c743332fc9e755866b592bff5dd2d3173a366d"
+    },
+    "federation-learning-console/src/contexts/systemnotification/slices/publish-system-notification/publish-system-notification.tsx": {
+      "kind": "generated",
+      "sha256": "8020871794ae8b0989b8f532f616ce1d06cdb914e28a18e44628b7eb65505e90"
+    },
+    "federation-learning-console/src/contexts/systemnotification/slices/system-notification-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "fd07e6bd4728f2ed95af103f1a31712c870e026681da704dee55845b767c3032",
+      "generated": "4e121a4879aac7de824a2853bc3da912e205d714942ffd5933061bdc6c47b1cd"
+    },
+    "federation-learning-console/src/contexts/systemnotification/slices/system-notification-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "1a863a2cf9700c3c55ba5040de37f580e52b76cb2bf78bd8c334827ac2fa3cca",
+      "generated": "33c5220348b1e98442518405c808706a2b10d20bdfaa576ec52be752393c94d5"
+    },
+    "federation-learning-console/src/contexts/systemnotification/slices/system-notification-summary/list.tsx": {
+      "kind": "keep",
+      "sha256": "09293e006eb6fa9fac29f5cdef7133a1405617a8943be99ce79506a829e3cc36",
+      "generated": "0d67300ae10985d9273721b5b9b2fe62db51f9fd980aa30b567ce2cd288521c0"
+    },
+    "federation-learning-console/src/contexts/systemnotification/slices/system-notification-summary/show.tsx": {
+      "kind": "keep",
+      "sha256": "b0abcced97ea56a7fcf9b766958c5d8c610b72353a50b1716c8a31bbffca68df",
+      "generated": "505b1e5dbc03ae47673e04490ddb6e705eb32d5bf7eb4f35d6c8a0fd042084e2"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/read-models/runtime-engine-profile-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "a7bed5128ec646e3de8ea23319c988aea43d39646231735835acbca9be0c497d"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/read-models/training-job-dashboard/index.ts": {
+      "kind": "keep",
+      "sha256": "388c4f0c7279bf8a2a6690a5d9ac467a28ac5c89474cfbd337f12d2d66c25bf0",
+      "generated": "171e6fd79d443c97c8e38aa8334da6d506b801836be9ae43371a5f1b494359aa"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/read-models/training-participant-eligibility/index.ts": {
+      "kind": "generated",
+      "sha256": "cdddae72c89c378ce729cf92e66574558ee4fb1bb54873c83918f9dbb6b2a541"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/read-models/training-round-progress/index.ts": {
+      "kind": "keep",
+      "sha256": "261d357545ba1862f076767510c0c46a2f605fe05cc91723275f55b0a7daf855",
+      "generated": "7a4cb063b358925b56db13c7d708f25c1da73320ceeacc52f4309a023cbeae38"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/read-models/training-run-configuration-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "5540e5ca6aa7132637abfbbdbcb2be0b01994ba2da6fe7b2b86851136ab40303"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/cancel-training-job/cancel-training-job-training-job-dashboard.tsx": {
+      "kind": "generated",
+      "sha256": "685c381206055f502063a80fe0085c9a5736fd04e0ed96568e5abc0bdd306add"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/cancel-training-job/cancel-training-job-training-round-progress.tsx": {
+      "kind": "generated",
+      "sha256": "d2f623b7f0ff16c5430dd67b6cd8be2c59f30a4c5e1be0492f0da65bd90341fd"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/create-training-job/create-training-job-training-job-dashboard.tsx": {
+      "kind": "generated",
+      "sha256": "769d73aa8cf91570a3a8a86a32fb7c21a8e9f94b225495199e15331bfcda28cf"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/create-training-job/create-training-job-training-run-configuration-catalog.tsx": {
+      "kind": "generated",
+      "sha256": "4a4922e264ae03e5abd1bd5fe00daebb9490440cfc2dc224ce7a7c0fbcf3d479"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/define-training-run-configuration/define-training-run-configuration.tsx": {
+      "kind": "generated",
+      "sha256": "e20a04789cd24d36009e9b1592ab90bcdcefecf175cd23ac53056e6a9dc74a6d"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/fail-training-round/fail-training-round.tsx": {
+      "kind": "generated",
+      "sha256": "462f6e0509e6f3cad930bcf91c1582bf1442f35ad9c62449c21a86832323b5b7"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/pause-training-job/pause-training-job-training-job-dashboard.tsx": {
+      "kind": "generated",
+      "sha256": "e42d30094ae56d7d740749bb5202d0c98b7709f6f13fa11d8760041a2bee51b1"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/pause-training-job/pause-training-job-training-round-progress.tsx": {
+      "kind": "generated",
+      "sha256": "6a7825016bcb3a78794e75d5fa506fd52795b64a50745bae8f51a6f36adab8bd"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/record-participant-execution-status/record-participant-execution-status-training-job-dashboard.tsx": {
+      "kind": "generated",
+      "sha256": "e667bfb24a244d193397cab9618de8e9bd0738e467c7a3f10de97b24a985d6d9"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/record-participant-execution-status/record-participant-execution-status-training-round-progress.tsx": {
+      "kind": "generated",
+      "sha256": "d13ddaa7a04f31796be602f6e97be39c5b2195c54de1600de94b1dfd07e4c10b"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/recover-historical-training-round/recover-historical-training-round.tsx": {
+      "kind": "generated",
+      "sha256": "9b0b6d01c5c5a7d0d199d3dd7326239b651a8f7217e813a39c7e6929358ea366"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/register-runtime-engine-profile/register-runtime-engine-profile.tsx": {
+      "kind": "generated",
+      "sha256": "053d8ef3a0ff16492fac276e242b6a07a97c4df9dd59c30b19d156a154cd904d"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/resume-training-job/resume-training-job.tsx": {
+      "kind": "generated",
+      "sha256": "d0c054e95471cf1fea4db6a45d81392c7f5267c3085c55b2eaa310b0aca77adc"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/runtime-engine-profile-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "a5f60ea4baee036600fc4196c04f7ae5ac0cadbc36d09e90ceacf8a737e3a23c",
+      "generated": "4bee94be016102758f3755acba86192a35fc336a650938b1c0e0f2b6f8aba8ea"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/runtime-engine-profile-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "7688aaa7c429bc093952b3dc647dc2a53816d754dd372e8bbac13ff9672796eb",
+      "generated": "11ff365f9170eeac0a8be708a1d26bc59ad06520ee3503b52d74974b37ef4e13"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/submit-model-update-submission/submit-model-update-submission.tsx": {
+      "kind": "generated",
+      "sha256": "2dcc6bb171d3bf5957a70d32c8eca3cee965e7b8eb1ddd72adb4faed3e22974c"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/training-job-dashboard/list.tsx": {
+      "kind": "keep",
+      "sha256": "a0f9aeed67195db508711ed89e41dec57652ae8e402f221d039439ad2b496606",
+      "generated": "873190ae7ee2cc1790730008dfffee58e0282d343c031670fffef4962cc4c3a8"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/training-job-dashboard/show.tsx": {
+      "kind": "keep",
+      "sha256": "780920b26556af3715433abd04aa96961159aa4a7adb5891f4fb549e1634355e",
+      "generated": "80150baae7aa47ae3654f93a17811fcb5a57d733a0d2ef3decf8dff5ab756376"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/training-participant-eligibility/list.tsx": {
+      "kind": "keep",
+      "sha256": "cb38185ca94fa94c889ef8c59dc3fc79ae07382e463402a5248fff59c54131bf",
+      "generated": "55174add47c2b5bab84c9cfd38190501c8d196b22d71dec1d3805681d19cfe16"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/training-participant-eligibility/show.tsx": {
+      "kind": "keep",
+      "sha256": "25c893849c9fb7576dfbd57e04ebe10d1a8ff41a5d54341dc6a33a5377797203",
+      "generated": "01844caf955fa2f7688a54370b42686fdc50bd2944ca3f3b2ef4a0070b23b028"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/training-round-progress/list.tsx": {
+      "kind": "keep",
+      "sha256": "2a64102bc93b95e7d86a0ab0e560d2cf14590ba83e501ed6162f6593e2b151e2",
+      "generated": "a7d913b0724bd8a2df27c96bec7e5da74c1308fdbb541a82cf34c926ff26506e"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/training-round-progress/show.tsx": {
+      "kind": "keep",
+      "sha256": "b708864f68d0fa7ab14638c3d9e07cdf1ca2ad64c65c80bbb464bc458bc951d9",
+      "generated": "bbb5b7bdef01e73ac70d85abeaefe4255bcfdbd9cae1f1545333d965a1107f83"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/training-run-configuration-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "bcdb435384139f994b621df50829c449c6d3df1ba6b54c10bb0a454e2571cc21",
+      "generated": "7da1a0bf797f85db0ff7b297df633319965c591a86805394d46d8fefd2ea595c"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/training-run-configuration-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "da4bdc49ffe70ca30686f05838920bb2cc3ffd08bbe6b7a763e712c82077e2cb",
+      "generated": "ce1a3f82b1cf9e3d28f604b50935f485cf98ef81a657784f3e6183c49e655bb5"
+    },
+    "federation-learning-console/src/contexts/trainingorchestration/slices/update-training-run-configuration/update-training-run-configuration.tsx": {
+      "kind": "generated",
+      "sha256": "d9ef39985755fe9f74dab24e0d8111f93ff2719ee0fc069301638e37750b37f9"
+    },
+    "federation-learning-console/src/domain/branding.ts": {
+      "kind": "generated",
+      "sha256": "bfd801cf4da7bc7d429e609c687a356b20355c5bed763920213523c1fdd4b632"
+    },
+    "federation-learning-console/src/domain/styles/custom.css": {
+      "kind": "generated",
+      "sha256": "d0077f33b8e85b793c86658234586c271221f25cffe88b318875627d6a141d99"
+    },
+    "federation-learning-console/src/domain/styles/theme.css": {
+      "kind": "generated",
+      "sha256": "c9df74dbd7d8fbdad7cf4d04a718a62f69233c98598ce2cda277490304530074"
+    },
+    "federation-learning-console/src/hooks/command/useCommandButton.ts": {
+      "kind": "generated",
+      "sha256": "e6158f8f27ff9924355d6243f2726ea91807edbb45ed2fd9871cde30456226cf"
+    },
+    "federation-learning-console/src/hooks/command/useCommandForm.ts": {
+      "kind": "generated",
+      "sha256": "190c357e991e77cc3cb05ed6398bd06e1079be735fac49bcc447d5075d2de33a"
+    },
+    "federation-learning-console/src/hooks/use-admin-setup-status.ts": {
+      "kind": "generated",
+      "sha256": "858d93d1fa4ef7ac0b32f64a3fa16aa136e4e48f16c176ac890dd42f35d31438"
+    },
+    "federation-learning-console/src/lib/app-branding.ts": {
+      "kind": "generated",
+      "sha256": "d4bfb2a6ad6119343a775f18af5dd71087a68a1e6f5953b8512a077ec3f4b53f"
+    },
+    "federation-learning-console/src/lib/dictionary-i18n.ts": {
+      "kind": "generated",
+      "sha256": "15450f8702f8911d68fef08ed86810e36a7aa925b9f6b9759cefa1ce693bdc58"
+    },
+    "federation-learning-console/src/lib/problem-detail.ts": {
+      "kind": "generated",
+      "sha256": "5d1f12c2195da26a878dc1119b6bb06377b5423df07b8a69c51f8012336a0f4b"
+    },
+    "federation-learning-console/src/pages/account/profile.tsx": {
+      "kind": "generated",
+      "sha256": "20014edc1c705c0c8684a512acf9c86c7d97d2f2570191c59d2dc8cea77db658"
+    },
+    "federation-learning-console/src/pages/setup/admin.tsx": {
+      "kind": "generated",
+      "sha256": "c8369e00300368fa77063d07293ebd97d3a1574453284640a79eeb2378a21216"
+    },
+    "federation-learning-console/src/pages/sso/portal.tsx": {
+      "kind": "generated",
+      "sha256": "b2699bba502346f6c6b14d5410fe133b0694202c698545179287965d07b0855d"
+    },
+    "federation-learning-console/src/platform/composition/command-execution.ts": {
+      "kind": "generated",
+      "sha256": "88fb597c72a08cadd436171c2c0420e1e0c724e23abcece751b7853a42ec6c26"
+    },
+    "federation-learning-console/src/platform/composition/index.ts": {
+      "kind": "generated",
+      "sha256": "9ce082639b64c13702e17d5be979e8b72794506755538bcf935e6ed2a2094257"
+    },
+    "federation-learning-console/src/providers/api-auth.ts": {
+      "kind": "keep",
+      "sha256": "ab961f7039d4a6942006ab9fb60c25356e9b6838f399dfe4f524e757a06e6f4d",
+      "generated": "85b7ab1780c55dd3aa39fb262b39cad9de181b0c8b22f54e23ce49d197f2e67e"
+    },
+    "federation-learning-console/src/providers/app-router.tsx": {
+      "kind": "generated",
+      "sha256": "410300f91c23870bc0e1733d9d8d45f40ceb6dfbd2958e3175604904cdd8974a"
+    },
+    "federation-learning-console/src/providers/auth.ts": {
+      "kind": "generated",
+      "sha256": "cf21ef03e30cba033423c7bf1475084f30f872c45a9edd58e71a913a594e2c5f"
+    },
+    "federation-learning-console/src/providers/command-provider.ts": {
+      "kind": "keep",
+      "sha256": "17997a78688dedbf457691e9d67d0abf266682ed0c4514a1ce5db30f88160390",
+      "generated": "00915a8da99ae01d352f0f8cb28c24fe79fcd66dff9bfe82d0cace5d2d16bc0e"
+    },
+    "federation-learning-console/src/providers/interaction-core.ts": {
+      "kind": "generated",
+      "sha256": "d13b17ae0a12edba67669e648a2d63a22d46bcfdb34bd3f3d0e7eb9e1e9c8e71"
+    },
+    "federation-learning-console/src/providers/interaction.ts": {
+      "kind": "generated",
+      "sha256": "c2530c8f3e809a975ed6aaeffa41c5d56693243c4caa265d4af0a6e59e04106c"
+    },
+    "federation-learning-console/src/providers/permify-access-control-provider.ts": {
+      "kind": "keep",
+      "sha256": "47ce5fbd554d781600c19883211f3ebd592b1bf33cbff7eeb93e022ea784de19",
+      "generated": "03cc96faeeec85c989eb30d522aea3933a75174f365781cefa6f1c64a0388d36"
+    },
+    "federation-learning-participant-console/.medol/generated-app-css.sha256": {
+      "kind": "generated",
+      "sha256": "fdc2359835fa0092cf44ebbd7d5c50d4ad2db7133dc1b1418235a9c70deb2900"
+    },
+    "federation-learning-participant-console/.medol/generation/refine.json": {
+      "kind": "keep",
+      "sha256": "df6e3821ad804ef45370e9192628f8a39a78f0669ff20928ce0e15db0b39a395",
+      "generated": "b7b73890945b395c363b336a50cd5c7dd1481a1ca07e42d3e5cf2ab2ed03edc5"
+    },
+    "federation-learning-participant-console/EXTENSIONS.md": {
+      "kind": "keep",
+      "sha256": "df912c64f0f08cf7e5c6d2cbb0eebf8b5cb92732837f323ab4f7467d4e391db0",
+      "generated": "5ca89b07620c91dde17cbf4836e083af4db938e7565f52d65d7fb559d973314e"
+    },
+    "federation-learning-participant-console/docker-entrypoint.d/40-runtime-config.sh": {
+      "kind": "keep",
+      "sha256": "c0df5f7ab966c2dae3c54707b4715b2e08b01e5c5c464915e1b48ab6ccfaf418",
+      "generated": "5b9338ba8d305b1435df0495166d9330574b5705c117f94b8cf389a136153f3d"
+    },
+    "federation-learning-participant-console/scripts/IMAGE-PLATFORMS.md": {
+      "kind": "generated",
+      "sha256": "d49fe7d1a283e3161e24b4fc48adfb81ab3ccc9941fa56342cb50220839a02de"
+    },
+    "federation-learning-participant-console/scripts/image-archive-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "64a24c71f5286d7239ecd255a18d16bfaea81b7edb2795f041bc7ad428344fe2"
+    },
+    "federation-learning-participant-console/scripts/image-platform-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "4f35902b315f70ad5cac7f59deca1412b4e4395cf9fe138f9f5da3a19c0ae5a7"
+    },
+    "federation-learning-participant-console/scripts/release-runtime.mjs": {
+      "kind": "generated",
+      "sha256": "d4f5ec33dba018f70260db8e436d0cb2c42fd0ef0b429cf30339b84d5b57d7b2"
+    },
+    "federation-learning-participant-console/src/App.css": {
+      "kind": "generated",
+      "sha256": "2a3df2aa3d9f6b7405e2801df9705121edae0e6a4d5209ed84b6e57d9c80b502"
+    },
+    "federation-learning-participant-console/src/app/composition/composition.generated.ts": {
+      "kind": "generated",
+      "sha256": "112cd84cf72df2223508c1d4fd7f136fe67e66a7240d1f4a6fa1d30ac6acfe87"
+    },
+    "federation-learning-participant-console/src/app/composition/composition.resolved.ts": {
+      "kind": "generated",
+      "sha256": "9d39310a34b017b5b3ac55b70cf96ca824b3f5b82467997ca0d5cff7cbfde12a"
+    },
+    "federation-learning-participant-console/src/components/download/file-download.tsx": {
+      "kind": "generated",
+      "sha256": "c6b29c02385e744e246713f4a03022b50267fcd19b7173f3ec6a5cd33bb03718"
+    },
+    "federation-learning-participant-console/src/components/refine-ui/buttons/command.tsx": {
+      "kind": "generated",
+      "sha256": "6143e166dc0b055e3449c0091c8acaa4fb5c2e0d33a40359dfb358b76eb23d0f"
+    },
+    "federation-learning-participant-console/src/components/refine-ui/fields/copyable-text.tsx": {
+      "kind": "generated",
+      "sha256": "4cde29b752edfdcd44eebdd41bec01e9d333ff1ec0ba4fa22197671ca75ff9d1"
+    },
+    "federation-learning-participant-console/src/components/refine-ui/form/admin-setup-form.tsx": {
+      "kind": "generated",
+      "sha256": "c0710728332c9fcce53ec9d37ec4d30f4d56987eb8325b2ff899f83f30bc1d4f"
+    },
+    "federation-learning-participant-console/src/components/refine-ui/form/resource-select.tsx": {
+      "kind": "keep",
+      "sha256": "685695821d1b105c53adb8997bccd9a71cf4fdfa80857f8d6c50282d1fd3108c",
+      "generated": "eeb73ac79d4908f99f92b596b48113f729990e0f4f77605896ef792951fb6673"
+    },
+    "federation-learning-participant-console/src/components/refine-ui/layout/header.tsx": {
+      "kind": "generated",
+      "sha256": "041293b8a04cb0f52eba79fff99a451fccc8246b69384bedd2afadfec7b0bbdb"
+    },
+    "federation-learning-participant-console/src/components/refine-ui/layout/layout.tsx": {
+      "kind": "keep",
+      "sha256": "a6d888184bb64becd547112981badb2767e813f9ac76b4aeaed8f63f4d2236b4",
+      "generated": "d57d88395dccbe4beca81daa7d0661fe53807d9026e105bd79fad03a3daf456d"
+    },
+    "federation-learning-participant-console/src/components/refine-ui/theme/theme-provider.tsx": {
+      "kind": "keep",
+      "sha256": "fe79a3a159c6947d3d3b31bc7cc2adedc96573ab32b9c8cad3f67141ae76e5dd",
+      "generated": "9fd9f6c16e6bd802ede27148409e15f71ae89ccd81cb57d6223796146f1885d2"
+    },
+    "federation-learning-participant-console/src/contexts/domain/query-permissions.ts": {
+      "kind": "generated",
+      "sha256": "335d719431b36c789427545af60aeded4ceb175db959c30f80c4ded51c02c617"
+    },
+    "federation-learning-participant-console/src/contexts/domain/schemas.ts": {
+      "kind": "keep",
+      "sha256": "87cbca6ad91c34bd3c02a9aa0fea75693912565548970a3b8610136823c42c99",
+      "generated": "365a8bf90fca2ce04f8d45c66ff95344aae92efb2b15d03455c0f6fffb2de4c2"
+    },
+    "federation-learning-participant-console/src/contexts/domain/value-types.ts": {
+      "kind": "keep",
+      "sha256": "511bfbd070db7d71a789014287467a6ce0908f95644c9bc4a1141326002e09a3",
+      "generated": "e03ebced319b334d4d8ccaf9695bd6e8591d67fd6f7fafe81d65b174e52d3f69"
+    },
+    "federation-learning-participant-console/src/contexts/i18n/messages.ts": {
+      "kind": "keep",
+      "sha256": "87c4ecd7964205f30c74db8fa3252a41f9cee917cc368424ad982d95165bb319",
+      "generated": "db889c08787b08988d197d13de1d3a107d5277b5e8ddce392c36c05b74ed9a9d"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/read-models/permission-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "3568321e52389a9c4af2d7e05863ac7e5cfbd6b42c969fde65f4681a747732f1"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/read-models/role-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "c592e68109695ae6ee3fe98678ec87220e7a8eb43033f27297200757d1084289"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/read-models/role-permission-grant-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "52fa86ff2246a6c076b35a152b897a16ef309638befcbdbcf88f4792fece28e2"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/read-models/service-account-api-token-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "0725d1223beb8bc7915775c7d0a9caedecef2aad17423ba69fa60b917e153b28"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/read-models/user-account-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "84455f2e70b62e17356475ab5b61c6649af769a1587865a68a35404e121f5763"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/read-models/user-role-assignment-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "af9b9b326cf3c0585144fa58d1fc28cf5742a8d18a053e262214201c14beb107"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/assign-role-to-user/assign-role-to-user.tsx": {
+      "kind": "generated",
+      "sha256": "eeeff718ec41d7b7347f849728f9f43ddb8dd3081e3ed965b725fafe5c6cd500"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/deactivate-user-account/deactivate-user-account.tsx": {
+      "kind": "generated",
+      "sha256": "01d5cf9210653b20b6b664aa9ff07e5b8bee8b12a6c97ebba979887c8023a556"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/generate-user-account-login-password/generate-user-account-login-password.tsx": {
+      "kind": "generated",
+      "sha256": "9ecb44c614dc50527146f504f1392399258eed4a1fa3de41d311bfcda93b1327"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/grant-permission-to-role/grant-permission-to-role.tsx": {
+      "kind": "generated",
+      "sha256": "38c26ef02e527abb2594e02d56833af09f8d425cbc3da91a70f79fd8e5bd4ea2"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/issue-service-account-api-token/issue-service-account-api-token.tsx": {
+      "kind": "generated",
+      "sha256": "4185af60c2abb08d73572fd02dd1703d00ea65516a21ad92d2465537c8795941"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/permission-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "fe2afba6e887e655c401cea07e80b986d33611417c843cc81178bfb49de559ea",
+      "generated": "1008853f5fb3a113879343e7a764375a229e5f21058d25ff542f1955ef7ac0aa"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/permission-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "793ce0f37721bc55481b80aa7278d880051857718068e5271f4aa215496171e3",
+      "generated": "c3fbd96840b12e22fb1323c39836aedcf1fd5d004904f8ef2cfd5b24350a4a62"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/reactivate-user-account/reactivate-user-account.tsx": {
+      "kind": "generated",
+      "sha256": "1dadbfc726915cea08bde2700db63f01ba1b415ca803231eebbc27eefc845c2b"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/register-permission/register-permission.tsx": {
+      "kind": "generated",
+      "sha256": "cade2a7c8cb88d62af13113800c0a273e1d250dd9c9ef92e5cce00764b2ac3c8"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/register-role/register-role.tsx": {
+      "kind": "generated",
+      "sha256": "43b442eecd0ef4cba078c3f8e4c070077a738833880f6b40bf835e236d789294"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/register-user-account/register-user-account.tsx": {
+      "kind": "generated",
+      "sha256": "3db7ccc843180bf2bfefd4802f11408feccba3418ba9c58b070edd7d99438bd2"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/role-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "14e19478bd6582a62c44a32a2c2c6cd2e22a871b2e506d8a4d50a0a443426f6d",
+      "generated": "47587ebde926f8fb4ec02d4b5d13f908028c6df113ee68aff35aeb4e8fcc002b"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/role-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "cb050442c48ff56e979ab4bfbc290b2ebbe986232e0750ee7ac8cdb0257c2380",
+      "generated": "51add557331707d1c5a98f506359341843eefcc0be64b3931db51f30a98276f8"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/role-permission-grant-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "f6695913cc3dd18ad6805694de0ee7bdfc7e5e85e1c5867b0a2fdf5ffd9a831c",
+      "generated": "09779cc71009d56e0a7e8895782864dcee83e290697f1f616db57584331ba3e7"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/role-permission-grant-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "981433129c0e118457bc55332acd02c367655a120b2e9547c4103a26d970dd4b",
+      "generated": "8a65b95cfdfad75dafd5ffaff9e372d00b60b9ddae01e0ec14286c9d67f4fd80"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/service-account-api-token-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "4dfa0c9cbfcd004b0da17ed40075ac7a2182f24341f0b283e1484ecc9d638d08",
+      "generated": "fd64b30e15314af94f62b5ea2d1213d994fac94e4023b94c750df9dd94ca5ad0"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/service-account-api-token-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "21720d89cf9b741d449cea00e2391a630d6949038603a4f2fe79c2d8076a696e",
+      "generated": "5e8cc612e84a09a317bd4a803e5f81a741a782f4331eff24b939fa7c5ff421b3"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/user-account-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "b2f3bfaf4b8b2a86927aea94ee1155902e76a7751bda17f9a3669b3616c7e679",
+      "generated": "c93c21a1a9f446e7611ae9922fd15c610a0b3c67fe33f7a83a50f0e86cf2bf12"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/user-account-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "dab6449ff784904193ac13089280c3636bf5e836339aa47b8b7cbaae1d0af3ab",
+      "generated": "7a54df169bd9ca2ecb4ef09a03a88e2bef70a81f058029f2eb3340205704a733"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/user-role-assignment-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "f6c9b47525dd6c047dbb89ccb18125f97448fad420ad8bb20f87cc909a96a18f",
+      "generated": "e726d7b9a9920a3507524012bfbdeb6b45f5194a3181f51f63fe7ffecfd7f324"
+    },
+    "federation-learning-participant-console/src/contexts/identityaccessmanagement/slices/user-role-assignment-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "4c33bdc23aec1b0f850a110017c22ee7c170c500de038c1298919726f8fe39b9",
+      "generated": "f528ff1978de39e02eec4ee12d2f589365e08ddde83036c8b261cd96434ba5b9"
+    },
+    "federation-learning-participant-console/src/contexts/resources.tsx": {
+      "kind": "generated",
+      "sha256": "52d55e3b768bbb1baf2bbd2b72b06f97302cc20894d8c55c3a086c69ac67aefd"
+    },
+    "federation-learning-participant-console/src/contexts/routes.tsx": {
+      "kind": "generated",
+      "sha256": "3691863d3d8fe3f9caaa287f3d2fe8ebc842fba3174efa13360bea8b7996715e"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/agent-dataset-access-validation-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "b9d4ad3445dca4f29009b06ae7ea4178563d9f55b17b9b77c6dceacf533e78f0"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/agent-dictionary-value-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "9501382a2197c7923291bc99cdeee3b29d073cb4162ba4e51340e41e24ee1d91"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/agent-dictionary-value-translation-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "e95e46788db19d4a7b007a7046596db6e739582c5a917d82ccfb8a532224b463"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/agent-feature-schema-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "86271e6ad0dcf7a89854771a288d1dbd5cf1c42c07bd89b8e633a096551a6efa"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/agent-organization-directory/index.ts": {
+      "kind": "generated",
+      "sha256": "30a86b983677bb0910c8d8b3f35ebcc5ffa9d95e0f43602edcebfbc7f51541ac"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/agent-runtime-identity-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "269143a5853edd02c5d8834ebb991159e67bdc9dc8ae9123d7078c0bad896335"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/agent-runtime-infrastructure-connection-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "cd6127f0f547805e8192e4a7626235c7ea67e8043beed13a230cd4d304637d1d"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/agent-runtime-node-inventory-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "661fd0812d349199f4d9bacb00164ba973ff3916e33b1c2df81cbde852948026"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/agent-runtime-node-resource-latest/index.ts": {
+      "kind": "generated",
+      "sha256": "83a126e7f58d775460a67f09e5c0a3773f6ea9a1de0cbe9d81ded2c6c32a133e"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/agent-runtime-telemetry-latest/index.ts": {
+      "kind": "generated",
+      "sha256": "1ff12266687d56cfa03557368e4d06a8ae21e5b73f18fc209d875eb803950e73"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/dataset-capability/index.ts": {
+      "kind": "generated",
+      "sha256": "6b0e1d6816975937d93898aa2ff727149eef2f6bf3f6e350d84dec4d86bc4e76"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/dataset-readiness/index.ts": {
+      "kind": "generated",
+      "sha256": "821f2b36d598f2628e303c62957af225405058a8c4325d8d58448cf73d849c0d"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/round-execution-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "6ffe3fdfc1c49ba69f5bafcb573ea96929a05b544a08ac7181865b1dca47840c"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/runtime-agent-lifecycle-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "74ddc9733d77f20a48f7723ed56f7d2823f9c36fb8f3b3ac5d10f504898f86d7"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/read-models/runtime-dataset-binding-catalog/index.ts": {
+      "kind": "generated",
+      "sha256": "2ddc651e0e5ef810a1ba452bab0ad4af225de1141e5c2d24494677ac88ac4ad1"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-dataset-access-validation-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "2cca45fe4216a185ff9eede1856a29aaced098ad7ad2409ee6e000d076a1e984",
+      "generated": "549a0cd2b5bcb5c91d130325f798d2cf67a20ccbdbbdd188388d10510a61a594"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-dataset-access-validation-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "11a71c3f0ce776c5fba1d6875b0bf527f86d19c672ad8b272f6579111c976a9f",
+      "generated": "843604637d55e96ceb72fc190a5ee5e452b699203ba9a446a15adc5cdb93fd0c"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-dictionary-value-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "3c1b0b9f06583aa077dc612652f147d4681c91b6c20a1ea9d48b095563f9c8b6",
+      "generated": "f4a9f3f1ebd523f527f9154e410f44ce0134d70911091f8d50e2ca16c39d5248"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-dictionary-value-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "e2b0920db97af9f5aa88615aef92c7e9cb0c1b4fb0d933f1e3455ff13a8e7d98",
+      "generated": "a96ccc3895a96219421bac876f58a3bc7e9a29cc0d4049ae527560fd839112ec"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-dictionary-value-translation-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "093daf09e0751e26088bb0f3c4c563fd7a11e00a3951de706874012acdf376b2",
+      "generated": "f33c5b452618cb98311312cef8d5bc3de83be3dca067487e8bc5de49999955a4"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-dictionary-value-translation-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "d51b1686c684d63814ca63da1beb982e8dc07a547ab67a15151296551de0e20b",
+      "generated": "620216292e446f2ed4ff465e0c66ff6ab0c5aeb5e216348f7ca697cdf2bf2a1a"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-feature-schema-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "1a10b5e357ec3b8395ee7fd577856ae468c2cda120a0d4945bef450f31b63006",
+      "generated": "340cf92a6a1bc00d8ff9e1a9b835129aed67a76f56cbeab874399e6d42b35373"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-feature-schema-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "50abc96af249e730efebf351e237dbff8ce17d82325a2b3703856ef7abf88894",
+      "generated": "d69e5ae14112399296107553092713a4296b55aea2acdaf29320fa947289cfe1"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-organization-directory/list.tsx": {
+      "kind": "keep",
+      "sha256": "8684405e1fe04dbc9f4e696225d1dc41de355a9d735f646becc606347d882e0b",
+      "generated": "8285e7feb6c9fa5f8cf676c1f1a2af74914b4976053882c1508dd7e3ed214728"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-organization-directory/show.tsx": {
+      "kind": "keep",
+      "sha256": "2610e50ac6a26f351ce5cfbdb5eec85cbd930093eedfd12bb29b63eb306ab63e",
+      "generated": "423231a43fa22e9ca86dee05d0d1fe5783c4c7a9bdb895cb3b21a4ae5fb76f79"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-runtime-identity-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "3e34da57c9bad6b5b6e3acbe7a23eb2a393b172147d45502f1e0062ad9f5be74",
+      "generated": "a59e9c7a98d20717e182e0d4a5280e59280d67689119033ac0c020ff0e5ad084"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-runtime-identity-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "63ec1f5027f588538d0fad887a426a0ed57d110dd664957df6e97ce16c7a15a0",
+      "generated": "f5870c0f476dbfa4706e8a92129c93acf9ea472dc54b7016d5a888769fc7e264"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-runtime-infrastructure-connection-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "030fcb6c92ce38fb73b4be828c29a9bb58a044f34c1c6586ab1a0066349a28ef",
+      "generated": "e785456fa99a01af3fe83ec75497426681597707aa836d17f14ff744d706b365"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-runtime-infrastructure-connection-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "205b9e4113f729f4f4d9ab343c59bfba4a1dbd5f288d08dc48fbc49f69227ebc",
+      "generated": "91dab31cc82235b5079280b08b6213dd25f5ec74da3f2abd24f4449ff1438895"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-runtime-node-inventory-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "d70d05dba0711f6dccb8defe68a0f1c6a014ffc21ee949c93eaa84dcf20b7d59",
+      "generated": "adbdd2baa2207109388f6d04593b7c5e991a56e65419ae630d93e417d4b1242e"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-runtime-node-inventory-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "b168e3fedd393e8a1152bcd9d0e5f5ac4547c7b8c3b77a50e996611b68c70b91",
+      "generated": "18e29916ee1546cb990ebc3026a5add830789070c1efd2b5b20630a9313da821"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-runtime-node-resource-latest/list.tsx": {
+      "kind": "keep",
+      "sha256": "3dc770d5c3df89bed18c9fd1315d14823903ced21d99b813595a250bfc404186",
+      "generated": "de80ec938737ffdaaa2cb69746e569130e0cffd332ea49808a6a4d08a308f2f1"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-runtime-node-resource-latest/show.tsx": {
+      "kind": "keep",
+      "sha256": "f6e3eb2c96221263a5a14d7a66d026191be5db489275538c56738bcfb4864005",
+      "generated": "7848fcbc0f430a018ee3957d875cc94a10f80062ba9613111be073f0c6193d74"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-runtime-telemetry-latest/list.tsx": {
+      "kind": "keep",
+      "sha256": "60d83b644674259fe45c62eb3554076f17d8505aae7f18b19017b6460c76a18e",
+      "generated": "e4433a16afd80333f50e24daf1d1c881b8ea2b5c85afdd39e9028e42633dc670"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/agent-runtime-telemetry-latest/show.tsx": {
+      "kind": "keep",
+      "sha256": "bf05316ff9afe89317a895851a9690059349a9794559304a14201df5585ad169",
+      "generated": "9ab570409af515b52e1157a9109c6d96a0ca3ec982d153574673208561bae019"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/configure-runtime-dataset-binding/configure-runtime-dataset-binding-dataset-capability.tsx": {
+      "kind": "generated",
+      "sha256": "991588131df5a9f57a2a11fe90bf0b110e13fe67d60eeb2a4f2e312b9e971fca"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/configure-runtime-dataset-binding/configure-runtime-dataset-binding-dataset-readiness.tsx": {
+      "kind": "generated",
+      "sha256": "bccaa1f08dc5d86bf883fe0a40090609a78a86920f4e72bacf342ad6306097b8"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/configure-runtime-dataset-binding/configure-runtime-dataset-binding-runtime-dataset-binding-catalog.tsx": {
+      "kind": "generated",
+      "sha256": "44cefa2c33f2074378962f357aaccd8d26b4f7466dffbc7c06cf525b95c1495e"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/dataset-capability/list.tsx": {
+      "kind": "keep",
+      "sha256": "892f2d28b1e4e941d745d593dae684f41698c2d84e4f4b295d73a2b69abe78d3",
+      "generated": "f78a52fa2c307b20c4812fe97c15ad4c85c9939b14d624df51acecfded155528"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/dataset-capability/show.tsx": {
+      "kind": "keep",
+      "sha256": "1711dda54c54302d4d2fc41fddd5d071b2b43f8a47418dbd3582c10ce9959efe",
+      "generated": "c1ee04d170c6fe2d782027a0046335077d75203370cb99738a9f8520cf149ee1"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/dataset-readiness/list.tsx": {
+      "kind": "keep",
+      "sha256": "a3e4538e04c1c257d5ed41fa0203e1071b9ca1cf3faa48c6ee2da8fe4928484c",
+      "generated": "60784a2dd9bf3d8a6be6613e37891b242acc019aa9506e388d48093e50f60981"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/dataset-readiness/show.tsx": {
+      "kind": "keep",
+      "sha256": "07d7a8302dca58b8ee8f8b44cadd0960b080ef1115099c36d2ab18e941e9e1b2",
+      "generated": "bee35a60920cea39509f4cc1d59717318e7c85117107214ee966f4914eadf4d8"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/declare-dataset/declare-dataset.tsx": {
+      "kind": "generated",
+      "sha256": "5c591b33ea5b2e5b6fda0a6fcc169a4d8311e261267408dad7d784bdbbde8b2b"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/reject-dataset-for-training/reject-dataset-for-training-dataset-capability.tsx": {
+      "kind": "generated",
+      "sha256": "9a287afe01b7f8897971ae6e55a94952e4cbea1ef39474a2b6038ee8ce490dcc"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/reject-dataset-for-training/reject-dataset-for-training-dataset-readiness.tsx": {
+      "kind": "generated",
+      "sha256": "8225140f04ab5de436e9f3d39d8b9fce01165de2e4111405e3693f9b36b1e901"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/report-agent-runtime-node-resource-telemetry/report-agent-runtime-node-resource-telemetry.tsx": {
+      "kind": "generated",
+      "sha256": "91f0acf2ea48bf194ed58d08a40595c14cddc76a79874488af4d6cab1ea7e07b"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/report-agent-runtime-telemetry/report-agent-runtime-telemetry.tsx": {
+      "kind": "generated",
+      "sha256": "501192692a9a664e0042dd7cabde79e86577f17f3db51819757ea3c0f40618c5"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/retry-round-execution-after-runtime-failure/retry-round-execution-after-runtime-failure.tsx": {
+      "kind": "keep",
+      "sha256": "d73cf21e9df5f6d2f9bb8c41546dd9615cca05d5d1356888ae596c94cca76b48",
+      "generated": "2ba79c587f46835543558613b928a8049795414ac4e96e66fb8a082e0ed49c5e"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/retry-round-execution-after-start-failure/retry-round-execution-after-start-failure.tsx": {
+      "kind": "keep",
+      "sha256": "dd40b307c5fbdd0771bfac693197d25f47fd2b68a97698abaccd7d023de044f3",
+      "generated": "3aba8c2a96e7e1dbac3b4ba90b9774fd4461c928b74fad8ea71776a0e66a6d4b"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/revalidate-agent-dataset-access/revalidate-agent-dataset-access.tsx": {
+      "kind": "keep",
+      "sha256": "c1c9e90f8b5e108cd8b7549ab5a306b482b1217d3b699bb2563c06201c3034c8",
+      "generated": "c699683b67b44c4c3780d3dba85c97ee365a9af6f85b0261cd66d8760d0e1eee"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/revoke-dataset-training-approval/revoke-dataset-training-approval-dataset-capability.tsx": {
+      "kind": "generated",
+      "sha256": "92a2cd467119351b59636bca073027c6d9f4430914b588c9b5bed603e40643e9"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/revoke-dataset-training-approval/revoke-dataset-training-approval-dataset-readiness.tsx": {
+      "kind": "generated",
+      "sha256": "b6012924827eccb1e79d28ef106fcaff5c843c35a75190e86f1d5ca106e573e2"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/round-execution-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "779f8297e012eecc16d2a6255cd4284b58be25c46a48731851ee67697eb8191a",
+      "generated": "5266716ca6a78f8e1dcb69700ce56ddd25ab55088e5a1404ce5594f97af32583"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/round-execution-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "95dabbf95786d63eb25b2d91e2b43409330c27e72563ce2462d4d808600f9c32",
+      "generated": "8d8edd2cad7d64b553fcf9616891d3c7d12a31304b753bab3942ef8f3a38972f"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/runtime-agent-lifecycle-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "3c0fc6abef983b58a20120c9bf99b7da82c5b9b7f9b14e7fbbc4e4949db47add",
+      "generated": "fa12686fcde1c8dc557afae8856ada7f2007cce518e3b3bf6467d36260bac1cd"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/runtime-agent-lifecycle-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "afc82d854fb3a9e6e7259ece0ed7ad9ce972a68cf58173e9a4ab501a13f3ee4f",
+      "generated": "4f040be30e10185611cab89eaad6ed3f95724c63f6c65b93dc242af83ddbbcf0"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/runtime-dataset-binding-catalog/list.tsx": {
+      "kind": "keep",
+      "sha256": "ad16073e73a2c23efda6f7ad2b7ea3b3eee42b79e8fcc4e33e62af2a4ebbff3d",
+      "generated": "a0d65385135b3e381fe27a1b049cb5f1c1415f9971945f3d63c1da7d4965137e"
+    },
+    "federation-learning-participant-console/src/contexts/runtimeagentoperations/slices/runtime-dataset-binding-catalog/show.tsx": {
+      "kind": "keep",
+      "sha256": "3494146772454542fd00cddf7679818d58929822bb43ee0575ce7663d87ada70",
+      "generated": "5dd5f4d898303a98b7de736edaf07e9391e61e7d06038b09e4d225307c3ef11e"
+    },
+    "federation-learning-participant-console/src/domain/branding.ts": {
+      "kind": "generated",
+      "sha256": "bfd801cf4da7bc7d429e609c687a356b20355c5bed763920213523c1fdd4b632"
+    },
+    "federation-learning-participant-console/src/domain/styles/custom.css": {
+      "kind": "generated",
+      "sha256": "d0077f33b8e85b793c86658234586c271221f25cffe88b318875627d6a141d99"
+    },
+    "federation-learning-participant-console/src/domain/styles/theme.css": {
+      "kind": "generated",
+      "sha256": "c9df74dbd7d8fbdad7cf4d04a718a62f69233c98598ce2cda277490304530074"
+    },
+    "federation-learning-participant-console/src/hooks/command/useCommandButton.ts": {
+      "kind": "generated",
+      "sha256": "e6158f8f27ff9924355d6243f2726ea91807edbb45ed2fd9871cde30456226cf"
+    },
+    "federation-learning-participant-console/src/hooks/command/useCommandForm.ts": {
+      "kind": "generated",
+      "sha256": "190c357e991e77cc3cb05ed6398bd06e1079be735fac49bcc447d5075d2de33a"
+    },
+    "federation-learning-participant-console/src/hooks/use-admin-setup-status.ts": {
+      "kind": "generated",
+      "sha256": "858d93d1fa4ef7ac0b32f64a3fa16aa136e4e48f16c176ac890dd42f35d31438"
+    },
+    "federation-learning-participant-console/src/lib/app-branding.ts": {
+      "kind": "generated",
+      "sha256": "d4bfb2a6ad6119343a775f18af5dd71087a68a1e6f5953b8512a077ec3f4b53f"
+    },
+    "federation-learning-participant-console/src/lib/dictionary-i18n.ts": {
+      "kind": "generated",
+      "sha256": "15450f8702f8911d68fef08ed86810e36a7aa925b9f6b9759cefa1ce693bdc58"
+    },
+    "federation-learning-participant-console/src/lib/problem-detail.ts": {
+      "kind": "generated",
+      "sha256": "5d1f12c2195da26a878dc1119b6bb06377b5423df07b8a69c51f8012336a0f4b"
+    },
+    "federation-learning-participant-console/src/pages/account/profile.tsx": {
+      "kind": "generated",
+      "sha256": "20014edc1c705c0c8684a512acf9c86c7d97d2f2570191c59d2dc8cea77db658"
+    },
+    "federation-learning-participant-console/src/pages/setup/admin.tsx": {
+      "kind": "generated",
+      "sha256": "c8369e00300368fa77063d07293ebd97d3a1574453284640a79eeb2378a21216"
+    },
+    "federation-learning-participant-console/src/pages/sso/portal.tsx": {
+      "kind": "generated",
+      "sha256": "b2699bba502346f6c6b14d5410fe133b0694202c698545179287965d07b0855d"
+    },
+    "federation-learning-participant-console/src/platform/composition/command-execution.ts": {
+      "kind": "generated",
+      "sha256": "88fb597c72a08cadd436171c2c0420e1e0c724e23abcece751b7853a42ec6c26"
+    },
+    "federation-learning-participant-console/src/platform/composition/index.ts": {
+      "kind": "generated",
+      "sha256": "9ce082639b64c13702e17d5be979e8b72794506755538bcf935e6ed2a2094257"
+    },
+    "federation-learning-participant-console/src/providers/api-auth.ts": {
+      "kind": "keep",
+      "sha256": "ab961f7039d4a6942006ab9fb60c25356e9b6838f399dfe4f524e757a06e6f4d",
+      "generated": "85b7ab1780c55dd3aa39fb262b39cad9de181b0c8b22f54e23ce49d197f2e67e"
+    },
+    "federation-learning-participant-console/src/providers/app-router.tsx": {
+      "kind": "generated",
+      "sha256": "410300f91c23870bc0e1733d9d8d45f40ceb6dfbd2958e3175604904cdd8974a"
+    },
+    "federation-learning-participant-console/src/providers/auth.ts": {
+      "kind": "generated",
+      "sha256": "cf21ef03e30cba033423c7bf1475084f30f872c45a9edd58e71a913a594e2c5f"
+    },
+    "federation-learning-participant-console/src/providers/command-provider.ts": {
+      "kind": "keep",
+      "sha256": "17997a78688dedbf457691e9d67d0abf266682ed0c4514a1ce5db30f88160390",
+      "generated": "00915a8da99ae01d352f0f8cb28c24fe79fcd66dff9bfe82d0cace5d2d16bc0e"
+    },
+    "federation-learning-participant-console/src/providers/interaction-core.ts": {
+      "kind": "generated",
+      "sha256": "d13b17ae0a12edba67669e648a2d63a22d46bcfdb34bd3f3d0e7eb9e1e9c8e71"
+    },
+    "federation-learning-participant-console/src/providers/interaction.ts": {
+      "kind": "generated",
+      "sha256": "c2530c8f3e809a975ed6aaeffa41c5d56693243c4caa265d4af0a6e59e04106c"
+    },
+    "federation-learning-participant-console/src/providers/permify-access-control-provider.ts": {
+      "kind": "keep",
+      "sha256": "47ce5fbd554d781600c19883211f3ebd592b1bf33cbff7eeb93e022ea784de19",
+      "generated": "03cc96faeeec85c989eb30d522aea3933a75174f365781cefa6f1c64a0388d36"
+    }
+  }
+}
