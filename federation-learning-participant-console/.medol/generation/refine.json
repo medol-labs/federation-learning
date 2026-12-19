@@ -7,38 +7,41 @@
     "frontendApp": "FederationLearningParticipantConsole",
     "allCommands": true
   },
-  "generatedAt": "2026-12-15T14:17:04.144Z",
+  "generatedAt": "2026-12-19T05:39:08.739Z",
   "generator": {
     "name": "medol-codegen",
     "version": "1.0.0",
-    "sha256": "5509283156641b532c5df8c3e08ecd9e256d2fd7baaffad9090b0c85b3a11293"
+    "sha256": "35acf5ac2d23d4d62e1ba6653c5f8b98ea253ae04a0438322550561ae3d0dc4f"
   },
   "model": {
-    "sha256": "2c128ea3e584aa04c1f3fe6dff9eedd17d331bc23dbcd36166de94e80e5fdf4d",
+    "sha256": "9fd1f0504a36e5db899b20126b739e96501df76acce2c0ce610fa42ff5225941",
     "metadata": {
       "schemaVersion": 1,
       "medolVersion": "0.1.0",
       "source": {
-        "sha256": "6a937d5646198d3864da61a85dad9baf8d1ea2f31b62417c99bad4828a0b1366",
-        "workspaceId": "d34ce27c-e1b5-44d9-9a44-17735785eedc"
+        "sha256": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9"
       }
     }
   },
   "config": {
-    "sha256": "1f25c45d90cfcd5cfbfcfffb25328edf1ba845760babd964d6c71027e30a3f87"
+    "sha256": "8a7cfd4e20f913c3fe0fca073c3117b8841b7d7779c93ef15aa2d1ac75f13ba6"
   },
   "inputs": [
     {
       "path": "../.medol/codegen-model.json",
-      "sha256": "2c128ea3e584aa04c1f3fe6dff9eedd17d331bc23dbcd36166de94e80e5fdf4d"
+      "sha256": "9fd1f0504a36e5db899b20126b739e96501df76acce2c0ce610fa42ff5225941"
     },
     {
       "path": "../.medol/medol.yml",
-      "sha256": "2ab1ffb9a57de6621cfc83c7f44698bb199af06df7ba6b54238ec588033e739f"
+      "sha256": "915802c608bfaff6f78cee8ca6d5666bb324fda06fe38c8a84e2a88623430d36"
+    },
+    {
+      "path": "../.medol/source.medol",
+      "sha256": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9"
     },
     {
       "path": "../.medol/model-translations.json",
-      "sha256": "31eb30b83153a7c73eb01e44e1b966747d5f1b1504a1c66963593014222bb325"
+      "sha256": "2e9dc865335943af60315af8138fab18617b1cff91ff50af8a5b81db518abf1d"
     },
     {
       "path": "../.medol/translations.json",
@@ -46,7 +49,7 @@
     },
     {
       "path": "../dictionary-init/dictionaries.json",
-      "sha256": "0cc14d4c24a1ee8682270a72e87deb396dc99db0df207654bcf27a1f87c2c91a"
+      "sha256": "abbd36648dacad99678a2e5c600ef802122e27b0ab1cebd44f833727d7f650ae"
     }
   ]
 }

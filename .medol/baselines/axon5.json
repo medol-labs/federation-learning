@@ -2,8 +2,8 @@
   "version": 1,
   "target": "axon5",
   "inputs": {
-    ".medol/codegen-model.json": "728b866f62ae3dd87774a27b0f62cfe3488dd245aec48823d9195824caef8b38",
-    ".medol/medol.yml": "c5871591d79a7919f39f590a5e1a5ad492d7d0b31a7d691ceda9d4116dcd824c",
+    ".medol/codegen-model.json": "9fd1f0504a36e5db899b20126b739e96501df76acce2c0ce610fa42ff5225941",
+    ".medol/medol.yml": "915802c608bfaff6f78cee8ca6d5666bb324fda06fe38c8a84e2a88623430d36",
     ".medol/model-translations.json": "2e9dc865335943af60315af8138fab18617b1cff91ff50af8a5b81db518abf1d",
     ".medol/source.medol": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9",
     ".medol/translations.json": "13bf3657227c1d57925628014edfdf17ae3adbcae8898d9d08416e0b6830f1c3",
@@ -103,9 +103,8 @@
       "sha256": "a7d60d6ce8b421ceab2176f2a49dc879ad02cf2ceae72eda6dcda0cfc9bc308e"
     },
     "federation-learning-platform/.medol/generation/axon5.json": {
-      "kind": "keep",
-      "sha256": "d8028a58a0b790be259ebb9cb70287c1ed26740c9de18b7cb365072a33155e12",
-      "generated": "9826478adccc2f51ed56e07eb8d65f647bcc0cf10c20170043d0c56a9613fb1a"
+      "kind": "generated",
+      "sha256": "33d09d1427bb4e987b58511a87cc0e54f6622ffd82247522cf2116c71b62bb99"
     },
     "federation-learning-platform/.mvn/wrapper/maven-wrapper.jar": {
       "kind": "generated",

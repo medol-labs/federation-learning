@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "tools": {
+    "medol": "0.1.0",
+    "exporter": "f8964a3173f1a6f2c3d55c3f52ba9516297c092c6dda0eea4dcaca97458039ad",
+    "images": {
+      "editorImage": "medol-project:p3.5-rc1",
+      "exporterImage": "medol-export:p3.5-rc1",
+      "generatorImage": "medol-codegen:p3.5-rc1"
+    },
+    "schema": 1,
+    "generator": "1.0.0",
+    "sha256": "08e77809a4e2d89f0aa9586912733faec62d8071974eacada8c2d9eb2d98162e"
+  },
+  "decisions": [
+    {
+      "target": "refine",
+      "name": "federation-learning-console/src/contexts/domain/schemas.ts",
+      "kind": "keep",
+      "local": "d4efa287176ffe6e72aa029b63cb1ff5b77d83c015dc43186b4627bf28bb1705",
+      "generated": "64baebf3153411965be9acb642dab0601e6883e51f9c20d06a7aa269c4720d29",
+      "diff": "diff/df7e5fb59351574652d5b992e37bafb2241da4c72e7e6122a42b70355a42c9bc.patch",
+      "decision": "replace"
+    },
+    {
+      "target": "refine",
+      "name": "federation-learning-console/src/providers/api-auth.ts",
+      "kind": "keep",
+      "local": "ab961f7039d4a6942006ab9fb60c25356e9b6838f399dfe4f524e757a06e6f4d",
+      "generated": "85b7ab1780c55dd3aa39fb262b39cad9de181b0c8b22f54e23ce49d197f2e67e",
+      "diff": "diff/2d46fe66c9d6174270a0a67eb9b43a96d675cb2374610bd42705a703cd54e05f.patch",
+      "decision": "replace"
+    },
+    {
+      "target": "refine",
+      "name": "federation-learning-participant-console/src/providers/api-auth.ts",
+      "kind": "keep",
+      "local": "ab961f7039d4a6942006ab9fb60c25356e9b6838f399dfe4f524e757a06e6f4d",
+      "generated": "85b7ab1780c55dd3aa39fb262b39cad9de181b0c8b22f54e23ce49d197f2e67e",
+      "diff": "diff/2961976c7541df610a8cab54014a8e560d845fd647996aa0919adeeb2694c8b0.patch",
+      "decision": "replace"
+    }
+  ],
+  "previous": {
+    "medol": "0.1.0",
+    "exporter": "f8964a3173f1a6f2c3d55c3f52ba9516297c092c6dda0eea4dcaca97458039ad",
+    "images": {
+      "editorImage": "medol-project:p3.5-rc1",
+      "exporterImage": "medol-export:p3.5-rc1",
+      "generatorImage": "medol-codegen:p3.5-rc1"
+    },
+    "schema": 1,
+    "generator": "1.0.0",
+    "sha256": "08e77809a4e2d89f0aa9586912733faec62d8071974eacada8c2d9eb2d98162e"
+  },
+  "targets": {
+    "axon5": {
+      "inputs": {
+        ".medol/codegen-model.json": "9fd1f0504a36e5db899b20126b739e96501df76acce2c0ce610fa42ff5225941",
+        ".medol/medol.yml": "915802c608bfaff6f78cee8ca6d5666bb324fda06fe38c8a84e2a88623430d36",
+        ".medol/model-translations.json": "2e9dc865335943af60315af8138fab18617b1cff91ff50af8a5b81db518abf1d",
+        ".medol/source.medol": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9",
+        ".medol/translations.json": "13bf3657227c1d57925628014edfdf17ae3adbcae8898d9d08416e0b6830f1c3",
+        "dictionary-init/dictionaries.json": "abbd36648dacad99678a2e5c600ef802122e27b0ab1cebd44f833727d7f650ae"
+      },
+      "snapshot": "0162c17ae49a59c58c2c211d1c6dd1fc1e80f800955f0ea802e74073e22441b7",
+      "identical": 1844,
+      "baseline": "52fabb752295dbac6cce1a30528a967c119fe2f4ce6e15c09ac8a012cfa2ea5f",
+      "active": true,
+      "changedInputs": [],
+      "update": [],
+      "delete": [],
+      "create": [],
+      "conflicts": 0
+    },
+    "operations": {
+      "inputs": {
+        ".medol/codegen-model.json": "9fd1f0504a36e5db899b20126b739e96501df76acce2c0ce610fa42ff5225941",
+        ".medol/medol.yml": "915802c608bfaff6f78cee8ca6d5666bb324fda06fe38c8a84e2a88623430d36",
+        ".medol/model-translations.json": "2e9dc865335943af60315af8138fab18617b1cff91ff50af8a5b81db518abf1d",
+        ".medol/source.medol": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9",
+        ".medol/translations.json": "13bf3657227c1d57925628014edfdf17ae3adbcae8898d9d08416e0b6830f1c3",
+        "operations/config/common.yml": "1f9dbf85738f969678597a00f445671d67de69233efacd23591e3221b7285b2c",
+        "operations/config/dev.private.yml": "aef0206d66e76afc38215f13e4b714d2498ec8d6451c2fd4fab50b0aa46d7559"
+      },
+      "snapshot": "fcdb1b433a3efebd0339426fdabf9587c090f0bad58881aed4f0f151e2a2f675",
+      "identical": 180,
+      "baseline": "1864ac7309bf601dc975724807b5404843d7e296f9e7e8894efd37f1fa0fb35d",
+      "active": true,
+      "changedInputs": [],
+      "update": [],
+      "delete": [],
+      "create": [],
+      "conflicts": 0
+    },
+    "refine": {
+      "inputs": {
+        ".medol/codegen-model.json": "9fd1f0504a36e5db899b20126b739e96501df76acce2c0ce610fa42ff5225941",
+        ".medol/medol.yml": "915802c608bfaff6f78cee8ca6d5666bb324fda06fe38c8a84e2a88623430d36",
+        ".medol/model-translations.json": "2e9dc865335943af60315af8138fab18617b1cff91ff50af8a5b81db518abf1d",
+        ".medol/source.medol": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9",
+        ".medol/translations.json": "13bf3657227c1d57925628014edfdf17ae3adbcae8898d9d08416e0b6830f1c3",
+        "dictionary-init/dictionaries.json": "abbd36648dacad99678a2e5c600ef802122e27b0ab1cebd44f833727d7f650ae"
+      },
+      "snapshot": "a6f73a311e065181fb5c44d4762bf52b957dba1551df60d36ffc1d228bd02aeb",
+      "identical": 860,
+      "baseline": "02792d038acefb1469d6c76e5c26bea28d74026041974ca099ed9036f97f9b2c",
+      "active": true,
+      "changedInputs": [],
+      "update": [],
+      "delete": [],
+      "create": [],
+      "conflicts": 3
+    }
+  }
+}

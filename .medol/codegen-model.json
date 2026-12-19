@@ -1,4 +1,5610 @@
 {
+  "relationships": [
+    {
+      "source": "event-6a7fde18",
+      "target": "gwt-37301ff2",
+      "label": "given"
+    },
+    {
+      "source": "command-01fcdf36",
+      "target": "gwt-37301ff2",
+      "label": "when"
+    },
+    {
+      "source": "screen-53124675",
+      "target": "command-01fcdf36",
+      "label": "invokes"
+    },
+    {
+      "source": "command-01fcdf36",
+      "target": "event-6a7fde18",
+      "label": "emits"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "command-e6ef3846",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-ce2290e3",
+      "target": "command-e6ef3846",
+      "label": "invokes"
+    },
+    {
+      "source": "command-e6ef3846",
+      "target": "event-809ed20f",
+      "label": "emits"
+    },
+    {
+      "source": "event-809ed20f",
+      "target": "command-955d5238",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-69e077ce",
+      "target": "command-955d5238",
+      "label": "invokes"
+    },
+    {
+      "source": "command-955d5238",
+      "target": "event-490ad2e9",
+      "label": "emits"
+    },
+    {
+      "source": "event-490ad2e9",
+      "target": "command-65c03858",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-814ee8d0",
+      "target": "command-65c03858",
+      "label": "invokes"
+    },
+    {
+      "source": "command-65c03858",
+      "target": "event-3c3c4461",
+      "label": "emits"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-bfa22344",
+      "label": "updates"
+    },
+    {
+      "source": "event-809ed20f",
+      "target": "readmodel-bfa22344",
+      "label": "updates"
+    },
+    {
+      "source": "event-490ad2e9",
+      "target": "readmodel-bfa22344",
+      "label": "updates"
+    },
+    {
+      "source": "event-3c3c4461",
+      "target": "readmodel-bfa22344",
+      "label": "updates"
+    },
+    {
+      "source": "event-a42c1b16",
+      "target": "readmodel-bfa22344",
+      "label": "updates"
+    },
+    {
+      "source": "event-39705328",
+      "target": "gwt-83e5ba91",
+      "label": "given"
+    },
+    {
+      "source": "command-54ee0de8",
+      "target": "gwt-83e5ba91",
+      "label": "when"
+    },
+    {
+      "source": "screen-734dffec",
+      "target": "command-54ee0de8",
+      "label": "invokes"
+    },
+    {
+      "source": "command-54ee0de8",
+      "target": "event-39705328",
+      "label": "emits"
+    },
+    {
+      "source": "event-39705328",
+      "target": "readmodel-5aa7412c",
+      "label": "updates"
+    },
+    {
+      "source": "event-d81a5d20",
+      "target": "readmodel-5aa7412c",
+      "label": "updates"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-5aa7412c",
+      "label": "updates"
+    },
+    {
+      "source": "event-034b788f",
+      "target": "gwt-b1489c1d",
+      "label": "given"
+    },
+    {
+      "source": "command-8365e522",
+      "target": "gwt-b1489c1d",
+      "label": "when"
+    },
+    {
+      "source": "screen-49fc57a0",
+      "target": "command-8365e522",
+      "label": "invokes"
+    },
+    {
+      "source": "command-8365e522",
+      "target": "event-034b788f",
+      "label": "emits"
+    },
+    {
+      "source": "event-034b788f",
+      "target": "command-5b794a08",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-2874fc7f",
+      "target": "command-5b794a08",
+      "label": "invokes"
+    },
+    {
+      "source": "command-5b794a08",
+      "target": "event-74aab9a1",
+      "label": "emits"
+    },
+    {
+      "source": "event-74aab9a1",
+      "target": "command-8fd72c8e",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-e10af6de",
+      "target": "command-8fd72c8e",
+      "label": "invokes"
+    },
+    {
+      "source": "command-8fd72c8e",
+      "target": "event-d5b66288",
+      "label": "emits"
+    },
+    {
+      "source": "event-d5b66288",
+      "target": "command-a553f89e",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-3d3e1db4",
+      "target": "command-a553f89e",
+      "label": "invokes"
+    },
+    {
+      "source": "command-a553f89e",
+      "target": "event-111c8a7f",
+      "label": "emits"
+    },
+    {
+      "source": "event-034b788f",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-74aab9a1",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-d5b66288",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-111c8a7f",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-781da59f",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-afa502cb",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-f753a198",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-6f621e19",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-bcf50a7e",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-09b95f8d",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-a32e35e7",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-7dd31549",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "readmodel-d32dbaa0",
+      "label": "updates"
+    },
+    {
+      "source": "event-afa502cb",
+      "target": "readmodel-d32dbaa0",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-781da59f",
+      "target": "gwt-db75deb6",
+      "label": "given"
+    },
+    {
+      "source": "command-2cbd251a",
+      "target": "gwt-db75deb6",
+      "label": "when"
+    },
+    {
+      "source": "event-034b788f",
+      "target": "command-2cbd251a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-6ad4aaeb",
+      "target": "command-2cbd251a",
+      "label": "invokes"
+    },
+    {
+      "source": "command-2cbd251a",
+      "target": "event-781da59f",
+      "label": "emits"
+    },
+    {
+      "source": "event-034b788f",
+      "target": "readmodel-07bec086",
+      "label": "updates"
+    },
+    {
+      "source": "event-781da59f",
+      "target": "readmodel-07bec086",
+      "label": "updates"
+    },
+    {
+      "source": "event-afa502cb",
+      "target": "readmodel-07bec086",
+      "label": "updates"
+    },
+    {
+      "source": "event-f753a198",
+      "target": "readmodel-07bec086",
+      "label": "updates"
+    },
+    {
+      "source": "event-6f621e19",
+      "target": "readmodel-07bec086",
+      "label": "updates"
+    },
+    {
+      "source": "event-bcf50a7e",
+      "target": "readmodel-07bec086",
+      "label": "updates"
+    },
+    {
+      "source": "event-09b95f8d",
+      "target": "readmodel-07bec086",
+      "label": "updates"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-07bec086",
+      "label": "updates"
+    },
+    {
+      "source": "event-809ed20f",
+      "target": "readmodel-07bec086",
+      "label": "updates"
+    },
+    {
+      "source": "event-781da59f",
+      "target": "readmodel-07bec086",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-781da59f",
+      "target": "gwt-77c356ed",
+      "label": "given"
+    },
+    {
+      "source": "command-e26ba12c",
+      "target": "gwt-77c356ed",
+      "label": "when"
+    },
+    {
+      "source": "gwt-77c356ed",
+      "target": "event-afa502cb",
+      "label": "then"
+    },
+    {
+      "source": "command-e26ba12c",
+      "target": "gwt-f2e6ed15",
+      "label": "when"
+    },
+    {
+      "source": "event-781da59f",
+      "target": "command-e26ba12c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-5fb6f885",
+      "target": "command-e26ba12c",
+      "label": "invokes"
+    },
+    {
+      "source": "command-e26ba12c",
+      "target": "event-afa502cb",
+      "label": "emits"
+    },
+    {
+      "source": "event-781da59f",
+      "target": "command-fa945b96",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-1879aa61",
+      "target": "command-fa945b96",
+      "label": "invokes"
+    },
+    {
+      "source": "command-fa945b96",
+      "target": "event-f753a198",
+      "label": "emits"
+    },
+    {
+      "source": "event-781da59f",
+      "target": "command-3f4cc432",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-d4dcc6b9",
+      "target": "command-3f4cc432",
+      "label": "invokes"
+    },
+    {
+      "source": "command-3f4cc432",
+      "target": "event-6f621e19",
+      "label": "emits"
+    },
+    {
+      "source": "event-afa502cb",
+      "target": "command-f0348b4a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-485bb7c6",
+      "target": "command-f0348b4a",
+      "label": "invokes"
+    },
+    {
+      "source": "command-f0348b4a",
+      "target": "event-bcf50a7e",
+      "label": "emits"
+    },
+    {
+      "source": "event-bcf50a7e",
+      "target": "command-abc68736",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-c13ed650",
+      "target": "command-abc68736",
+      "label": "invokes"
+    },
+    {
+      "source": "command-abc68736",
+      "target": "event-09b95f8d",
+      "label": "emits"
+    },
+    {
+      "source": "screen-bde70488",
+      "target": "command-48a4b749",
+      "label": "invokes"
+    },
+    {
+      "source": "command-48a4b749",
+      "target": "event-48e3d797",
+      "label": "emits"
+    },
+    {
+      "source": "event-48e3d797",
+      "target": "readmodel-4ccadcb3",
+      "label": "updates"
+    },
+    {
+      "source": "event-809ed20f",
+      "target": "command-4abdd87b",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-794d8b72",
+      "target": "command-4abdd87b",
+      "label": "invokes"
+    },
+    {
+      "source": "command-4abdd87b",
+      "target": "event-88fc2922",
+      "label": "emits"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-48e3d797",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-88fc2922",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-71fb8f7b",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-9d489759",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-2673bc36",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-e8571c1d",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-9742d847",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-4bb1cadf",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-8da56703",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-05ba48a6",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-ba614c30",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-2cb87d1f",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-98b76143",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-cb350a25",
+      "target": "readmodel-3be9a609",
+      "label": "updates"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-da54e769",
+      "label": "updates"
+    },
+    {
+      "source": "event-48e3d797",
+      "target": "readmodel-da54e769",
+      "label": "updates"
+    },
+    {
+      "source": "event-88fc2922",
+      "target": "readmodel-da54e769",
+      "label": "updates"
+    },
+    {
+      "source": "event-71fb8f7b",
+      "target": "readmodel-da54e769",
+      "label": "updates"
+    },
+    {
+      "source": "event-9d489759",
+      "target": "readmodel-da54e769",
+      "label": "updates"
+    },
+    {
+      "source": "event-2673bc36",
+      "target": "readmodel-da54e769",
+      "label": "updates"
+    },
+    {
+      "source": "event-e8571c1d",
+      "target": "readmodel-da54e769",
+      "label": "updates"
+    },
+    {
+      "source": "event-9742d847",
+      "target": "readmodel-da54e769",
+      "label": "updates"
+    },
+    {
+      "source": "event-4bb1cadf",
+      "target": "readmodel-da54e769",
+      "label": "updates"
+    },
+    {
+      "source": "event-8da56703",
+      "target": "readmodel-da54e769",
+      "label": "updates"
+    },
+    {
+      "source": "event-88fc2922",
+      "target": "readmodel-da54e769",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-88fc2922",
+      "target": "automation-b3e2c84c",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-b3e2c84c",
+      "target": "command-0812d2b7",
+      "label": "emits"
+    },
+    {
+      "source": "event-88fc2922",
+      "target": "automation-b3e2c84c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-0812d2b7",
+      "target": "event-71fb8f7b",
+      "label": "emits"
+    },
+    {
+      "source": "event-71fb8f7b",
+      "target": "command-1f153a8b",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-1f153a8b",
+      "target": "event-9d489759",
+      "label": "emits"
+    },
+    {
+      "source": "event-9d489759",
+      "target": "gwt-bd1d476f",
+      "label": "given"
+    },
+    {
+      "source": "command-8568e8b1",
+      "target": "gwt-bd1d476f",
+      "label": "when"
+    },
+    {
+      "source": "gwt-bd1d476f",
+      "target": "event-2673bc36",
+      "label": "then"
+    },
+    {
+      "source": "event-9d489759",
+      "target": "command-8568e8b1",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-40e472b6",
+      "target": "command-8568e8b1",
+      "label": "invokes"
+    },
+    {
+      "source": "command-8568e8b1",
+      "target": "event-2673bc36",
+      "label": "emits"
+    },
+    {
+      "source": "event-2673bc36",
+      "target": "automation-59198bd6",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-59198bd6",
+      "target": "command-72356ef7",
+      "label": "emits"
+    },
+    {
+      "source": "event-2673bc36",
+      "target": "gwt-ad4e194d",
+      "label": "given"
+    },
+    {
+      "source": "command-72356ef7",
+      "target": "gwt-ad4e194d",
+      "label": "when"
+    },
+    {
+      "source": "gwt-ad4e194d",
+      "target": "event-e8571c1d",
+      "label": "then"
+    },
+    {
+      "source": "event-2673bc36",
+      "target": "gwt-074bd128",
+      "label": "given"
+    },
+    {
+      "source": "command-72356ef7",
+      "target": "gwt-074bd128",
+      "label": "when"
+    },
+    {
+      "source": "gwt-074bd128",
+      "target": "event-9742d847",
+      "label": "then"
+    },
+    {
+      "source": "event-2673bc36",
+      "target": "automation-59198bd6",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-8221b36b",
+      "target": "command-72356ef7",
+      "label": "invokes"
+    },
+    {
+      "source": "command-72356ef7",
+      "target": "event-e8571c1d",
+      "label": "emits"
+    },
+    {
+      "source": "event-e8571c1d",
+      "target": "automation-a33955d2",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-a33955d2",
+      "target": "command-24f17fc5",
+      "label": "emits"
+    },
+    {
+      "source": "event-4bb1cadf",
+      "target": "automation-bc1a2546",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-bc1a2546",
+      "target": "command-24f17fc5",
+      "label": "emits"
+    },
+    {
+      "source": "event-e8571c1d",
+      "target": "gwt-f63f70ca",
+      "label": "given"
+    },
+    {
+      "source": "command-24f17fc5",
+      "target": "gwt-f63f70ca",
+      "label": "when"
+    },
+    {
+      "source": "gwt-f63f70ca",
+      "target": "event-05ba48a6",
+      "label": "then"
+    },
+    {
+      "source": "event-e8571c1d",
+      "target": "gwt-6748913c",
+      "label": "given"
+    },
+    {
+      "source": "command-24f17fc5",
+      "target": "gwt-6748913c",
+      "label": "when"
+    },
+    {
+      "source": "gwt-6748913c",
+      "target": "event-ba614c30",
+      "label": "then"
+    },
+    {
+      "source": "event-e8571c1d",
+      "target": "automation-a33955d2",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-b5e43559",
+      "target": "command-24f17fc5",
+      "label": "invokes"
+    },
+    {
+      "source": "command-24f17fc5",
+      "target": "event-05ba48a6",
+      "label": "emits"
+    },
+    {
+      "source": "event-9742d847",
+      "target": "gwt-b9004fd0",
+      "label": "given"
+    },
+    {
+      "source": "command-2c329e29",
+      "target": "gwt-b9004fd0",
+      "label": "when"
+    },
+    {
+      "source": "gwt-b9004fd0",
+      "target": "event-4bb1cadf",
+      "label": "then"
+    },
+    {
+      "source": "event-9742d847",
+      "target": "gwt-2bbab5f6",
+      "label": "given"
+    },
+    {
+      "source": "command-2c329e29",
+      "target": "gwt-2bbab5f6",
+      "label": "when"
+    },
+    {
+      "source": "gwt-2bbab5f6",
+      "target": "event-8da56703",
+      "label": "then"
+    },
+    {
+      "source": "event-e8571c1d",
+      "target": "gwt-96e2805f",
+      "label": "given"
+    },
+    {
+      "source": "command-2c329e29",
+      "target": "gwt-96e2805f",
+      "label": "when"
+    },
+    {
+      "source": "screen-a7b6d709",
+      "target": "command-2c329e29",
+      "label": "invokes"
+    },
+    {
+      "source": "command-2c329e29",
+      "target": "event-4bb1cadf",
+      "label": "emits"
+    },
+    {
+      "source": "event-ba614c30",
+      "target": "gwt-ea04ee06",
+      "label": "given"
+    },
+    {
+      "source": "command-9affbd63",
+      "target": "gwt-ea04ee06",
+      "label": "when"
+    },
+    {
+      "source": "gwt-ea04ee06",
+      "target": "event-2cb87d1f",
+      "label": "then"
+    },
+    {
+      "source": "command-9affbd63",
+      "target": "gwt-6bbb42c1",
+      "label": "when"
+    },
+    {
+      "source": "gwt-6bbb42c1",
+      "target": "event-2cb87d1f",
+      "label": "then"
+    },
+    {
+      "source": "event-ba614c30",
+      "target": "gwt-e2eacae6",
+      "label": "given"
+    },
+    {
+      "source": "command-9affbd63",
+      "target": "gwt-e2eacae6",
+      "label": "when"
+    },
+    {
+      "source": "gwt-e2eacae6",
+      "target": "event-98b76143",
+      "label": "then"
+    },
+    {
+      "source": "event-cb350a25",
+      "target": "gwt-c6c681f0",
+      "label": "given"
+    },
+    {
+      "source": "command-9affbd63",
+      "target": "gwt-c6c681f0",
+      "label": "when"
+    },
+    {
+      "source": "screen-1b3b7f7b",
+      "target": "command-9affbd63",
+      "label": "invokes"
+    },
+    {
+      "source": "command-9affbd63",
+      "target": "event-2cb87d1f",
+      "label": "emits"
+    },
+    {
+      "source": "event-6d4a2619",
+      "target": "command-8495b9b3",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-8495b9b3",
+      "target": "event-cb350a25",
+      "label": "emits"
+    },
+    {
+      "source": "event-cb350a25",
+      "target": "readmodel-53e07d83",
+      "label": "updates"
+    },
+    {
+      "source": "event-a32e35e7",
+      "target": "readmodel-53e07d83",
+      "label": "updates"
+    },
+    {
+      "source": "event-7dd31549",
+      "target": "readmodel-53e07d83",
+      "label": "updates"
+    },
+    {
+      "source": "event-a71ea0ce",
+      "target": "readmodel-53e07d83",
+      "label": "updates"
+    },
+    {
+      "source": "event-b2161e0e",
+      "target": "readmodel-53e07d83",
+      "label": "updates"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-48e3d797",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-88fc2922",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-71fb8f7b",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-9d489759",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-2673bc36",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-e8571c1d",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-9742d847",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-4bb1cadf",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-8da56703",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-05ba48a6",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-ba614c30",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-2cb87d1f",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-98b76143",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-cb350a25",
+      "target": "readmodel-02ea1fc7",
+      "label": "updates"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "gwt-57e3a145",
+      "label": "given"
+    },
+    {
+      "source": "command-bc91bffa",
+      "target": "gwt-57e3a145",
+      "label": "when"
+    },
+    {
+      "source": "screen-ce46fb21",
+      "target": "command-bc91bffa",
+      "label": "invokes"
+    },
+    {
+      "source": "command-bc91bffa",
+      "target": "event-c8c97883",
+      "label": "emits"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "gwt-4e9b227d",
+      "label": "given"
+    },
+    {
+      "source": "command-124f6258",
+      "target": "gwt-4e9b227d",
+      "label": "when"
+    },
+    {
+      "source": "gwt-4e9b227d",
+      "target": "event-cf3a5abe",
+      "label": "then"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "command-124f6258",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-bd13f907",
+      "target": "command-124f6258",
+      "label": "invokes"
+    },
+    {
+      "source": "command-124f6258",
+      "target": "event-cf3a5abe",
+      "label": "emits"
+    },
+    {
+      "source": "event-cf3a5abe",
+      "target": "command-b6718efc",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-a73d3faf",
+      "target": "command-b6718efc",
+      "label": "invokes"
+    },
+    {
+      "source": "command-b6718efc",
+      "target": "event-b1712e2d",
+      "label": "emits"
+    },
+    {
+      "source": "event-b1712e2d",
+      "target": "command-6be4ee0a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-dafa268d",
+      "target": "command-6be4ee0a",
+      "label": "invokes"
+    },
+    {
+      "source": "command-6be4ee0a",
+      "target": "event-b27d27a3",
+      "label": "emits"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "gwt-fe8bf4e5",
+      "label": "given"
+    },
+    {
+      "source": "command-0fddcb7a",
+      "target": "gwt-fe8bf4e5",
+      "label": "when"
+    },
+    {
+      "source": "gwt-fe8bf4e5",
+      "target": "event-6013d0c7",
+      "label": "then"
+    },
+    {
+      "source": "event-cf3a5abe",
+      "target": "command-0fddcb7a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-258a0356",
+      "target": "command-0fddcb7a",
+      "label": "invokes"
+    },
+    {
+      "source": "command-0fddcb7a",
+      "target": "event-6013d0c7",
+      "label": "emits"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "gwt-28259654",
+      "label": "given"
+    },
+    {
+      "source": "command-ee7c4c14",
+      "target": "gwt-28259654",
+      "label": "when"
+    },
+    {
+      "source": "gwt-28259654",
+      "target": "event-2379ae52",
+      "label": "then"
+    },
+    {
+      "source": "event-cf3a5abe",
+      "target": "command-ee7c4c14",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-572515b9",
+      "target": "command-ee7c4c14",
+      "label": "invokes"
+    },
+    {
+      "source": "command-ee7c4c14",
+      "target": "event-2379ae52",
+      "label": "emits"
+    },
+    {
+      "source": "event-2379ae52",
+      "target": "readmodel-15a67ab4",
+      "label": "updates"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "readmodel-06b13d84",
+      "label": "updates"
+    },
+    {
+      "source": "event-cf3a5abe",
+      "target": "readmodel-06b13d84",
+      "label": "updates"
+    },
+    {
+      "source": "event-b1712e2d",
+      "target": "readmodel-06b13d84",
+      "label": "updates"
+    },
+    {
+      "source": "event-b27d27a3",
+      "target": "readmodel-06b13d84",
+      "label": "updates"
+    },
+    {
+      "source": "event-6013d0c7",
+      "target": "readmodel-06b13d84",
+      "label": "updates"
+    },
+    {
+      "source": "event-2379ae52",
+      "target": "readmodel-06b13d84",
+      "label": "updates"
+    },
+    {
+      "source": "event-cbbad845",
+      "target": "automation-e6dcbe5a",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-e6dcbe5a",
+      "target": "command-38df8fc0",
+      "label": "emits"
+    },
+    {
+      "source": "event-cbbad845",
+      "target": "automation-e6dcbe5a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-38df8fc0",
+      "target": "event-62d7fe8f",
+      "label": "emits"
+    },
+    {
+      "source": "event-ac7edd88",
+      "target": "automation-c5d67e0d",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-c5d67e0d",
+      "target": "command-39024704",
+      "label": "emits"
+    },
+    {
+      "source": "event-ac7edd88",
+      "target": "automation-c5d67e0d",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-39024704",
+      "target": "event-a519cbfc",
+      "label": "emits"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-8dff3f72",
+      "label": "updates"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "readmodel-8dff3f72",
+      "label": "updates"
+    },
+    {
+      "source": "event-62d7fe8f",
+      "target": "readmodel-8dff3f72",
+      "label": "updates"
+    },
+    {
+      "source": "event-a519cbfc",
+      "target": "readmodel-8dff3f72",
+      "label": "updates"
+    },
+    {
+      "source": "event-7bc222f6",
+      "target": "readmodel-8dff3f72",
+      "label": "updates"
+    },
+    {
+      "source": "event-9fcefe3a",
+      "target": "readmodel-8dff3f72",
+      "label": "updates"
+    },
+    {
+      "source": "command-d583d8c4",
+      "target": "gwt-321fa74a",
+      "label": "when"
+    },
+    {
+      "source": "gwt-321fa74a",
+      "target": "event-a42c1b16",
+      "label": "then"
+    },
+    {
+      "source": "command-d583d8c4",
+      "target": "event-a42c1b16",
+      "label": "emits"
+    },
+    {
+      "source": "command-1dce3ca3",
+      "target": "gwt-598bcd28",
+      "label": "when"
+    },
+    {
+      "source": "gwt-598bcd28",
+      "target": "event-41a35505",
+      "label": "then"
+    },
+    {
+      "source": "screen-3c448f89",
+      "target": "command-1dce3ca3",
+      "label": "invokes"
+    },
+    {
+      "source": "command-1dce3ca3",
+      "target": "event-41a35505",
+      "label": "emits"
+    },
+    {
+      "source": "event-41a35505",
+      "target": "readmodel-a5834dad",
+      "label": "updates"
+    },
+    {
+      "source": "event-cc810ecf",
+      "target": "readmodel-a5834dad",
+      "label": "updates"
+    },
+    {
+      "source": "event-8c827c51",
+      "target": "readmodel-a5834dad",
+      "label": "updates"
+    },
+    {
+      "source": "event-09a309cd",
+      "target": "readmodel-a5834dad",
+      "label": "updates"
+    },
+    {
+      "source": "event-eb2a050e",
+      "target": "readmodel-a5834dad",
+      "label": "updates"
+    },
+    {
+      "source": "event-41a35505",
+      "target": "gwt-36f339a0",
+      "label": "given"
+    },
+    {
+      "source": "command-bbffe073",
+      "target": "gwt-36f339a0",
+      "label": "when"
+    },
+    {
+      "source": "gwt-36f339a0",
+      "target": "event-d97c5227",
+      "label": "then"
+    },
+    {
+      "source": "event-41a35505",
+      "target": "gwt-5ee99ff7",
+      "label": "given"
+    },
+    {
+      "source": "command-bbffe073",
+      "target": "gwt-5ee99ff7",
+      "label": "when"
+    },
+    {
+      "source": "event-41a35505",
+      "target": "command-bbffe073",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-cc810ecf",
+      "target": "command-bbffe073",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-8c827c51",
+      "target": "command-bbffe073",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-ec8f1324",
+      "target": "command-bbffe073",
+      "label": "invokes"
+    },
+    {
+      "source": "command-bbffe073",
+      "target": "event-d97c5227",
+      "label": "emits"
+    },
+    {
+      "source": "event-45b8c5f5",
+      "target": "automation-a789cfec",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-a789cfec",
+      "target": "command-ed94cbfd",
+      "label": "emits"
+    },
+    {
+      "source": "command-ed94cbfd",
+      "target": "gwt-b3dfabcd",
+      "label": "when"
+    },
+    {
+      "source": "gwt-b3dfabcd",
+      "target": "event-cc810ecf",
+      "label": "then"
+    },
+    {
+      "source": "event-45b8c5f5",
+      "target": "automation-a789cfec",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-ed94cbfd",
+      "target": "event-cc810ecf",
+      "label": "emits"
+    },
+    {
+      "source": "event-f724e553",
+      "target": "automation-94d89718",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-94d89718",
+      "target": "command-3dc1de3f",
+      "label": "emits"
+    },
+    {
+      "source": "command-3dc1de3f",
+      "target": "gwt-816c8d4c",
+      "label": "when"
+    },
+    {
+      "source": "gwt-816c8d4c",
+      "target": "event-8c827c51",
+      "label": "then"
+    },
+    {
+      "source": "event-f724e553",
+      "target": "automation-94d89718",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-3dc1de3f",
+      "target": "event-8c827c51",
+      "label": "emits"
+    },
+    {
+      "source": "event-f724e553",
+      "target": "readmodel-141c72b1",
+      "label": "updates"
+    },
+    {
+      "source": "event-b635228d",
+      "target": "integration-b570ec18",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-b570ec18",
+      "target": "command-549e3bc7",
+      "label": "emits"
+    },
+    {
+      "source": "integration-b570ec18",
+      "target": "command-e4e6232b",
+      "label": "emits"
+    },
+    {
+      "source": "event-0b518f6d",
+      "target": "integration-c868216d",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-c868216d",
+      "target": "command-9cb3cac7",
+      "label": "emits"
+    },
+    {
+      "source": "event-45b8c5f5",
+      "target": "integration-bd330fbe",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-bd330fbe",
+      "target": "command-92322789",
+      "label": "emits"
+    },
+    {
+      "source": "command-b9f345c7",
+      "target": "gwt-c98455a8",
+      "label": "when"
+    },
+    {
+      "source": "gwt-c98455a8",
+      "target": "event-78599e65",
+      "label": "then"
+    },
+    {
+      "source": "screen-50ef333b",
+      "target": "command-b9f345c7",
+      "label": "invokes"
+    },
+    {
+      "source": "command-b9f345c7",
+      "target": "event-78599e65",
+      "label": "emits"
+    },
+    {
+      "source": "event-78599e65",
+      "target": "readmodel-bb392171",
+      "label": "updates"
+    },
+    {
+      "source": "command-11ac738b",
+      "target": "gwt-70a4fb88",
+      "label": "when"
+    },
+    {
+      "source": "gwt-70a4fb88",
+      "target": "event-096fbc00",
+      "label": "then"
+    },
+    {
+      "source": "command-11ac738b",
+      "target": "gwt-d0e5cbc1",
+      "label": "when"
+    },
+    {
+      "source": "screen-6cae6d8d",
+      "target": "command-11ac738b",
+      "label": "invokes"
+    },
+    {
+      "source": "command-11ac738b",
+      "target": "event-096fbc00",
+      "label": "emits"
+    },
+    {
+      "source": "event-096fbc00",
+      "target": "gwt-c7eecf39",
+      "label": "given"
+    },
+    {
+      "source": "command-1f0b2f8b",
+      "target": "gwt-c7eecf39",
+      "label": "when"
+    },
+    {
+      "source": "gwt-c7eecf39",
+      "target": "event-c346240c",
+      "label": "then"
+    },
+    {
+      "source": "event-a7001d5d",
+      "target": "gwt-20d1dcee",
+      "label": "given"
+    },
+    {
+      "source": "command-1f0b2f8b",
+      "target": "gwt-20d1dcee",
+      "label": "when"
+    },
+    {
+      "source": "event-096fbc00",
+      "target": "command-1f0b2f8b",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-8dfba713",
+      "target": "command-1f0b2f8b",
+      "label": "invokes"
+    },
+    {
+      "source": "command-1f0b2f8b",
+      "target": "event-c346240c",
+      "label": "emits"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "automation-32e97179",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-32e97179",
+      "target": "command-c1c58d23",
+      "label": "emits"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "automation-32e97179",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-c1c58d23",
+      "target": "event-a7001d5d",
+      "label": "emits"
+    },
+    {
+      "source": "event-034b788f",
+      "target": "readmodel-9145e101",
+      "label": "updates"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "readmodel-9145e101",
+      "label": "updates"
+    },
+    {
+      "source": "event-096fbc00",
+      "target": "readmodel-9145e101",
+      "label": "updates"
+    },
+    {
+      "source": "event-c346240c",
+      "target": "readmodel-9145e101",
+      "label": "updates"
+    },
+    {
+      "source": "event-a7001d5d",
+      "target": "readmodel-9145e101",
+      "label": "updates"
+    },
+    {
+      "source": "event-096fbc00",
+      "target": "gwt-2cf2e5e5",
+      "label": "given"
+    },
+    {
+      "source": "command-a3478fed",
+      "target": "gwt-2cf2e5e5",
+      "label": "when"
+    },
+    {
+      "source": "gwt-2cf2e5e5",
+      "target": "event-1c585df0",
+      "label": "then"
+    },
+    {
+      "source": "command-a3478fed",
+      "target": "gwt-9c64df62",
+      "label": "when"
+    },
+    {
+      "source": "event-096fbc00",
+      "target": "command-a3478fed",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-2c822e25",
+      "target": "command-a3478fed",
+      "label": "invokes"
+    },
+    {
+      "source": "command-a3478fed",
+      "target": "event-1c585df0",
+      "label": "emits"
+    },
+    {
+      "source": "event-1c585df0",
+      "target": "gwt-d52e95ff",
+      "label": "given"
+    },
+    {
+      "source": "command-703c1eed",
+      "target": "gwt-d52e95ff",
+      "label": "when"
+    },
+    {
+      "source": "gwt-d52e95ff",
+      "target": "event-63af1a91",
+      "label": "then"
+    },
+    {
+      "source": "command-703c1eed",
+      "target": "gwt-6d805910",
+      "label": "when"
+    },
+    {
+      "source": "event-1c585df0",
+      "target": "command-703c1eed",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-349475e5",
+      "target": "command-703c1eed",
+      "label": "invokes"
+    },
+    {
+      "source": "command-703c1eed",
+      "target": "event-63af1a91",
+      "label": "emits"
+    },
+    {
+      "source": "event-034b788f",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-1c585df0",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-15179660",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-f8f47712",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-45b81c49",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-ac85f008",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-c0d6b7a9",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-229f5549",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-81791a42",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-eb2a050e",
+      "target": "readmodel-37cc6ebd",
+      "label": "updates"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "readmodel-9aa4f7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-f36ff121",
+      "target": "readmodel-9aa4f7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-4ace584a",
+      "target": "readmodel-9aa4f7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "readmodel-9aa4f7c7",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-229f5549",
+      "target": "command-c4a297d1",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-c79c71b9",
+      "target": "command-c4a297d1",
+      "label": "invokes"
+    },
+    {
+      "source": "command-c4a297d1",
+      "target": "event-15179660",
+      "label": "emits"
+    },
+    {
+      "source": "event-15179660",
+      "target": "command-1ac9bcf9",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-f97904b6",
+      "target": "command-1ac9bcf9",
+      "label": "invokes"
+    },
+    {
+      "source": "command-1ac9bcf9",
+      "target": "event-f8f47712",
+      "label": "emits"
+    },
+    {
+      "source": "event-229f5549",
+      "target": "command-60bb4715",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-aeced341",
+      "target": "command-60bb4715",
+      "label": "invokes"
+    },
+    {
+      "source": "command-60bb4715",
+      "target": "event-45b81c49",
+      "label": "emits"
+    },
+    {
+      "source": "event-81791a42",
+      "target": "automation-84abdd9e",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-84abdd9e",
+      "target": "command-5362dd01",
+      "label": "emits"
+    },
+    {
+      "source": "event-81791a42",
+      "target": "automation-84abdd9e",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-81791a42",
+      "target": "automation-226b76c2",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-226b76c2",
+      "target": "command-7229cb35",
+      "label": "emits"
+    },
+    {
+      "source": "event-81791a42",
+      "target": "automation-226b76c2",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-7229cb35",
+      "target": "event-eb2a050e",
+      "label": "emits"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "automation-99d2ed84",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-99d2ed84",
+      "target": "command-5362dd01",
+      "label": "emits"
+    },
+    {
+      "source": "event-f36ff121",
+      "target": "gwt-540d33cb",
+      "label": "given"
+    },
+    {
+      "source": "command-5362dd01",
+      "target": "gwt-540d33cb",
+      "label": "when"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "gwt-d6eadd33",
+      "label": "given"
+    },
+    {
+      "source": "command-5362dd01",
+      "target": "gwt-d6eadd33",
+      "label": "when"
+    },
+    {
+      "source": "gwt-d6eadd33",
+      "target": "event-f36ff121",
+      "label": "then"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "gwt-adf9ba5b",
+      "label": "given"
+    },
+    {
+      "source": "command-5362dd01",
+      "target": "gwt-adf9ba5b",
+      "label": "when"
+    },
+    {
+      "source": "gwt-adf9ba5b",
+      "target": "event-4ace584a",
+      "label": "then"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "gwt-aeca2567",
+      "label": "given"
+    },
+    {
+      "source": "command-5362dd01",
+      "target": "gwt-aeca2567",
+      "label": "when"
+    },
+    {
+      "source": "gwt-aeca2567",
+      "target": "event-4ace584a",
+      "label": "then"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "gwt-580d68f1",
+      "label": "given"
+    },
+    {
+      "source": "command-5362dd01",
+      "target": "gwt-580d68f1",
+      "label": "when"
+    },
+    {
+      "source": "gwt-580d68f1",
+      "target": "event-4ace584a",
+      "label": "then"
+    },
+    {
+      "source": "event-63af1a91",
+      "target": "automation-99d2ed84",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-5362dd01",
+      "target": "event-f36ff121",
+      "label": "emits"
+    },
+    {
+      "source": "event-75e88374",
+      "target": "automation-28951fe8",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-28951fe8",
+      "target": "command-5362dd01",
+      "label": "emits"
+    },
+    {
+      "source": "event-4ace584a",
+      "target": "gwt-82a89737",
+      "label": "given"
+    },
+    {
+      "source": "command-cd31996d",
+      "target": "gwt-82a89737",
+      "label": "when"
+    },
+    {
+      "source": "gwt-82a89737",
+      "target": "event-75e88374",
+      "label": "then"
+    },
+    {
+      "source": "event-4ace584a",
+      "target": "command-cd31996d",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-4b14f238",
+      "target": "command-cd31996d",
+      "label": "invokes"
+    },
+    {
+      "source": "command-cd31996d",
+      "target": "event-75e88374",
+      "label": "emits"
+    },
+    {
+      "source": "event-f36ff121",
+      "target": "automation-f481636b",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-f481636b",
+      "target": "command-4a2e471b",
+      "label": "emits"
+    },
+    {
+      "source": "event-435a3464",
+      "target": "automation-6252fade",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-6252fade",
+      "target": "command-4a2e471b",
+      "label": "emits"
+    },
+    {
+      "source": "command-4a2e471b",
+      "target": "gwt-361f137b",
+      "label": "when"
+    },
+    {
+      "source": "gwt-361f137b",
+      "target": "event-229f5549",
+      "label": "then"
+    },
+    {
+      "source": "command-4a2e471b",
+      "target": "gwt-f9f9aff5",
+      "label": "when"
+    },
+    {
+      "source": "gwt-f9f9aff5",
+      "target": "event-5c110b9d",
+      "label": "then"
+    },
+    {
+      "source": "event-f36ff121",
+      "target": "automation-f481636b",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-435a3464",
+      "target": "automation-6252fade",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-4a2e471b",
+      "target": "event-229f5549",
+      "label": "emits"
+    },
+    {
+      "source": "event-229f5549",
+      "target": "automation-ce6efb5c",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-ce6efb5c",
+      "target": "command-12ae6eed",
+      "label": "emits"
+    },
+    {
+      "source": "event-229f5549",
+      "target": "gwt-8b4a0f40",
+      "label": "given"
+    },
+    {
+      "source": "command-12ae6eed",
+      "target": "gwt-8b4a0f40",
+      "label": "when"
+    },
+    {
+      "source": "gwt-8b4a0f40",
+      "target": "event-e92951ca",
+      "label": "then"
+    },
+    {
+      "source": "event-81791a42",
+      "target": "gwt-8c3fbbfb",
+      "label": "given"
+    },
+    {
+      "source": "command-12ae6eed",
+      "target": "gwt-8c3fbbfb",
+      "label": "when"
+    },
+    {
+      "source": "gwt-8c3fbbfb",
+      "target": "event-e92951ca",
+      "label": "then"
+    },
+    {
+      "source": "event-229f5549",
+      "target": "automation-ce6efb5c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-12ae6eed",
+      "target": "event-e92951ca",
+      "label": "emits"
+    },
+    {
+      "source": "event-e92951ca",
+      "target": "automation-8a0f7b73",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-8a0f7b73",
+      "target": "command-1527f207",
+      "label": "emits"
+    },
+    {
+      "source": "event-e92951ca",
+      "target": "automation-8a0f7b73",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-1527f207",
+      "target": "event-0b518f6d",
+      "label": "emits"
+    },
+    {
+      "source": "event-0b110a67",
+      "target": "command-f8a685e9",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-f8a685e9",
+      "target": "event-598526f3",
+      "label": "emits"
+    },
+    {
+      "source": "event-598526f3",
+      "target": "automation-7b9a4b7c",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-7b9a4b7c",
+      "target": "command-328191ed",
+      "label": "emits"
+    },
+    {
+      "source": "event-229f5549",
+      "target": "gwt-c951b6a4",
+      "label": "given"
+    },
+    {
+      "source": "event-598526f3",
+      "target": "gwt-c951b6a4",
+      "label": "given"
+    },
+    {
+      "source": "command-328191ed",
+      "target": "gwt-c951b6a4",
+      "label": "when"
+    },
+    {
+      "source": "gwt-c951b6a4",
+      "target": "event-62be80d4",
+      "label": "then"
+    },
+    {
+      "source": "event-598526f3",
+      "target": "gwt-75b10a45",
+      "label": "given"
+    },
+    {
+      "source": "command-328191ed",
+      "target": "gwt-75b10a45",
+      "label": "when"
+    },
+    {
+      "source": "event-598526f3",
+      "target": "automation-7b9a4b7c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-328191ed",
+      "target": "event-62be80d4",
+      "label": "emits"
+    },
+    {
+      "source": "event-62be80d4",
+      "target": "automation-efc84781",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-efc84781",
+      "target": "command-b43c560d",
+      "label": "emits"
+    },
+    {
+      "source": "event-62be80d4",
+      "target": "gwt-c5dfb9a1",
+      "label": "given"
+    },
+    {
+      "source": "command-b43c560d",
+      "target": "gwt-c5dfb9a1",
+      "label": "when"
+    },
+    {
+      "source": "gwt-c5dfb9a1",
+      "target": "event-f724e553",
+      "label": "then"
+    },
+    {
+      "source": "event-62be80d4",
+      "target": "automation-efc84781",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-b43c560d",
+      "target": "event-f724e553",
+      "label": "emits"
+    },
+    {
+      "source": "event-62be80d4",
+      "target": "automation-f84c6e95",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-f84c6e95",
+      "target": "command-451b6887",
+      "label": "emits"
+    },
+    {
+      "source": "event-62be80d4",
+      "target": "gwt-1133e836",
+      "label": "given"
+    },
+    {
+      "source": "command-451b6887",
+      "target": "gwt-1133e836",
+      "label": "when"
+    },
+    {
+      "source": "gwt-1133e836",
+      "target": "event-d584a78e",
+      "label": "then"
+    },
+    {
+      "source": "event-62be80d4",
+      "target": "gwt-dc183d54",
+      "label": "given"
+    },
+    {
+      "source": "command-451b6887",
+      "target": "gwt-dc183d54",
+      "label": "when"
+    },
+    {
+      "source": "gwt-dc183d54",
+      "target": "event-e126fc00",
+      "label": "then"
+    },
+    {
+      "source": "event-62be80d4",
+      "target": "automation-f84c6e95",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-451b6887",
+      "target": "event-d584a78e",
+      "label": "emits"
+    },
+    {
+      "source": "event-f36ff121",
+      "target": "automation-fe57a5ff",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-fe57a5ff",
+      "target": "command-42aad8b3",
+      "label": "emits"
+    },
+    {
+      "source": "event-f36ff121",
+      "target": "automation-fe57a5ff",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-42aad8b3",
+      "target": "event-b635228d",
+      "label": "emits"
+    },
+    {
+      "source": "event-986540d6",
+      "target": "automation-9183190a",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-9183190a",
+      "target": "command-6d1a8e33",
+      "label": "emits"
+    },
+    {
+      "source": "event-d584a78e",
+      "target": "automation-69020f99",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-69020f99",
+      "target": "command-6d1a8e33",
+      "label": "emits"
+    },
+    {
+      "source": "event-986540d6",
+      "target": "automation-9183190a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-d584a78e",
+      "target": "automation-69020f99",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-6d1a8e33",
+      "target": "event-45b8c5f5",
+      "label": "emits"
+    },
+    {
+      "source": "event-45b8c5f5",
+      "target": "automation-372f67a6",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-372f67a6",
+      "target": "command-92322789",
+      "label": "emits"
+    },
+    {
+      "source": "event-45b8c5f5",
+      "target": "gwt-3ca143ed",
+      "label": "given"
+    },
+    {
+      "source": "command-92322789",
+      "target": "gwt-3ca143ed",
+      "label": "when"
+    },
+    {
+      "source": "gwt-3ca143ed",
+      "target": "event-09a309cd",
+      "label": "then"
+    },
+    {
+      "source": "event-45b8c5f5",
+      "target": "gwt-b05fbe3a",
+      "label": "given"
+    },
+    {
+      "source": "command-92322789",
+      "target": "gwt-b05fbe3a",
+      "label": "when"
+    },
+    {
+      "source": "gwt-b05fbe3a",
+      "target": "event-a057935d",
+      "label": "then"
+    },
+    {
+      "source": "event-45b8c5f5",
+      "target": "automation-372f67a6",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-92322789",
+      "target": "event-09a309cd",
+      "label": "emits"
+    },
+    {
+      "source": "event-b8cae784",
+      "target": "automation-20e01342",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-20e01342",
+      "target": "command-92322789",
+      "label": "emits"
+    },
+    {
+      "source": "event-a057935d",
+      "target": "command-7c823d8b",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-80e484cb",
+      "target": "command-7c823d8b",
+      "label": "invokes"
+    },
+    {
+      "source": "command-7c823d8b",
+      "target": "event-b8cae784",
+      "label": "emits"
+    },
+    {
+      "source": "event-09a309cd",
+      "target": "automation-4b7acad4",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-4b7acad4",
+      "target": "command-efac37e1",
+      "label": "emits"
+    },
+    {
+      "source": "event-f36ff121",
+      "target": "gwt-cbb5df0f",
+      "label": "given"
+    },
+    {
+      "source": "event-09a309cd",
+      "target": "gwt-cbb5df0f",
+      "label": "given"
+    },
+    {
+      "source": "command-efac37e1",
+      "target": "gwt-cbb5df0f",
+      "label": "when"
+    },
+    {
+      "source": "gwt-cbb5df0f",
+      "target": "event-81791a42",
+      "label": "then"
+    },
+    {
+      "source": "event-45b8c5f5",
+      "target": "gwt-1c9620d7",
+      "label": "given"
+    },
+    {
+      "source": "command-efac37e1",
+      "target": "gwt-1c9620d7",
+      "label": "when"
+    },
+    {
+      "source": "event-09a309cd",
+      "target": "automation-4b7acad4",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-efac37e1",
+      "target": "event-81791a42",
+      "label": "emits"
+    },
+    {
+      "source": "command-6a157c03",
+      "target": "gwt-3d8fd49e",
+      "label": "when"
+    },
+    {
+      "source": "gwt-3d8fd49e",
+      "target": "event-c0d6b7a9",
+      "label": "then"
+    },
+    {
+      "source": "command-6a157c03",
+      "target": "event-c0d6b7a9",
+      "label": "emits"
+    },
+    {
+      "source": "command-6b132cc9",
+      "target": "event-876853b1",
+      "label": "emits"
+    },
+    {
+      "source": "event-1c585df0",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-f36ff121",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-4ace584a",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-229f5549",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-5c110b9d",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-e92951ca",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-0b518f6d",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-c0d6b7a9",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-598526f3",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-62be80d4",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-500284b3",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-e126fc00",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-b635228d",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-45b8c5f5",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-09a309cd",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-a057935d",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-b8cae784",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-81791a42",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "event-876853b1",
+      "target": "readmodel-b866abe9",
+      "label": "updates"
+    },
+    {
+      "source": "command-65f579d7",
+      "target": "event-773aacd9",
+      "label": "emits"
+    },
+    {
+      "source": "event-bfc054c0",
+      "target": "readmodel-f5808172",
+      "label": "updates"
+    },
+    {
+      "source": "command-dd7cfdae",
+      "target": "event-bfc054c0",
+      "label": "emits"
+    },
+    {
+      "source": "event-bfc054c0",
+      "target": "automation-fdc93285",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-fdc93285",
+      "target": "command-e9b97c70",
+      "label": "emits"
+    },
+    {
+      "source": "command-e9b97c70",
+      "target": "event-a71ea0ce",
+      "label": "emits"
+    },
+    {
+      "source": "event-bfc054c0",
+      "target": "automation-3d93aa29",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-3d93aa29",
+      "target": "command-fda3a300",
+      "label": "emits"
+    },
+    {
+      "source": "event-a71ea0ce",
+      "target": "command-fda3a300",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-fda3a300",
+      "target": "event-b2161e0e",
+      "label": "emits"
+    },
+    {
+      "source": "event-bfc054c0",
+      "target": "automation-e2d6b88f",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-e2d6b88f",
+      "target": "command-38baa284",
+      "label": "emits"
+    },
+    {
+      "source": "command-38baa284",
+      "target": "event-d7382caa",
+      "label": "emits"
+    },
+    {
+      "source": "event-a7b43fa7",
+      "target": "automation-8d0e6af2",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-8d0e6af2",
+      "target": "command-e0ad28e0",
+      "label": "emits"
+    },
+    {
+      "source": "event-a7b43fa7",
+      "target": "automation-8d0e6af2",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-e0ad28e0",
+      "target": "event-5ebfd231",
+      "label": "emits"
+    },
+    {
+      "source": "event-5ebfd231",
+      "target": "readmodel-f3d9d674",
+      "label": "updates"
+    },
+    {
+      "source": "event-30f7dae4",
+      "target": "readmodel-81dcb1fc",
+      "label": "updates"
+    },
+    {
+      "source": "command-c3dfe846",
+      "target": "event-30f7dae4",
+      "label": "emits"
+    },
+    {
+      "source": "event-a71ea0ce",
+      "target": "readmodel-ac829096",
+      "label": "updates"
+    },
+    {
+      "source": "event-b2161e0e",
+      "target": "readmodel-ac829096",
+      "label": "updates"
+    },
+    {
+      "source": "event-d7382caa",
+      "target": "readmodel-ac829096",
+      "label": "updates"
+    },
+    {
+      "source": "event-5ebfd231",
+      "target": "readmodel-ac829096",
+      "label": "updates"
+    },
+    {
+      "source": "event-bfc054c0",
+      "target": "readmodel-ac829096",
+      "label": "updates"
+    },
+    {
+      "source": "event-30f7dae4",
+      "target": "readmodel-ac829096",
+      "label": "updates"
+    },
+    {
+      "source": "event-dae08773",
+      "target": "readmodel-ac829096",
+      "label": "updates"
+    },
+    {
+      "source": "event-d7382caa",
+      "target": "automation-62f89228",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-62f89228",
+      "target": "command-03fea25a",
+      "label": "emits"
+    },
+    {
+      "source": "event-d7382caa",
+      "target": "automation-62f89228",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-03fea25a",
+      "target": "event-dae08773",
+      "label": "emits"
+    },
+    {
+      "source": "event-dae08773",
+      "target": "readmodel-9521fd68",
+      "label": "updates"
+    },
+    {
+      "source": "event-0bdf782b",
+      "target": "readmodel-9521fd68",
+      "label": "updates"
+    },
+    {
+      "source": "event-a760dff3",
+      "target": "readmodel-9521fd68",
+      "label": "updates"
+    },
+    {
+      "source": "event-dae08773",
+      "target": "command-bd43a736",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-c0e943ef",
+      "target": "command-bd43a736",
+      "label": "invokes"
+    },
+    {
+      "source": "command-bd43a736",
+      "target": "event-0bdf782b",
+      "label": "emits"
+    },
+    {
+      "source": "event-0bdf782b",
+      "target": "command-2864c526",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-27fa9ee7",
+      "target": "command-2864c526",
+      "label": "invokes"
+    },
+    {
+      "source": "command-2864c526",
+      "target": "event-a760dff3",
+      "label": "emits"
+    },
+    {
+      "source": "event-05ba48a6",
+      "target": "automation-c3d813f7",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-c3d813f7",
+      "target": "command-cc19e236",
+      "label": "emits"
+    },
+    {
+      "source": "event-cb350a25",
+      "target": "automation-26d90257",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-26d90257",
+      "target": "command-cc19e236",
+      "label": "emits"
+    },
+    {
+      "source": "event-05ba48a6",
+      "target": "automation-c3d813f7",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-cb350a25",
+      "target": "automation-26d90257",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-183b739b",
+      "target": "command-cc19e236",
+      "label": "invokes"
+    },
+    {
+      "source": "command-cc19e236",
+      "target": "event-a32e35e7",
+      "label": "emits"
+    },
+    {
+      "source": "event-a32e35e7",
+      "target": "command-78d183e2",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-71471081",
+      "target": "command-78d183e2",
+      "label": "invokes"
+    },
+    {
+      "source": "command-78d183e2",
+      "target": "event-7dd31549",
+      "label": "emits"
+    },
+    {
+      "source": "event-a32e35e7",
+      "target": "automation-81930549",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-81930549",
+      "target": "command-d921d19e",
+      "label": "emits"
+    },
+    {
+      "source": "event-a32e35e7",
+      "target": "automation-81930549",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-d921d19e",
+      "target": "event-3addd848",
+      "label": "emits"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-4fe22052",
+      "label": "updates"
+    },
+    {
+      "source": "event-a32e35e7",
+      "target": "readmodel-4fe22052",
+      "label": "updates"
+    },
+    {
+      "source": "event-7dd31549",
+      "target": "readmodel-4fe22052",
+      "label": "updates"
+    },
+    {
+      "source": "event-3addd848",
+      "target": "readmodel-c5d9e65e",
+      "label": "updates"
+    },
+    {
+      "source": "event-b635228d",
+      "target": "automation-4ede10cc",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-4ede10cc",
+      "target": "command-226c2df3",
+      "label": "emits"
+    },
+    {
+      "source": "event-b635228d",
+      "target": "automation-4ede10cc",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-226c2df3",
+      "target": "event-5501b65c",
+      "label": "emits"
+    },
+    {
+      "source": "event-5501b65c",
+      "target": "automation-73f20b18",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-73f20b18",
+      "target": "command-637955bb",
+      "label": "emits"
+    },
+    {
+      "source": "event-5501b65c",
+      "target": "automation-73f20b18",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-637955bb",
+      "target": "event-cd3bad0f",
+      "label": "emits"
+    },
+    {
+      "source": "event-cd3bad0f",
+      "target": "automation-b350679f",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-b350679f",
+      "target": "command-549e3bc7",
+      "label": "emits"
+    },
+    {
+      "source": "event-cd3bad0f",
+      "target": "automation-b350679f",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-549e3bc7",
+      "target": "event-435a3464",
+      "label": "emits"
+    },
+    {
+      "source": "event-62be80d4",
+      "target": "automation-f59452db",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-f59452db",
+      "target": "command-0cb8fcbf",
+      "label": "emits"
+    },
+    {
+      "source": "event-62be80d4",
+      "target": "automation-f59452db",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-0cb8fcbf",
+      "target": "event-5c9a697a",
+      "label": "emits"
+    },
+    {
+      "source": "event-5c9a697a",
+      "target": "automation-7126e413",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-7126e413",
+      "target": "command-e4e6232b",
+      "label": "emits"
+    },
+    {
+      "source": "event-5c9a697a",
+      "target": "gwt-35f0413e",
+      "label": "given"
+    },
+    {
+      "source": "command-e4e6232b",
+      "target": "gwt-35f0413e",
+      "label": "when"
+    },
+    {
+      "source": "gwt-35f0413e",
+      "target": "event-986540d6",
+      "label": "then"
+    },
+    {
+      "source": "event-5c9a697a",
+      "target": "gwt-e6cb450f",
+      "label": "given"
+    },
+    {
+      "source": "command-e4e6232b",
+      "target": "gwt-e6cb450f",
+      "label": "when"
+    },
+    {
+      "source": "gwt-e6cb450f",
+      "target": "event-42257de9",
+      "label": "then"
+    },
+    {
+      "source": "event-5c9a697a",
+      "target": "automation-7126e413",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-e4e6232b",
+      "target": "event-986540d6",
+      "label": "emits"
+    },
+    {
+      "source": "event-5501b65c",
+      "target": "command-7bfdf5a7",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-7bfdf5a7",
+      "target": "event-42257de9",
+      "label": "emits"
+    },
+    {
+      "source": "event-5501b65c",
+      "target": "readmodel-d6c3242f",
+      "label": "updates"
+    },
+    {
+      "source": "event-cd3bad0f",
+      "target": "readmodel-d6c3242f",
+      "label": "updates"
+    },
+    {
+      "source": "event-435a3464",
+      "target": "readmodel-d6c3242f",
+      "label": "updates"
+    },
+    {
+      "source": "event-5c9a697a",
+      "target": "readmodel-d6c3242f",
+      "label": "updates"
+    },
+    {
+      "source": "event-986540d6",
+      "target": "readmodel-d6c3242f",
+      "label": "updates"
+    },
+    {
+      "source": "event-42257de9",
+      "target": "readmodel-d6c3242f",
+      "label": "updates"
+    },
+    {
+      "source": "event-82cf8a97",
+      "target": "integration-3aa273a4",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-3aa273a4",
+      "target": "command-4cdf6d17",
+      "label": "emits"
+    },
+    {
+      "source": "event-bf91246c",
+      "target": "integration-57e764c6",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-57e764c6",
+      "target": "command-3ca73937",
+      "label": "emits"
+    },
+    {
+      "source": "integration-57e764c6",
+      "target": "command-5e495967",
+      "label": "emits"
+    },
+    {
+      "source": "event-806e765b",
+      "target": "integration-0b924c7b",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-0b924c7b",
+      "target": "command-4cdf6d17",
+      "label": "emits"
+    },
+    {
+      "source": "event-bf91246c",
+      "target": "integration-823eabcb",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-823eabcb",
+      "target": "command-3ca73937",
+      "label": "emits"
+    },
+    {
+      "source": "integration-823eabcb",
+      "target": "command-5e495967",
+      "label": "emits"
+    },
+    {
+      "source": "event-0af4631b",
+      "target": "integration-aee2becd",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-aee2becd",
+      "target": "command-4cdf6d17",
+      "label": "emits"
+    },
+    {
+      "source": "event-bf91246c",
+      "target": "integration-4c3cc485",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-4c3cc485",
+      "target": "command-3ca73937",
+      "label": "emits"
+    },
+    {
+      "source": "integration-4c3cc485",
+      "target": "command-5e495967",
+      "label": "emits"
+    },
+    {
+      "source": "event-e7487a2a",
+      "target": "integration-0ee43492",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-0ee43492",
+      "target": "command-d583d8c4",
+      "label": "emits"
+    },
+    {
+      "source": "event-7c7a296b",
+      "target": "integration-76814839",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-76814839",
+      "target": "command-d583d8c4",
+      "label": "emits"
+    },
+    {
+      "source": "event-ea939622",
+      "target": "integration-db87c6bb",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-db87c6bb",
+      "target": "command-d583d8c4",
+      "label": "emits"
+    },
+    {
+      "source": "event-69137ae7",
+      "target": "integration-61cec4aa",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-61cec4aa",
+      "target": "command-6a157c03",
+      "label": "emits"
+    },
+    {
+      "source": "event-13e95eac",
+      "target": "integration-f5fe911d",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-f5fe911d",
+      "target": "command-6a157c03",
+      "label": "emits"
+    },
+    {
+      "source": "event-82cf8a97",
+      "target": "integration-d21d26c5",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-d21d26c5",
+      "target": "command-6a157c03",
+      "label": "emits"
+    },
+    {
+      "source": "event-8a1d24b8",
+      "target": "integration-6e8260e5",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-6e8260e5",
+      "target": "command-6a157c03",
+      "label": "emits"
+    },
+    {
+      "source": "event-806e765b",
+      "target": "integration-edd439b7",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-edd439b7",
+      "target": "command-6a157c03",
+      "label": "emits"
+    },
+    {
+      "source": "event-b9a820d4",
+      "target": "integration-f9e6ceaf",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-f9e6ceaf",
+      "target": "command-6a157c03",
+      "label": "emits"
+    },
+    {
+      "source": "event-9616ce0c",
+      "target": "integration-26d866d9",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-26d866d9",
+      "target": "command-6a157c03",
+      "label": "emits"
+    },
+    {
+      "source": "event-2475ddcf",
+      "target": "integration-98956bcd",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-98956bcd",
+      "target": "command-6a157c03",
+      "label": "emits"
+    },
+    {
+      "source": "event-0af4631b",
+      "target": "integration-5a78c237",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-5a78c237",
+      "target": "command-6a157c03",
+      "label": "emits"
+    },
+    {
+      "source": "event-f5faed74",
+      "target": "integration-23c7742f",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-23c7742f",
+      "target": "command-6a157c03",
+      "label": "emits"
+    },
+    {
+      "source": "event-cbbad845",
+      "target": "integration-21ce4c5c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-21ce4c5c",
+      "target": "command-38df8fc0",
+      "label": "emits"
+    },
+    {
+      "source": "event-ac7edd88",
+      "target": "integration-dcaae09a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-dcaae09a",
+      "target": "command-39024704",
+      "label": "emits"
+    },
+    {
+      "source": "event-0b110a67",
+      "target": "integration-2f37bb58",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-2f37bb58",
+      "target": "command-f8a685e9",
+      "label": "emits"
+    },
+    {
+      "source": "event-6d4a2619",
+      "target": "integration-daf6f42e",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-daf6f42e",
+      "target": "command-8495b9b3",
+      "label": "emits"
+    },
+    {
+      "source": "event-a7b43fa7",
+      "target": "integration-15b528ed",
+      "label": "reactsTo"
+    },
+    {
+      "source": "integration-15b528ed",
+      "target": "command-e0ad28e0",
+      "label": "emits"
+    },
+    {
+      "source": "command-aa7dfd8d",
+      "target": "gwt-1156f003",
+      "label": "when"
+    },
+    {
+      "source": "gwt-1156f003",
+      "target": "event-b85fc68a",
+      "label": "then"
+    },
+    {
+      "source": "command-aa7dfd8d",
+      "target": "gwt-e22da056",
+      "label": "when"
+    },
+    {
+      "source": "event-cf3a5abe",
+      "target": "command-aa7dfd8d",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-8462a93b",
+      "target": "command-aa7dfd8d",
+      "label": "invokes"
+    },
+    {
+      "source": "command-aa7dfd8d",
+      "target": "event-b85fc68a",
+      "label": "emits"
+    },
+    {
+      "source": "event-03df6f7e",
+      "target": "gwt-581386ce",
+      "label": "given"
+    },
+    {
+      "source": "command-ac6c6e57",
+      "target": "gwt-581386ce",
+      "label": "when"
+    },
+    {
+      "source": "event-b85fc68a",
+      "target": "command-ac6c6e57",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-bd3e2d36",
+      "target": "command-ac6c6e57",
+      "label": "invokes"
+    },
+    {
+      "source": "command-ac6c6e57",
+      "target": "event-03df6f7e",
+      "label": "emits"
+    },
+    {
+      "source": "event-b85fc68a",
+      "target": "readmodel-606bf04d",
+      "label": "updates"
+    },
+    {
+      "source": "event-03df6f7e",
+      "target": "readmodel-606bf04d",
+      "label": "updates"
+    },
+    {
+      "source": "event-03df6f7e",
+      "target": "automation-c82b846e",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-c82b846e",
+      "target": "command-71a67e13",
+      "label": "emits"
+    },
+    {
+      "source": "command-71a67e13",
+      "target": "gwt-2f5c4dd7",
+      "label": "when"
+    },
+    {
+      "source": "gwt-2f5c4dd7",
+      "target": "event-3304eec8",
+      "label": "then"
+    },
+    {
+      "source": "command-71a67e13",
+      "target": "gwt-b7dfa5bd",
+      "label": "when"
+    },
+    {
+      "source": "gwt-b7dfa5bd",
+      "target": "event-b4db2a88",
+      "label": "then"
+    },
+    {
+      "source": "event-03df6f7e",
+      "target": "automation-c82b846e",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-71a67e13",
+      "target": "event-3304eec8",
+      "label": "emits"
+    },
+    {
+      "source": "event-b4db2a88",
+      "target": "gwt-c14836d0",
+      "label": "given"
+    },
+    {
+      "source": "command-bdd9dc49",
+      "target": "gwt-c14836d0",
+      "label": "when"
+    },
+    {
+      "source": "gwt-c14836d0",
+      "target": "event-0b52ea8a",
+      "label": "then"
+    },
+    {
+      "source": "event-b4db2a88",
+      "target": "gwt-2002b7f6",
+      "label": "given"
+    },
+    {
+      "source": "command-bdd9dc49",
+      "target": "gwt-2002b7f6",
+      "label": "when"
+    },
+    {
+      "source": "gwt-2002b7f6",
+      "target": "event-3218e68a",
+      "label": "then"
+    },
+    {
+      "source": "event-b4db2a88",
+      "target": "command-bdd9dc49",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-990ab9ef",
+      "target": "command-bdd9dc49",
+      "label": "invokes"
+    },
+    {
+      "source": "command-bdd9dc49",
+      "target": "event-0b52ea8a",
+      "label": "emits"
+    },
+    {
+      "source": "event-b85fc68a",
+      "target": "readmodel-c7489867",
+      "label": "updates"
+    },
+    {
+      "source": "event-3304eec8",
+      "target": "readmodel-c7489867",
+      "label": "updates"
+    },
+    {
+      "source": "event-b4db2a88",
+      "target": "readmodel-c7489867",
+      "label": "updates"
+    },
+    {
+      "source": "event-0b52ea8a",
+      "target": "readmodel-c7489867",
+      "label": "updates"
+    },
+    {
+      "source": "event-3218e68a",
+      "target": "readmodel-c7489867",
+      "label": "updates"
+    },
+    {
+      "source": "event-3304eec8",
+      "target": "automation-9658af0c",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-9658af0c",
+      "target": "command-9e8a213b",
+      "label": "emits"
+    },
+    {
+      "source": "event-0b52ea8a",
+      "target": "automation-deaf431b",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-deaf431b",
+      "target": "command-9e8a213b",
+      "label": "emits"
+    },
+    {
+      "source": "command-9e8a213b",
+      "target": "gwt-89807603",
+      "label": "when"
+    },
+    {
+      "source": "gwt-89807603",
+      "target": "event-cbbad845",
+      "label": "then"
+    },
+    {
+      "source": "command-9e8a213b",
+      "target": "gwt-9da2756e",
+      "label": "when"
+    },
+    {
+      "source": "gwt-9da2756e",
+      "target": "event-7bc222f6",
+      "label": "then"
+    },
+    {
+      "source": "event-3304eec8",
+      "target": "automation-9658af0c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-9e8a213b",
+      "target": "event-cbbad845",
+      "label": "emits"
+    },
+    {
+      "source": "event-7bc222f6",
+      "target": "gwt-e0242c2b",
+      "label": "given"
+    },
+    {
+      "source": "command-0e2c68c7",
+      "target": "gwt-e0242c2b",
+      "label": "when"
+    },
+    {
+      "source": "gwt-e0242c2b",
+      "target": "event-ac7edd88",
+      "label": "then"
+    },
+    {
+      "source": "event-7bc222f6",
+      "target": "gwt-ceb4ad83",
+      "label": "given"
+    },
+    {
+      "source": "command-0e2c68c7",
+      "target": "gwt-ceb4ad83",
+      "label": "when"
+    },
+    {
+      "source": "gwt-ceb4ad83",
+      "target": "event-9fcefe3a",
+      "label": "then"
+    },
+    {
+      "source": "event-7bc222f6",
+      "target": "command-0e2c68c7",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-d8e3075e",
+      "target": "command-0e2c68c7",
+      "label": "invokes"
+    },
+    {
+      "source": "command-0e2c68c7",
+      "target": "event-ac7edd88",
+      "label": "emits"
+    },
+    {
+      "source": "event-cbbad845",
+      "target": "automation-67478d9c",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-67478d9c",
+      "target": "command-7cf7ad3f",
+      "label": "emits"
+    },
+    {
+      "source": "event-ac7edd88",
+      "target": "automation-82e4f15d",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-82e4f15d",
+      "target": "command-7cf7ad3f",
+      "label": "emits"
+    },
+    {
+      "source": "command-7cf7ad3f",
+      "target": "gwt-328a7d6e",
+      "label": "when"
+    },
+    {
+      "source": "gwt-328a7d6e",
+      "target": "event-24cfe996",
+      "label": "then"
+    },
+    {
+      "source": "command-7cf7ad3f",
+      "target": "gwt-a039e428",
+      "label": "when"
+    },
+    {
+      "source": "gwt-a039e428",
+      "target": "event-bce1537e",
+      "label": "then"
+    },
+    {
+      "source": "event-cbbad845",
+      "target": "automation-67478d9c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-7cf7ad3f",
+      "target": "event-24cfe996",
+      "label": "emits"
+    },
+    {
+      "source": "event-bce1537e",
+      "target": "gwt-e75ca01a",
+      "label": "given"
+    },
+    {
+      "source": "command-478724df",
+      "target": "gwt-e75ca01a",
+      "label": "when"
+    },
+    {
+      "source": "gwt-e75ca01a",
+      "target": "event-2befe224",
+      "label": "then"
+    },
+    {
+      "source": "event-bce1537e",
+      "target": "gwt-63021e8c",
+      "label": "given"
+    },
+    {
+      "source": "command-478724df",
+      "target": "gwt-63021e8c",
+      "label": "when"
+    },
+    {
+      "source": "gwt-63021e8c",
+      "target": "event-f71ef834",
+      "label": "then"
+    },
+    {
+      "source": "event-bce1537e",
+      "target": "command-478724df",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-990b41e0",
+      "target": "command-478724df",
+      "label": "invokes"
+    },
+    {
+      "source": "command-478724df",
+      "target": "event-2befe224",
+      "label": "emits"
+    },
+    {
+      "source": "event-24cfe996",
+      "target": "command-24c0ae1d",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-cde6eacd",
+      "target": "command-24c0ae1d",
+      "label": "invokes"
+    },
+    {
+      "source": "command-24c0ae1d",
+      "target": "event-7c7a296b",
+      "label": "emits"
+    },
+    {
+      "source": "event-24cfe996",
+      "target": "gwt-d09d59db",
+      "label": "given"
+    },
+    {
+      "source": "command-229f58df",
+      "target": "gwt-d09d59db",
+      "label": "when"
+    },
+    {
+      "source": "gwt-d09d59db",
+      "target": "event-e7487a2a",
+      "label": "then"
+    },
+    {
+      "source": "command-229f58df",
+      "target": "gwt-2dd7734c",
+      "label": "when"
+    },
+    {
+      "source": "event-24cfe996",
+      "target": "command-229f58df",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-d46bc593",
+      "target": "command-229f58df",
+      "label": "invokes"
+    },
+    {
+      "source": "command-229f58df",
+      "target": "event-e7487a2a",
+      "label": "emits"
+    },
+    {
+      "source": "event-e7487a2a",
+      "target": "command-8352654f",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-0335e7ea",
+      "target": "command-8352654f",
+      "label": "invokes"
+    },
+    {
+      "source": "command-8352654f",
+      "target": "event-ea939622",
+      "label": "emits"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-b85fc68a",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-cbbad845",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-7bc222f6",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-ac7edd88",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-9fcefe3a",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-24cfe996",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-bce1537e",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-2befe224",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-f71ef834",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-7c7a296b",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-e7487a2a",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-ea939622",
+      "target": "readmodel-b0bcb7c7",
+      "label": "updates"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-c8c97883",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-b85fc68a",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-cbbad845",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-7bc222f6",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-ac7edd88",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-9fcefe3a",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-24cfe996",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-bce1537e",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-2befe224",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-f71ef834",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-7c7a296b",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-e7487a2a",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-ea939622",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-3304eec8",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-b4db2a88",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-0b52ea8a",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-3218e68a",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-cb350a25",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-a71ea0ce",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-b2161e0e",
+      "target": "readmodel-1a190595",
+      "label": "updates"
+    },
+    {
+      "source": "event-0b518f6d",
+      "target": "automation-ef8e15d3",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-ef8e15d3",
+      "target": "command-9cb3cac7",
+      "label": "emits"
+    },
+    {
+      "source": "event-0b518f6d",
+      "target": "automation-ef8e15d3",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-9cb3cac7",
+      "target": "event-13d1ccf3",
+      "label": "emits"
+    },
+    {
+      "source": "event-13d1ccf3",
+      "target": "automation-8a7d7d31",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-8a7d7d31",
+      "target": "command-558a3b47",
+      "label": "emits"
+    },
+    {
+      "source": "event-13d1ccf3",
+      "target": "gwt-d592c359",
+      "label": "given"
+    },
+    {
+      "source": "command-558a3b47",
+      "target": "gwt-d592c359",
+      "label": "when"
+    },
+    {
+      "source": "gwt-d592c359",
+      "target": "event-69137ae7",
+      "label": "then"
+    },
+    {
+      "source": "event-13d1ccf3",
+      "target": "gwt-3b8ecf32",
+      "label": "given"
+    },
+    {
+      "source": "command-558a3b47",
+      "target": "gwt-3b8ecf32",
+      "label": "when"
+    },
+    {
+      "source": "gwt-3b8ecf32",
+      "target": "event-13e95eac",
+      "label": "then"
+    },
+    {
+      "source": "event-13d1ccf3",
+      "target": "automation-8a7d7d31",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-558a3b47",
+      "target": "event-69137ae7",
+      "label": "emits"
+    },
+    {
+      "source": "event-69137ae7",
+      "target": "automation-0b4ec821",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-0b4ec821",
+      "target": "command-abce9c5b",
+      "label": "emits"
+    },
+    {
+      "source": "event-69137ae7",
+      "target": "gwt-0cd97ebe",
+      "label": "given"
+    },
+    {
+      "source": "command-abce9c5b",
+      "target": "gwt-0cd97ebe",
+      "label": "when"
+    },
+    {
+      "source": "gwt-0cd97ebe",
+      "target": "event-82cf8a97",
+      "label": "then"
+    },
+    {
+      "source": "event-69137ae7",
+      "target": "gwt-9188b83c",
+      "label": "given"
+    },
+    {
+      "source": "command-abce9c5b",
+      "target": "gwt-9188b83c",
+      "label": "when"
+    },
+    {
+      "source": "gwt-9188b83c",
+      "target": "event-8a1d24b8",
+      "label": "then"
+    },
+    {
+      "source": "event-69137ae7",
+      "target": "automation-0b4ec821",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-abce9c5b",
+      "target": "event-82cf8a97",
+      "label": "emits"
+    },
+    {
+      "source": "event-82cf8a97",
+      "target": "automation-76c2428c",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-76c2428c",
+      "target": "command-4cdf6d17",
+      "label": "emits"
+    },
+    {
+      "source": "event-806e765b",
+      "target": "automation-34916d28",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-34916d28",
+      "target": "command-4cdf6d17",
+      "label": "emits"
+    },
+    {
+      "source": "event-0af4631b",
+      "target": "automation-af251b6c",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-af251b6c",
+      "target": "command-4cdf6d17",
+      "label": "emits"
+    },
+    {
+      "source": "event-82cf8a97",
+      "target": "gwt-cfe3751f",
+      "label": "given"
+    },
+    {
+      "source": "command-4cdf6d17",
+      "target": "gwt-cfe3751f",
+      "label": "when"
+    },
+    {
+      "source": "gwt-cfe3751f",
+      "target": "event-bf91246c",
+      "label": "then"
+    },
+    {
+      "source": "event-82cf8a97",
+      "target": "gwt-8640e7c9",
+      "label": "given"
+    },
+    {
+      "source": "command-4cdf6d17",
+      "target": "gwt-8640e7c9",
+      "label": "when"
+    },
+    {
+      "source": "gwt-8640e7c9",
+      "target": "event-bf91246c",
+      "label": "then"
+    },
+    {
+      "source": "event-82cf8a97",
+      "target": "gwt-c4229ed5",
+      "label": "given"
+    },
+    {
+      "source": "command-4cdf6d17",
+      "target": "gwt-c4229ed5",
+      "label": "when"
+    },
+    {
+      "source": "gwt-c4229ed5",
+      "target": "event-bf91246c",
+      "label": "then"
+    },
+    {
+      "source": "event-82cf8a97",
+      "target": "automation-76c2428c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-4cdf6d17",
+      "target": "event-bf91246c",
+      "label": "emits"
+    },
+    {
+      "source": "event-bf91246c",
+      "target": "automation-bd13c359",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-bd13c359",
+      "target": "command-3ca73937",
+      "label": "emits"
+    },
+    {
+      "source": "event-bf91246c",
+      "target": "automation-bd13c359",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-3ca73937",
+      "target": "event-9616ce0c",
+      "label": "emits"
+    },
+    {
+      "source": "event-bf91246c",
+      "target": "automation-17780501",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-17780501",
+      "target": "command-28851651",
+      "label": "emits"
+    },
+    {
+      "source": "event-bf91246c",
+      "target": "automation-17780501",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-28851651",
+      "target": "event-2475ddcf",
+      "label": "emits"
+    },
+    {
+      "source": "event-8a1d24b8",
+      "target": "gwt-10c431fe",
+      "label": "given"
+    },
+    {
+      "source": "command-428dcbcd",
+      "target": "gwt-10c431fe",
+      "label": "when"
+    },
+    {
+      "source": "gwt-10c431fe",
+      "target": "event-b9a820d4",
+      "label": "then"
+    },
+    {
+      "source": "event-8a1d24b8",
+      "target": "command-428dcbcd",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-fdcbd856",
+      "target": "command-428dcbcd",
+      "label": "invokes"
+    },
+    {
+      "source": "command-428dcbcd",
+      "target": "event-806e765b",
+      "label": "emits"
+    },
+    {
+      "source": "event-2475ddcf",
+      "target": "gwt-401b9766",
+      "label": "given"
+    },
+    {
+      "source": "command-c3afc769",
+      "target": "gwt-401b9766",
+      "label": "when"
+    },
+    {
+      "source": "gwt-401b9766",
+      "target": "event-f5faed74",
+      "label": "then"
+    },
+    {
+      "source": "event-2475ddcf",
+      "target": "command-c3afc769",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-947b70f6",
+      "target": "command-c3afc769",
+      "label": "invokes"
+    },
+    {
+      "source": "command-c3afc769",
+      "target": "event-0af4631b",
+      "label": "emits"
+    },
+    {
+      "source": "event-9616ce0c",
+      "target": "automation-0b8c877f",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-0b8c877f",
+      "target": "command-5e495967",
+      "label": "emits"
+    },
+    {
+      "source": "command-5e495967",
+      "target": "event-0b110a67",
+      "label": "emits"
+    },
+    {
+      "source": "event-0b110a67",
+      "target": "automation-e2a66c33",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-e2a66c33",
+      "target": "command-668b8409",
+      "label": "emits"
+    },
+    {
+      "source": "event-0b110a67",
+      "target": "automation-e2a66c33",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-668b8409",
+      "target": "event-cbc3e284",
+      "label": "emits"
+    },
+    {
+      "source": "event-2475ddcf",
+      "target": "automation-e65fb860",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-e65fb860",
+      "target": "command-d5555b9b",
+      "label": "emits"
+    },
+    {
+      "source": "event-2475ddcf",
+      "target": "automation-e65fb860",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-d5555b9b",
+      "target": "event-29d11e64",
+      "label": "emits"
+    },
+    {
+      "source": "event-8a1d24b8",
+      "target": "automation-3e54b25c",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-3e54b25c",
+      "target": "command-60ec4971",
+      "label": "emits"
+    },
+    {
+      "source": "event-8a1d24b8",
+      "target": "automation-3e54b25c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-60ec4971",
+      "target": "event-7eed4e18",
+      "label": "emits"
+    },
+    {
+      "source": "event-b9a820d4",
+      "target": "automation-1287947e",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-1287947e",
+      "target": "command-c28bdd99",
+      "label": "emits"
+    },
+    {
+      "source": "event-b9a820d4",
+      "target": "automation-1287947e",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-c28bdd99",
+      "target": "event-fbc1c6ba",
+      "label": "emits"
+    },
+    {
+      "source": "event-f5faed74",
+      "target": "automation-2d3fdbc6",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-2d3fdbc6",
+      "target": "command-5a83c5c3",
+      "label": "emits"
+    },
+    {
+      "source": "event-f5faed74",
+      "target": "automation-2d3fdbc6",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-5a83c5c3",
+      "target": "event-9e839a82",
+      "label": "emits"
+    },
+    {
+      "source": "event-0b518f6d",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-13d1ccf3",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-69137ae7",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-13e95eac",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-82cf8a97",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-8a1d24b8",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-bf91246c",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-806e765b",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-b9a820d4",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-9616ce0c",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-2475ddcf",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-0af4631b",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-f5faed74",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-0b110a67",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-cbc3e284",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-29d11e64",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-7eed4e18",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-fbc1c6ba",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "event-9e839a82",
+      "target": "readmodel-5686facf",
+      "label": "updates"
+    },
+    {
+      "source": "command-545f831f",
+      "target": "gwt-e5973973",
+      "label": "when"
+    },
+    {
+      "source": "gwt-e5973973",
+      "target": "event-57a8e185",
+      "label": "then"
+    },
+    {
+      "source": "command-545f831f",
+      "target": "gwt-ccf4278c",
+      "label": "when"
+    },
+    {
+      "source": "gwt-ccf4278c",
+      "target": "event-ba2bef49",
+      "label": "then"
+    },
+    {
+      "source": "screen-68596160",
+      "target": "command-545f831f",
+      "label": "invokes"
+    },
+    {
+      "source": "command-545f831f",
+      "target": "event-57a8e185",
+      "label": "emits"
+    },
+    {
+      "source": "event-57a8e185",
+      "target": "automation-1f17b922",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-1f17b922",
+      "target": "command-c2d62ddf",
+      "label": "emits"
+    },
+    {
+      "source": "event-57a8e185",
+      "target": "automation-1f17b922",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-c2d62ddf",
+      "target": "event-cf6dad0c",
+      "label": "emits"
+    },
+    {
+      "source": "event-cf6dad0c",
+      "target": "automation-9ddb48d2",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-9ddb48d2",
+      "target": "command-09b97457",
+      "label": "emits"
+    },
+    {
+      "source": "event-cf6dad0c",
+      "target": "gwt-903a80c3",
+      "label": "given"
+    },
+    {
+      "source": "command-09b97457",
+      "target": "gwt-903a80c3",
+      "label": "when"
+    },
+    {
+      "source": "gwt-903a80c3",
+      "target": "event-0591eeaa",
+      "label": "then"
+    },
+    {
+      "source": "event-cf6dad0c",
+      "target": "automation-9ddb48d2",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-09b97457",
+      "target": "event-0591eeaa",
+      "label": "emits"
+    },
+    {
+      "source": "event-57a8e185",
+      "target": "readmodel-8ae8c5e1",
+      "label": "updates"
+    },
+    {
+      "source": "event-ba2bef49",
+      "target": "readmodel-8ae8c5e1",
+      "label": "updates"
+    },
+    {
+      "source": "event-cf6dad0c",
+      "target": "readmodel-8ae8c5e1",
+      "label": "updates"
+    },
+    {
+      "source": "event-0591eeaa",
+      "target": "readmodel-8ae8c5e1",
+      "label": "updates"
+    },
+    {
+      "source": "event-0591eeaa",
+      "target": "automation-fa105489",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-fa105489",
+      "target": "command-569277ed",
+      "label": "emits"
+    },
+    {
+      "source": "event-0591eeaa",
+      "target": "gwt-dfe8d55b",
+      "label": "given"
+    },
+    {
+      "source": "command-569277ed",
+      "target": "gwt-dfe8d55b",
+      "label": "when"
+    },
+    {
+      "source": "gwt-dfe8d55b",
+      "target": "event-6d4a2619",
+      "label": "then"
+    },
+    {
+      "source": "event-0591eeaa",
+      "target": "gwt-feff18e1",
+      "label": "given"
+    },
+    {
+      "source": "command-569277ed",
+      "target": "gwt-feff18e1",
+      "label": "when"
+    },
+    {
+      "source": "gwt-feff18e1",
+      "target": "event-dd57ae6a",
+      "label": "then"
+    },
+    {
+      "source": "event-0591eeaa",
+      "target": "automation-fa105489",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-569277ed",
+      "target": "event-dd57ae6a",
+      "label": "emits"
+    },
+    {
+      "source": "event-6d4a2619",
+      "target": "readmodel-50fc5707",
+      "label": "updates"
+    },
+    {
+      "source": "event-dd57ae6a",
+      "target": "readmodel-50fc5707",
+      "label": "updates"
+    },
+    {
+      "source": "event-2461dceb",
+      "target": "readmodel-7556784f",
+      "label": "updates"
+    },
+    {
+      "source": "command-99cc0fef",
+      "target": "event-2461dceb",
+      "label": "emits"
+    },
+    {
+      "source": "automation-ef8f0664",
+      "target": "command-87ec1457",
+      "label": "emits"
+    },
+    {
+      "source": "command-87ec1457",
+      "target": "event-a7b43fa7",
+      "label": "emits"
+    },
+    {
+      "source": "event-6a7fde18",
+      "target": "readmodel-fb82aa81",
+      "label": "updates"
+    },
+    {
+      "source": "event-a7b43fa7",
+      "target": "readmodel-fb82aa81",
+      "label": "updates"
+    },
+    {
+      "source": "event-8846265f",
+      "target": "readmodel-13723521",
+      "label": "updates"
+    },
+    {
+      "source": "command-23f9926b",
+      "target": "event-8846265f",
+      "label": "emits"
+    },
+    {
+      "source": "command-ab1f69fc",
+      "target": "gwt-c2938622",
+      "label": "when"
+    },
+    {
+      "source": "command-ab1f69fc",
+      "target": "event-222fc8b4",
+      "label": "emits"
+    },
+    {
+      "source": "event-222fc8b4",
+      "target": "command-c293f32c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-c293f32c",
+      "target": "event-58335fae",
+      "label": "emits"
+    },
+    {
+      "source": "command-1ad3eddc",
+      "target": "event-fe7177aa",
+      "label": "emits"
+    },
+    {
+      "source": "event-222fc8b4",
+      "target": "readmodel-93564934",
+      "label": "updates"
+    },
+    {
+      "source": "event-58335fae",
+      "target": "readmodel-93564934",
+      "label": "updates"
+    },
+    {
+      "source": "event-fe7177aa",
+      "target": "readmodel-93564934",
+      "label": "updates"
+    },
+    {
+      "source": "event-222fc8b4",
+      "target": "readmodel-c7ce1d77",
+      "label": "updates"
+    },
+    {
+      "source": "event-58335fae",
+      "target": "readmodel-c7ce1d77",
+      "label": "updates"
+    },
+    {
+      "source": "event-fe7177aa",
+      "target": "readmodel-c7ce1d77",
+      "label": "updates"
+    },
+    {
+      "source": "command-90777aaa",
+      "target": "gwt-5567f489",
+      "label": "when"
+    },
+    {
+      "source": "event-8ce892f8",
+      "target": "automation-977d6f9a",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-977d6f9a",
+      "target": "command-46fd03fa",
+      "label": "emits"
+    },
+    {
+      "source": "automation-977d6f9a",
+      "target": "command-82682774",
+      "label": "emits"
+    },
+    {
+      "source": "automation-977d6f9a",
+      "target": "command-c549ecc2",
+      "label": "emits"
+    },
+    {
+      "source": "event-8ce892f8",
+      "target": "readmodel-a42b8979",
+      "label": "updates"
+    },
+    {
+      "source": "event-c50e6575",
+      "target": "readmodel-a42b8979",
+      "label": "updates"
+    },
+    {
+      "source": "event-c8136441",
+      "target": "readmodel-a42b8979",
+      "label": "updates"
+    },
+    {
+      "source": "event-d362c4b4",
+      "target": "readmodel-a42b8979",
+      "label": "updates"
+    },
+    {
+      "source": "command-90777aaa",
+      "target": "event-8ce892f8",
+      "label": "emits"
+    },
+    {
+      "source": "command-46fd03fa",
+      "target": "gwt-69008373",
+      "label": "when"
+    },
+    {
+      "source": "event-8ce892f8",
+      "target": "command-46fd03fa",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-46fd03fa",
+      "target": "event-c50e6575",
+      "label": "emits"
+    },
+    {
+      "source": "command-82682774",
+      "target": "gwt-fbfa5f45",
+      "label": "when"
+    },
+    {
+      "source": "event-c50e6575",
+      "target": "command-82682774",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-82682774",
+      "target": "event-c8136441",
+      "label": "emits"
+    },
+    {
+      "source": "command-c549ecc2",
+      "target": "gwt-29f25e2f",
+      "label": "when"
+    },
+    {
+      "source": "event-8ce892f8",
+      "target": "command-c549ecc2",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-c50e6575",
+      "target": "command-c549ecc2",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-c549ecc2",
+      "target": "event-d362c4b4",
+      "label": "emits"
+    },
+    {
+      "source": "command-f5e35ce0",
+      "target": "gwt-6cf4ff4b",
+      "label": "when"
+    },
+    {
+      "source": "event-039e2ba8",
+      "target": "automation-048fdef2",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-048fdef2",
+      "target": "command-7a960d78",
+      "label": "emits"
+    },
+    {
+      "source": "automation-048fdef2",
+      "target": "command-ae512316",
+      "label": "emits"
+    },
+    {
+      "source": "automation-048fdef2",
+      "target": "command-70cf3be8",
+      "label": "emits"
+    },
+    {
+      "source": "event-039e2ba8",
+      "target": "readmodel-ffa2d89d",
+      "label": "updates"
+    },
+    {
+      "source": "event-e1de7c1b",
+      "target": "readmodel-ffa2d89d",
+      "label": "updates"
+    },
+    {
+      "source": "event-70545c5f",
+      "target": "readmodel-ffa2d89d",
+      "label": "updates"
+    },
+    {
+      "source": "event-f2232d86",
+      "target": "readmodel-ffa2d89d",
+      "label": "updates"
+    },
+    {
+      "source": "command-f5e35ce0",
+      "target": "event-039e2ba8",
+      "label": "emits"
+    },
+    {
+      "source": "command-7a960d78",
+      "target": "gwt-022fe125",
+      "label": "when"
+    },
+    {
+      "source": "event-039e2ba8",
+      "target": "command-7a960d78",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-7a960d78",
+      "target": "event-e1de7c1b",
+      "label": "emits"
+    },
+    {
+      "source": "command-ae512316",
+      "target": "gwt-361b3dcb",
+      "label": "when"
+    },
+    {
+      "source": "event-e1de7c1b",
+      "target": "command-ae512316",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-ae512316",
+      "target": "event-70545c5f",
+      "label": "emits"
+    },
+    {
+      "source": "command-70cf3be8",
+      "target": "gwt-38ca6869",
+      "label": "when"
+    },
+    {
+      "source": "event-039e2ba8",
+      "target": "command-70cf3be8",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-e1de7c1b",
+      "target": "command-70cf3be8",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-70cf3be8",
+      "target": "event-f2232d86",
+      "label": "emits"
+    },
+    {
+      "source": "event-70545c5f",
+      "target": "command-bcdf1e10",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-bcd81daf",
+      "target": "command-bcdf1e10",
+      "label": "invokes"
+    },
+    {
+      "source": "command-bcdf1e10",
+      "target": "event-84123a62",
+      "label": "emits"
+    },
+    {
+      "source": "command-0118ab42",
+      "target": "gwt-35f0a483",
+      "label": "when"
+    },
+    {
+      "source": "gwt-35f0a483",
+      "target": "event-320bc294",
+      "label": "then"
+    },
+    {
+      "source": "screen-cd10fd27",
+      "target": "command-0118ab42",
+      "label": "invokes"
+    },
+    {
+      "source": "command-0118ab42",
+      "target": "event-320bc294",
+      "label": "emits"
+    },
+    {
+      "source": "event-320bc294",
+      "target": "gwt-88b71d81",
+      "label": "given"
+    },
+    {
+      "source": "command-e3603d8c",
+      "target": "gwt-88b71d81",
+      "label": "when"
+    },
+    {
+      "source": "gwt-88b71d81",
+      "target": "event-41049062",
+      "label": "then"
+    },
+    {
+      "source": "event-320bc294",
+      "target": "command-e3603d8c",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-e3603d8c",
+      "target": "event-41049062",
+      "label": "emits"
+    },
+    {
+      "source": "event-320bc294",
+      "target": "gwt-9e6e747f",
+      "label": "given"
+    },
+    {
+      "source": "command-e63f60d0",
+      "target": "gwt-9e6e747f",
+      "label": "when"
+    },
+    {
+      "source": "gwt-9e6e747f",
+      "target": "event-e6c9068e",
+      "label": "then"
+    },
+    {
+      "source": "event-ca871397",
+      "target": "gwt-d6728097",
+      "label": "given"
+    },
+    {
+      "source": "command-e63f60d0",
+      "target": "gwt-d6728097",
+      "label": "when"
+    },
+    {
+      "source": "event-320bc294",
+      "target": "command-e63f60d0",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-41049062",
+      "target": "command-e63f60d0",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-507f7efa",
+      "target": "command-e63f60d0",
+      "label": "invokes"
+    },
+    {
+      "source": "command-e63f60d0",
+      "target": "event-e6c9068e",
+      "label": "emits"
+    },
+    {
+      "source": "event-320bc294",
+      "target": "gwt-4907ec3f",
+      "label": "given"
+    },
+    {
+      "source": "command-33a73df6",
+      "target": "gwt-4907ec3f",
+      "label": "when"
+    },
+    {
+      "source": "gwt-4907ec3f",
+      "target": "event-1047d082",
+      "label": "then"
+    },
+    {
+      "source": "event-41049062",
+      "target": "gwt-dc258639",
+      "label": "given"
+    },
+    {
+      "source": "command-33a73df6",
+      "target": "gwt-dc258639",
+      "label": "when"
+    },
+    {
+      "source": "event-320bc294",
+      "target": "command-33a73df6",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-593e6dce",
+      "target": "command-33a73df6",
+      "label": "invokes"
+    },
+    {
+      "source": "command-33a73df6",
+      "target": "event-1047d082",
+      "label": "emits"
+    },
+    {
+      "source": "readmodel-5b4e09f6",
+      "target": "automation-c2fdc324",
+      "label": "triggers"
+    },
+    {
+      "source": "automation-c2fdc324",
+      "target": "command-b5e111e6",
+      "label": "emits"
+    },
+    {
+      "source": "event-320bc294",
+      "target": "gwt-3ebae26e",
+      "label": "given"
+    },
+    {
+      "source": "command-b5e111e6",
+      "target": "gwt-3ebae26e",
+      "label": "when"
+    },
+    {
+      "source": "gwt-3ebae26e",
+      "target": "event-ca871397",
+      "label": "then"
+    },
+    {
+      "source": "event-ca871397",
+      "target": "gwt-ab5aff0e",
+      "label": "given"
+    },
+    {
+      "source": "command-e3603d8c",
+      "target": "gwt-ab5aff0e",
+      "label": "when"
+    },
+    {
+      "source": "event-320bc294",
+      "target": "command-b5e111e6",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-b5e111e6",
+      "target": "event-ca871397",
+      "label": "emits"
+    },
+    {
+      "source": "event-320bc294",
+      "target": "readmodel-5b4e09f6",
+      "label": "updates"
+    },
+    {
+      "source": "event-41049062",
+      "target": "readmodel-5b4e09f6",
+      "label": "updates"
+    },
+    {
+      "source": "event-1047d082",
+      "target": "readmodel-5b4e09f6",
+      "label": "updates"
+    },
+    {
+      "source": "event-ca871397",
+      "target": "readmodel-5b4e09f6",
+      "label": "updates"
+    },
+    {
+      "source": "event-6b6c3394",
+      "target": "gwt-a4f2f64f",
+      "label": "given"
+    },
+    {
+      "source": "command-79318a5e",
+      "target": "gwt-a4f2f64f",
+      "label": "when"
+    },
+    {
+      "source": "screen-583f8091",
+      "target": "command-79318a5e",
+      "label": "invokes"
+    },
+    {
+      "source": "command-79318a5e",
+      "target": "event-6b6c3394",
+      "label": "emits"
+    },
+    {
+      "source": "event-6b6c3394",
+      "target": "command-520c2ebe",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-7fcb7dfd",
+      "target": "command-520c2ebe",
+      "label": "invokes"
+    },
+    {
+      "source": "command-520c2ebe",
+      "target": "event-f8ef4027",
+      "label": "emits"
+    },
+    {
+      "source": "event-6b6c3394",
+      "target": "command-1c4afee6",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-fad51e62",
+      "target": "command-1c4afee6",
+      "label": "invokes"
+    },
+    {
+      "source": "command-1c4afee6",
+      "target": "event-fd958a9d",
+      "label": "emits"
+    },
+    {
+      "source": "event-6b6c3394",
+      "target": "readmodel-16e3b3ce",
+      "label": "updates"
+    },
+    {
+      "source": "event-f8ef4027",
+      "target": "readmodel-16e3b3ce",
+      "label": "updates"
+    },
+    {
+      "source": "event-fd958a9d",
+      "target": "readmodel-16e3b3ce",
+      "label": "updates"
+    },
+    {
+      "source": "event-934819fe",
+      "target": "gwt-ba0b1c29",
+      "label": "given"
+    },
+    {
+      "source": "command-f6faba10",
+      "target": "gwt-ba0b1c29",
+      "label": "when"
+    },
+    {
+      "source": "command-f6faba10",
+      "target": "gwt-d2e18ebf",
+      "label": "when"
+    },
+    {
+      "source": "event-6b6c3394",
+      "target": "command-f6faba10",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-3830d02f",
+      "target": "command-f6faba10",
+      "label": "invokes"
+    },
+    {
+      "source": "command-f6faba10",
+      "target": "event-934819fe",
+      "label": "emits"
+    },
+    {
+      "source": "event-934819fe",
+      "target": "command-964f15aa",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-58534caa",
+      "target": "command-964f15aa",
+      "label": "invokes"
+    },
+    {
+      "source": "command-964f15aa",
+      "target": "event-9d9439a1",
+      "label": "emits"
+    },
+    {
+      "source": "event-9d9439a1",
+      "target": "command-482cb0b6",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-7c6b7629",
+      "target": "command-482cb0b6",
+      "label": "invokes"
+    },
+    {
+      "source": "command-482cb0b6",
+      "target": "event-7242a11f",
+      "label": "emits"
+    },
+    {
+      "source": "event-934819fe",
+      "target": "readmodel-1328bf0c",
+      "label": "updates"
+    },
+    {
+      "source": "event-9d9439a1",
+      "target": "readmodel-1328bf0c",
+      "label": "updates"
+    },
+    {
+      "source": "event-7242a11f",
+      "target": "readmodel-1328bf0c",
+      "label": "updates"
+    },
+    {
+      "source": "event-5d1fc2eb",
+      "target": "gwt-a596accb",
+      "label": "given"
+    },
+    {
+      "source": "command-e8b264a6",
+      "target": "gwt-a596accb",
+      "label": "when"
+    },
+    {
+      "source": "event-934819fe",
+      "target": "command-e8b264a6",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-a6d69f29",
+      "target": "command-e8b264a6",
+      "label": "invokes"
+    },
+    {
+      "source": "command-e8b264a6",
+      "target": "event-5d1fc2eb",
+      "label": "emits"
+    },
+    {
+      "source": "event-5d1fc2eb",
+      "target": "command-e1f5dd76",
+      "label": "reactsTo"
+    },
+    {
+      "source": "screen-3d0536c2",
+      "target": "command-e1f5dd76",
+      "label": "invokes"
+    },
+    {
+      "source": "command-e1f5dd76",
+      "target": "event-54bb7597",
+      "label": "emits"
+    },
+    {
+      "source": "event-5d1fc2eb",
+      "target": "readmodel-240b392e",
+      "label": "updates"
+    },
+    {
+      "source": "event-54bb7597",
+      "target": "readmodel-240b392e",
+      "label": "updates"
+    },
+    {
+      "source": "event-d81a5d20",
+      "target": "gwt-ae2983ee",
+      "label": "given"
+    },
+    {
+      "source": "command-c00913ea",
+      "target": "gwt-ae2983ee",
+      "label": "when"
+    },
+    {
+      "source": "command-c00913ea",
+      "target": "event-d81a5d20",
+      "label": "emits"
+    },
+    {
+      "source": "event-d81a5d20",
+      "target": "command-6d4c655a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-2c135df5",
+      "target": "command-6d4c655a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-6d4c655a",
+      "target": "event-7cda3d01",
+      "label": "emits"
+    },
+    {
+      "source": "event-7cda3d01",
+      "target": "command-4d97d3c2",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-4d97d3c2",
+      "target": "event-2c135df5",
+      "label": "emits"
+    },
+    {
+      "source": "event-d81a5d20",
+      "target": "command-0d92bf52",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-0d92bf52",
+      "target": "event-96a5d013",
+      "label": "emits"
+    },
+    {
+      "source": "event-3ce4a19c",
+      "target": "gwt-c6709520",
+      "label": "given"
+    },
+    {
+      "source": "command-ec1dfd06",
+      "target": "gwt-c6709520",
+      "label": "when"
+    },
+    {
+      "source": "command-ec1dfd06",
+      "target": "event-3ce4a19c",
+      "label": "emits"
+    },
+    {
+      "source": "event-6a7d7146",
+      "target": "gwt-e6d01513",
+      "label": "given"
+    },
+    {
+      "source": "command-09732d38",
+      "target": "gwt-e6d01513",
+      "label": "when"
+    },
+    {
+      "source": "command-09732d38",
+      "target": "event-6a7d7146",
+      "label": "emits"
+    },
+    {
+      "source": "event-3ce4a19c",
+      "target": "command-cc9d4dda",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-cc9d4dda",
+      "target": "event-4d13df38",
+      "label": "emits"
+    },
+    {
+      "source": "event-d81a5d20",
+      "target": "command-4f06876a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "event-2c135df5",
+      "target": "command-4f06876a",
+      "label": "reactsTo"
+    },
+    {
+      "source": "command-4f06876a",
+      "target": "event-174883bc",
+      "label": "emits"
+    },
+    {
+      "source": "event-d81a5d20",
+      "target": "gwt-f91c73f0",
+      "label": "given"
+    },
+    {
+      "source": "command-de6c6b0e",
+      "target": "gwt-f91c73f0",
+      "label": "when"
+    },
+    {
+      "source": "gwt-f91c73f0",
+      "target": "event-1f95b4df",
+      "label": "then"
+    },
+    {
+      "source": "command-de6c6b0e",
+      "target": "gwt-2febdf8c",
+      "label": "when"
+    },
+    {
+      "source": "gwt-2febdf8c",
+      "target": "event-1f95b4df",
+      "label": "then"
+    },
+    {
+      "source": "event-174883bc",
+      "target": "gwt-1363bf63",
+      "label": "given"
+    },
+    {
+      "source": "event-4d13df38",
+      "target": "gwt-1363bf63",
+      "label": "given"
+    },
+    {
+      "source": "command-de6c6b0e",
+      "target": "gwt-1363bf63",
+      "label": "when"
+    },
+    {
+      "source": "gwt-1363bf63",
+      "target": "event-1f95b4df",
+      "label": "then"
+    },
+    {
+      "source": "command-de6c6b0e",
+      "target": "event-1f95b4df",
+      "label": "emits"
+    },
+    {
+      "source": "event-d81a5d20",
+      "target": "readmodel-dd0b05e1",
+      "label": "updates"
+    },
+    {
+      "source": "event-96a5d013",
+      "target": "readmodel-dd0b05e1",
+      "label": "updates"
+    },
+    {
+      "source": "event-5fbad059",
+      "target": "readmodel-dd0b05e1",
+      "label": "updates"
+    },
+    {
+      "source": "event-2e5ff9ac",
+      "target": "readmodel-dd0b05e1",
+      "label": "updates"
+    },
+    {
+      "source": "event-2c135df5",
+      "target": "readmodel-dd0b05e1",
+      "label": "updates"
+    },
+    {
+      "source": "event-7cda3d01",
+      "target": "readmodel-dd0b05e1",
+      "label": "updates"
+    },
+    {
+      "source": "event-3ce4a19c",
+      "target": "readmodel-a27b318f",
+      "label": "updates"
+    },
+    {
+      "source": "event-6a7d7146",
+      "target": "readmodel-6baaa1f9",
+      "label": "updates"
+    },
+    {
+      "source": "event-174883bc",
+      "target": "readmodel-55ee69e6",
+      "label": "updates"
+    },
+    {
+      "source": "event-4d13df38",
+      "target": "readmodel-d509ddb8",
+      "label": "updates"
+    },
+    {
+      "source": "event-1f95b4df",
+      "target": "readmodel-30d2c471",
+      "label": "updates"
+    }
+  ],
+  "userJourneys": [
+    {
+      "id": "journey-7080181b",
+      "name": "FederationLearningEndToEnd",
+      "title": "Federation Learning End To End",
+      "domain": "FederationLearningPlatform",
+      "stages": [
+        {
+          "id": "stage-9c9b9bed",
+          "name": "OnboardOrganization",
+          "context": "OrganizationManagement",
+          "contextId": "context-2ba11f6f"
+        },
+        {
+          "id": "stage-1a25b326",
+          "name": "JoinFederation",
+          "context": "FederationManagement",
+          "contextId": "context-2b629579"
+        },
+        {
+          "id": "stage-a9515066",
+          "name": "ProvisionRuntime",
+          "context": "RuntimeProvisioning",
+          "contextId": "context-dec3aef8"
+        },
+        {
+          "id": "stage-a4033e4e",
+          "name": "ConfirmRuntimeReady",
+          "context": "RuntimeGovernance",
+          "contextId": "context-a12abe49"
+        },
+        {
+          "id": "stage-f46d89d5",
+          "name": "DefineFeatureSchema",
+          "context": "DatasetGovernance",
+          "contextId": "context-31248395"
+        },
+        {
+          "id": "stage-5ad2ddcd",
+          "name": "PrepareParticipantDataset",
+          "context": "RuntimeAgentOperations",
+          "contextId": "context-89cfb7d8"
+        },
+        {
+          "id": "stage-cf45ea9b",
+          "name": "RegisterInitialModel",
+          "context": "ModelRepository",
+          "contextId": "context-25138624"
+        },
+        {
+          "id": "stage-60dc5f23",
+          "name": "ConfigureTraining",
+          "context": "TrainingOrchestration",
+          "contextId": "context-43411002"
+        },
+        {
+          "id": "stage-9cdf7439",
+          "name": "SelectParticipants",
+          "context": "TrainingOrchestration",
+          "contextId": "context-43411002"
+        },
+        {
+          "id": "stage-ad87134c",
+          "name": "TrainOnParticipants",
+          "context": "RuntimeAgentOperations",
+          "contextId": "context-89cfb7d8"
+        },
+        {
+          "id": "stage-47f8910e",
+          "name": "SecurelyAggregateUpdates",
+          "context": "SecureAggregation",
+          "contextId": "context-2b443b10"
+        },
+        {
+          "id": "stage-3ec939fc",
+          "name": "AggregateUpdates",
+          "context": "TrainingOrchestration",
+          "contextId": "context-43411002"
+        },
+        {
+          "id": "stage-f2fec4a4",
+          "name": "EvaluateGlobalModel",
+          "context": "TrainingOrchestration",
+          "contextId": "context-43411002"
+        },
+        {
+          "id": "stage-11e09456",
+          "name": "ContinueOrCompleteTraining",
+          "context": "TrainingOrchestration",
+          "contextId": "context-43411002"
+        },
+        {
+          "id": "stage-48b95052",
+          "name": "PublishTrainedModel",
+          "context": "ModelRepository",
+          "contextId": "context-25138624"
+        },
+        {
+          "id": "stage-ec127b23",
+          "name": "MonitorRuntimeHealth",
+          "context": "RuntimeMonitoring",
+          "contextId": "context-ce56a8f7"
+        }
+      ],
+      "transitions": [
+        {
+          "source": "stage-9c9b9bed",
+          "target": "stage-1a25b326"
+        },
+        {
+          "source": "stage-9c9b9bed",
+          "target": "stage-a9515066"
+        },
+        {
+          "source": "stage-a9515066",
+          "target": "stage-a4033e4e"
+        },
+        {
+          "source": "stage-a4033e4e",
+          "target": "stage-5ad2ddcd"
+        },
+        {
+          "source": "stage-f46d89d5",
+          "target": "stage-5ad2ddcd"
+        },
+        {
+          "source": "stage-1a25b326",
+          "target": "stage-60dc5f23"
+        },
+        {
+          "source": "stage-5ad2ddcd",
+          "target": "stage-60dc5f23"
+        },
+        {
+          "source": "stage-cf45ea9b",
+          "target": "stage-60dc5f23"
+        },
+        {
+          "source": "stage-60dc5f23",
+          "target": "stage-9cdf7439"
+        },
+        {
+          "source": "stage-9cdf7439",
+          "target": "stage-ad87134c"
+        },
+        {
+          "source": "stage-ad87134c",
+          "target": "stage-47f8910e",
+          "condition": "Secure aggregation required"
+        },
+        {
+          "source": "stage-ad87134c",
+          "target": "stage-3ec939fc",
+          "condition": "Secure aggregation not required"
+        },
+        {
+          "source": "stage-47f8910e",
+          "target": "stage-f2fec4a4"
+        },
+        {
+          "source": "stage-3ec939fc",
+          "target": "stage-f2fec4a4"
+        },
+        {
+          "source": "stage-f2fec4a4",
+          "target": "stage-11e09456"
+        },
+        {
+          "source": "stage-11e09456",
+          "target": "stage-9cdf7439",
+          "condition": "More rounds required"
+        },
+        {
+          "source": "stage-11e09456",
+          "target": "stage-48b95052",
+          "condition": "Training complete"
+        },
+        {
+          "source": "stage-a4033e4e",
+          "target": "stage-ec127b23"
+        }
+      ]
+    }
+  ],
   "queryAccessChecks": [
     {
       "context": "OrganizationManagement",
@@ -1008,6 +6614,41 @@
       ]
     },
     {
+      "standaloneElements": [
+        {
+          "id": "integration-b570ec18",
+          "type": "INTEGRATION",
+          "name": "SecureAggregationProvider",
+          "title": "Secure Aggregation Provider",
+          "modelContext": "TrainingOrchestration",
+          "source": "TrainingRound",
+          "target": "SecureAggregationService",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-c868216d",
+          "type": "INTEGRATION",
+          "name": "ParticipantRoundRuntime",
+          "title": "Participant Round Runtime",
+          "modelContext": "TrainingOrchestration",
+          "source": "TrainingRound",
+          "target": "RuntimeAgent",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-bd330fbe",
+          "type": "INTEGRATION",
+          "name": "AggregationNodeRuntime",
+          "title": "Aggregation Node Runtime",
+          "modelContext": "TrainingOrchestration",
+          "source": "TrainingRound",
+          "target": "AggregationRuntime",
+          "fields": [],
+          "dependencies": []
+        }
+      ],
       "id": "context-43411002",
       "name": "TrainingOrchestration",
       "title": "Training Orchestration",
@@ -1588,6 +7229,272 @@
       ]
     },
     {
+      "standaloneElements": [
+        {
+          "id": "integration-3aa273a4",
+          "type": "INTEGRATION",
+          "name": "RoundRuntimeEngine",
+          "title": "Round Runtime Engine",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "RuntimeEngine",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-57e764c6",
+          "type": "INTEGRATION",
+          "name": "RoundRuntimeEngineObservation",
+          "title": "Round Runtime Engine Observation",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "RuntimeEngine",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-0b924c7b",
+          "type": "INTEGRATION",
+          "name": "RetriedRoundRuntimeEngine",
+          "title": "Retried Round Runtime Engine",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "RuntimeEngine",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-823eabcb",
+          "type": "INTEGRATION",
+          "name": "RetriedRoundRuntimeEngineObservation",
+          "title": "Retried Round Runtime Engine Observation",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "RuntimeEngine",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-aee2becd",
+          "type": "INTEGRATION",
+          "name": "RuntimeFailureRetriedRoundRuntimeEngine",
+          "title": "Runtime Failure Retried Round Runtime Engine",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "RuntimeEngine",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-4c3cc485",
+          "type": "INTEGRATION",
+          "name": "RuntimeFailureRetriedRoundRuntimeEngineObservation",
+          "title": "Runtime Failure Retried Round Runtime Engine Observation",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "RuntimeEngine",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-0ee43492",
+          "type": "INTEGRATION",
+          "name": "ReportDatasetApprovedForTrainingToPlatform",
+          "title": "Report Dataset Approved For Training To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "Dataset",
+          "target": "DatasetGovernance",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-76814839",
+          "type": "INTEGRATION",
+          "name": "ReportDatasetRejectedForTrainingToPlatform",
+          "title": "Report Dataset Rejected For Training To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "Dataset",
+          "target": "DatasetGovernance",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-db87c6bb",
+          "type": "INTEGRATION",
+          "name": "ReportDatasetTrainingApprovalRevokedToPlatform",
+          "title": "Report Dataset Training Approval Revoked To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "Dataset",
+          "target": "DatasetGovernance",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-61cec4aa",
+          "type": "INTEGRATION",
+          "name": "ReportExecutionPlanAcceptedToPlatform",
+          "title": "Report Execution Plan Accepted To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-f5fe911d",
+          "type": "INTEGRATION",
+          "name": "ReportExecutionPlanRejectedToPlatform",
+          "title": "Report Execution Plan Rejected To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-d21d26c5",
+          "type": "INTEGRATION",
+          "name": "ReportRoundExecutionStartedToPlatform",
+          "title": "Report Round Execution Started To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-6e8260e5",
+          "type": "INTEGRATION",
+          "name": "ReportRoundExecutionStartFailedToPlatform",
+          "title": "Report Round Execution Start Failed To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-edd439b7",
+          "type": "INTEGRATION",
+          "name": "ReportRoundExecutionStartRetryStartedToPlatform",
+          "title": "Report Round Execution Start Retry Started To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-f9e6ceaf",
+          "type": "INTEGRATION",
+          "name": "ReportRoundExecutionStartRetryFailedToPlatform",
+          "title": "Report Round Execution Start Retry Failed To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-26d866d9",
+          "type": "INTEGRATION",
+          "name": "ReportRoundExecutionCompletedToPlatform",
+          "title": "Report Round Execution Completed To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-98956bcd",
+          "type": "INTEGRATION",
+          "name": "ReportRoundExecutionFailedToPlatform",
+          "title": "Report Round Execution Failed To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-5a78c237",
+          "type": "INTEGRATION",
+          "name": "ReportRoundExecutionRuntimeRetryStartedToPlatform",
+          "title": "Report Round Execution Runtime Retry Started To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-23c7742f",
+          "type": "INTEGRATION",
+          "name": "ReportRoundExecutionRuntimeRetryFailedToPlatform",
+          "title": "Report Round Execution Runtime Retry Failed To Platform",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-21ce4c5c",
+          "type": "INTEGRATION",
+          "name": "PlatformDatasetMetadataReporting",
+          "title": "Platform Dataset Metadata Reporting",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "AgentDatasetProfile",
+          "target": "DatasetGovernance",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-dcaae09a",
+          "type": "INTEGRATION",
+          "name": "PlatformDatasetReprofiledMetadataReporting",
+          "title": "Platform Dataset Reprofiled Metadata Reporting",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "AgentDatasetProfile",
+          "target": "DatasetGovernance",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-2f37bb58",
+          "type": "INTEGRATION",
+          "name": "PlatformRoundUpdateReporting",
+          "title": "Platform Round Update Reporting",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "RoundExecution",
+          "target": "TrainingOrchestration",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-daf6f42e",
+          "type": "INTEGRATION",
+          "name": "PlatformRuntimeInfrastructureConnectionReporting",
+          "title": "Platform Runtime Infrastructure Connection Reporting",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "AgentRuntimeInfrastructureConnection",
+          "target": "RuntimeProvisioning",
+          "fields": [],
+          "dependencies": []
+        },
+        {
+          "id": "integration-15b528ed",
+          "type": "INTEGRATION",
+          "name": "PlatformRuntimeNodeInventoryReporting",
+          "title": "Platform Runtime Node Inventory Reporting",
+          "modelContext": "RuntimeAgentOperations",
+          "source": "AgentRuntimeNodeInventory",
+          "target": "RuntimeMonitoring",
+          "fields": [],
+          "dependencies": []
+        }
+      ],
       "id": "context-89cfb7d8",
       "name": "RuntimeAgentOperations",
       "title": "Runtime Agent Operations",
@@ -9841,6 +15748,7 @@
     {
       "id": "slice-90f5241d",
       "index": 0,
+      "startsLifecycle": true,
       "name": "RegisterOrganization",
       "title": "Register Organization",
       "chapter": "OrganizationManagement",
@@ -11052,6 +16960,7 @@
     {
       "id": "slice-6a19bd8c",
       "index": 5,
+      "startsLifecycle": true,
       "name": "BindUserAccountToOrganization",
       "title": "Bind User Account To Organization",
       "chapter": "OrganizationManagement",
@@ -11612,6 +17521,7 @@
     {
       "id": "slice-c07f2984",
       "index": 7,
+      "startsLifecycle": true,
       "name": "CreateFederation",
       "title": "Create Federation",
       "chapter": "FederationManagement",
@@ -12732,6 +18642,7 @@
     {
       "id": "slice-4b7f303d",
       "index": 12,
+      "startsLifecycle": true,
       "name": "InviteParticipant",
       "title": "Invite Participant",
       "chapter": "FederationManagement",
@@ -15018,6 +20929,7 @@
     {
       "id": "slice-fadc8c3e",
       "index": 19,
+      "startsLifecycle": true,
       "name": "RegisterRuntimeInfrastructurePackage",
       "title": "Register Runtime Infrastructure Package",
       "chapter": "RuntimeProvisioning",
@@ -15395,6 +21307,7 @@
     {
       "id": "slice-f35904ad",
       "index": 21,
+      "startsLifecycle": true,
       "name": "CreateRuntimeInstallationPlan",
       "title": "Create Runtime Installation Plan",
       "chapter": "RuntimeProvisioning",
@@ -16924,6 +22837,7 @@
     {
       "id": "slice-ae3ed4a4",
       "index": 24,
+      "startsLifecycle": true,
       "name": "PlanRuntimeInfrastructure",
       "title": "Plan Runtime Infrastructure",
       "chapter": "RuntimeProvisioning",
@@ -25489,6 +31403,7 @@
     {
       "id": "slice-d92096fb",
       "index": 34,
+      "startsLifecycle": true,
       "name": "DefineFeatureSchema",
       "title": "Define Feature Schema",
       "chapter": "DatasetGovernance",
@@ -27568,6 +33483,7 @@
     {
       "id": "slice-ad05f2d9",
       "index": 42,
+      "startsLifecycle": true,
       "name": "RecordRuntimeDatasetMetadata",
       "title": "Record Runtime Dataset Metadata",
       "chapter": "DatasetGovernance",
@@ -29989,6 +35905,7 @@
     {
       "id": "slice-f343e5d7",
       "index": 45,
+      "startsLifecycle": true,
       "name": "RecordRuntimeDatasetApproval",
       "title": "Record Runtime Dataset Approval",
       "chapter": "DatasetGovernance",
@@ -30307,6 +36224,7 @@
     {
       "id": "slice-7ccc677e",
       "index": 46,
+      "startsLifecycle": true,
       "name": "RegisterModelArtifact",
       "title": "Register Model Artifact",
       "chapter": "ModelRepository",
@@ -34807,6 +40725,7 @@
     {
       "id": "slice-6c9882da",
       "index": 52,
+      "startsLifecycle": true,
       "name": "RegisterRuntimeEngineProfile",
       "title": "Register Runtime Engine Profile",
       "chapter": "TrainingOrchestration",
@@ -35456,6 +41375,7 @@
     {
       "id": "slice-83322758",
       "index": 54,
+      "startsLifecycle": true,
       "name": "DefineTrainingRunConfiguration",
       "title": "Define Training Run Configuration",
       "chapter": "TrainingOrchestration",
@@ -40797,6 +46717,7 @@
     {
       "id": "slice-6537d1cd",
       "index": 58,
+      "startsLifecycle": true,
       "name": "CreateTrainingJob",
       "title": "Create Training Job",
       "chapter": "TrainingOrchestration",
@@ -44641,6 +50562,7 @@
     {
       "id": "slice-093e2668",
       "index": 69,
+      "startsLifecycle": true,
       "name": "SelectTrainingRoundParticipants",
       "title": "Select Training Round Participants",
       "chapter": "TrainingOrchestration",
@@ -50258,6 +56180,7 @@
     {
       "id": "slice-fabbea45",
       "index": 72,
+      "startsLifecycle": true,
       "name": "GenerateParticipantExecutionPlan",
       "title": "Generate Participant Execution Plan",
       "chapter": "TrainingOrchestration",
@@ -59537,6 +65460,7 @@
     {
       "id": "slice-7c327b31",
       "index": 76,
+      "startsLifecycle": true,
       "name": "RecordPersonalizedModelResult",
       "title": "Record Personalized Model Result",
       "chapter": "TrainingOrchestration",
@@ -68551,6 +74475,7 @@
     {
       "id": "slice-d39fe7e6",
       "index": 83,
+      "startsLifecycle": true,
       "name": "RecordParticipantExecutionStatus",
       "title": "Record Participant Execution Status",
       "chapter": "TrainingOrchestration",
@@ -72173,6 +78098,7 @@
     {
       "id": "slice-d498ecb8",
       "index": 89,
+      "startsLifecycle": true,
       "name": "DetectRuntimeAgentOffline",
       "title": "Detect Runtime Agent Offline",
       "chapter": "RuntimeMonitoring",
@@ -73240,6 +79166,7 @@
     {
       "id": "slice-7aeba98f",
       "index": 91,
+      "startsLifecycle": true,
       "name": "DetectRuntimeNodeResourcePressure",
       "title": "Detect Runtime Node Resource Pressure",
       "chapter": "RuntimeMonitoring",
@@ -73941,6 +79868,7 @@
     {
       "id": "slice-3f7c280e",
       "index": 92,
+      "startsLifecycle": true,
       "name": "RecordRuntimeNodeInventory",
       "title": "Record Runtime Node Inventory",
       "chapter": "RuntimeMonitoring",
@@ -75381,6 +81309,7 @@
     {
       "id": "slice-c3869f79",
       "index": 95,
+      "startsLifecycle": true,
       "name": "RecordRuntimeNodeResourceTelemetry",
       "title": "Record Runtime Node Resource Telemetry",
       "chapter": "RuntimeMonitoring",
@@ -76350,6 +82279,7 @@
     {
       "id": "slice-f43e8d0f",
       "index": 97,
+      "startsLifecycle": true,
       "name": "RaiseTrainingAlert",
       "title": "Raise Training Alert",
       "chapter": "RuntimeMonitoring",
@@ -77354,6 +83284,7 @@
     {
       "id": "slice-6883883e",
       "index": 101,
+      "startsLifecycle": true,
       "name": "ActivateRuntimeIdentity",
       "title": "Activate Runtime Identity",
       "chapter": "RuntimeGovernance",
@@ -78017,6 +83948,7 @@
     {
       "id": "slice-267be0b4",
       "index": 103,
+      "startsLifecycle": true,
       "name": "DetectRuntimeCapabilities",
       "title": "Detect Runtime Capabilities",
       "chapter": "RuntimeGovernance",
@@ -78492,6 +84424,7 @@
     {
       "id": "slice-0df6c6b1",
       "index": 106,
+      "startsLifecycle": true,
       "name": "CreateSecureAggregationSession",
       "title": "Create Secure Aggregation Session",
       "chapter": "SecureAggregation",
@@ -86038,6 +91971,7 @@
     {
       "id": "slice-725195cc",
       "index": 118,
+      "startsLifecycle": true,
       "name": "DeclareDataset",
       "title": "Declare Dataset",
       "chapter": "RuntimeAgentOperations",
@@ -86648,6 +92582,7 @@
     {
       "id": "slice-5a2194a7",
       "index": 119,
+      "startsLifecycle": true,
       "name": "ConfigureRuntimeDatasetBinding",
       "title": "Configure Runtime Dataset Binding",
       "chapter": "RuntimeAgentOperations",
@@ -87560,6 +93495,7 @@
     {
       "id": "slice-c31ba9a1",
       "index": 121,
+      "startsLifecycle": true,
       "name": "ValidateAgentDatasetAccess",
       "title": "Validate Agent Dataset Access",
       "chapter": "RuntimeAgentOperations",
@@ -90524,6 +96460,7 @@
     {
       "id": "slice-f44b66bc",
       "index": 125,
+      "startsLifecycle": true,
       "name": "ProfileAgentDataset",
       "title": "Profile Agent Dataset",
       "chapter": "RuntimeAgentOperations",
@@ -96475,6 +102412,7 @@
     {
       "id": "slice-5bf739cd",
       "index": 136,
+      "startsLifecycle": true,
       "name": "ReceiveParticipantExecutionPlan",
       "title": "Receive Participant Execution Plan",
       "chapter": "RuntimeAgentOperations",
@@ -117822,6 +123760,7 @@
     {
       "id": "slice-d248addb",
       "index": 154,
+      "startsLifecycle": true,
       "name": "LoadRuntimeAgentBootstrapConfiguration",
       "title": "Load Runtime Agent Bootstrap Configuration",
       "chapter": "RuntimeAgentOperations",
@@ -119449,6 +125388,7 @@
     {
       "id": "slice-e5b0caa2",
       "index": 158,
+      "startsLifecycle": true,
       "name": "ReportRuntimeInstanceConnected",
       "title": "Report Runtime Instance Connected",
       "chapter": "RuntimeAgentOperations",
@@ -120725,6 +126665,7 @@
     {
       "id": "slice-ae0c7e4a",
       "index": 161,
+      "startsLifecycle": true,
       "name": "ReportAgentRuntimeTelemetry",
       "title": "Report Agent Runtime Telemetry",
       "chapter": "RuntimeAgentOperations",
@@ -121077,6 +127018,7 @@
     {
       "id": "slice-d8eaacb9",
       "index": 162,
+      "startsLifecycle": true,
       "name": "ReportAgentRuntimeNodeInventory",
       "title": "Report Agent Runtime Node Inventory",
       "chapter": "RuntimeAgentOperations",
@@ -122199,6 +128141,7 @@
     {
       "id": "slice-973cdae6",
       "index": 165,
+      "startsLifecycle": true,
       "name": "ReportAgentRuntimeNodeResourceTelemetry",
       "title": "Report Agent Runtime Node Resource Telemetry",
       "chapter": "RuntimeAgentOperations",
@@ -122775,6 +128718,7 @@
     {
       "id": "slice-314f81ac",
       "index": 166,
+      "startsLifecycle": true,
       "name": "PublishSystemNotification",
       "title": "Publish System Notification",
       "chapter": "SystemNotification",
@@ -124294,6 +130238,7 @@
     {
       "id": "slice-44017ae3",
       "index": 170,
+      "startsLifecycle": true,
       "name": "DataImportJob",
       "title": "Data Import Job",
       "chapter": "DataExchange",
@@ -125962,6 +131907,7 @@
     {
       "id": "slice-c6e982a6",
       "index": 174,
+      "startsLifecycle": true,
       "name": "DataExportJob",
       "title": "Data Export Job",
       "chapter": "DataExchange",
@@ -127927,6 +133873,7 @@
     {
       "id": "slice-16b3a1ce",
       "index": 179,
+      "startsLifecycle": true,
       "name": "UploadFile",
       "title": "Upload File",
       "chapter": "FileUpload",
@@ -130263,6 +136210,7 @@
     {
       "id": "slice-b0b0ac18",
       "index": 185,
+      "startsLifecycle": true,
       "name": "RegisterDictionary",
       "title": "Register Dictionary",
       "chapter": "DictionaryMaintenance",
@@ -131323,6 +137271,7 @@
     {
       "id": "slice-70522cbd",
       "index": 189,
+      "startsLifecycle": true,
       "name": "AddDictionaryValue",
       "title": "Add Dictionary Value",
       "chapter": "DictionaryMaintenance",
@@ -132687,6 +138636,7 @@
     {
       "id": "slice-23aa6f37",
       "index": 193,
+      "startsLifecycle": true,
       "name": "SetDictionaryValueTranslation",
       "title": "Set Dictionary Value Translation",
       "chapter": "DictionaryMaintenance",
@@ -133889,6 +139839,7 @@
     {
       "id": "slice-4fcce762",
       "index": 196,
+      "startsLifecycle": true,
       "name": "RegisterUserAccount",
       "title": "Register User Account",
       "chapter": "IdentityAccessManagement",
@@ -134837,6 +140788,7 @@
     {
       "id": "slice-7b54b84c",
       "index": 201,
+      "startsLifecycle": true,
       "name": "RegisterRole",
       "title": "Register Role",
       "chapter": "IdentityAccessManagement",
@@ -135068,6 +141020,7 @@
     {
       "id": "slice-1bda8ebb",
       "index": 202,
+      "startsLifecycle": true,
       "name": "RegisterPermission",
       "title": "Register Permission",
       "chapter": "IdentityAccessManagement",
@@ -135859,6 +141812,7 @@
     {
       "id": "slice-b263007b",
       "index": 205,
+      "startsLifecycle": true,
       "name": "IssueServiceAccountApiToken",
       "title": "Issue Service Account Api Token",
       "chapter": "IdentityAccessManagement",
@@ -137470,6 +143424,6 @@
       "<builtin:system-notification>": "cf6b919bb17afd22478822f064a9605b7609351ba5932e74ab2e8ec19803b83a",
       ".medol/source.medol": "fd4d81aa162cc757713722879d1a102a892d4c9392524d676b8232a15f89ffb9"
     },
-    "exporterSha256": "1679d3d137280c76661a159dddbf8152ae57453f7d41046dcb4d116dcbdabb87"
+    "exporterSha256": "f8964a3173f1a6f2c3d55c3f52ba9516297c092c6dda0eea4dcaca97458039ad"
   }
 }

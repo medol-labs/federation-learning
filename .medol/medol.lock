@@ -2,15 +2,15 @@
   "version": 2,
   "tools": {
     "medol": "0.1.0",
-    "exporter": "1679d3d137280c76661a159dddbf8152ae57453f7d41046dcb4d116dcbdabb87",
+    "exporter": "f8964a3173f1a6f2c3d55c3f52ba9516297c092c6dda0eea4dcaca97458039ad",
     "images": {
-      "editorImage": "medol-project:p0",
-      "exporterImage": "medol-export:p0",
-      "generatorImage": "medol-codegen:p0"
+      "editorImage": "medol-project:p3.5-rc1",
+      "exporterImage": "medol-export:p3.5-rc1",
+      "generatorImage": "medol-codegen:p3.5-rc1"
     },
     "schema": 1,
     "generator": "1.0.0",
-    "sha256": "b18b4c9cdcd2e4660f6a71b7ed399075fe7bff506cab19150e21bb4c4b78c8a7"
+    "sha256": "08e77809a4e2d89f0aa9586912733faec62d8071974eacada8c2d9eb2d98162e"
   },
   "targets": [
     "axon5",

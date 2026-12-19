@@ -7,7 +7,7 @@ const dateTimeLocalSchema = z.preprocess((value) => {
 }, z.string().datetime({ local: true }));
 
 export const OrganizationTypeSchema = z.enum(["HOSPITAL", "RESEARCH_INSTITUTE", "PUBLIC_HEALTH_AGENCY", "LABORATORY", "REHABILITATION_CENTER"]);
-export const FeatureDefinitionSchema = z.object({
+export const DatasetGovernance_FeatureDefinitionSchema = z.object({
   featureName: z.string(),
   dataType: z.string(),
   required: z.boolean(),
@@ -20,7 +20,7 @@ export const FeatureDefinitionSchema = z.object({
   encodingStrategy: z.string().optional().nullable(),
   featureTags: z.array(z.string())
 });
-export const LabelDefinitionSchema = z.object({
+export const DatasetGovernance_LabelDefinitionSchema = z.object({
   labelName: z.string(),
   dataType: z.string(),
   cardinality: z.coerce.number().int(),
@@ -70,6 +70,29 @@ export const GlobalEvaluationMetricsSchema = z.object({
       return value;
     }
   }, z.array(GlobalEvaluationMetricSchema))
+});
+export const RuntimeAgentOperations_FeatureDefinitionSchema = z.object({
+  featureName: z.string(),
+  dataType: z.string(),
+  required: z.boolean(),
+  nullable: z.boolean(),
+  description: z.string().optional().nullable(),
+  validationRules: z.array(z.string()),
+  defaultValue: z.string().optional().nullable(),
+  isIdentifier: z.boolean(),
+  isSensitive: z.boolean(),
+  encodingStrategy: z.string().optional().nullable(),
+  featureTags: z.array(z.string())
+});
+export const RuntimeAgentOperations_LabelDefinitionSchema = z.object({
+  labelName: z.string(),
+  dataType: z.string(),
+  cardinality: z.coerce.number().int(),
+  classLabels: z.array(z.string()).optional().nullable(),
+  isMultilabel: z.boolean(),
+  description: z.string().optional().nullable(),
+  validationRules: z.array(z.string()),
+  defaultValue: z.string().optional().nullable()
 });
 export const NotificationCategorySchema = z.enum(["SYSTEM", "DATA_EXCHANGE", "SECURITY"]);
 export const NotificationSeveritySchema = z.enum(["INFO", "SUCCESS", "WARNING", "ERROR"]);
@@ -310,7 +333,7 @@ export const DefineFeatureSchemaCommandSchema = z.object({
     } catch {
       return value;
     }
-  }, z.array(FeatureDefinitionSchema)),
+  }, z.array(DatasetGovernance_FeatureDefinitionSchema)),
   labels: z.preprocess((value) => {
     if (typeof value !== "string") return value;
     if (!value.trim()) return [];
@@ -319,7 +342,7 @@ export const DefineFeatureSchemaCommandSchema = z.object({
     } catch {
       return value;
     }
-  }, z.array(LabelDefinitionSchema)).optional().nullable(),
+  }, z.array(DatasetGovernance_LabelDefinitionSchema)).optional().nullable(),
 });
 export type DefineFeatureSchemaCommandInput = z.infer<typeof DefineFeatureSchemaCommandSchema>;
 
@@ -363,6 +386,16 @@ export const MarkCurrentRecommendedFeatureSchemaVersionCommandSchema = z.object(
   version: z.string(),
 });
 export type MarkCurrentRecommendedFeatureSchemaVersionCommandInput = z.infer<typeof MarkCurrentRecommendedFeatureSchemaVersionCommandSchema>;
+
+export const RecordRuntimeDatasetApprovalCommandSchema = z.object({
+  reportId: z.string().uuid(),
+  organizationId: z.string().uuid(),
+  sourceOccurredAt: dateTimeLocalSchema,
+  sourceSequence: z.string(),
+  datasetId: z.string().uuid(),
+  approvalStatus: z.string(),
+});
+export type RecordRuntimeDatasetApprovalCommandInput = z.infer<typeof RecordRuntimeDatasetApprovalCommandSchema>;
 
 export const RegisterModelArtifactCommandSchema = z.object({
   modelName: z.string(),
@@ -560,6 +593,40 @@ export const SubmitModelUpdateSubmissionCommandSchema = z.object({
   personalizationLift: z.coerce.number().optional().nullable(),
 });
 export type SubmitModelUpdateSubmissionCommandInput = z.infer<typeof SubmitModelUpdateSubmissionCommandSchema>;
+
+export const RetryGlobalModelEvaluationCommandSchema = z.object({
+  trainingJobId: z.string().uuid(),
+  roundId: z.string().uuid(),
+});
+export type RetryGlobalModelEvaluationCommandInput = z.infer<typeof RetryGlobalModelEvaluationCommandSchema>;
+
+export const RecordParticipantExecutionStatusCommandSchema = z.object({
+  reportId: z.string().uuid(),
+  organizationId: z.string().uuid(),
+  sourceOccurredAt: dateTimeLocalSchema,
+  sourceSequence: z.string(),
+  trainingJobId: z.string().uuid(),
+  roundId: z.string().uuid(),
+  roundNumber: z.coerce.number().int(),
+  runtimeId: z.string().uuid(),
+  executionPlanId: z.string().uuid(),
+  roundExecutionId: z.string().uuid(),
+  runtimeEngineJobId: z.string().optional().nullable(),
+  executionStatus: z.string(),
+  failureReason: z.string().optional().nullable(),
+});
+export type RecordParticipantExecutionStatusCommandInput = z.infer<typeof RecordParticipantExecutionStatusCommandSchema>;
+
+export const FailTrainingRoundCommandSchema = z.object({
+  trainingJobId: z.string().uuid(),
+  trainingRunConfigurationId: z.string().uuid(),
+  featureSchemaId: z.string().uuid(),
+  roundId: z.string().uuid(),
+  selectedRuntimeCount: z.coerce.number().int(),
+  minimumNodesPerRound: z.coerce.number().int(),
+  failureReason: z.string(),
+});
+export type FailTrainingRoundCommandInput = z.infer<typeof FailTrainingRoundCommandSchema>;
 
 export const RecoverHistoricalTrainingRoundCommandSchema = z.object({
   roundId: z.string().uuid(),
